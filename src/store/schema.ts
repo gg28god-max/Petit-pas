@@ -39,6 +39,7 @@ export const Experience = z.object({
   roleId: z.string().optional(),
   customTitle: z.object({ en: z.string(), fr: z.string() }).partial().optional(),
   titleForm: z.enum(['f', 'm']).default('f'), // R-40
+  nameLater: z.boolean().optional(), // Pick role after sorting the task deck
   place: z.string().default(''),
   start: YearMonth.optional(),
   end: YearMonth.optional(),

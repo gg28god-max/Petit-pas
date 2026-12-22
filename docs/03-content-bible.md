@@ -230,6 +230,18 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | kind_other | Something else: school, a team, family, a personal project † | Autre chose : école, équipe, famille, projet personnel |
 | role_other | Something else | Autre chose |
 | role_typed | Your role, in your own words | Votre rôle, dans vos mots |
+| role_search_label | Find your role or type what you did | Trouvez votre rôle ou écrivez ce que vous faisiez |
+| role_search_help | Everyday words work too, in English or French (for example: drove a van, dishes, helped at a store). | Les mots de tous les jours fonctionnent aussi, en français ou en anglais (par exemple : livraison, vaisselle, aide en magasin). |
+| role_search_placeholder | e.g. warehouse, delivery, receptionist, dishes | ex. entrepôt, livraison, accueil, vaisselle |
+| role_matches_label | Suggested roles | Rôles suggérés |
+| role_matches_count | {n, plural, =0 {No matching roles yet. You can use your own words.} one {1 matching role.} other {# matching roles.}} | {n, plural, =0 {Aucun rôle trouvé. Vous pouvez garder vos propres mots.} one {1 rôle trouvé.} other {# rôles trouvés.}} |
+| role_use_custom | Use "{text}" as my role | Garder « {text} » comme rôle |
+| role_recruiter_hint | Recruiters often search for: | En recrutement, on cherche souvent : |
+| role_name_later | Name it after picking what I did | Nommer après avoir choisi mes tâches |
+| role_after_question | Based on what you did, which role fits best? | Selon ce que vous avez fait, quel rôle correspond le mieux ? |
+| role_after_hint | Pick one, search another, or use your own words. | Choisissez-en un, cherchez-en un autre ou écrivez le vôtre. |
+| role_picked_other_lang | Will appear on your CV as typed. You can add the other language on the CV page. | S'affichera tel quel sur votre CV. Vous pourrez ajouter l'autre langue sur la page CV. |
+| role_clear_search | Clear search | Effacer la recherche |
 | title_form | On your CV: | Sur votre CV : |
 | place_label | Place (optional) | Lieu (facultatif) |
 | place_example | Café du Coin, Montréal | Café du Coin, Montréal · *France:* Café du Coin, Lyon |

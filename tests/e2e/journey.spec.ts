@@ -104,6 +104,35 @@ test.describe('discovery (stage 2)', () => {
     await service.getByRole('button', { name: 'Add to my CV' }).click();
     await expect(service.getByRole('button', { name: 'Add to my CV' })).toHaveAttribute('aria-pressed', 'true');
   });
+
+  test('finds a recruiter-ready role from everyday words and supports naming after sorting tasks', async ({ page }) => {
+    await seed(
+      page,
+      at('S2.3', BARISTA, (s) => {
+        s.experiences = [{ ...s.experiences[0]!, roleId: undefined, customTitle: undefined, nameLater: false, cards: [], sortDone: false, rounds: 1 }];
+      }),
+    );
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: 'Something else' }).click();
+    await page.getByLabel('Find your role or type what you did').fill('drove a van');
+    await expect(page.getByText('Recruiters often search for:')).toBeVisible();
+    await page.getByRole('button', { name: /Delivery driver/ }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.4$/);
+
+    // Go back and pick "Name it after picking what I did" to verify the tasks-first reverse lookup.
+    await page.getByRole('button', { name: 'Back' }).click();
+    await page.getByRole('button', { name: 'Name it after picking what I did' }).click();
+    await expect(page).toHaveURL(/#S2\.4$/);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.5$/);
+    const deck = page.locator('[aria-roledescription="deck"]');
+    await deck.focus();
+    for (const key of ['ArrowRight', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'ArrowLeft']) await page.keyboard.press(key);
+    await page.getByRole('button', { name: 'That’s enough for now' }).click();
+    await expect(page).toHaveURL(/#S2\.5b$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Based on what you did, which role fits best?');
+  });
 });
 
 test.describe('reduced motion (R-70)', () => {
@@ -249,6 +278,8 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
     ['welcome back', '/fr', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['roadmap', '/fr/path', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
+    ['role picker', '/en/play', () => at('S2.3', BARISTA, (s) => { s.experiences[0]!.roleId = undefined; s.experiences[0]!.customTitle = { en: 'warehouse' }; })],
+    ['role after tasks', '/fr/play', () => at('S2.5b', BARISTA, (s) => { s.experiences[0]!.nameLater = true; })],
     ['sorting', '/en/play', () => at('S2.5', BARISTA, (s) => (s.experiences[0]!.cards = []))],
     ['level up', '/fr/play', () => at('S2.6', BARISTA)],
     ['skill list', '/en/play', () => at('S3.6')],

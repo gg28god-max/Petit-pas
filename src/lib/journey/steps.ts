@@ -17,6 +17,7 @@ export type StepKind =
   | 'kind'
   | 'world'
   | 'role'
+  | 'roleAfter'
   | 'placeDates'
   | 'sort'
   | 'levelUp'
@@ -79,6 +80,7 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S2.4', stage: 2, kind: 'placeDates', per: 'experience' },
   { ...lesson('L4', 2, first), per: 'experience' },
   { id: 'S2.5', stage: 2, kind: 'sort', per: 'experience' },
+  { id: 'S2.5b', stage: 2, kind: 'roleAfter', per: 'experience', when: (s, i) => Boolean(s.experiences[i]?.nameLater) },
   { ...lesson('L5', 2, first), per: 'experience' },
   { id: 'S2.6', stage: 2, kind: 'levelUp', per: 'experience', when: (s, i) => (s.experiences[i]?.cards ?? []).some((c) => c.sort !== 'not') },
   { id: 'S2.7', stage: 2, kind: 'flip', per: 'experience' },

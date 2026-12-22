@@ -1,6 +1,7 @@
 import enMessages from '../../../messages/en.json';
 import frMessages from '../../../messages/fr.json';
-import { cards, decks } from '@/content/generated/decks';
+import { cards } from '@/content/generated/decks';
+import { roleById } from '@/content/roles';
 import { certificates, cvWords, education as educationLevels, introDurations, introFields, introGoals, introPatterns, languageLadder, languages as languageNames } from '@/content/generated/lists';
 import { skillLabels } from '@/content/generated/skills';
 import { pick, pickFr } from '@/content/pick';
@@ -49,10 +50,8 @@ const typo = (text: string, lang: Lang, market: Market) => (lang === 'fr' ? frTy
 
 function roleTitle(exp: Experience, lang: Lang, market: Market): { title: string; otherLang?: boolean } {
   if (exp.roleId) {
-    for (const deck of decks) {
-      const role = deck.roles.find((r) => r.id === exp.roleId);
-      if (role) return { title: lang === 'en' ? role.en : pickFr(role.fr[exp.titleForm], market) };
-    }
+    const role = roleById(exp.roleId, exp.decks);
+    if (role) return { title: lang === 'en' ? role.en : pickFr(role.fr[exp.titleForm], market) };
   }
   const typed = exp.customTitle;
   if (typed?.[lang]?.trim()) return { title: typed[lang].trim() };

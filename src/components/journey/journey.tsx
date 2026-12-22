@@ -40,6 +40,7 @@ const BODY: Record<StepKind, ComponentType<StepProps>> = {
   kind: KindStep,
   world: WorldStep,
   role: RoleStep,
+  roleAfter: RoleStep,
   placeDates: PlaceDatesStep,
   sort: SortStep,
   levelUp: LevelUpStep,

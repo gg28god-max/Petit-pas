@@ -9,13 +9,15 @@ import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { decks } from '@/content/generated/decks';
 import { cvWords } from '@/content/generated/lists';
-import { pick, pickFr } from '@/content/pick';
-import type { DeckId, Role } from '@/content/types';
+import { pick } from '@/content/pick';
+import type { DeckId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { blankExperience, experienceHere } from '@/lib/journey/actions';
+import { starterRolesFor, suggestRolesFromCards } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience, YearMonth } from '@/store/schema';
 import { ChoiceButton, ChoiceList, TextField } from './parts';
+import { RolePicker } from './role-picker';
 import { useSay } from './say';
 import type { StepProps } from './types';
 
@@ -120,78 +122,86 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
   );
 }
 
-const rolesFor = (deckIds: DeckId[]): Role[] => {
-  const ids = deckIds.length ? deckIds : (['universal'] as DeckId[]);
-  return ids.flatMap((id) => decks.find((d) => d.id === id)?.roles ?? []);
-};
-
-/** S2.3: the role, as chips from the deck. "Something else" opens a typed field (R-06). French CV: pick the form (R-40). */
+/** S2.3 (and S2.5b after sorting tasks): starter chips, bilingual synonym search, or custom wording (R-06, R-40). */
 export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps) {
   const t = useMarketT();
   const exp = expOf(state, entry.itemId);
-  const roles = rolesFor(exp?.decks ?? []);
+  const afterTasks = entry.def.kind === 'roleAfter';
+  const starters = afterTasks ? suggestRolesFromCards(exp, 5) : starterRolesFor(exp?.decks ?? [], exp?.kind);
   const [roleId, setRoleId] = useState<string | undefined>(exp?.roleId);
-  const [typing, setTyping] = useState(Boolean(exp?.customTitle?.[cv]) || (roles.length === 0 && !exp?.roleId));
-  const [typed, setTyped] = useState(exp?.customTitle?.[cv] ?? '');
+  const [customText, setCustomText] = useState(exp?.customTitle?.[cv] ?? '');
+  const [searchOpen, setSearchOpen] = useState(Boolean(exp?.customTitle?.[cv] && !exp?.roleId));
   const [form, setForm] = useState<'f' | 'm'>(exp?.titleForm ?? 'f');
-  const role = roles.find((r) => r.id === roleId);
-  const forms = role ? { f: pickFr(role.fr.f, market), m: pickFr(role.fr.m, market) } : null;
-  const askForm = cv === 'fr' && forms && forms.f !== forms.m;
 
-  const label = (r: Role) => {
-    if (ui === 'en') return r.en;
-    const f = pickFr(r.fr.f, market);
-    const m = pickFr(r.fr.m, market);
-    return f === m ? f : `${f} · ${m}`;
-  };
+  const canSave = Boolean(roleId || (searchOpen && customText.trim()));
+  const question = afterTasks ? t('journey.role_after_question') : t('questions.S2_3');
 
-  const save = () =>
+  const save = () => {
+    if (!canSave) return;
     nav.finish((d) => {
       const e = experienceHere(d);
-      if (typing) {
-        e.roleId = undefined;
-        e.customTitle = { ...e.customTitle, [cv]: typed.trim() };
-      } else {
+      if (roleId) {
         e.roleId = roleId;
+        e.customTitle = undefined;
         e.titleForm = form;
+      } else {
+        e.roleId = undefined;
+        e.customTitle = { ...e.customTitle, [cv]: customText.trim() };
       }
+      if (!afterTasks) e.nameLater = false;
+    });
+  };
+
+  const deferRole = () =>
+    nav.finish((d) => {
+      const e = experienceHere(d);
+      e.nameLater = true;
+      e.roleId = undefined;
+      e.customTitle = undefined;
     });
 
   return (
     <StepFrame
       {...frame}
-      question={t('questions.S2_3')}
+      question={question}
+      hint={afterTasks ? t('journey.role_after_hint') : undefined}
+      ways={
+        !afterTasks ? (
+          <Button variant="ghost" size="sm" onClick={deferRole}>
+            {t('journey.role_name_later')}
+          </Button>
+        ) : undefined
+      }
       onContinue={save}
-      continueDisabled={typing ? !typed.trim() : !roleId}
+      continueDisabled={!canSave}
     >
-      <div role="group" aria-label={t('questions.S2_3')} className="flex flex-wrap gap-2">
-        {roles.map((r) => (
-          <Chip
-            key={r.id}
-            selected={!typing && roleId === r.id}
-            onSelectedChange={() => {
-              setTyping(false);
-              setRoleId(r.id);
-            }}
-          >
-            {label(r)}
-          </Chip>
-        ))}
-        <Chip selected={typing} onSelectedChange={() => setTyping(true)}>
-          {t('journey.role_other')}
-        </Chip>
-      </div>
-      {typing ? <TextField label={t('journey.role_typed')} value={typed} onChange={setTyped} lang={cv} onEnter={typed.trim() ? save : undefined} /> : null}
-      {askForm && !typing && forms ? (
-        <div role="group" aria-label={t('journey.title_form')} className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold">{t('journey.title_form')}</span>
-          {(['f', 'm'] as const).map((k) => (
-            <Chip key={k} lang="fr" selected={form === k} onSelectedChange={() => setForm(k)}>
-              {forms[k]}
-            </Chip>
-          ))}
-        </div>
-      ) : null}
+      <RolePicker
+        starters={starters}
+        decks={exp?.decks ?? []}
+        kind={exp?.kind}
+        ui={ui}
+        cv={cv}
+        market={market}
+        roleId={roleId}
+        customText={customText}
+        searchOpen={searchOpen}
+        form={form}
+        ariaLabel={question}
+        onSelectRole={(id) => {
+          setRoleId(id);
+          setSearchOpen(false);
+        }}
+        onOpenSearch={() => {
+          setSearchOpen(true);
+          setRoleId(undefined);
+        }}
+        onCustomChange={(text) => {
+          setCustomText(text);
+          setRoleId(undefined);
+        }}
+        onFormChange={setForm}
+        onSubmit={save}
+      />
     </StepFrame>
   );
 }
