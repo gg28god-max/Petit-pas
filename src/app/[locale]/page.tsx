@@ -6,7 +6,7 @@ import { AppHeader } from '@/components/shell/app-header';
 export default function WelcomePage() {
   return (
     <>
-      <AppHeader />
+      <AppHeader language={false} />
       <Welcome />
     </>
   );

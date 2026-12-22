@@ -2,6 +2,7 @@
 
 import { FileText } from 'lucide-react';
 import { useLocale } from 'next-intl';
+import dynamic from 'next/dynamic';
 import { type ComponentType, useEffect } from 'react';
 import { CvPreview } from '@/components/cv/cv-preview';
 import { loadPdf } from '@/components/cv/download-panel';
@@ -11,21 +12,22 @@ import { AnotherStep, KindStep, PlaceDatesStep, RoleStep, WorldStep } from '@/co
 import { ChecklistStep, DownloadStep } from '@/components/steps/finish';
 import { Intro1Step, Intro2Step, IntroReviewStep } from '@/components/steps/intro';
 import { CertificatesStep, EduAnotherStep, EduLevelStep, EduSchoolStep, EduStatusStep, LanguageLadderStep, LanguagesStep } from '@/components/steps/learned';
-import { LessonStep } from '@/components/steps/lesson-player';
 import { ScenarioStep, SkillListStep, ToolGridStep, ToolLadderStep } from '@/components/steps/strengths';
 import type { FrameBase, StepProps } from '@/components/steps/types';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { openStage, returnToCursor } from '@/lib/journey/actions';
-import { back, current, remaining, stageDone } from '@/lib/journey/engine';
+import { back, current, remaining, stageDone, stagePart } from '@/lib/journey/engine';
 import type { StepKind } from '@/lib/journey/steps';
 import { savedPart, useStore } from '@/store/store';
 import { useUi } from '@/store/ui-store';
 import { GameLayer } from './game-layer';
-import { PathMap } from './path-map';
+import { StageBar } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
+
+// Loaded only if a lesson is shown (they are off for now: LESSONS_ON in steps.ts).
+const LessonStep = dynamic<StepProps>(() => import('@/components/steps/lesson-player').then((m) => m.LessonStep));
 
 const BODY: Record<StepKind, ComponentType<StepProps>> = {
   market: MarketStep,
@@ -111,7 +113,6 @@ export function Journey() {
   }, [stage]);
 
   const folds = [1, 2, 3, 4, 5, 6].filter((s) => stageDone(state, s as 1)).length;
-  const reached = Math.max(stage, ...[0, 1, 2, 3, 4, 5, 6, 7].filter((s) => stageDone(state, s as 0))) as typeof stage;
   const canBack = back(state) !== null;
 
   const frame: FrameBase = {
@@ -121,26 +122,13 @@ export function Journey() {
     left: entry.def.kind === 'lesson' || stageDone(state, stage) ? undefined : remaining(state),
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
-    top: (
-      <PathMap
-        here={stage}
-        reached={reached}
-        done={(s) => stageDone(state, s)}
-        onOpen={(s) => {
-          nav.apply((d) => {
-            if (d.progress.returnTo && s === current({ ...d, progress: { ...d.progress, cursor: d.progress.returnTo } }).def.stage) returnToCursor(d);
-            else openStage(d, s);
-          });
-          window.dispatchEvent(new CustomEvent(STEP_CHANGE, { detail: { push: true } }));
-        }}
-        extra={
-          // Phones: "Your CV" opens a sheet (PRD 5.1). Wide screens show the CV beside the path.
-          <Button variant="outline" size="sm" className="lg:hidden" onClick={() => setCvOpen(true)}>
-            <FileText aria-hidden="true" />
-            {t('common.your_cv')}
-          </Button>
-        }
-      />
+    place: t(`journey.stage_${stage}`),
+    top: <StageBar here={stage} done={(s) => stageDone(state, s)} part={stagePart(state)} />,
+    corner: (
+      // "Your CV" opens a sheet (PRD 5.1). The widest screens show the CV beside the question instead.
+      <Button variant="outline" size="icon" className="xl:hidden" aria-label={t('common.your_cv')} title={t('common.your_cv')} onClick={() => setCvOpen(true)}>
+        <FileText aria-hidden="true" />
+      </Button>
     ),
   };
 
@@ -148,14 +136,14 @@ export function Journey() {
   const props: StepProps = { entry, state, nav, frame, ui, cv: state.settings.cvLocale, market: state.settings.market };
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-6 lg:px-4">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-8 xl:pr-8">
       <main id="main" className={`stage-${stage} mx-auto w-full max-w-2xl min-w-0`}>
         {/* Key by step, so each step starts with fresh local state. */}
         <Body key={entry.key} {...props} />
       </main>
 
-      {/* Wide screens: the CV sits beside the path. */}
-      <aside aria-label={t('common.your_cv')} tabIndex={0} className="sticky top-[76px] hidden max-h-[calc(100dvh-92px)] self-start overflow-y-auto py-4 lg:block">
+      {/* The widest screens: the CV sits beside the question. */}
+      <aside aria-label={t('common.your_cv')} tabIndex={0} className="sticky top-0 hidden max-h-dvh self-start overflow-y-auto py-8 xl:block">
         <CvPreview state={state} compact />
       </aside>
 

@@ -1,8 +1,8 @@
 'use client';
 
-import { Menu } from 'lucide-react';
+import { Menu, Settings } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { type ReactNode, useId } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { EraseButton, OpenCopyButton, SaveCopyButton } from '@/components/cv/file-actions';
@@ -14,6 +14,7 @@ import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { sound } from '@/lib/sound/engine';
 import { useStore } from '@/store/store';
+import { PlaceLinks } from './side-nav';
 
 function SettingRow({ label, children, hint }: { label: ReactNode; children: ReactNode; hint?: ReactNode }) {
   return (
@@ -28,28 +29,34 @@ function SettingRow({ label, children, hint }: { label: ReactNode; children: Rea
 }
 
 /** The menu (SDD section 5): languages, sound, calm mode, motion, copies, about, erase. Every change is saved at once. */
-export function SettingsSheet() {
+export function SettingsSheet({ label }: { /** The left menu's version: a wide button with this name, without the page links. */ label?: string } = {}) {
   const t = useTranslations();
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const [open, setOpen] = useState(false);
   const settings = useStore((state) => state.settings);
   const setSetting = useStore((state) => state.setSetting);
   const ids = { sound: useId(), volume: useId(), calm: useId(), motion: useId(), lang: useId(), cv: useId() };
 
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" className="min-w-12 px-3 sm:px-5">
-          <Menu aria-hidden="true" />
+        <Button variant="outline" className={label ? 'w-full' : 'min-w-12 px-3 sm:px-5'}>
+          {label ? <Settings aria-hidden="true" /> : <Menu aria-hidden="true" />}
           {/* Icon only on narrow screens; the word stays for screen readers. */}
-          <span className="sr-only sm:not-sr-only">{t('app.menu')}</span>
+          <span className={label ? undefined : 'sr-only sm:not-sr-only'}>{label ?? t('app.menu')}</span>
         </Button>
       </SheetTrigger>
       <SheetContent side="right" closeLabel={t('app.close')} className="w-[min(24rem,100vw)] overflow-y-auto border-l-2 p-0">
         <SheetHeader className=" p-5">
-          <SheetTitle className="font-heading text-2xl font-semibold">{t('app.menu')}</SheetTitle>
+          <SheetTitle className="font-heading text-2xl font-semibold">{label ?? t('app.menu')}</SheetTitle>
         </SheetHeader>
+        {label ? null : (
+          <nav aria-label={t('app.menu')} className="px-3 pb-2">
+            <PlaceLinks onGo={() => setOpen(false)} />
+          </nav>
+        )}
         <div className="flex flex-col px-5">
           <SettingRow label={<span id={ids.lang} className="font-semibold">{t('common.app_language')}</span>}>
             <div role="group" aria-labelledby={ids.lang} className="flex flex-wrap gap-2">

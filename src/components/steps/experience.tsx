@@ -1,7 +1,9 @@
 'use client';
 
 import { YearPicker } from '@/components/ui/year-picker';
+import { Check } from 'lucide-react';
 import { useState } from 'react';
+import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
@@ -24,9 +26,9 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const exp = expOf(state, entry.itemId);
   const kinds = [
-    { id: 'paid', key: 'journey.kind_paid' },
-    { id: 'volunteer', key: 'journey.kind_volunteer' },
-    { id: 'other', key: 'journey.kind_other' },
+    { id: 'paid', key: 'journey.kind_paid', icon: 'briefcase' },
+    { id: 'volunteer', key: 'journey.kind_volunteer', icon: 'heart' },
+    { id: 'other', key: 'journey.kind_other', icon: 'puzzle' },
   ] as const;
   return (
     <StepFrame
@@ -42,6 +44,7 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
         {kinds.map((k) => (
           <ChoiceButton
             key={k.id}
+            icon={<ClayIcon name={k.icon} />}
             selected={exp?.kind === k.id}
             onClick={() =>
               nav.finish((d) => {
@@ -56,6 +59,14 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
     </StepFrame>
   );
 }
+
+const WORLD_ICONS: Record<Exclude<DeckId, 'universal'>, ClayIconName> = {
+  shops: 'cup',
+  office: 'clipboard',
+  digital: 'palette',
+  school: 'backpack',
+  caring: 'home',
+};
 
 /** S2.2: pick one or two worlds. "Not sure" uses the universal deck. */
 export function WorldStep({ entry, state, nav, frame }: StepProps) {
@@ -94,11 +105,13 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
                 disabled={!on && chosen.length >= 2}
                 onClick={() => toggle(d.id)}
                 className={cn(
-                  'edge flex min-h-20 items-center rounded-card bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent disabled:opacity-50',
+                  'edge flex min-h-24 items-center gap-4 rounded-card bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent disabled:opacity-50',
                   on && 'bg-primary text-primary-foreground shadow-glow hover:bg-blurple-dark',
                 )}
               >
-                {say(d.tile)}
+                {d.id !== 'universal' ? <ClayIcon name={WORLD_ICONS[d.id]} className="size-14" /> : null}
+                <span className="flex-1">{say(d.tile)}</span>
+                {on ? <Check aria-hidden="true" className="size-6 shrink-0" strokeWidth={3} /> : null}
               </button>
             );
           })}

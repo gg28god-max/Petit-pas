@@ -45,3 +45,10 @@ export function at(stepId: string, itemId?: string, change?: (s: Seed) => void):
   change?.(s);
   return s;
 }
+
+/** Goes to one of the app's places: from the left menu on wide screens, from the menu button on phones. */
+export async function goTo(page: Page, place: string) {
+  const menu = page.getByRole('button', { name: 'Menu' });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: place }).click();
+}

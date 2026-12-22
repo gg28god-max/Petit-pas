@@ -1,0 +1,301 @@
+import { type ReactNode, useId } from 'react';
+import { cn } from '@/lib/utils';
+
+/**
+ * Small clay-toy icons (SDD section 17), made the same way as Folio: rounded shapes, soft gradients and a
+ * lit rim, no outline. They are decoration: always hidden from screen readers and always next to a word.
+ * They never appear on the CV itself (R-52).
+ */
+const TONES = {
+  cream: ['#ffffff', '#fff3e0', '#e9cfae'],
+  sunny: ['#fff0a8', '#ffcf3f', '#ee9a1c'],
+  coral: ['#ffc3b8', '#ff7f6e', '#dc4c50'],
+  sky: ['#c4ecff', '#5cbcf8', '#2c7fdc'],
+  mint: ['#c6f8df', '#4fd8a0', '#1fa477'],
+  lilac: ['#e8dcff', '#ae8cff', '#7650dc'],
+  peach: ['#ffe2c6', '#ffb27c', '#e67f49'],
+  brown: ['#dfa878', '#b87647', '#85502d'],
+  night: ['#7a80c4', '#4a4f96', '#2d3170'],
+} as const;
+type Tone = keyof typeof TONES;
+
+const INK = '#2b2140';
+
+type Draw = (paint: (tone: Tone) => string) => ReactNode;
+
+const face = (cx: number, cy: number) => (
+  <g>
+    <ellipse cx={cx - 4} cy={cy} rx={1.6} ry={2.1} fill={INK} />
+    <ellipse cx={cx + 4} cy={cy} rx={1.6} ry={2.1} fill={INK} />
+    <path d={`M${cx - 2.2} ${cy + 3} Q${cx} ${cy + 5.4} ${cx + 2.2} ${cy + 3}`} fill="none" stroke={INK} strokeWidth={1.5} strokeLinecap="round" />
+  </g>
+);
+
+/** `c` groups get the clay rim; anything drawn outside them stays flat (faces, small details). */
+const ICONS = {
+  wave: {
+    tones: ['sunny', 'sky'],
+    draw: (p, c) => (
+      <>
+        {c(
+          <g transform="rotate(-14 24 28)">
+            <g stroke={p('sunny')} strokeWidth={6.4} strokeLinecap="round">
+              <path d="M15.6 25 V13.5" />
+              <path d="M22 23 V9.01" />
+              <path d="M28.4 23 V10.01" />
+              <path d="M34.6 25 V14.5" />
+              <path d="M13.5 32.5 L8 26.5" />
+            </g>
+            <path d="M12.4 24 H37.8 V31 Q37.8 43 25.4 43 Q15.5 43 12.4 33 Z" fill={p('sunny')} />
+          </g>,
+        )}
+        <path d="M41 9 Q44.5 12 44.5 16.5 M5.5 36.5 Q6 41 9.5 43.5" fill="none" stroke={p('sky')} strokeWidth={2.8} strokeLinecap="round" />
+      </>
+    ),
+  },
+  badge: {
+    tones: ['sky', 'cream', 'coral', 'sunny'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M18 3 H30 L27.5 15 H20.5 Z" fill={p('coral')} />)}
+        {c(<rect x={7} y={11} width={34} height={33} rx={8} fill={p('sky')} />)}
+        {c(<circle cx={24} cy={25} r={8.6} fill={p('cream')} />)}
+        {face(24, 24)}
+        <rect x={14} y={37} width={20} height={3.6} rx={1.8} fill="#ffffff" opacity={0.92} />
+      </>
+    ),
+  },
+  briefcase: {
+    tones: ['brown', 'peach', 'sunny'],
+    draw: (p, c) => (
+      <>
+        <path d="M17 15 V12 Q17 8 21 8 H27 Q31 8 31 12 V15" fill="none" stroke={p('brown')} strokeWidth={4} strokeLinecap="round" />
+        {c(<rect x={5} y={14} width={38} height={28} rx={8} fill={p('peach')} />)}
+        {c(<path d="M5 22 Q5 14 13 14 H35 Q43 14 43 22 V24 Q34 30 24 30 Q14 30 5 24 Z" fill={p('brown')} />)}
+        {c(<rect x={19.5} y={24.5} width={9} height={10} rx={3.4} fill={p('sunny')} />)}
+      </>
+    ),
+  },
+  star: {
+    tones: ['sunny'],
+    draw: (p, c) => (
+      <>
+        {c(
+          <path
+            d="M24 7 L29.4 18 L41.5 19.8 L32.7 28.3 L34.8 40.3 L24 34.6 L13.2 40.3 L15.3 28.3 L6.5 19.8 L18.6 18 Z"
+            fill={p('sunny')}
+            stroke={p('sunny')}
+            strokeWidth={5.5}
+            strokeLinejoin="round"
+          />,
+        )}
+        {face(24, 24)}
+      </>
+    ),
+  },
+  cap: {
+    tones: ['night', 'lilac', 'sunny'],
+    draw: (p, c) => (
+      <g transform="translate(0 3.5)">
+        {c(<path d="M12 22 H36 V33 Q36 40 24 40 Q12 40 12 33 Z" fill={p('night')} />)}
+        {c(<path d="M22 8.6 Q24 7.6 26 8.6 L44 17.4 Q46.6 19 44 20.6 L26 29.4 Q24 30.4 22 29.4 L4 20.6 Q1.4 19 4 17.4 Z" fill={p('lilac')} />)}
+        <path d="M24 19 L39 22.5 V32" fill="none" stroke={p('sunny')} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+        {c(<rect x={36} y={31} width={6} height={9.5} rx={3} fill={p('sunny')} />)}
+      </g>
+    ),
+  },
+  gift: {
+    tones: ['mint', 'coral'],
+    draw: (p, c) => (
+      <>
+        <g fill="none" stroke={p('coral')} strokeWidth={4.4} strokeLinejoin="round">
+          <path d="M24 15 Q12 14.5 13.5 8.5 Q16.5 3.5 24 15 Z" />
+          <path d="M24 15 Q36 14.5 34.5 8.5 Q31.5 3.5 24 15 Z" />
+        </g>
+        {c(<rect x={8} y={21} width={32} height={23} rx={6} fill={p('mint')} />)}
+        {c(<rect x={5} y={14} width={38} height={11} rx={4.6} fill={p('mint')} />)}
+        {c(<rect x={20} y={14} width={8} height={30} rx={2} fill={p('coral')} />)}
+      </>
+    ),
+  },
+  chat: {
+    tones: ['lilac', 'cream'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M15 7 H33 Q44 7 44 18 V25 Q44 36 33 36 H24 L14.5 43.4 Q12 45 12 42 V35.6 Q4 34 4 25 V18 Q4 7 15 7 Z" fill={p('lilac')} />)}
+        <g fill={p('cream')}>
+          <circle cx={14.5} cy={21.5} r={3.3} />
+          <circle cx={24} cy={21.5} r={3.3} />
+          <circle cx={33.5} cy={21.5} r={3.3} />
+        </g>
+      </>
+    ),
+  },
+  plane: {
+    tones: ['cream', 'sky'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M17 27 L42 7 L22.5 32 L19 42 Q17.6 43.6 17 41 Z" fill={p('sky')} stroke={p('sky')} strokeWidth={2} strokeLinejoin="round" />)}
+        {c(<path d="M42 7 L6 21 Q3.6 22.6 6 24 L16.6 28 Z" fill={p('cream')} stroke={p('cream')} strokeWidth={3} strokeLinejoin="round" />)}
+        {c(<path d="M42 7 L22.5 31 L34 37 Q36.2 37.8 36.8 35.4 Z" fill={p('cream')} stroke={p('cream')} strokeWidth={3} strokeLinejoin="round" />)}
+        <path d="M6 33 L10.5 30.5 M7 41.5 L12 37.5" fill="none" stroke={p('sky')} strokeWidth={2.6} strokeLinecap="round" />
+      </>
+    ),
+  },
+  heart: {
+    tones: ['coral'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M24 42 C10 33 4.5 26 4.5 18 C4.5 11 9.5 6.5 15 6.5 C19 6.5 22.3 8.6 24 12 C25.7 8.6 29 6.5 33 6.5 C38.5 6.5 43.5 11 43.5 18 C43.5 26 38 33 24 42 Z" fill={p('coral')} />)}
+        {face(24, 21)}
+      </>
+    ),
+  },
+  puzzle: {
+    tones: ['mint'],
+    draw: (p, c) =>
+      c(
+        <path
+          d="M12 14 H18.4 Q19.8 14 19.2 12.4 Q17.2 5.4 23.4 5 Q29.8 5.4 27.8 12.4 Q27.2 14 28.6 14 H33 Q37 14 37 18 V21.4 Q37 22.8 38.4 22.2 Q45 20.4 45 26.6 Q45 32.8 38.4 31 Q37 30.4 37 31.8 V39 Q37 43 33 43 H12 Q8 43 8 39 V33 Q8 31.8 9.6 32.2 Q15.6 33.4 15.6 27.8 Q15.6 22.4 9.6 23.4 Q8 23.8 8 22.4 V18 Q8 14 12 14 Z"
+          fill={p('mint')}
+        />,
+      ),
+  },
+  cup: {
+    tones: ['cream', 'coral', 'brown'],
+    draw: (p, c) => (
+      <>
+        <path d="M18 11.5 Q15.6 8.5 18 5.5 M26 11.5 Q23.6 8.5 26 5.5" fill="none" stroke="#ffffff" opacity={0.75} strokeWidth={2.6} strokeLinecap="round" />
+        <path d="M35 21 H37.6 Q43.4 21 43.4 26.6 Q43.4 32.4 35 32.4" fill="none" stroke={p('coral')} strokeWidth={4.2} strokeLinecap="round" />
+        {c(<path d="M7 17 H37 V29 Q37 42 25 42 H19 Q7 42 7 29 Z" fill={p('coral')} />)}
+        <ellipse cx={22} cy={17.6} rx={15} ry={4.4} fill={p('cream')} />
+        <ellipse cx={22} cy={17.9} rx={11.8} ry={2.9} fill={p('brown')} />
+        {face(22, 28)}
+      </>
+    ),
+  },
+  clipboard: {
+    tones: ['sky', 'cream', 'sunny'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={8} y={8} width={32} height={36} rx={7} fill={p('sky')} />)}
+        {c(<rect x={12.5} y={14} width={23} height={25.5} rx={3.6} fill={p('cream')} />)}
+        {c(<rect x={16} y={4} width={16} height={9.5} rx={4.4} fill={p('sunny')} />)}
+        <g stroke="#2c7fdc" strokeWidth={2.8} strokeLinecap="round" fill="none">
+          <path d="M17 22 L18.8 23.8 L22 20" />
+          <path d="M26 22 H31" />
+          <path d="M17 31 L18.8 32.8 L22 29" />
+          <path d="M26 31 H31" />
+        </g>
+      </>
+    ),
+  },
+  palette: {
+    tones: ['peach', 'coral', 'sky', 'mint', 'sunny'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M24 6 C35.6 6 44 13.4 44 23 C44 30 39 32.4 34.4 31.6 C30 31 27.8 33.4 29 36.8 C30.4 40.6 28 43 23.6 42.6 C12.4 41.6 4 34.6 4 24.4 C4 14 12.6 6 24 6 Z" fill={p('peach')} />)}
+        {c(<circle cx={14} cy={20} r={4.1} fill={p('coral')} />)}
+        {c(<circle cx={24} cy={14} r={4.1} fill={p('sunny')} />)}
+        {c(<circle cx={34.6} cy={19.4} r={4.1} fill={p('mint')} />)}
+        {c(<circle cx={14.6} cy={31} r={4.1} fill={p('sky')} />)}
+      </>
+    ),
+  },
+  backpack: {
+    tones: ['coral', 'sunny', 'night'],
+    draw: (p, c) => (
+      <>
+        <path d="M18.5 10 V8.4 Q18.5 4.6 24 4.6 Q29.5 4.6 29.5 8.4 V10" fill="none" stroke={p('night')} strokeWidth={3.6} strokeLinecap="round" />
+        {c(<rect x={4.5} y={24} width={9} height={15} rx={4.4} fill={p('sunny')} />)}
+        {c(<rect x={34.5} y={24} width={9} height={15} rx={4.4} fill={p('sunny')} />)}
+        {c(<path d="M9 24 Q9 8 24 8 Q39 8 39 24 V37 Q39 44 32 44 H16 Q9 44 9 37 Z" fill={p('coral')} />)}
+        {c(<rect x={14} y={27} width={20} height={13} rx={4.6} fill={p('sunny')} />)}
+        <path d="M18 19 H30" stroke="#ffffff" opacity={0.9} strokeWidth={2.8} strokeLinecap="round" />
+      </>
+    ),
+  },
+  home: {
+    tones: ['cream', 'coral', 'lilac'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M9 21 H39 V37 Q39 43 33 43 H15 Q9 43 9 37 Z" fill={p('cream')} />)}
+        {c(<path d="M24 7.5 L42 22 H6 Z" fill={p('lilac')} stroke={p('lilac')} strokeWidth={5} strokeLinejoin="round" />)}
+        {c(<path d="M24 39 C18 35 15.6 32.4 15.6 29.4 C15.6 26.8 17.6 25.2 19.8 25.2 C21.8 25.2 23.2 26.2 24 27.6 C24.8 26.2 26.2 25.2 28.2 25.2 C30.4 25.2 32.4 26.8 32.4 29.4 C32.4 32.4 30 35 24 39 Z" fill={p('coral')} />)}
+      </>
+    ),
+  },
+  map: {
+    tones: ['mint', 'sky', 'coral'],
+    draw: (p, c) => (
+      <>
+        {c(
+          <g strokeWidth={3} strokeLinejoin="round">
+            <path d="M6 14 L17 9 V37 L6 42 Z" fill={p('mint')} stroke={p('mint')} />
+            <path d="M31 14 L42 9 V37 L31 42 Z" fill={p('mint')} stroke={p('mint')} />
+            <path d="M17 9 L31 14 V42 L17 37 Z" fill={p('sky')} stroke={p('sky')} />
+          </g>,
+        )}
+        {c(<path d="M24 31 C18 24 15.5 20 15.5 15.5 A8.5 8.5 0 0 1 32.5 15.5 C32.5 20 30 24 24 31 Z" fill={p('coral')} />)}
+        <circle cx={24} cy={15.5} r={3.2} fill="#ffffff" />
+      </>
+    ),
+  },
+  globe: {
+    tones: ['sky', 'mint'],
+    draw: (p, c) => (
+      <>
+        {c(<circle cx={24} cy={24} r={19.5} fill={p('sky')} />)}
+        <g fill={p('mint')}>
+          <path d="M10 14 Q15 7.4 22 7.6 Q25 10 22 13.4 Q19 14.4 19.4 18 Q17 22 13 20.6 Q9 20 10 14 Z" />
+          <path d="M28 19 Q35 15.4 40.4 20 Q42.6 26 38.4 31.6 Q34.4 34 32.6 29.6 Q27 27 28 19 Z" />
+          <path d="M13 28.6 Q19 26.6 22.6 31 Q23 37 18.6 39.4 Q11.4 36 13 28.6 Z" />
+        </g>
+      </>
+    ),
+  },
+} satisfies Record<string, { tones: Tone[]; draw: (paint: Parameters<Draw>[0], clay: (shape: ReactNode) => ReactNode) => ReactNode }>;
+
+export type ClayIconName = keyof typeof ICONS;
+export const CLAY_ICONS = Object.keys(ICONS) as ClayIconName[];
+
+export function ClayIcon({ name, className }: { name: ClayIconName; className?: string }) {
+  const id = `clay${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const icon = ICONS[name];
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" data-icon={name} className={cn('size-10 shrink-0 overflow-visible', className)}>
+      <defs>
+        {icon.tones.map((tone) => (
+          // userSpaceOnUse, so straight strokes (which have an empty box) still get their colour.
+          <radialGradient key={tone} id={`${id}-${tone}`} gradientUnits="userSpaceOnUse" cx={16} cy={11} r={38}>
+            <stop offset="0" stopColor={TONES[tone][0]} />
+            <stop offset="0.42" stopColor={TONES[tone][1]} />
+            <stop offset="1" stopColor={TONES[tone][2]} />
+          </radialGradient>
+        ))}
+        <filter id={`${id}-rim`} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="blur" />
+          <feOffset in="blur" dx="-1.4" dy="-2.2" result="up" />
+          <feComposite in="SourceAlpha" in2="up" operator="out" result="low" />
+          <feFlood floodColor="#2b1140" floodOpacity="0.34" />
+          <feComposite in2="low" operator="in" result="shade" />
+          <feOffset in="blur" dx="1.1" dy="1.5" result="down" />
+          <feComposite in="SourceAlpha" in2="down" operator="out" result="high" />
+          <feFlood floodColor="#ffffff" floodOpacity="0.7" />
+          <feComposite in2="high" operator="in" result="light" />
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="shade" />
+            <feMergeNode in="light" />
+          </feMerge>
+        </filter>
+      </defs>
+      {icon.draw(
+        (tone) => `url(#${id}-${tone})`,
+        (shape) => (
+          <g filter={`url(#${id}-rim)`}>{shape}</g>
+        ),
+      )}
+    </svg>
+  );
+}

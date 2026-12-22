@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { ColourSwatches } from '@/components/lab/colour-swatches';
 import { FolioGallery } from '@/components/lab/folio-gallery';
 import { FontCompare } from '@/components/lab/font-compare';
+import { IconSheet } from '@/components/lab/icon-sheet';
 import { PartsDemo } from '@/components/lab/parts-demo';
 import { SoundBoard } from '@/components/lab/sound-board';
 import { AppHeader } from '@/components/shell/app-header';
@@ -39,6 +40,9 @@ export default function LabPage() {
         </Section>
         <Section title="Folio">
           <FolioGallery />
+        </Section>
+        <Section title="Icons and flags">
+          <IconSheet />
         </Section>
         <Section title="Sounds (turn sound on in the menu first)">
           <SoundBoard />

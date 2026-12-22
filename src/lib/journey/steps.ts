@@ -53,7 +53,14 @@ export type StepDef = {
 const lesson = (id: LessonId, stage: Stage, when?: StepDef['when']): StepDef => ({ id, stage, kind: 'lesson', lesson: id, when });
 const first = (_s: CvState, index: number) => index === 0;
 
-export const STEPS: StepDef[] = [
+/**
+ * Quick lessons are off for now (the user's decision, 22 Dec 2026): people come to build a CV, so the journey
+ * goes straight to it. The lessons, their player and their tests are kept. Set this to true to bring them back.
+ */
+export const LESSONS_ON: boolean = false;
+
+/** Every step, lessons included, in PRD order. */
+export const ALL_STEPS: StepDef[] = [
   // 0 Welcome. S0.1 is the welcome screen itself (app language, sound, privacy line).
   { id: 'S0.2', stage: 0, kind: 'market' },
   { id: 'S0.3', stage: 0, kind: 'cvLang' },
@@ -103,6 +110,9 @@ export const STEPS: StepDef[] = [
   { id: 'S7.1', stage: 7, kind: 'checklist' },
   { id: 'S7.2', stage: 7, kind: 'download' },
 ];
+
+/** The steps the journey uses. */
+export const STEPS: StepDef[] = LESSONS_ON ? ALL_STEPS : ALL_STEPS.filter((s) => s.kind !== 'lesson');
 
 export const stepById = Object.fromEntries(STEPS.map((s) => [s.id, s])) as Record<string, StepDef>;
 

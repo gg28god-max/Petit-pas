@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoAxeViolations, open } from './helpers';
+import { expectNoAxeViolations, open, goTo } from './helpers';
 
 test.describe('language routing without cookies (T-04)', () => {
   test('a French browser goes to /fr', async ({ browser }) => {
@@ -63,10 +63,11 @@ test.describe('sound (R-50)', () => {
     await open(page, '/en');
     const headerButton = page.getByRole('button', { name: 'Sound', exact: true });
     await expect(headerButton).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.getByRole('switch', { name: 'Sound off' })).toBeVisible();
 
     // Using the app with sound off makes no audio.
     await page.getByRole('link', { name: 'Let’s start' }).click();
+    await page.getByRole('link', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/\/en\/play/);
     await page.locator('html[data-ready="true"]').waitFor();
     await page.getByRole('button', { name: 'Canada' }).click();
     expect(await page.evaluate(() => (window as unknown as { __audioContexts: number }).__audioContexts)).toBe(0);
@@ -81,7 +82,7 @@ test.describe('sound (R-50)', () => {
 });
 
 test.describe('accessibility scan, WCAG 2.2 AA (axe)', () => {
-  for (const path of ['/en', '/fr', '/en/play', '/fr/play']) {
+  for (const path of ['/en', '/fr', '/en/hello', '/fr/hello', '/en/path', '/en/play', '/fr/play']) {
     test(`no violations on ${path}`, async ({ page }) => {
       await open(page, path);
       await expectNoAxeViolations(page);
@@ -90,9 +91,13 @@ test.describe('accessibility scan, WCAG 2.2 AA (axe)', () => {
 
   test('no violations with the menu open', async ({ page }) => {
     await open(page, '/en/play');
-    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('button', { name: /^(Menu|Settings)$/ }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await expectNoAxeViolations(page);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await goTo(page, 'Your CV');
+    await expect(page).toHaveURL(/\/en\/cv$/);
   });
 
   test('no violations on the 404 page', async ({ page }) => {

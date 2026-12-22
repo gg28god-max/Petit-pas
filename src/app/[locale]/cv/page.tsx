@@ -1,14 +1,13 @@
 import { CvPage } from '@/components/pages/cv-page';
-import { AppHeader } from '@/components/shell/app-header';
+import { AppShell } from '@/components/shell/app-shell';
 import { StoreGate } from '@/components/shell/store-gate';
 
 export default function CvRoute() {
   return (
-    <>
-      <AppHeader />
-      <StoreGate fallback={<div className="min-h-[calc(100dvh-66px)]" />}>
+    <AppShell>
+      <StoreGate fallback={<div className="min-h-[calc(100dvh-var(--bar))]" />}>
         <CvPage />
       </StoreGate>
-    </>
+    </AppShell>
   );
 }

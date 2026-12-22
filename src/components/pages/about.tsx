@@ -32,7 +32,7 @@ export function About() {
           ))}
         </ul>
       </section>
-      <Link href="/play" className="font-bold underline underline-offset-4 hover:no-underline">
+      <Link href="/path" className="font-bold underline underline-offset-4 hover:no-underline">
         {t('journey.back_to_path')}
       </Link>
     </main>

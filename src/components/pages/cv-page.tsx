@@ -93,7 +93,7 @@ export function CvPage() {
   const t = useMarketT();
   const state = useCvState();
   return (
-    <main id="main" className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 p-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <main id="main" className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 p-4 lg:px-8 lg:pt-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="flex flex-col gap-4">
         <h1 className="display text-4xl sm:text-5xl">{t('common.your_cv')}</h1>
         <CvPreview state={state} />
@@ -101,9 +101,9 @@ export function CvPage() {
           <LineControls key={exp.id} exp={exp} state={state} />
         ))}
       </div>
-      <aside className="flex flex-col gap-4 lg:sticky lg:top-[84px] lg:self-start">
+      <aside className="flex flex-col gap-4 xl:sticky xl:top-8 xl:self-start">
         <DownloadPanel state={state} />
-        <Link href="/play" className="text-center font-bold underline underline-offset-4 hover:no-underline">
+        <Link href="/path" className="text-center font-bold underline underline-offset-4 hover:no-underline">
           {t('journey.back_to_path')}
         </Link>
       </aside>

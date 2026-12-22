@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { back, canDownload, current, next, remaining, timeline } from '@/lib/journey/engine';
+import { back, canDownload, current, next, remaining, stageDone, stagePart, timeline } from '@/lib/journey/engine';
+import { ALL_STEPS } from '@/lib/journey/steps';
 import { defaultState, type CvState } from '@/store/schema';
 
 const withCursor = (s: CvState, stepId: string, itemId?: string): CvState => ({
@@ -12,20 +13,32 @@ describe('journey engine', () => {
     expect(current(defaultState()).def.id).toBe('S0.2');
   });
 
+  it('fills the progress bar a little with each step of a stage', () => {
+    const parts = ['S1.1', 'S1.2', 'S1.3', 'S1.4'].map((id) => stagePart(withCursor(defaultState(), id)));
+    expect(parts).toEqual([0, 0.25, 0.5, 0.75]);
+  });
+
   it('follows the PRD order through the first stages', () => {
     const ids = timeline(defaultState()).map((e) => e.def.id);
-    expect(ids.slice(0, 10)).toEqual(['S0.2', 'S0.3', 'L1', 'L2', 'S1.1', 'S1.2', 'S1.3', 'S1.4', 'L3', 'S2.1']);
+    expect(ids.slice(0, 10)).toEqual(['S0.2', 'S0.3', 'S1.1', 'S1.2', 'S1.3', 'S1.4', 'S2.1', 'S2.2', 'S2.3', 'S2.4']);
     expect(ids.at(-1)).toBe('S7.2');
   });
 
-  it('drops a lesson once done, unless the cursor is on it', () => {
-    const s = defaultState();
-    s.progress.lessonsDone = ['L1'];
-    expect(timeline(s).some((e) => e.def.id === 'L1')).toBe(false);
-    expect(timeline(withCursor(s, 'L1')).some((e) => e.def.id === 'L1')).toBe(true);
+  it('shows no lessons for now, but keeps them in the full list', () => {
+    expect(timeline(defaultState()).some((e) => e.def.kind === 'lesson')).toBe(false);
+    expect(ALL_STEPS.filter((d) => d.kind === 'lesson')).toHaveLength(8);
   });
 
-  it('repeats stage 2 steps for each experience, with L4 and L5 only the first time', () => {
+  it('moves a CV saved on a lesson to the step after it', () => {
+    const s = defaultState();
+    expect(current(withCursor(s, 'L1')).def.id).toBe('S1.1');
+    expect(current(withCursor(s, 'L3')).def.id).toBe('S2.1');
+    expect(current(withCursor(s, 'L7')).def.id).toBe('S7.1');
+    s.progress.completed = ['S0.2', 'S0.3'];
+    expect(stageDone(withCursor(s, 'L1'), 0)).toBe(true);
+  });
+
+  it('repeats stage 2 steps for each experience', () => {
     const s = defaultState();
     s.experiences = [{ id: 'a' }, { id: 'b' }].map((e) => ({
       ...e,
@@ -41,8 +54,6 @@ describe('journey engine', () => {
     const keys = timeline(s).map((e) => e.key);
     expect(keys).toContain('S2.1#a');
     expect(keys).toContain('S2.1#b');
-    expect(keys).toContain('L4#a');
-    expect(keys).not.toContain('L4#b');
     // Level up only shows once a card was sorted as "did".
     expect(keys).not.toContain('S2.6#a');
   });
@@ -50,7 +61,7 @@ describe('journey engine', () => {
   it('moves next and back, and counts what is left in the stage', () => {
     const s = withCursor(defaultState(), 'S1.1');
     expect(next(s).cursor).toEqual({ stepId: 'S1.2' });
-    expect(back(s)).toEqual({ stepId: 'L2' });
+    expect(back(s)).toEqual({ stepId: 'S0.3' });
     expect(remaining(s)).toBe(4);
   });
 

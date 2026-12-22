@@ -1,7 +1,7 @@
 import { cardLine } from '@/lib/cv/line';
 import { cards as allCards } from '@/content/generated/decks';
 import type { Cursor, CvState } from '@/store/schema';
-import { NEW_ITEM, STEPS, type Stage, type StepDef } from './steps';
+import { ALL_STEPS, NEW_ITEM, LESSONS_ON, STAGES, STEPS, type Stage, type StepDef } from './steps';
 
 // Engine functions (SDD section 9.2). Pure: they read state and return answers.
 
@@ -45,6 +45,13 @@ export function cursorIndex(s: CvState, list = timeline(s)): number {
   if (exact !== -1) return exact;
   const sameStep = list.findIndex((e) => e.def.id === c.stepId);
   if (sameStep !== -1) return sameStep;
+  // Saved on a lesson that is no longer shown: go to the step that came after it.
+  const at = ALL_STEPS.findIndex((d) => d.id === c.stepId);
+  if (ALL_STEPS[at]?.kind === 'lesson') {
+    const after = ALL_STEPS.slice(at).find((d) => d.kind !== 'lesson');
+    const i = list.findIndex((e) => e.def.id === after?.id && (!c.itemId || e.itemId === c.itemId));
+    if (i !== -1) return i;
+  }
   // The step is gone (for example a "when" changed): go to the first step not done yet.
   const open = list.findIndex((e) => !s.progress.completed.includes(e.key));
   return open === -1 ? list.length - 1 : open;
@@ -92,7 +99,28 @@ export function remaining(s: CvState): number {
 
 /** A stage is done when every step in it that isn't a lesson is done or was passed. */
 export function stageDone(s: CvState, stage: Stage): boolean {
-  return s.progress.completed.includes(`stage-${stage}`);
+  const { completed } = s.progress;
+  if (completed.includes(`stage-${stage}`)) return true;
+  // Stage 0 used to end with a lesson: a CV saved on it has both answers but no "stage done" mark.
+  return stage === 0 && !LESSONS_ON && completed.includes('S0.2') && completed.includes('S0.3');
+}
+
+/**
+ * The furthest stage the person has opened: every stage up to it can be opened from the path. While a
+ * finished stage is reopened, the stage they came from counts too, so they can always go straight back.
+ */
+export function stageReached(s: CvState): Stage {
+  const { returnTo } = s.progress;
+  const from = returnTo ? current({ ...s, progress: { ...s.progress, cursor: returnTo } }).def.stage : 0;
+  return Math.max(from, current(s).def.stage, ...STAGES.filter((x) => stageDone(s, x))) as Stage;
+}
+
+/** How far into the current stage the user is, 0 to 1, for the progress bar. */
+export function stagePart(s: CvState): number {
+  const list = timeline(s);
+  const here = list[cursorIndex(s, list)] as Entry;
+  const steps = list.filter((e) => e.def.stage === here.def.stage);
+  return steps.indexOf(here) / steps.length;
 }
 
 export function highestStageReached(s: CvState): Stage {

@@ -2,13 +2,11 @@
 
 import { Volume2, VolumeX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useId } from 'react';
 import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
 import { sound } from '@/lib/sound/engine';
 import { useStore } from '@/store/store';
 
-/** Sound on/off (R-50): off at first visit, remembered, in every header and on the welcome screen. */
+/** Sound on/off (R-50): off at first visit, remembered, in every header and in the menu. */
 function useSoundSwitch() {
   const settings = useStore((state) => state.settings);
   const setSetting = useStore((state) => state.setSetting);
@@ -40,20 +38,5 @@ export function SoundButton() {
     >
       {on ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
     </Button>
-  );
-}
-
-/** Welcome-screen version: a labelled switch with its state in words. */
-export function SoundSwitch() {
-  const t = useTranslations();
-  const id = useId();
-  const { on, toggle, hydrated } = useSoundSwitch();
-  return (
-    <div className="flex items-center justify-center gap-3">
-      <Switch id={id} checked={on} onCheckedChange={toggle} disabled={!hydrated} />
-      <label htmlFor={id} className="font-semibold">
-        {on ? t('common.sound_on') : t('common.sound_off')}
-      </label>
-    </div>
   );
 }

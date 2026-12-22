@@ -91,7 +91,7 @@ We track nothing about real users (R-62), so these checks happen in tests and us
      →  4 What you've learned  →  5 Little extras  →  6 Your intro  →  7 Ready to fly
 ```
 
-The home screen is one path with one glowing next step (research report, section 6.2). On a wide screen, the live CV sits beside the path. On a phone, it is a "Your CV" panel that slides up.
+The start screen has one sentence and one main button. The roadmap has its own screen: one path with one glowing next step (research report, section 6.2). Each screen has one job (the user's decision, 22 Dec 2026). On a wide screen, the menu is on the left and the live CV sits beside the question. On a phone, it is a "Your CV" panel that slides up.
 
 | ID | Rule |
 |---|---|
@@ -101,13 +101,15 @@ The home screen is one path with one glowing next step (research report, section
 | R-16 | Lessons compare two examples, give the reason after the choice, and end on a good example |
 | R-17 | The intro (profile) is built last, from earlier answers |
 
+**Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
+
 ### 5.2 Steps
 
-Step and lesson IDs match the content bible. Colours are the stage paper colours from the SDD.
+The lessons in this table are not shown for now (see above). Step and lesson IDs match the content bible. Colours are the stage paper colours from the SDD.
 
 | Stage | Steps | What lands on the CV |
 |---|---|---|
-| **0 Welcome** (paper) | S0.1 Hello, app language, sound switch, privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
+| **0 Welcome** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
 | **1 About you** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. **Milestone 1** when the name appears |
 | **2 What you've done** (coral) | Lesson L3 · then for each experience: S2.1 Kind (paid, volunteering, something else) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
 | **3 What you're good at** (mint) | Lesson L6 · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list | Skills. **Milestone 3** at the end |
@@ -117,7 +119,7 @@ Step and lesson IDs match the content bible. Colours are the stage paper colours
 | **7 Ready to fly** (mint tint) | Lesson L7 · S7.1 Friendly checklist · S7.2 Download, copy, save | **Milestone 4.** Confetti, once |
 
 - **Milestone 2** comes when stage 1 is finished.
-- **Size:** 33 steps and 8 lessons for a CV with one experience. Each extra experience adds about 8 steps. At 30 to 60 seconds a step, that is 25 to 40 minutes over one to five sittings. This is a design goal to test.
+- **Size:** 33 steps (plus 8 lessons when they are on) for a CV with one experience. Each extra experience adds about 8 steps. At 30 to 60 seconds a step, that is 25 to 40 minutes over one to five sittings. This is a design goal to test.
 
 ---
 
@@ -226,7 +228,7 @@ The full text is in the content bible. This is the inventory, so nothing is miss
 | R-47 | Calm mode hides XP, streaks, milestone banners and confetti. The path and the growing CV stay |
 | R-48 | Confetti appears once, when the CV is ready, for under 2 seconds |
 | R-49 | No hearts, lives, leaderboards, countdowns, guilt messages or paid boosts |
-| R-50 | Sound is off at first visit. The switch is on the welcome screen and in every header. The choice is remembered |
+| R-50 | Sound is off at first visit. The switch is always on screen (top bar or left menu) and in the settings. The choice is remembered |
 | R-51 | Sounds are made in the browser (no audio files), with one volume control. Never a buzzer |
 
 **Celebration and sound budget:** research report section 5.5. The exact cues are in the SDD.

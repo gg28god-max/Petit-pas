@@ -12,12 +12,15 @@ export function ChoiceButton({
   children,
   hint,
   lang,
+  icon,
 }: {
   selected?: boolean;
   onClick: () => void;
   children: ReactNode;
   hint?: ReactNode;
   lang?: string;
+  /** A clay icon or a flag. Decoration only: the words carry the meaning. */
+  icon?: ReactNode;
 }) {
   return (
     <button
@@ -27,9 +30,11 @@ export function ChoiceButton({
       onClick={onClick}
       className={cn(
         'edge flex min-h-14 w-full items-center gap-3 rounded-control bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent',
+        icon && 'min-h-[4.5rem]',
         selected && 'bg-primary text-primary-foreground shadow-glow hover:bg-blurple-dark',
       )}
     >
+      {icon ? <span className="grid w-12 shrink-0 place-items-center">{icon}</span> : null}
       <span className="flex-1">
         {children}
         {hint ? <span className="block text-sm font-normal text-muted-foreground">{hint}</span> : null}
@@ -88,8 +93,11 @@ export function TextField({
   inputMode,
   onEnter,
   lang,
+  hideLabel,
 }: {
   label: string;
+  /** When the question right above already says it. The name stays for screen readers. */
+  hideLabel?: boolean;
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -103,7 +111,7 @@ export function TextField({
   const id = useId();
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="font-semibold">
+      <label htmlFor={id} className={hideLabel ? 'sr-only' : 'font-semibold'}>
         {label}
       </label>
       <input

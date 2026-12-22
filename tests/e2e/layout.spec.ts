@@ -4,6 +4,10 @@ import { at, open, type Seed, seed, walkthrough } from './helpers';
 // Nothing may make a phone screen scroll sideways (WCAG 1.4.10 Reflow), down to 320 px wide.
 const screens: [string, string, () => Seed | null][] = [
   ['welcome', '/fr', () => null],
+  ['hello', '/fr/hello', () => null],
+  ['welcome back', '/fr', () => at('S3.1')],
+  ['roadmap', '/fr/path', () => at('S3.1')],
+  ['work worlds', '/fr/play', () => at('S2.2', 'fkhhbcuv')],
   ['first step', '/fr/play', () => null],
   ['sorting', '/fr/play', () => at('S2.5', 'fkhhbcuv', (s) => (s.experiences = [{ ...s.experiences[0]!, cards: [], sortDone: false, rounds: 1 }]))],
   ['level up', '/fr/play', () => at('S2.6', 'fkhhbcuv')],

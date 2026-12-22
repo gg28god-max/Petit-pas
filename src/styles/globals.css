@@ -185,6 +185,11 @@
     outline: 3px solid var(--color-ring) !important;
     outline-offset: 2px !important;
   }
+
+  /* A new question takes focus so screen readers read it out. It isn't something to press, so no ring. */
+  h1[tabindex='-1']:focus-visible {
+    outline: none !important;
+  }
 }
 
 @layer components {
@@ -232,6 +237,14 @@
     line-height: 0.92;
   }
 
+  /* A stop on the roadmap: hover lifts the icon, a press pushes the platform top down into its wall. */
+  .road-icon, .road-top { transition: transform 160ms var(--ease-soft); }
+  .road-ring { opacity: 0; transform: scale(0.8); transform-origin: 64px 45px; transition: opacity 200ms, transform 240ms var(--ease-soft); }
+  .road-ring[data-on='true'] { opacity: 1; transform: none; }
+  .road-stop:hover .road-icon { transform: translateY(-6px); }
+  .road-stop:active .road-top { transform: translateY(6px); }
+  .road-stop:active .road-icon { transform: translateY(5px) scale(1.05, 0.92); }
+
   /* Stage gradients (PRD 5.2): each stage is its own lit "scene", like Discord's feature cards.
      White text on the lightest stop of each is at least 4.5:1 (tests/unit/contrast.test.ts). */
   .stage-0 { --stage-from: #3442d9; --stage-to: #5865f2; }
@@ -248,11 +261,20 @@
   }
 }
 
-/* "You are here" on the path: a slow, soft Blurple pulse. Never with reduced motion or calm mode. */
-@keyframes path-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(88 101 242 / 0.7); }
-  100% { box-shadow: 0 0 0 12px rgb(88 101 242 / 0); }
-}
+/* The roadmap's small movements: the next step's icon floats, a picked icon hops, the card slides in.
+   Never with reduced motion or calm mode. */
+@keyframes road-float { 0%, 100% { translate: 0 -10px; } 50% { translate: 0 -18px; } }
+@keyframes hero-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes road-hop { 0% { translate: 0 0; } 35% { translate: 0 -20px; } 65% { translate: 0 0; } 82% { translate: 0 -6px; } 100% { translate: 0 0; } }
+@keyframes road-beam { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+@keyframes road-card { from { transform: translateY(8px); } }
+.road-stop[data-look='here'] .road-icon { translate: 0 -12px; }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-calm='on']) .path-pulse { animation: path-pulse 2.4s ease-out infinite; }
+  html:not([data-calm='on']) {
+    .road-stop[data-look='here'] .road-icon { animation: road-float 3s ease-in-out infinite; }
+    .road-stop[data-look='here'] .road-beam { animation: road-beam 3s ease-in-out infinite; }
+    .road-stop:not([data-look='here'])[aria-pressed='true'] .road-icon { animation: road-hop 520ms var(--ease-soft); }
+    .hero-float { animation: hero-float 5s ease-in-out infinite; }
+    .road-card { animation: road-card 200ms var(--ease-soft); }
+  }
 }

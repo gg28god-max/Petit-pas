@@ -113,6 +113,13 @@ export function returnToCursor(draft: CvState): void {
   draft.progress.returnTo = undefined;
 }
 
+/** A tap on a stage, on the path or the roadmap: opens it, or goes back to where the user was. */
+export function visitStage(draft: CvState, stage: Stage): void {
+  const { returnTo } = draft.progress;
+  if (returnTo && stage === current({ ...draft, progress: { ...draft.progress, cursor: returnTo } }).def.stage) returnToCursor(draft);
+  else openStage(draft, stage);
+}
+
 /** Name typed at S1.1 gives milestone 1 (SDD 9.3). */
 export function nameMilestone(draft: CvState): number | undefined {
   return draft.contact.name.trim() ? onMilestone(draft.progress, 1) : undefined;

@@ -1,11 +1,10 @@
 import { About } from '@/components/pages/about';
-import { AppHeader } from '@/components/shell/app-header';
+import { AppShell } from '@/components/shell/app-shell';
 
 export default function AboutPage() {
   return (
-    <>
-      <AppHeader />
+    <AppShell>
       <About />
-    </>
+    </AppShell>
   );
 }

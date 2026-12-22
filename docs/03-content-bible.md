@@ -173,6 +173,7 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | meta_title | Petit Pas – Build your CV one small step at a time | Petit Pas – Votre CV, un petit pas à la fois |
 | meta_description | A playful way to build a clear CV, in English or French. No account, nothing to install. | Une façon ludique de créer un CV clair, en français ou en anglais. Sans compte, rien à installer. |
 | start | Let's start | On commence |
+| tagline | Build your CV, one small step at a time | Votre CV, un petit pas à la fois |
 | resume | Continue where I left off | Reprendre où j'en étais |
 | choose_language | Choose your language | Choisissez votre langue |
 | menu | Menu | Menu |
@@ -181,6 +182,9 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | volume | Volume | Volume |
 | skip_to_step | Skip to the step | Aller à l'étape |
 | your_path | Your path | Votre parcours |
+| questions | Questions | Questions |
+| your_cv | Your CV | Votre CV |
+| settings | Settings | Réglages |
 | not_found | This page doesn't exist. | Cette page n'existe pas. |
 | back_home | Back to the start | Retour à l'accueil |
 
@@ -200,6 +204,18 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | path_done | Done. Tap to look again | Fait. Touchez pour revoir |
 | path_later | Later | Plus tard |
 | path_count | Step {n} of 8 | Étape {n} sur 8 |
+| back_title | Good to see you | Content de vous revoir |
+| next_only | Next: {next}. | Ensuite : {next}. |
+| path_again | Look again | Revoir |
+| path_open | Open this step | Ouvrir cette étape |
+| about_0 | Two quick questions, then we're off. | Deux petites questions, puis c'est parti. |
+| about_1 | Your name and how to reach you. | Votre nom et comment vous joindre. |
+| about_2 | Jobs, volunteering, projects: it all counts. | Emplois, bénévolat, projets : tout compte. |
+| about_3 | Find the skills you already have. | Trouvez les compétences que vous avez déjà. |
+| about_4 | School and courses. | Études et formations. |
+| about_5 | Languages and certificates. | Langues et certificats. |
+| about_6 | A few lines to introduce you. | Quelques lignes pour vous présenter. |
+| about_7 | A last check, then download your CV. | Une dernière vérification, puis téléchargez votre CV. |
 | market_ca | Canada † | Canada |
 | market_fr | France † | France |
 | market_other | Somewhere else † | Ailleurs |
@@ -277,7 +293,7 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
-| S0.1 | The first hello (section 2) | Buttons "English" / « Français » for the app. Sound switch. Privacy line |
+| S0.1 | The first hello (section 2) | Start screen: tagline, "Let's start", buttons "English" / « Français » for the app. Then Folio's hello on its own screen, with the privacy line |
 | S0.2 | Where are you applying? / Où allez-vous postuler ? | Canada · France · Somewhere else / Ailleurs |
 | S0.3 | Which language for your CV? You can switch later. / Dans quelle langue sera votre CV ? Vous pourrez changer plus tard. | English · Français. The default matches the app language |
 | S1.1 | What's your name, as you want it on your CV? / Quel nom voulez-vous sur votre CV ? | Typed. Example: "Amina Diallo" |
@@ -288,6 +304,8 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 ---
 
 ## 5. Lessons
+
+*Not shown in the app for now (the user's decision, 22 Dec 2026). Kept here so they can come back.*
 
 Each lesson has 3 items (R-15) and ends with an outro line from Folio. Feedback appears after the choice (R-16). "Not quite" uses the amber panel.
 

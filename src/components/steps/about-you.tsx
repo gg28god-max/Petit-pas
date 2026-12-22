@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { ClayIcon } from '@/components/icons/clay-icon';
+import { Flag, languageFlag } from '@/components/icons/flag';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { useMarketT } from '@/i18n/use-market-t';
@@ -35,6 +37,7 @@ export function MarketStep({ entry, state, nav, frame }: StepProps) {
         {MARKETS.map((m) => (
           <ChoiceButton
             key={m.id}
+            icon={m.id === 'OTHER' ? <ClayIcon name="globe" /> : <Flag name={m.id === 'CA' ? 'ca' : 'fr'} className="h-8" />}
             selected={answered && state.settings.market === m.id}
             onClick={() =>
               nav.finish((d) => {
@@ -60,6 +63,7 @@ export function CvLangStep({ entry, state, nav, frame }: StepProps) {
           <ChoiceButton
             key={lang}
             lang={lang}
+            icon={<Flag name={languageFlag(lang, state.settings.market)} className="h-8" />}
             selected={state.settings.cvLocale === lang}
             onClick={() =>
               nav.finish((d) => {
@@ -108,6 +112,7 @@ export function ContactStep({ entry, state, nav, frame }: StepProps) {
       continueDisabled={!value.trim()}
     >
       <TextField
+        hideLabel
         label={t(questionKey(entry.def.id) as 'questions.S1_1')}
         value={value}
         onChange={setValue}

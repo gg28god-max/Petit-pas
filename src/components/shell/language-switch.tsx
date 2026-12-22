@@ -1,7 +1,7 @@
 'use client';
 
-import { Languages } from 'lucide-react';
 import { useLocale } from 'next-intl';
+import { Flag, languageFlag } from '@/components/icons/flag';
 import { LOCALE_NAMES } from '@/content/locale-names';
 import { Link, usePathname } from '@/i18n/navigation';
 import { isAppLocale } from '@/i18n/routing';
@@ -16,6 +16,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
   const locale = useLocale();
   const pathname = usePathname();
   const setSetting = useStore((state) => state.setSetting);
+  const market = useStore((state) => state.settings.market);
   const other = locale === 'en' ? 'fr' : 'en';
 
   return (
@@ -32,7 +33,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
         className,
       )}
     >
-      <Languages aria-hidden="true" className="size-5 max-[22rem]:hidden" />
+      <Flag name={languageFlag(other, market)} className="h-5 max-[22rem]:hidden" />
       {LOCALE_NAMES[other]}
     </Link>
   );

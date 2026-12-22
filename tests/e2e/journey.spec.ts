@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { at, expectNoAxeViolations, open, type Seed, seed, walkthrough } from './helpers';
+import { at, expectNoAxeViolations, open, type Seed, seed, walkthrough, goTo } from './helpers';
 
 const BARISTA = 'fkhhbcuv';
 
@@ -16,12 +16,13 @@ test.describe('first steps (stages 0 and 1)', () => {
   test('a first visit reaches stage 2, with points, a milestone, and the step in the address', async ({ page }) => {
     await open(page, '/en');
     await page.getByRole('link', { name: 'Let’s start' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('I’m Folio');
+    await page.getByRole('link', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/\/en\/play#S0\.2$/);
     await page.getByRole('button', { name: 'Canada' }).click();
     await expect(page).toHaveURL(/#S0\.3$/);
     await page.getByRole('button', { name: 'English' }).click();
-    await page.getByRole('button', { name: 'I know this, skip' }).click();
-    await page.getByRole('button', { name: 'I know this, skip' }).click();
+    // Straight from the two welcome questions to the CV: no lessons in between.
     await expect(page).toHaveURL(/#S1\.1$/);
 
     await page.getByRole('textbox').fill('Amina Diallo');
@@ -38,7 +39,7 @@ test.describe('first steps (stages 0 and 1)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('textbox').fill('amina.diallo@example.com');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/#L3$/);
+    await expect(page).toHaveURL(/#S2\.1$/);
 
     // The browser's Back button goes to the previous step, and saved answers come back.
     await page.goBack();
@@ -79,7 +80,6 @@ test.describe('discovery (stage 2)', () => {
     for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) await page.keyboard.press(key);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('That’s a round. More cards, or that’s enough?');
     await page.getByRole('button', { name: 'That’s enough for now' }).click();
-    // Lesson L5 was already done, so it drops out of the path (SDD 9.1).
     await expect(page).toHaveURL(/#S2\.6$/);
     await page.getByRole('button', { name: '50 to 100' }).click();
     await expect(page.getByText('Serve 50 to 100 customers a day').first()).toBeVisible();
@@ -147,14 +147,14 @@ test.describe('ready to fly (stage 7)', () => {
     expect(copy.suggestedFilename()).toMatch(/^petit-pas-copy-\d{4}-\d{2}-\d{2}\.json$/);
     const file = await copy.path();
 
-    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('button', { name: /^(Menu|Settings)$/ }).click();
     await page.getByRole('button', { name: 'Erase everything on this device' }).click();
     await page.getByRole('dialog', { name: 'Erase everything on this device' }).getByRole('button', { name: 'Erase everything', exact: true }).click();
     await expect(page).toHaveURL(/\/en$/);
     await page.locator('html[data-ready="true"]').waitFor();
     await expect(page.getByRole('link', { name: 'Let’s start' })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('button', { name: /^(Menu|Settings)$/ }).click();
     const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Open a copy' }).click()]);
     await chooser.setFiles(file);
     await page.getByRole('dialog', { name: 'Open a copy' }).getByRole('button', { name: 'Continue' }).click();
@@ -208,8 +208,47 @@ test.describe('privacy (R-62)', () => {
   });
 });
 
+test.describe('roadmap (R-13)', () => {
+  test('shows where you are, reopens a finished stage, and brings you back', async ({ page }) => {
+    await seed(page, at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2'])));
+    await open(page, '/en');
+    await page.getByRole('link', { name: 'Your path' }).click();
+    await expect(page).toHaveURL(/\/en\/path$/);
+    const road = page.getByRole('navigation', { name: 'Your path' });
+    await expect(road.getByRole('listitem')).toHaveCount(8);
+    await expect(road.locator('[aria-current="step"]')).toContainText('What you’re good at');
+    // The card starts on the next step. Tapping a stop shows what it is, without leaving the page.
+    const card = page.getByRole('main');
+    await expect(card.getByText('Find the skills you already have.')).toBeVisible();
+    await road.getByRole('button', { name: /Your intro/ }).click();
+    await expect(card.getByText('A few lines to introduce you.')).toBeVisible();
+    // A stage further on can't be opened yet: tapping it again stays here.
+    await road.getByRole('button', { name: /Your intro/ }).click();
+    await expect(page).toHaveURL(/\/en\/path$/);
+
+    // Coming back to the roadmap always starts on the next step, not on the last stop tapped.
+    await page.getByRole('link', { name: 'Continue where I left off' }).click();
+    await expect(page).toHaveURL(/\/en\/play/);
+    await goTo(page, 'Your path');
+    await expect(card.getByText('Find the skills you already have.')).toBeVisible();
+
+    await road.getByRole('button', { name: /About you/ }).click();
+    await page.getByRole('button', { name: 'Look again', exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/play/);
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Step 2 of 8');
+
+    await goTo(page, 'Your path');
+    await page.getByRole('navigation', { name: 'Your path' }).getByRole('button', { name: /What you’re good at/ }).click();
+    await page.getByRole('button', { name: 'Open this step' }).click();
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Step 4 of 8');
+  });
+});
+
 test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => {
   const screens: [string, string, () => Seed][] = [
+    ['welcome back', '/fr', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
+    ['roadmap', '/fr/path', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
+    ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
     ['sorting', '/en/play', () => at('S2.5', BARISTA, (s) => (s.experiences[0]!.cards = []))],
     ['level up', '/fr/play', () => at('S2.6', BARISTA)],
     ['skill list', '/en/play', () => at('S3.6')],

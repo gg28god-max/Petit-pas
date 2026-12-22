@@ -16,6 +16,10 @@ const done7 = (stepId: string) => {
 
 const shots: [string, () => Seed | null][] = [
   ['0-welcome', () => null],
+  ['0-hello', () => null],
+  ['0-welcome-back', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'S1.4', 'stage-2']))],
+  ['0-roadmap', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
+  ['2-worlds', () => at('S2.2', BARISTA)],
   ['1-name', () => at('S1.1', undefined, (s) => (s.contact = { name: '', city: '', phone: '', email: '' }))],
   ['2-sort', () => at('S2.5', BARISTA, (s) => (s.experiences = [{ ...s.experiences[0]!, cards: [], sortDone: false, rounds: 1 }]))],
   ['2-level-up', () => at('S2.6', BARISTA)],
@@ -34,7 +38,7 @@ for (const lang of ['en', 'fr'] as const) {
         s.settings.cvLocale = lang;
         await seed(page, s);
       }
-      await open(page, name === '0-welcome' ? `/${lang}` : `/${lang}/play`);
+      await open(page, `/${lang}${name === '0-hello' ? '/hello' : name === '0-roadmap' ? '/path' : name.startsWith('0-') ? '' : '/play'}`);
       await page.waitForTimeout(600);
       await page.screenshot({ path: `reports/screenshots/${lang}-${name}.png` });
     });

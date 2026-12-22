@@ -125,7 +125,9 @@ petit-pas/
 | Path | What it shows |
 |---|---|
 | `/` | A tiny page that picks the language, then moves to `/en` or `/fr` |
-| `/en`, `/fr` | Welcome (first visit) or "Welcome back" with the return recap (R-12) |
+| `/en`, `/fr` | Start screen: "Let's start", or "Good to see you" with the return recap (R-12) |
+| `/en/hello`, `/fr/hello` | Folio says hello, then the first question |
+| `/en/path`, `/fr/path` | The roadmap |
 | `/en/play`, `/fr/play` | The whole journey. The current step is in the store, and in the address as `#S2.5` |
 | `/en/cv`, `/fr/cv` | The full CV, line controls, download, copy as text |
 | `/en/about`, `/fr/about` | Credits (R-75), privacy promise (R-62), how saving works |
@@ -147,20 +149,20 @@ petit-pas/
 [locale]/layout
 └─ Providers: NextIntlClientProvider · MotionConfig · SoundProvider · StoreGate (waits for loading)
    ├─ SkipLink ("Skip to the step" / « Aller à l'étape »)
-   ├─ TopBar: logo · SoundSwitch (R-50) · LanguageMenu · MainMenu
-   │          MainMenu: Save a copy · Open a copy · Calm mode · Reduce motion · Volume · About · Erase
+   ├─ AppShell. From 1024 px, a left menu: logo · Questions · Your path · Your CV · language · sound (R-50) · Settings
+   │          Below that, a top bar: logo · language · sound · Menu (the same places, then the settings)
+   │          Settings: Save a copy · Open a copy · Calm mode · Reduce motion · Volume · About · Erase
    ├─ Notices (role="status"): storage problems, "updated from your other tab"
    └─ page
       ├─ play → Journey
-      │   ├─ PathMap: stages 0–7 as a path; finished stages can be reopened (R-13)
-      │   ├─ StepFrame: question heading (gets focus) · Folio + speech bubble · step body
-      │   │   · WaysOut: Back · Skip for now · None of these / I'm not sure (R-03)
-      │   │   · "2 quick taps left" (R-05)
+      │   ├─ StageBar: back arrow, one slim bar in eight parts, stage name, taps left (R-05). Stages are reopened from /path (R-13)
+      │   ├─ StepFrame: Folio beside a speech bubble holding the question heading (gets focus) · step body
+      │   │   · WaysOut: Skip for now · None of these / I'm not sure (R-03)
       │   │   └─ step body, by kind:
       │   │      Choice · TextField · MonthYearPicker · LessonPlayer · WorldPicker · RolePicker
       │   │      SortDeck · LevelUp · FlipCard · ScenarioPick · ToolGrid · LadderDeck · SkillList
       │   │      EducationForm · LanguagePick · CertificatePick · IntroBuilder · Checklist · DownloadPanel
-      │   ├─ CvPanel: side panel from 1024 px wide; below that, a "Your CV" button opens a sheet
+      │   ├─ CvPanel: side panel from 1280 px wide; below that, a "Your CV" button opens a sheet
       │   │   └─ CvPreview (never blank: soft example lines, R-07)
       │   └─ GameLayer: XpToast · StreakBadge · MilestoneBanner · Confetti (hidden in calm mode)
       ├─ cv → CvPreview (full size) · LineControls (hide, move up, move down) · DownloadPanel
@@ -410,7 +412,9 @@ type StepDef = {
 }
 ```
 
-The order follows PRD section 5.2 exactly, including the lessons:
+**Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. `LESSONS_ON` in `steps.ts` is `false`, which leaves them out of `STEPS`; `ALL_STEPS` keeps them. A CV saved on a lesson opens on the step after it. Set it to `true` to bring them back.
+
+The order follows PRD section 5.2 exactly. When lessons are on:
 
 | Lesson | Where |
 |---|---|
@@ -758,6 +762,12 @@ A unit test recomputes these from the CSS file, for both scopes, so a token chan
 
 **The path (changed 22 Dec 2026 at the user's request):** three looks only, so progress reads at a glance. Done: Blurple with a tick. Here: white with its number, a Blurple glow and a slow pulse (none with reduced motion or calm mode). Ahead: dim with its number. The line between two dots fills with Blurple once the first is done. Under the path, "Step 3 of 8" (`path_count`) sits above the stage name; on wide screens each dot shows its stage name on hover or keyboard focus. All dots are the same size, so the gaps stay equal. Folio peeks over the top edge of the panel, as Discord's characters overlap their cards. White text on every gradient stop is at least 4.5:1 (tested).
 
+**One job per screen (22 Dec 2026, the user's request, after Duolingo's onboarding):** the busy home screen became three calm ones. Start: a picture, one sentence, one main button, the two languages at the foot. Hello: Folio and one speech bubble, with the privacy line and Continue in a bar. Roadmap: only the road and its bar. Main actions are the only Blurple surface on the start and hello screens. The full CV link moved to the menu; the welcome sound switch went, as the header button does the same.
+
+**The roadmap (added 22 Dec 2026, redrawn the same day after the user's Brilliant reference):** its own screen (`/path`) shows the eight stages as round 3D platforms in two tidy columns, names on the right, no line between them (`roadmap.tsx`). Every stop uses the same fixed box, so platforms and icons line up; sizes follow the width of the road (`cqw`). Done: Blurple with a tick. Here: a white platform, its icon floating in a beam of light. Ahead: dim. Every stop can be tapped: it gets a ring, its icon hops, and the bar at the foot (`StageCard`) says what the stage is (`about_0` to `about_7`) with one button: continue, "Look again" for a finished stage (R-13), "Open this step" for one already reached. For a stage further on, the button still leads to the next step. Tapping the picked stop again opens it. The page opens with the next step in view. No movement with reduced motion or calm mode. During questions the small path stays, with a "Your path" button back to the roadmap. No leaderboard, hearts or timers.
+
+**Icons and flags (added 22 Dec 2026):** `components/icons/clay-icon.tsx` holds small clay icons drawn in code like Folio: one per stage (`stage-icons.ts`), plus experience kinds and work worlds. `flag.tsx` holds four flags. All are decoration (`aria-hidden`), always beside a word, and never on the CV (R-52). A flag stands for a place, not a language, so: English = United Kingdom; French = Québec, or France when the person applies in France or somewhere else (the same rule as the wording). The "languages you speak" step has no flags: many languages belong to several countries, and some to none.
+
 **Background:** a fixed Blurple glow at the top of the page and a few still dots for stars, drawn with CSS gradients. Nothing moves. Calm mode (R-47) removes them.
 
 **Stage colours** (PRD 5.2), on the path dots inside `on-light`: 0 white · 1 sky · 2 coral · 3 mint · 4 sunny · 5 lilac · 6 peach · 7 mint tint.
@@ -774,7 +784,7 @@ A unit test recomputes these from the CSS file, for both scopes, so a token chan
 | Display titles | Class `display`: Archivo at its widest (wdth 125), weight 900, italic, all capitals, -0.01em tracking, line height 0.92, like Discord's ABC Ginto Nord. Only for short titles (the welcome "Petit Pas", page titles, the header name) |
 | Headings and step questions | Archivo, wdth 112, weight 800, upright, sentence case: the same family as the titles, but long questions stay readable for our audience |
 | Spacing | Tailwind's 4 px scale |
-| Breakpoints | Tailwind defaults. The CV side panel appears at `lg` (1024 px) |
+| Breakpoints | Tailwind defaults. The left menu appears at `lg` (1024 px), the CV side panel at `xl` (1280 px) |
 | App font | **Changed 22 Dec 2026 to match Discord:** Figtree for text (stand-in for gg sans) and Archivo for headings (stand-in for ABC Ginto Nord; Discord's fonts are not free to use). Both loaded with `next/font`, which copies the files into the site, so there is no request to Google at runtime (R-62). The CP3 choice (Fredoka and Nunito) stays only on `/lab` |
 
 ---
@@ -922,3 +932,6 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 11 Intro | — | "Try another wording" keeps the field chosen at S6.1 and swaps the two strengths | Cycling to a field the user did not pick was surprising |
 | 13 Certificates | — | A year shows as "Name (2024)" | The bible gives no format |
 | 17 Look | Light "paper" theme | Dark "night sky" theme after Discord's website: night page, Blurple main action, white secondary, Fog body text, flat surfaces, capital display titles | The user's request on 22 Dec 2026, with the Discord DESIGN.md from UXKIN. Second pass at the user's request: Archivo (widest, heaviest, italic capitals) and Figtree in place of Fredoka and Nunito, no outlines (fill and shadow instead), a gradient panel per stage. Discord's own fonts are not free to use. Folio redrawn as a soft 3D clay toy to match (section 18). The PDF does not change |
+| 5, 17 Question screens | Top bar, eight numbered circles, question banner with Folio on its corner | Left menu, one slim progress bar with the back arrow, Folio beside the question in a speech bubble | The user's request on 22 Dec 2026: menu on the left, less empty space, clearer hierarchy |
+| 17 Home screen | One welcome screen | Three simple screens (start, hello, roadmap), clay icons on choices, flags beside the app language, CV language and country | The user's request on 22 Dec 2026, inspired by Duolingo and Brilliant, with our own drawings |
+| 9.1 Lessons | 8 quick lessons between steps | Switched off (`LESSONS_ON`), content kept | The user's request on 22 Dec 2026: go straight to building the CV |
