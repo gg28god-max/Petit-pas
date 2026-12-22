@@ -98,7 +98,7 @@ Ends with a **stop for your final review before deployment**.
 
 ## Checkpoint 5: deploy
 
-Only after you approve CP4.
+Only after you approve CP4. **CP4 approved and CP5 done on 22 Dec 2026.**
 
 | Task | What | Done when |
 |---|---|---|

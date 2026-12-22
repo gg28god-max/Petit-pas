@@ -8,9 +8,11 @@ A playful, bilingual (English and French) web app for first-time job seekers, pe
 - **No account, no tracking.** Your CV stays in your browser (localStorage). No cookies, analytics or third-party requests.
 - **Accessible.** Keyboard for everything, WCAG 2.2 AA, reduced motion and calm mode. Sound is off until you turn it on.
 
+**Live site:** https://petit-pas-gg28god-7176s-projects.vercel.app
+
 ## Status
 
-Checkpoint 3 (scaffold and core shell). The full CV journey and PDF come in Checkpoint 4.
+Live since 22 Dec 2026 (checkpoint 5). Every push to `main` deploys to Vercel; pull requests get a preview link.
 
 ## Documents
 
@@ -38,8 +40,17 @@ npm run dev        # http://localhost:3000
 | `npm run typecheck` · `lint` · `test` | Types, lint, unit tests |
 | `npm run test:e2e` | Browser and accessibility tests (run `npm run build` first) |
 | `npm run verify` | All of the above plus the build |
+| `E2E_BASE_URL=<address> npx playwright test` | The browser tests against a deployed site instead of a local build |
+| `npm run content:report` | Writes `reports/content-review.md` and sample PDFs for review |
 
 `/en/lab` is a review page for fonts, colours, parts, Folio and sounds. It only exists in development.
+
+## Sources and credits
+
+- Some task cards are based on Canada's National Occupational Classification (NOC) 2021 Version 1.0. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
+- Skill names were checked against ESCO. This service uses the ESCO classification of the European Commission.
+- The PDF uses the Inter typeface (SIL Open Font License, see `public/fonts/Inter-LICENSE.txt`).
+- No AI writes any part of a CV. Every sentence was written by people.
 
 ## Stack
 
