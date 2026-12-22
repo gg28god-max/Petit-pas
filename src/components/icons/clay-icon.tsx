@@ -254,6 +254,65 @@ const ICONS = {
       </>
     ),
   },
+  box: {
+    tones: ['peach', 'brown', 'sunny'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={6} y={14} width={36} height={28} rx={7} fill={p('peach')} />)}
+        {c(<rect x={4.5} y={10} width={39} height={10} rx={4.5} fill={p('brown')} />)}
+        {c(<rect x={19.5} y={10} width={9} height={18} rx={2.5} fill={p('sunny')} />)}
+      </>
+    ),
+  },
+  wrench: {
+    tones: ['sky', 'sunny'],
+    draw: (p, c) => (
+      <g transform="rotate(-42 24 24)">
+        {c(<rect x={19.5} y={16} width={9} height={27} rx={4.5} fill={p('sky')} />)}
+        {c(
+          <path
+            d="M14 14 A10 10 0 1 0 34 14 L34 9 Q34 6 31 6 L28.5 6 L28.5 13.5 Q28.5 16.5 24 16.5 Q19.5 16.5 19.5 13.5 L19.5 6 L17 6 Q14 6 14 9 Z"
+            fill={p('sunny')}
+          />,
+        )}
+      </g>
+    ),
+  },
+  medical: {
+    tones: ['cream', 'coral', 'mint'],
+    draw: (p, c) => (
+      <>
+        <path d="M17.5 15 V11.5 Q17.5 8 21 8 H27 Q30.5 8 30.5 11.5 V15" fill="none" stroke={p('mint')} strokeWidth={4} strokeLinecap="round" />
+        {c(<rect x={6} y={14} width={36} height={28} rx={8} fill={p('cream')} />)}
+        {c(
+          <path
+            d="M21 20 H27 V25 H32 V31 H27 V36 H21 V31 H16 V25 H21 Z"
+            fill={p('coral')}
+            stroke={p('coral')}
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />,
+        )}
+      </>
+    ),
+  },
+  leaf: {
+    tones: ['mint', 'sunny'],
+    draw: (p, c) => (
+      <>
+        {c(
+          <path
+            d="M10 38 C10 18 22 8 40 8 C40 26 30 38 10 38 Z"
+            fill={p('mint')}
+            stroke={p('mint')}
+            strokeWidth={2.5}
+            strokeLinejoin="round"
+          />,
+        )}
+        <path d="M9 39 Q21 27 33 15" fill="none" stroke={p('sunny')} strokeWidth={3.2} strokeLinecap="round" />
+      </>
+    ),
+  },
 } satisfies Record<string, { tones: Tone[]; draw: (paint: Parameters<Draw>[0], clay: (shape: ReactNode) => ReactNode) => ReactNode }>;
 
 export type ClayIconName = keyof typeof ICONS;

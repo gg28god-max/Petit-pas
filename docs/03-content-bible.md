@@ -228,10 +228,14 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | kind_paid | A paid job † | Un emploi payé |
 | kind_volunteer | Volunteering † | Du bénévolat |
 | kind_other | Something else: school, a team, family, a personal project † | Autre chose : école, équipe, famille, projet personnel |
+| world_warehouse | Warehouses, factories and delivery | Entrepôts, usines et livraison |
+| world_trades | Trades, construction and maintenance | Métiers, construction et entretien |
+| world_health | Health and personal care | Santé et services à la personne |
+| world_outdoors | Outdoors, farms and cleaning | Plein air, agriculture et nettoyage |
+| world_events | Events, sports and community | Événements, sport et communautaire |
 | role_other | Something else | Autre chose |
 | role_typed | Your role, in your own words | Votre rôle, dans vos mots |
 | role_search_label | Find your role or type what you did | Trouvez votre rôle ou écrivez ce que vous faisiez |
-| role_search_help | Everyday words work too, in English or French (for example: drove a van, dishes, helped at a store). | Les mots de tous les jours fonctionnent aussi, en français ou en anglais (par exemple : livraison, vaisselle, aide en magasin). |
 | role_search_placeholder | e.g. warehouse, delivery, receptionist, dishes | ex. entrepôt, livraison, accueil, vaisselle |
 | role_matches_label | Suggested roles | Rôles suggérés |
 | role_matches_count | {n, plural, =0 {No matching roles yet. You can use your own words.} one {1 matching role.} other {# matching roles.}} | {n, plural, =0 {Aucun rôle trouvé. Vous pouvez garder vos propres mots.} one {1 rôle trouvé.} other {# rôles trouvés.}} |

@@ -13,7 +13,7 @@ import { pick } from '@/content/pick';
 import type { DeckId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { blankExperience, experienceHere } from '@/lib/journey/actions';
-import { starterRolesFor, suggestRolesFromCards } from '@/lib/roles/match';
+import { suggestRolesFromCards } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience, YearMonth } from '@/store/schema';
 import { ChoiceButton, ChoiceList, TextField } from './parts';
@@ -62,32 +62,58 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
   );
 }
 
-const WORLD_ICONS: Record<Exclude<DeckId, 'universal'>, ClayIconName> = {
-  shops: 'cup',
-  office: 'clipboard',
-  digital: 'palette',
-  school: 'backpack',
-  caring: 'home',
-};
+type WorldMessageKey =
+  | 'journey.world_warehouse'
+  | 'journey.world_trades'
+  | 'journey.world_health'
+  | 'journey.world_outdoors'
+  | 'journey.world_events';
+type WorldOption = { id: string; deck: DeckId; icon: ClayIconName; messageKey?: WorldMessageKey };
+
+const WORLD_OPTIONS: WorldOption[] = [
+  { id: 'shops', deck: 'shops', icon: 'cup' },
+  { id: 'office', deck: 'office', icon: 'clipboard' },
+  { id: 'digital', deck: 'digital', icon: 'palette' },
+  { id: 'school', deck: 'school', icon: 'backpack' },
+  { id: 'caring', deck: 'caring', icon: 'home' },
+  { id: 'warehouse', deck: 'shops', icon: 'box', messageKey: 'journey.world_warehouse' },
+  { id: 'trades', deck: 'universal', icon: 'wrench', messageKey: 'journey.world_trades' },
+  { id: 'health', deck: 'caring', icon: 'medical', messageKey: 'journey.world_health' },
+  { id: 'outdoors', deck: 'universal', icon: 'leaf', messageKey: 'journey.world_outdoors' },
+  { id: 'events', deck: 'school', icon: 'star', messageKey: 'journey.world_events' },
+];
 
 /** S2.2: pick one or two worlds. "Not sure" uses the universal deck. */
 export function WorldStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const exp = expOf(state, entry.itemId);
-  const [chosen, setChosen] = useState<DeckId[]>(exp?.decks.filter((d) => d !== 'universal') ?? []);
-  const toggle = (id: DeckId) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 2 ? [...c, id] : c));
-  const save = (ids: DeckId[]) =>
+  const [chosen, setChosen] = useState<string[]>(exp?.worlds ?? exp?.decks.filter((d) => d !== 'universal') ?? []);
+  const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 2 ? [...c, id] : c));
+
+  const labelOf = (w: WorldOption) => {
+    if (w.messageKey) return t(w.messageKey);
+    const deck = decks.find((d) => d.id === w.id);
+    return deck ? say(deck.tile) : w.id;
+  };
+
+  const save = (worldIds: string[]) =>
     nav.finish((d) => {
       const e = experienceHere(d);
-      e.decks = ids;
+      e.worlds = worldIds.length ? worldIds : undefined;
+      const mapped = worldIds
+        .map((id) => WORLD_OPTIONS.find((w) => w.id === id)?.deck)
+        .filter((x): x is DeckId => Boolean(x));
+      const unique = [...new Set(mapped)].slice(0, 2);
+      e.decks = unique.length ? unique : ['universal'];
     });
+
   return (
     <StepFrame
       {...frame}
       question={t('questions.S2_2')}
       ways={
-        <Button variant="ghost" size="sm" onClick={() => save(['universal'])}>
+        <Button variant="ghost" size="sm" onClick={() => save([])}>
           {t('common.not_sure')}
         </Button>
       }
@@ -95,45 +121,42 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
       continueDisabled={chosen.length === 0}
     >
       <div role="group" aria-label={t('questions.S2_2')} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {decks
-          .filter((d) => d.id !== 'universal')
-          .map((d) => {
-            const on = chosen.includes(d.id);
-            return (
-              <button
-                key={d.id}
-                type="button"
-                aria-pressed={on}
-                disabled={!on && chosen.length >= 2}
-                onClick={() => toggle(d.id)}
-                className={cn(
-                  'edge flex min-h-24 items-center gap-4 rounded-card bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent disabled:opacity-50',
-                  on && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
-                )}
-              >
-                {d.id !== 'universal' ? <ClayIcon name={WORLD_ICONS[d.id]} className="size-14" /> : null}
-                <span className="flex-1">{say(d.tile)}</span>
-                {on ? <Check aria-hidden="true" className="size-6 shrink-0" strokeWidth={3} /> : null}
-              </button>
-            );
-          })}
+        {WORLD_OPTIONS.map((w) => {
+          const on = chosen.includes(w.id);
+          return (
+            <button
+              key={w.id}
+              type="button"
+              aria-pressed={on}
+              disabled={!on && chosen.length >= 2}
+              onClick={() => toggle(w.id)}
+              className={cn(
+                'edge flex min-h-24 items-center gap-4 rounded-card bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent disabled:opacity-50',
+                on && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
+              )}
+            >
+              <ClayIcon name={w.icon} className="size-14" />
+              <span className="flex-1">{labelOf(w)}</span>
+              {on ? <Check aria-hidden="true" className="size-6 shrink-0" strokeWidth={3} /> : null}
+            </button>
+          );
+        })}
       </div>
     </StepFrame>
   );
 }
 
-/** S2.3 (and S2.5b after sorting tasks): starter chips, bilingual synonym search, or custom wording (R-06, R-40). */
+/** S2.3 (and S2.5b after sorting tasks): instant bilingual role search + custom wording (R-06, R-40). */
 export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps) {
   const t = useMarketT();
   const exp = expOf(state, entry.itemId);
   const afterTasks = entry.def.kind === 'roleAfter';
-  const starters = afterTasks ? suggestRolesFromCards(exp, 5) : starterRolesFor(exp?.decks ?? [], exp?.kind);
+  const suggestions = afterTasks ? suggestRolesFromCards(exp, 5) : undefined;
   const [roleId, setRoleId] = useState<string | undefined>(exp?.roleId);
   const [customText, setCustomText] = useState(exp?.customTitle?.[cv] ?? '');
-  const [searchOpen, setSearchOpen] = useState(Boolean(exp?.customTitle?.[cv] && !exp?.roleId));
   const [form, setForm] = useState<'f' | 'm'>(exp?.titleForm ?? 'f');
 
-  const canSave = Boolean(roleId || (searchOpen && customText.trim()));
+  const canSave = Boolean(roleId || customText.trim());
   const question = afterTasks ? t('journey.role_after_question') : t('questions.S2_3');
 
   const save = () => {
@@ -176,7 +199,7 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
       continueDisabled={!canSave}
     >
       <RolePicker
-        starters={starters}
+        suggestions={suggestions}
         decks={exp?.decks ?? []}
         kind={exp?.kind}
         ui={ui}
@@ -184,16 +207,10 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
         market={market}
         roleId={roleId}
         customText={customText}
-        searchOpen={searchOpen}
         form={form}
-        ariaLabel={question}
         onSelectRole={(id) => {
           setRoleId(id);
-          setSearchOpen(false);
-        }}
-        onOpenSearch={() => {
-          setSearchOpen(true);
-          setRoleId(undefined);
+          setCustomText('');
         }}
         onCustomChange={(text) => {
           setCustomText(text);

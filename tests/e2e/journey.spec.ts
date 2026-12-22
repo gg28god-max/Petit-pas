@@ -113,7 +113,6 @@ test.describe('discovery (stage 2)', () => {
       }),
     );
     await open(page, '/en/play');
-    await page.getByRole('button', { name: 'Something else' }).click();
     await page.getByLabel('Find your role or type what you did').fill('drove a van');
     await expect(page.getByText('Recruiters often search for:')).toBeVisible();
     await page.getByRole('button', { name: /Delivery driver/ }).click();
@@ -278,6 +277,7 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
     ['welcome back', '/fr', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['roadmap', '/fr/path', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
+    ['where did it happen', '/en/play', () => at('S2.2', BARISTA)],
     ['role picker', '/en/play', () => at('S2.3', BARISTA, (s) => { s.experiences[0]!.roleId = undefined; s.experiences[0]!.customTitle = { en: 'warehouse' }; })],
     ['role after tasks', '/fr/play', () => at('S2.5b', BARISTA, (s) => { s.experiences[0]!.nameLater = true; })],
     ['sorting', '/en/play', () => at('S2.5', BARISTA, (s) => (s.experiences[0]!.cards = []))],
