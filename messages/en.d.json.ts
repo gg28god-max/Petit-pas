@@ -146,6 +146,8 @@ declare const messages: {
     "end_label": "Ended",
     "month": "Month",
     "year": "Year",
+    "year_earlier": "Earlier years",
+    "year_later": "Later years",
     "still_here": "I still do this",
     "no_month": "I don’t remember the month",
     "another_yes": "Yes, another one",

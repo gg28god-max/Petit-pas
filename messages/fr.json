@@ -149,6 +149,8 @@
     "end_label": "Fin",
     "month": "Mois",
     "year": "Année",
+    "year_earlier": "Années précédentes",
+    "year_later": "Années suivantes",
     "still_here": "J’y suis encore",
     "no_month": "Je ne me souviens plus du mois",
     "another_yes": "Oui, une autre",

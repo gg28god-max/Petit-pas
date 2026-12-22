@@ -738,7 +738,7 @@ Tokens live in `src/styles/globals.css` with Tailwind v4's `@theme`. The page is
 }
 ```
 
-**Roles, after Discord:** Blurple only for the main action and selected choices (with a soft Blurple glow). Secondary actions are white with dark text. Body text is Fog, headings white. **No outlines.** A tappable surface is a lighter night-blue fill with a faint top light and a soft dark shadow (`--shadow-raise`); it rises on hover (`--shadow-lift`) and sinks on press. Floating panels use `--shadow-float`. Text fields are a sunken dark well with a Fog underline (`.field`), so they still read as places to type (WCAG 1.4.11). Buttons with text need no boundary under 1.4.11; the focus ring stays. Tailwind's default palette is removed (`--color-*: initial`), so no red class exists at all. **"Destructive" is white on the dark page and ink in a light scope, never red** (R-09).
+**Roles, after Discord:** Blurple only for the main action and selected choices (with a soft Blurple glow). Secondary actions are white with dark text. Body text is Fog, headings white. **No outlines.** A tappable surface is a lighter night-blue fill with a faint top light and a soft dark shadow (`--shadow-raise`); it rises on hover (`--shadow-lift`) and sinks on press. Floating panels use `--shadow-float`. Text fields are a sunken dark well with an inner shadow (`.field`), with their visible label right above; no underline (the user's request, 22 Dec 2026). **Years are picked from a grid** (`YearPicker`): a raised button opens 12 years at a time, with buttons for earlier and later years, instead of a long native list. Buttons with text need no boundary under 1.4.11; the focus ring stays. Tailwind's default palette is removed (`--color-*: initial`), so no red class exists at all. **"Destructive" is white on the dark page and ink in a light scope, never red** (R-09).
 
 **Contrast, computed from the tokens** (WCAG AA needs 4.5:1 for text, 3:1 for borders and icons):
 
@@ -749,7 +749,7 @@ Tokens live in `src/styles/globals.css` with Tailwind v4's `@theme`. The page is
 | Fog on night / card | 10.03 / 8.60 | Ink on amber ("Not quite" panel) | 12.58 |
 | White on Blurple (main button) | 4.61 | Muted on amber | 4.86 |
 | Dark text on white (secondary) | 15.05 | Violet on white | 6.08 |
-| Fog underline of a text field on night | 10.03 | Line on white | 3.63 |
+| Fog on night | 10.03 | Line on white | 3.63 |
 | Cerulean focus ring on night | 7.57 | | |
 
 A unit test recomputes these from the CSS file, for both scopes, so a token change can't silently break contrast (T-05).

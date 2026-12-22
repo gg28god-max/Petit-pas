@@ -1,5 +1,6 @@
 'use client';
 
+import { YearPicker } from '@/components/ui/year-picker';
 import { useState } from 'react';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
@@ -86,7 +87,6 @@ export function EduStatusStep({ entry, state, nav, frame }: StepProps) {
   const [status, setStatus] = useState(edu?.status);
   const [year, setYear] = useState<number | undefined>(edu?.year);
   const now = new Date().getFullYear();
-  const years = status === 'studying' ? Array.from({ length: 8 }, (_, i) => now + i) : Array.from({ length: now - 1959 }, (_, i) => now - i);
   const options = [
     { id: 'done', key: 'journey.edu_done' },
     { id: 'studying', key: 'journey.edu_studying' },
@@ -121,21 +121,17 @@ export function EduStatusStep({ entry, state, nav, frame }: StepProps) {
         ))}
       </div>
       {status ? (
-        <label className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5">
           <span className="font-semibold">{status === 'studying' ? t('journey.year_expected') : t('journey.year_finished')}</span>
-          <select
-            value={year ?? ''}
-            onChange={(e) => setYear(e.target.value ? Number(e.target.value) : undefined)}
-            className="field min-h-12 rounded-control px-3 text-lg"
-          >
-            <option value="">{t('journey.year')}</option>
-            {years.map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
-        </label>
+          <YearPicker
+            key={status === 'studying' ? 'ahead' : 'past'}
+            label={status === 'studying' ? t('journey.year_expected') : t('journey.year_finished')}
+            value={year}
+            min={status === 'studying' ? now : 1960}
+            max={status === 'studying' ? now + 7 : now}
+            onChange={setYear}
+          />
+        </div>
       ) : null}
     </StepFrame>
   );
@@ -273,22 +269,16 @@ export function CertificatesStep({ state, nav, frame, market }: StepProps) {
         const cert = list.find((x) => x.id === c.certId);
         if (!cert) return null;
         return (
-          <label key={c.certId} className="flex flex-wrap items-center gap-2">
-            <span className="flex-1 font-semibold">{say(cert.name)}</span>
-            <select
-              value={c.year ?? ''}
-              aria-label={`${say(cert.name)}, ${t('journey.year')}`}
-              onChange={(e) => setChosen((all) => all.map((x) => (x.certId === c.certId ? { ...x, year: e.target.value ? Number(e.target.value) : undefined } : x)))}
-              className="field min-h-12 rounded-control px-3"
-            >
-              <option value="">{t('journey.year')}</option>
-              {Array.from({ length: 30 }, (_, i) => now - i).map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div key={c.certId} className="flex flex-col gap-1.5 rounded-card bg-card p-3 shadow-raise">
+            <span className="font-semibold">{say(cert.name)}</span>
+            <YearPicker
+              label={`${say(cert.name)}, ${t('journey.year')}`}
+              value={c.year}
+              min={now - 29}
+              max={now}
+              onChange={(y) => setChosen((all) => all.map((x) => (x.certId === c.certId ? { ...x, year: y } : x)))}
+            />
+          </div>
         );
       })}
     </StepFrame>

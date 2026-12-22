@@ -52,7 +52,6 @@ const darkPairs: Pair[] = [
   ['secondary-foreground', 'secondary', TEXT],
   ['secondary-foreground', 'fog', TEXT],
   ['primary', 'background', NON_TEXT],
-  ['fog', 'background', NON_TEXT], // the underline of a text field
   ['ring', 'background', NON_TEXT],
   ['ring', 'card', NON_TEXT],
   ['mint', 'card', NON_TEXT],

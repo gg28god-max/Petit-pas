@@ -1,5 +1,6 @@
 'use client';
 
+import { YearPicker } from '@/components/ui/year-picker';
 import { useState } from 'react';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
@@ -187,7 +188,7 @@ function monthNames(ui: 'en' | 'fr'): string[] {
   return names.map((n) => n.charAt(0).toLocaleUpperCase(ui) + n.slice(1));
 }
 
-/** Month and year buttons (R-06: dates use pickers). The year is a native select: compact and accessible. */
+/** Month and year buttons (R-06: dates use pickers). The year opens a grid of 12 years at a time. */
 function MonthYear({
   label,
   value,
@@ -203,28 +204,17 @@ function MonthYear({
 }) {
   const t = useMarketT();
   const now = new Date().getFullYear();
-  const years = Array.from({ length: now - 1959 }, (_, i) => now - i);
   const months = monthNames(ui);
   return (
     <fieldset className="flex flex-col gap-2 rounded-card bg-card p-3 shadow-raise">
       <legend className="px-1 font-semibold">{label}</legend>
-      <label className="flex items-center gap-2">
-        <span className="sr-only">
-          {label}, {t('journey.year')}
-        </span>
-        <select
-          value={value?.year ?? ''}
-          onChange={(e) => onChange(e.target.value ? { year: Number(e.target.value), month: noMonth ? undefined : value?.month } : undefined)}
-          className="field min-h-12 w-full rounded-control px-3 text-lg"
-        >
-          <option value="">{t('journey.year')}</option>
-          {years.map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-        </select>
-      </label>
+      <YearPicker
+        label={`${label}, ${t('journey.year')}`}
+        value={value?.year}
+        min={1960}
+        max={now}
+        onChange={(y) => onChange(y ? { year: y, month: noMonth ? undefined : value?.month } : undefined)}
+      />
       {!noMonth && value?.year ? (
         <div role="group" aria-label={`${label}, ${t('journey.month')}`} className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
           {months.map((m, i) => (
@@ -233,7 +223,7 @@ function MonthYear({
               type="button"
               aria-pressed={value.month === i + 1}
               onClick={() => onChange({ year: value.year, month: value.month === i + 1 ? undefined : i + 1 })}
-              className={cn('min-h-12 rounded-control px-1 text-sm font-semibold hover:bg-accent', value.month === i + 1 ? 'border-transparent bg-primary text-primary-foreground' : 'bg-accent shadow-raise')}
+              className={cn('min-h-12 rounded-control px-1 text-sm font-semibold hover:bg-accent', value.month === i + 1 ? 'bg-primary text-primary-foreground shadow-glow' : 'bg-accent shadow-raise')}
             >
               {m}
             </button>

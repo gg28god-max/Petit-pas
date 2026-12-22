@@ -221,6 +221,8 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | end_label | Ended | Fin |
 | month | Month | Mois |
 | year | Year | Année |
+| year_earlier | Earlier years | Années précédentes |
+| year_later | Later years | Années suivantes |
 | still_here | I still do this † | J'y suis encore |
 | no_month | I don't remember the month † | Je ne me souviens plus du mois |
 | another_yes | Yes, another one † | Oui, une autre |
