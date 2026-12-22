@@ -1,0 +1,121 @@
+import type { CvState, Education, Experience } from '@/store/schema';
+import { back, current, firstOfStage, next, timeline } from './engine';
+import { milestoneForStage, onMilestone, onStep, XP, type Gain } from './economy';
+import { NEW_ITEM, type Stage } from './steps';
+
+// Journey actions. Each one changes a draft of the saved state (see useStore.apply) and
+// returns what happened, so the screen can celebrate. Pure apart from the time and new IDs.
+
+export type Outcome = Gain & { returned?: boolean };
+
+const newId = () => Math.random().toString(36).slice(2, 10);
+
+export const blankExperience = (id = newId()): Experience => ({
+  id,
+  decks: [],
+  titleForm: 'f',
+  place: '',
+  current: false,
+  cards: [],
+  rounds: 1,
+  stuck: [],
+  sortDone: false,
+});
+
+export const blankEducation = (id = newId()): Education => ({ id, levelId: '', school: '', program: '' });
+
+/** The experience the cursor points at, created on first answer. */
+export function experienceHere(draft: CvState): Experience {
+  const itemId = draft.progress.cursor.itemId;
+  const found = draft.experiences.find((e) => e.id === itemId);
+  if (found) return found;
+  const exp = blankExperience();
+  draft.experiences.push(exp);
+  draft.progress.cursor = { ...draft.progress.cursor, itemId: exp.id };
+  return exp;
+}
+
+export function educationHere(draft: CvState): Education {
+  const itemId = draft.progress.cursor.itemId;
+  const found = draft.education.find((e) => e.id === itemId);
+  if (found) return found;
+  const edu = blankEducation();
+  draft.education.push(edu);
+  draft.progress.cursor = { ...draft.progress.cursor, itemId: edu.id };
+  return edu;
+}
+
+/** Ends the current step and moves on. Points, stage end, milestones (SDD 9.3). */
+export function finish(draft: CvState, now = Date.now()): Outcome {
+  const here = current(draft);
+  const p = draft.progress;
+  const isLesson = here.def.kind === 'lesson';
+  const firstTime = !p.completed.includes(here.key);
+  if (firstTime) p.completed.push(here.key);
+  if (isLesson && here.def.lesson && !p.lessonsDone.includes(here.def.lesson)) p.lessonsDone.push(here.def.lesson);
+  const gain: Outcome = firstTime ? onStep(p, now, isLesson ? XP.lesson : XP.step) : { xp: 0 };
+
+  // Did this end the stage for the first time?
+  const list = timeline(draft);
+  const i = list.findIndex((e) => e.key === here.key);
+  const after = list[i + 1];
+  const stage = here.def.stage;
+  if ((!after || after.def.stage !== stage) && !p.completed.includes(`stage-${stage}`)) {
+    p.completed.push(`stage-${stage}`);
+    p.xp += XP.stage;
+    gain.xp += XP.stage;
+    gain.stageDone = stage;
+    const m = milestoneForStage(stage);
+    if (m) gain.milestone = onMilestone(p, m);
+  }
+
+  if (here.def.id === 'S1.1' && !gain.milestone) gain.milestone = nameMilestone(draft);
+
+  const move = next(draft);
+  if (move.returned) {
+    p.returnTo = undefined;
+    gain.returned = true;
+  }
+  // The last step (download) stays where it is.
+  p.cursor = move.cursor;
+  return gain;
+}
+
+/** "Skip for now": moves on without marking the step done and without points (SDD 9.2). */
+export function skip(draft: CvState): Outcome {
+  const move = next(draft);
+  if (move.returned) draft.progress.returnTo = undefined;
+  draft.progress.cursor = move.cursor;
+  return { xp: 0, returned: move.returned };
+}
+
+export function goBack(draft: CvState): boolean {
+  const before = back(draft);
+  if (!before) return false;
+  draft.progress.cursor = before;
+  return true;
+}
+
+/** Opens a finished stage from the path (R-13). Leaving it returns to where the user was. */
+export function openStage(draft: CvState, stage: Stage): void {
+  const here = current(draft);
+  if (here.def.stage === stage) return;
+  const start = firstOfStage(draft, stage);
+  if (!start) return;
+  if (!draft.progress.returnTo) draft.progress.returnTo = draft.progress.cursor;
+  draft.progress.cursor = start;
+}
+
+/** Leaves a reopened stage at once (the path's "Back to the path" or another stage). */
+export function returnToCursor(draft: CvState): void {
+  if (!draft.progress.returnTo) return;
+  draft.progress.cursor = draft.progress.returnTo;
+  draft.progress.returnTo = undefined;
+}
+
+/** Name typed at S1.1 gives milestone 1 (SDD 9.3). */
+export function nameMilestone(draft: CvState): number | undefined {
+  return draft.contact.name.trim() ? onMilestone(draft.progress, 1) : undefined;
+}
+
+export { NEW_ITEM };

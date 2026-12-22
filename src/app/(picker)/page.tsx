@@ -14,10 +14,10 @@ export default function LanguagePickerPage() {
         <span lang="fr">{fr.app.choose_language}</span>
       </h1>
       <nav className="flex w-full flex-col gap-3 sm:flex-row">
-        <Link href="/en" hrefLang="en" className="edge flex min-h-14 flex-1 items-center justify-center rounded-control bg-white px-6 text-lg font-bold">
+        <Link href="/en" hrefLang="en" className="edge flex min-h-14 flex-1 items-center justify-center rounded-control bg-card px-6 text-lg font-bold">
           English
         </Link>
-        <Link href="/fr" hrefLang="fr" lang="fr" className="edge flex min-h-14 flex-1 items-center justify-center rounded-control bg-white px-6 text-lg font-bold">
+        <Link href="/fr" hrefLang="fr" lang="fr" className="edge flex min-h-14 flex-1 items-center justify-center rounded-control bg-card px-6 text-lg font-bold">
           Français
         </Link>
       </nav>

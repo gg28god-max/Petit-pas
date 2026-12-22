@@ -1,0 +1,110 @@
+import type { LessonId } from '@/content/types';
+import type { CvState } from '@/store/schema';
+
+// The journey as data (SDD section 9.1). Order follows PRD section 5.2, lessons placed as in SDD 9.1.
+
+export type Stage = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export const STAGES: Stage[] = [0, 1, 2, 3, 4, 5, 6, 7];
+
+export type StepKind =
+  | 'market'
+  | 'cvLang'
+  | 'lesson'
+  | 'name'
+  | 'city'
+  | 'phone'
+  | 'email'
+  | 'kind'
+  | 'world'
+  | 'role'
+  | 'placeDates'
+  | 'sort'
+  | 'levelUp'
+  | 'flip'
+  | 'another'
+  | 'scenario'
+  | 'toolGrid'
+  | 'toolLadder'
+  | 'skillList'
+  | 'eduLevel'
+  | 'eduSchool'
+  | 'eduStatus'
+  | 'eduAnother'
+  | 'languages'
+  | 'languageLadder'
+  | 'certificates'
+  | 'intro1'
+  | 'intro2'
+  | 'introReview'
+  | 'checklist'
+  | 'download';
+
+export type StepDef = {
+  id: string; // 'S0.2' … 'S7.2', or a lesson 'L1' … 'L8'
+  stage: Stage;
+  kind: StepKind;
+  per?: 'experience' | 'education';
+  lesson?: LessonId;
+  scenario?: 0 | 1 | 2;
+  /** Shown only when this is true. `index` is the experience or education position. */
+  when?: (s: CvState, index: number) => boolean;
+};
+
+const lesson = (id: LessonId, stage: Stage, when?: StepDef['when']): StepDef => ({ id, stage, kind: 'lesson', lesson: id, when });
+const first = (_s: CvState, index: number) => index === 0;
+
+export const STEPS: StepDef[] = [
+  // 0 Welcome. S0.1 is the welcome screen itself (app language, sound, privacy line).
+  { id: 'S0.2', stage: 0, kind: 'market' },
+  { id: 'S0.3', stage: 0, kind: 'cvLang' },
+  lesson('L1', 0),
+  // 1 About you
+  lesson('L2', 1),
+  { id: 'S1.1', stage: 1, kind: 'name' },
+  { id: 'S1.2', stage: 1, kind: 'city' },
+  { id: 'S1.3', stage: 1, kind: 'phone' },
+  { id: 'S1.4', stage: 1, kind: 'email' },
+  // 2 What you've done: S2.1 to S2.8 repeat for each experience
+  lesson('L3', 2),
+  { id: 'S2.1', stage: 2, kind: 'kind', per: 'experience' },
+  { id: 'S2.2', stage: 2, kind: 'world', per: 'experience' },
+  { id: 'S2.3', stage: 2, kind: 'role', per: 'experience' },
+  { id: 'S2.4', stage: 2, kind: 'placeDates', per: 'experience' },
+  { ...lesson('L4', 2, first), per: 'experience' },
+  { id: 'S2.5', stage: 2, kind: 'sort', per: 'experience' },
+  { ...lesson('L5', 2, first), per: 'experience' },
+  { id: 'S2.6', stage: 2, kind: 'levelUp', per: 'experience', when: (s, i) => (s.experiences[i]?.cards ?? []).some((c) => c.sort !== 'not') },
+  { id: 'S2.7', stage: 2, kind: 'flip', per: 'experience' },
+  { id: 'S2.8', stage: 2, kind: 'another', per: 'experience' },
+  // 3 What you're good at
+  lesson('L6', 3),
+  { id: 'S3.1', stage: 3, kind: 'scenario', scenario: 0 },
+  { id: 'S3.2', stage: 3, kind: 'scenario', scenario: 1 },
+  { id: 'S3.3', stage: 3, kind: 'scenario', scenario: 2 },
+  { id: 'S3.4', stage: 3, kind: 'toolGrid' },
+  { id: 'S3.5', stage: 3, kind: 'toolLadder', when: (s) => s.toolPicks.length > 0 },
+  { id: 'S3.6', stage: 3, kind: 'skillList' },
+  // 4 What you've learned: S4.1 to S4.4 repeat for each school
+  { id: 'S4.1', stage: 4, kind: 'eduLevel', per: 'education' },
+  { id: 'S4.2', stage: 4, kind: 'eduSchool', per: 'education', when: (s, i) => Boolean(s.education[i]?.levelId) },
+  { id: 'S4.3', stage: 4, kind: 'eduStatus', per: 'education', when: (s, i) => Boolean(s.education[i]?.levelId) },
+  { id: 'S4.4', stage: 4, kind: 'eduAnother', per: 'education', when: (s, i) => Boolean(s.education[i]?.levelId) },
+  // 5 Little extras
+  { id: 'S5.1', stage: 5, kind: 'languages' },
+  { id: 'S5.2', stage: 5, kind: 'languageLadder', when: (s) => s.languages.length > 0 },
+  { id: 'S5.3', stage: 5, kind: 'certificates' },
+  // 6 Your intro
+  lesson('L8', 6),
+  { id: 'S6.1', stage: 6, kind: 'intro1' },
+  { id: 'S6.2', stage: 6, kind: 'intro2' },
+  { id: 'S6.3', stage: 6, kind: 'introReview' },
+  // 7 Ready to fly
+  lesson('L7', 7),
+  { id: 'S7.1', stage: 7, kind: 'checklist' },
+  { id: 'S7.2', stage: 7, kind: 'download' },
+];
+
+export const stepById = Object.fromEntries(STEPS.map((s) => [s.id, s])) as Record<string, StepDef>;
+
+/** A placeholder item ID: the step creates the experience or school when the user answers. */
+export const NEW_ITEM = 'new';

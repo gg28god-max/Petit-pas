@@ -41,7 +41,7 @@ function Slider({
     >
       <SliderPrimitive.Track
         data-slot="slider-track"
-        className="relative grow overflow-hidden rounded-full border-2 border-ink bg-white data-horizontal:h-3 data-horizontal:w-full data-vertical:h-full data-vertical:w-3"
+        className="relative grow overflow-hidden rounded-full bg-black/40 shadow-[inset_0_1px_3px_rgb(0_0_0/0.6)] data-horizontal:h-3 data-horizontal:w-full data-vertical:h-full data-vertical:w-3"
       >
         <SliderPrimitive.Range
           data-slot="slider-range"
@@ -53,7 +53,7 @@ function Slider({
           data-slot="slider-thumb"
           key={index}
           aria-label={thumbLabel}
-          className="relative block size-7 shrink-0 rounded-full border-2 border-ink bg-sunny shadow-edge-pressed select-none after:absolute after:-inset-2.5 disabled:pointer-events-none disabled:opacity-50"
+          className="relative block size-7 shrink-0 rounded-full bg-sunny select-none after:absolute after:-inset-2.5 disabled:pointer-events-none disabled:opacity-50"
         />
       ))}
     </SliderPrimitive.Root>

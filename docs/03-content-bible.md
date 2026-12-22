@@ -184,6 +184,91 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | not_found | This page doesn't exist. | Cette page n'existe pas. |
 | back_home | Back to the start | Retour à l'accueil |
 
+**Journey words** (added at CP4 for review: small screen words the sections below did not name. Rows marked † copy answers already written in sections 4, 6, 9 and 15.)
+
+| Key | English | Français |
+|---|---|---|
+| stage_0 | Welcome | Bienvenue |
+| stage_1 | About you | À propos de vous |
+| stage_2 | What you've done | Ce que vous avez fait |
+| stage_3 | What you're good at | Vos points forts |
+| stage_4 | What you've learned | Ce que vous avez appris |
+| stage_5 | Little extras | Les petits plus |
+| stage_6 | Your intro | Votre profil |
+| stage_7 | Ready to fly | Prêt à partir |
+| path_next | Next step | Prochaine étape |
+| path_done | Done. Tap to look again | Fait. Touchez pour revoir |
+| path_later | Later | Plus tard |
+| path_count | Step {n} of 8 | Étape {n} sur 8 |
+| market_ca | Canada † | Canada |
+| market_fr | France † | France |
+| market_other | Somewhere else † | Ailleurs |
+| example_name | Amina Diallo † | Amina Diallo |
+| example_city | Montréal, QC † | Montréal, QC · *France:* Lyon |
+| city_help | City is enough. No full address needed. † | La ville suffit. Pas besoin d'adresse complète. |
+| example_phone | 514-555-0123 † | 514-555-0123 · *France:* 06 12 34 56 78 |
+| example_email | amina.diallo@example.com | amina.diallo@example.com |
+| email_tip | Tip: firstname.lastname@… looks more professional. Keep yours if you like it. † | Astuce : prenom.nom@… fait plus professionnel. Gardez la vôtre si elle vous plaît. |
+| kind_paid | A paid job † | Un emploi payé |
+| kind_volunteer | Volunteering † | Du bénévolat |
+| kind_other | Something else: school, a team, family, a personal project † | Autre chose : école, équipe, famille, projet personnel |
+| role_other | Something else | Autre chose |
+| role_typed | Your role, in your own words | Votre rôle, dans vos mots |
+| title_form | On your CV: | Sur votre CV : |
+| place_label | Place (optional) | Lieu (facultatif) |
+| place_example | Café du Coin, Montréal | Café du Coin, Montréal · *France:* Café du Coin, Lyon |
+| start_label | Started | Début |
+| end_label | Ended | Fin |
+| month | Month | Mois |
+| year | Year | Année |
+| still_here | I still do this † | J'y suis encore |
+| no_month | I don't remember the month † | Je ne me souviens plus du mois |
+| another_yes | Yes, another one † | Oui, une autre |
+| no_wrong | There's no wrong answer. † | Il n'y a pas de mauvaise réponse. |
+| for_real | Has this happened to you for real? † | Est-ce que c'est déjà arrivé pour vrai ? · *France:* Est-ce que c'est déjà arrivé pour de vrai ? |
+| yes | Yes † | Oui |
+| not_yet | Not yet † | Pas encore |
+| tools_none | None of these for now | Aucun pour l'instant |
+| edu_done | Finished † | Terminé |
+| edu_studying | Still studying † | En cours |
+| edu_partial | I took some courses † | J'ai suivi une partie du programme |
+| school_label | School | Établissement |
+| program_label | Program (optional) | Programme (facultatif) |
+| year_finished | Which year? | En quelle année ? |
+| year_expected | Which year do you expect to finish? | En quelle année pensez-vous terminer ? |
+| other_language | Another language | Une autre langue |
+| no_certs | None for now † | Aucun pour l'instant |
+| strengths | Your two strengths | Vos deux atouts |
+| goal | What you're looking for | Ce que vous cherchez |
+| fix_this | Fix this † | Corriger |
+| basics | (basics) † | (notions) |
+| lesson | Quick lesson | Petite leçon |
+| tap_reveal | Tap the card to see the other side. | Touchez la carte pour voir l'autre côté. |
+| tap_order | Tap them in the right order. | Touchez-les dans le bon ordre. |
+| start_over | Start over | Recommencer |
+| tap_problem | Tap the part that could cause trouble. | Touchez la partie qui pose problème. |
+| true | True † | Vrai |
+| false | False † | Faux |
+| right | That's it. | C'est ça. |
+| next_card | Next | Suivant |
+| example_line | Your best lines will show up here. | Vos meilleures lignes apparaîtront ici. |
+| example_name_line | Your name | Votre nom |
+| example_contact | City \| phone \| email | Ville \| téléphone \| courriel · *France:* Ville \| téléphone \| e-mail |
+| download_gate | Add your name and one experience line, and you can download. | Ajoutez votre nom et une ligne d'expérience, et vous pourrez télécharger. |
+| pages | {n, plural, one {1 page} other {# pages}} | {n, plural, one {1 page} other {# pages}} |
+| open_bad_file | This file isn't a Petit Pas copy. Your CV is unchanged. | Ce fichier n'est pas une copie de Petit Pas. Votre CV n'a pas changé. |
+| copy_fallback | Copying didn't work here. The text is selected: press Ctrl+C, or ⌘+C on a Mac. | La copie n'a pas fonctionné ici. Le texte est sélectionné : appuyez sur Ctrl+C, ou ⌘+C sur Mac. |
+| about | About Petit Pas | À propos de Petit Pas |
+| privacy | Privacy | Confidentialité |
+| credits | Sources and credits | Sources et mentions |
+| full_cv | See the full CV | Voir le CV en entier |
+| back_to_path | Back to the path | Retour au parcours |
+| skills_count | {n} of 12 chosen | {n} sur 12 choisies |
+| level_line | Your line | Votre ligne |
+| no_skill_yet | No skills from this one yet. That's fine. | Pas de compétence pour celle-ci. Aucun souci. |
+| milestone | Milestone | Étape clé |
+
+
 ---
 
 ## 4. Stages 0 and 1: questions
@@ -245,6 +330,7 @@ A or B. "Not quite" opens with something kind about the other choice.
 | 2 | Responsible for social media / Responsable des réseaux sociaux | Posted 3 times a week for a student club and grew it from 50 to 200 followers / Publication de 3 messages par semaine pour une association étudiante : passage de 50 à 200 abonnés | B | It shows what you did and what changed. / On voit ce que vous avez fait et ce qui a changé. |
 | 3 | Trained 3 new team members on the cash register / Formation de 3 nouvelles recrues à la caisse | Helped with training / Aide pour la formation | A | A clear action, and we know who and how many. / Une action claire, et on sait qui et combien. |
 | Not quite | | | | Good eye for short lines! But {answer} wins because we can picture it. / C'est vrai que l'autre est plus courte ! Mais {answer} l'emporte, parce qu'on peut l'imaginer. |
+| Outro | | | | Clear and concrete wins. Yours will be too. / Clair et concret, ça gagne. Les vôtres le seront aussi. *(added at CP4)* |
 
 ### L5. Numbers make it real · Un chiffre, et tout change
 
@@ -256,6 +342,7 @@ Fill the gap. Every item accepts "I don't know" as fine.
 | 2 | Trained ___ new coworkers / Formation de ___ nouvelles recrues | some · 3 / quelques · 3 | 3 | Even a small number helps people picture it. / Même un petit chiffre aide à imaginer. |
 | 3 | Answered calls ___ / Réponse aux appels ___ | sometimes · every day / parfois · tous les jours | every day | How often shows reliability. No sales figures needed. / La fréquence montre la fiabilité. Pas besoin de chiffres de vente. |
 | "I don't know" | | | | That's fine. The line still works without a number. / Pas de souci. La ligne fonctionne aussi sans chiffre. |
+| Outro | | | | Ranges and "about" work well. Let's add yours. / Une fourchette ou un « environ », ça marche très bien. Ajoutons les vôtres. *(added at CP4)* |
 
 ### L6. Skill or empty word? · Compétence ou mot vide ?
 
@@ -271,6 +358,8 @@ Two-way sort. Buttons: Skill / Empty word · Compétence / Mot vide. The French 
 ### L7. What the software sees · Ce que voit le logiciel
 
 Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
+
+**Area names** (read aloud by screen readers; added at CP4): item 1: The name at the top / Le nom en haut · The side column / La colonne de côté · The main column / La colonne principale. Item 2: The page header / L'en-tête de page · The work experience / L'expérience · The skills / Les compétences. Item 3: The job title / Le titre du poste · The dates / Les dates · The stars / Les étoiles.
 
 | # | Picture | Problem area | Reason (EN / FR) |
 |---|---|---|---|
@@ -370,6 +459,8 @@ Choosing "customers" also adds `s.customer-service` as a skill signal.
 ### Tool rows
 
 English and French: `[ {tool…}]`. Each chip adds the hard skill shown.
+
+**Question:** Which tool? / Quel outil ?
 
 | Row | Chip | En | Fr | Skill |
 |---|---|---|---|---|
@@ -1042,7 +1133,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | office | administrative support / in office settings | en soutien administratif / dans des bureaux |
 | digital | digital content and design / for clubs, businesses and personal projects | en création de contenu numérique / pour des clubs, des entreprises et des projets personnels |
 | school | teamwork and event planning / through school, clubs and sports | en travail d'équipe et en organisation d'événements / dans le cadre scolaire, associatif et sportif |
-| caring | caring for children and older adults / at home and in the community | auprès d'enfants et de personnes âgées / à la maison et dans la communauté |
+| caring | caregiving / with children and older adults, at home and in the community *(changed at CP4: the old wording did not fit "{field} experience")* | auprès d'enfants et de personnes âgées / à la maison et dans la communauté |
 | universal | working with people / in busy environments | auprès du public / dans des environnements animés |
 
 | Duration chip (label En / Fr) | En | Fr |
@@ -1116,3 +1207,11 @@ Section order and when each section shows: PRD section 10.1.
 - If the month is unknown, the year stands alone: "2023 – 2024" / « 2023 à 2024 ».
 - Contact details sit on one line, separated by " | ".
 
+
+**Word lists for gentle checks** (added at CP4 for review; SDD section 8.8). These words are never shown. They only decide when a soft tip appears, and they match whole words only.
+
+| List | Words |
+|---|---|
+| playful_email | cute, sexy, hottie, babe, baby, princess, prince, queen, king, angel, devil, boss, lover, crazy, killer, gamer, ninja, kitty, bunny, xoxo, lol, swag, bisou, cherie, mignon, mignonne, coquine, loulou, doudou, poupee, bebe |
+| title_en | and, of, the, for, assistant, sales, manager, clerk, cashier, worker, helper, server, cook, driver, teacher, tutor, babysitter, caregiver, volunteer, associate, representative, coordinator, designer, developer, receptionist, stock, crew, member, lead |
+| title_fr | et, de, du, des, la, le, les, en, vendeur, vendeuse, caissier, caissière, commis, serveur, serveuse, cuisinier, cuisinière, préposé, préposée, aide, animateur, animatrice, gérant, gérante, chauffeur, chauffeuse, bénévole, gardienne, gardien, éducatrice, éducateur, conseiller, conseillère, équipier, équipière, réceptionniste |

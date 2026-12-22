@@ -1,0 +1,105 @@
+'use client';
+
+import { Check } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { DownloadPanel, loadPdf } from '@/components/cv/download-panel';
+import { STEP_CHANGE } from '@/components/journey/use-journey';
+import { StepFrame } from '@/components/shell/step-frame';
+import { Button } from '@/components/ui/button';
+import { checklist } from '@/content/generated/lists';
+import { useRouter } from '@/i18n/navigation';
+import { useMarketT } from '@/i18n/use-market-t';
+import { toCvView } from '@/lib/cv/view';
+import { openStage } from '@/lib/journey/actions';
+import { visibleCards } from '@/lib/journey/engine';
+import type { Stage } from '@/lib/journey/steps';
+import { chosenSkills } from '@/lib/skills/infer';
+import type { CvState } from '@/store/schema';
+import { useUi } from '@/store/ui-store';
+import { useSay } from './say';
+import type { StepProps } from './types';
+
+/** Is each checklist item done? (bible section 15) */
+export function checks(state: CvState, pageCount: number | null): Record<string, boolean> {
+  const c = state.contact;
+  const view = toCvView(state, state.settings.cvLocale, state.settings.market);
+  return {
+    contact: Boolean(c.name.trim() && c.phone.trim() && c.email.trim()),
+    experience: state.experiences.some((e) => visibleCards(e).length >= 2),
+    skills: chosenSkills(state).length >= 3,
+    education: state.education.some((e) => e.levelId),
+    pages: pageCount === null || pageCount <= 1,
+    language: !view.sections.some((s) => s.entries.some((e) => e.otherLang)),
+  };
+}
+
+/** S7.1: a friendly checklist. Each item: ✓, or "Fix this" and "Good for now". */
+export function ChecklistStep({ state, nav, frame }: StepProps) {
+  const t = useMarketT();
+  const say = useSay();
+  const router = useRouter();
+  const pageCount = useUi((s) => s.pageCount);
+  const [okay, setOkay] = useState<string[]>([]);
+  const done = checks(state, pageCount);
+
+  // Measure the page count quietly, so "It fits on one page" is true to the PDF (R-57).
+  useEffect(() => {
+    let live = true;
+    void loadPdf().then(async ({ makePdf }) => {
+      const { pages } = await makePdf(toCvView(state, state.settings.cvLocale, state.settings.market), window.location.origin);
+      if (live) useUi.getState().setPageCount(pages);
+    });
+    return () => {
+      live = false;
+    };
+    // Measure once per visit to this step.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const fix = (opens: string) => {
+    const stage = opens.match(/Stage (\d)/)?.[1];
+    if (stage) {
+      nav.apply((d) => openStage(d, Number(stage) as Stage));
+      window.dispatchEvent(new CustomEvent(STEP_CHANGE, { detail: { push: true } }));
+    } else router.push('/cv');
+  };
+
+  return (
+    <StepFrame {...frame} question={t('questions.S7_1')} mood="proud" bird onContinue={() => nav.finish()}>
+      <ul className="flex flex-col gap-2">
+        {checklist.map((item) => {
+          const ok = done[item.id] || okay.includes(item.id);
+          return (
+            <li key={item.id} className="flex flex-col gap-2 rounded-card bg-card p-3 shadow-raise sm:flex-row sm:items-center">
+              <span className="flex flex-1 items-center gap-2 font-semibold">
+                {ok ? <Check aria-hidden="true" className="size-5 shrink-0 text-mint" strokeWidth={3} /> : <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-dashed border-line" />}
+                {say(item.text)}
+              </span>
+              {!ok ? (
+                <span className="flex gap-2">
+                  <Button variant="outline" size="sm" onClick={() => fix(item.opens)}>
+                    {t('journey.fix_this')}
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => setOkay((o) => [...o, item.id])}>
+                    {t('common.good_for_now')}
+                  </Button>
+                </span>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+    </StepFrame>
+  );
+}
+
+/** S7.2: the CV is ready. The first download or copy ends stage 7: milestone 4 and confetti, once. */
+export function DownloadStep({ entry, state, nav, frame }: StepProps) {
+  const t = useMarketT();
+  const first = !state.progress.completed.includes(entry.key);
+  return (
+    <StepFrame {...frame} question={t('questions.S7_2')} mood="proud" bird onSkip={undefined}>
+      <DownloadPanel state={state} onDone={first ? () => nav.finish() : undefined} />
+    </StepFrame>
+  );
+}

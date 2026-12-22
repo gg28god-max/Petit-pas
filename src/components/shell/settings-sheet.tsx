@@ -5,18 +5,19 @@ import { useLocale, useTranslations } from 'next-intl';
 import { type ReactNode, useId } from 'react';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { EraseButton, OpenCopyButton, SaveCopyButton } from '@/components/cv/file-actions';
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { LOCALE_NAMES } from '@/content/locale-names';
-import { usePathname, useRouter } from '@/i18n/navigation';
+import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { sound } from '@/lib/sound/engine';
 import { useStore } from '@/store/store';
 
 function SettingRow({ label, children, hint }: { label: ReactNode; children: ReactNode; hint?: ReactNode }) {
   return (
-    <div className="flex min-h-12 items-center justify-between gap-4 border-b-2 border-lilac-tint py-3 last:border-b-0">
+    <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 last:border-b-0">
       <div className="flex flex-col">
         {label}
         {hint ? <span className="text-sm text-muted-foreground">{hint}</span> : null}
@@ -26,7 +27,7 @@ function SettingRow({ label, children, hint }: { label: ReactNode; children: Rea
   );
 }
 
-/** The menu: app language, sound, volume, calm mode and reduced motion. Every change is saved at once. */
+/** The menu (SDD section 5): languages, sound, calm mode, motion, copies, about, erase. Every change is saved at once. */
 export function SettingsSheet() {
   const t = useTranslations();
   const locale = useLocale();
@@ -34,7 +35,7 @@ export function SettingsSheet() {
   const router = useRouter();
   const settings = useStore((state) => state.settings);
   const setSetting = useStore((state) => state.setSetting);
-  const ids = { sound: useId(), volume: useId(), calm: useId(), motion: useId(), lang: useId() };
+  const ids = { sound: useId(), volume: useId(), calm: useId(), motion: useId(), lang: useId(), cv: useId() };
 
   return (
     <Sheet>
@@ -45,13 +46,13 @@ export function SettingsSheet() {
           <span className="sr-only sm:not-sr-only">{t('app.menu')}</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" closeLabel={t('app.close')} className="w-[min(24rem,100vw)] border-l-2 p-0">
-        <SheetHeader className="border-b-2 border-ink p-5">
+      <SheetContent side="right" closeLabel={t('app.close')} className="w-[min(24rem,100vw)] overflow-y-auto border-l-2 p-0">
+        <SheetHeader className=" p-5">
           <SheetTitle className="font-heading text-2xl font-semibold">{t('app.menu')}</SheetTitle>
         </SheetHeader>
         <div className="flex flex-col px-5">
           <SettingRow label={<span id={ids.lang} className="font-semibold">{t('common.app_language')}</span>}>
-            <div role="group" aria-labelledby={ids.lang} className="flex gap-2">
+            <div role="group" aria-labelledby={ids.lang} className="flex flex-wrap gap-2">
               {routing.locales.map((code) => (
                 <Chip
                   key={code}
@@ -129,8 +130,28 @@ export function SettingsSheet() {
               onCheckedChange={(on) => setSetting('motion', on ? 'reduced' : 'system')}
             />
           </SettingRow>
+
+          <SettingRow label={<span id={ids.cv} className="font-semibold">{t('common.cv_language')}</span>}>
+            <div role="group" aria-labelledby={ids.cv} className="flex flex-wrap gap-2">
+              {routing.locales.map((code) => (
+                <Chip key={code} lang={code} selected={settings.cvLocale === code} onSelectedChange={() => setSetting('cvLocale', code)}>
+                  {LOCALE_NAMES[code]}
+                </Chip>
+              ))}
+            </div>
+          </SettingRow>
         </div>
-        <p className="mt-auto border-t-2 border-lilac-tint p-5 text-sm text-muted-foreground">{t('common.privacy_line')}</p>
+        <div className="flex flex-col gap-2 p-5">
+          <SaveCopyButton className="h-auto justify-start whitespace-normal text-left" />
+          <OpenCopyButton className="h-auto justify-start whitespace-normal text-left" />
+          <SheetClose asChild>
+            <Link href="/about" className="inline-flex min-h-12 items-center rounded-control px-5 font-bold underline underline-offset-4 hover:no-underline">
+              {t('journey.about')}
+            </Link>
+          </SheetClose>
+          <EraseButton className="h-auto justify-start whitespace-normal text-left" />
+        </div>
+        <p className="mt-auto p-5 text-sm text-muted-foreground">{t('common.privacy_line')}</p>
       </SheetContent>
     </Sheet>
   );

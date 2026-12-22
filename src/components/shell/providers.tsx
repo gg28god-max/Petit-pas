@@ -5,7 +5,32 @@ import { useLocale } from 'next-intl';
 import { type ReactNode, useEffect } from 'react';
 import { isAppLocale } from '@/i18n/routing';
 import { useSound } from '@/lib/sound/use-sound';
-import { useStore } from '@/store/store';
+import { onStorageProblem, STATE_KEY, storageAvailable } from '@/lib/storage/safe-storage';
+import { isEcho, useStore } from '@/store/store';
+import { useUi } from '@/store/ui-store';
+
+/** Storage notices (SDD section 8.7) and two open tabs kept in step (SDD section 8.5). */
+function useStorageWatch() {
+  const hydrated = useStore((state) => state.hydrated);
+  useEffect(() => {
+    if (!hydrated) return;
+    const { showNotice } = useUi.getState();
+    if (!storageAvailable()) showNotice('notice_private');
+    if (useStore.getState().recoveredFromBroken) showNotice('notice_broken');
+    const stop = onStorageProblem(() => showNotice('notice_full'));
+    // Another tab saved: read its data (the newest save wins) and say so.
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STATE_KEY || event.newValue === null || isEcho(event.newValue)) return;
+      void useStore.persist.rehydrate();
+      showNotice('notice_other_tab');
+    };
+    window.addEventListener('storage', onStorage);
+    return () => {
+      stop();
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [hydrated]);
+}
 
 /** Reads saved data once in the browser, then keeps the app language in step with the address. */
 function useStoreSetup() {
@@ -30,6 +55,7 @@ function useStoreSetup() {
 
 export function Providers({ children }: { children: ReactNode }) {
   useStoreSetup();
+  useStorageWatch();
   useSound(); // keeps the sound engine in step with the settings
   const motion = useStore((state) => state.settings.motion);
   const calm = useStore((state) => state.settings.calmMode);

@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback } from 'react';
+import type en from '../../messages/en.json';
 import type { Market } from '@/store/schema';
 import { useStore } from '@/store/store';
 
@@ -18,7 +19,10 @@ export function pickMarketKey(key: string, locale: string, market: Market, has: 
 }
 
 /** Any message key, checked against messages/en.json. */
-type MessageKey = Parameters<ReturnType<typeof useTranslations>>[0];
+type Leaves<T, P extends string = ''> = {
+  [K in keyof T & string]: T[K] extends string ? `${P}${K}` : Leaves<T[K], `${P}${K}.`>;
+}[keyof T & string];
+export type MessageKey = Leaves<typeof en>;
 type Values = Record<string, string | number | Date>;
 type LooseT = { (key: string, values?: Values): string; has(key: string): boolean };
 

@@ -8,8 +8,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useSound } from '@/lib/sound/use-sound';
 
-const face = 'rounded-card border-2 border-ink bg-white p-6 shadow-card';
-const backFace = cn(face, 'bg-mint-tint');
+const face = 'rounded-card bg-card p-6 shadow-lift';
+const backFace = cn(face, 'on-light bg-mint-tint');
 
 /**
  * The flip card (S2.7): what you did on the front, what recruiters call it on the back.

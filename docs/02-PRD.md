@@ -322,7 +322,7 @@ Inside each section: most recent first.
 | # | Item | Plan |
 |---|---|---|
 | 1 | Is the name "Petit Pas" free to use? | Check before launch. The code uses a neutral internal name |
-| 2 | App font | Chosen on screen at Checkpoint 3, from 2 rounded candidates (SDD section 17) |
+| 2 | App font | Closed 22 Dec 2026: Fredoka headings, Nunito text (SDD section 17) |
 | 3 | French quality | A native reader checks all of the universal and café decks, and a sample of the rest, before launch |
 | 4 | Real-world timings | The 2-minute and 25-to-40-minute targets are estimates until the user test |
 | 5 | Real ATS behaviour | We test text extraction, not a commercial ATS. A test upload to a free ATS trial is a later option |

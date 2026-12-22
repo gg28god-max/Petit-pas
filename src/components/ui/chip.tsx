@@ -11,7 +11,7 @@ type ChipProps = Omit<ComponentProps<'button'>, 'onChange'> & {
 
 /**
  * A toggle chip (SDD section 17). The state is shown three ways, never by colour alone (R-73):
- * a check mark, a thicker edge, and aria-pressed for screen readers.
+ * a check mark, a Blurple fill, and aria-pressed for screen readers.
  */
 export function Chip({ selected, onSelectedChange, className, children, onClick, ...props }: ChipProps) {
   return (
@@ -24,9 +24,9 @@ export function Chip({ selected, onSelectedChange, className, children, onClick,
         if (!event.defaultPrevented) onSelectedChange?.(!selected);
       }}
       className={cn(
-        'inline-flex min-h-12 items-center gap-2 rounded-pill border-2 border-ink px-4 text-base font-semibold transition-[background-color,box-shadow,transform] duration-100 select-none',
-        'bg-white hover:bg-accent active:translate-y-px',
-        'data-[selected=true]:bg-sunny data-[selected=true]:shadow-edge-pressed',
+        'inline-flex min-h-12 items-center gap-2 rounded-pill px-4 text-base font-semibold transition-[background-color,box-shadow,transform] duration-100 select-none',
+        'bg-card shadow-raise hover:bg-accent active:translate-y-px',
+        'data-[selected=true]:border-transparent data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground data-[selected=true]:shadow-glow',
         'disabled:pointer-events-none disabled:opacity-50',
         className,
       )}

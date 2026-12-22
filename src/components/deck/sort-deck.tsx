@@ -63,7 +63,7 @@ function TopCard({ card, onDecide, reduce }: { card: DeckCard; onDecide: (sort: 
   return (
     <motion.div
       className={cn(
-        'absolute inset-0 flex touch-none flex-col overflow-hidden rounded-card border-2 border-ink bg-white shadow-card select-none',
+        'absolute inset-0 flex touch-none flex-col overflow-hidden rounded-card bg-card shadow-lift select-none',
         !reduce && 'cursor-grab active:cursor-grabbing',
       )}
       style={reduce ? undefined : { x, y, rotate }}
@@ -77,20 +77,20 @@ function TopCard({ card, onDecide, reduce }: { card: DeckCard; onDecide: (sort: 
         if (sort) onDecide(sort);
       }}
     >
-      <div className="h-3 border-b-2 border-ink bg-coral" />
+      <div className="h-3 bg-coral" />
       <p className="flex flex-1 items-center justify-center p-6 text-center text-xl leading-snug font-semibold text-balance sm:text-2xl">
         {card.text}
       </p>
       {!reduce ? (
         <>
           {/* Pile labels with words and icons, so the direction is never colour alone (R-73). */}
-          <motion.span style={{ opacity: didOpacity }} aria-hidden="true" className="absolute top-6 left-4 inline-flex -rotate-6 items-center gap-1 rounded-control border-2 border-ink bg-mint px-3 py-1 font-bold">
+          <motion.span style={{ opacity: didOpacity }} aria-hidden="true" className="absolute top-6 left-4 inline-flex -rotate-6 items-center gap-1 on-light rounded-control bg-mint px-3 py-1 font-bold">
             <Check className="size-5" strokeWidth={3} /> {t('sort_did')}
           </motion.span>
-          <motion.span style={{ opacity: notOpacity }} aria-hidden="true" className="absolute top-6 right-4 inline-flex rotate-6 items-center gap-1 rounded-control border-2 border-ink bg-white px-3 py-1 font-bold">
+          <motion.span style={{ opacity: notOpacity }} aria-hidden="true" className="absolute top-6 right-4 inline-flex rotate-6 items-center gap-1 rounded-control bg-accent px-3 py-1 font-bold shadow-raise">
             <X className="size-5" strokeWidth={3} /> {t('sort_not_me')}
           </motion.span>
-          <motion.span style={{ opacity: lotsOpacity }} aria-hidden="true" className="absolute bottom-6 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-control border-2 border-ink bg-sunny px-3 py-1 font-bold">
+          <motion.span style={{ opacity: lotsOpacity }} aria-hidden="true" className="absolute bottom-6 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 on-light rounded-control bg-sunny px-3 py-1 font-bold">
             <ArrowUp className="size-5" strokeWidth={3} /> {t('sort_lots')}
           </motion.span>
         </>
@@ -165,7 +165,7 @@ export function SortDeck({
         className="relative mx-auto h-52 w-full max-w-md rounded-card sm:h-60"
       >
         {next ? (
-          <div aria-hidden="true" className="absolute inset-0 translate-y-2 scale-[0.96] rounded-card border-2 border-ink bg-lilac-tint" />
+          <div aria-hidden="true" className="absolute inset-0 translate-y-2 scale-[0.96] rounded-card bg-accent" />
         ) : null}
         <AnimatePresence initial={false} custom={lastSort}>
           {current ? (

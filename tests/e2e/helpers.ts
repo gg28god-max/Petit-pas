@@ -1,0 +1,47 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page } from '@playwright/test';
+import type { CvState } from '../../src/store/schema';
+
+export type Seed = CvState;
+
+const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+/** The state left by a full walkthrough of the journey (also used by the PDF test). */
+export function walkthrough(): Seed {
+  return JSON.parse(readFileSync(join(process.cwd(), 'tests/fixtures/walkthrough.json'), 'utf8'));
+}
+
+/** Puts a saved state in the browser before any page script runs. */
+export async function seed(page: Page, state: Seed) {
+  await page.addInitScript((value) => {
+    // Only on the first load, so the test can watch what the app saves after that.
+    if (!sessionStorage.getItem('seeded')) {
+      localStorage.setItem('petit-pas:state', value);
+      sessionStorage.setItem('seeded', '1');
+    }
+  }, JSON.stringify({ state, version: 1 }));
+}
+
+/** Opens a page and waits until React is running and saved data is loaded. */
+export async function open(page: Page, path: string) {
+  await page.goto(path);
+  await page.locator('html[data-ready="true"]').waitFor();
+}
+
+export async function expectNoAxeViolations(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+}
+
+/** The walkthrough state with the cursor moved to a step, and that step and everything after it not done. */
+export function at(stepId: string, itemId?: string, change?: (s: Seed) => void): Seed {
+  const s = walkthrough();
+  const order = ['S0.2', 'S0.3', 'L1', 'stage-0', 'L2', 'S1.1', 'S1.2', 'S1.3', 'S1.4', 'stage-1', 'L3'];
+  s.progress.completed = order.slice(0, order.indexOf(stepId) === -1 ? order.length : order.indexOf(stepId));
+  s.progress.lessonsDone = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8'];
+  s.progress.cursor = itemId ? { stepId, itemId } : { stepId };
+  change?.(s);
+  return s;
+}

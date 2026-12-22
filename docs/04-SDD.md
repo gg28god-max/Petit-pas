@@ -716,37 +716,51 @@ Target: WCAG 2.2 level AA (R-68).
 
 ## 17. Design tokens
 
-Tokens live in `src/styles/globals.css` with Tailwind v4's `@theme`. shadcn's own variables point to them.
+*Changed 22 Dec 2026 at the user's request: the light "paper" look became a dark "night sky" look modelled on Discord's website (UXKIN design system and Mobbin screens). Second pass the same day: Discord-like fonts, no outlines (colour and shadow instead), and a gradient panel per stage. The old values are in git history.*
+
+Tokens live in `src/styles/globals.css` with Tailwind v4's `@theme`. The page is dark; light things (the CV paper, "Not quite" and "Nice" panels, stage dots, pile stamps) sit inside an `on-light` scope (`@utility on-light`), which switches the scoped colours below to their light values. Scoped colours are plain values, not `var()`, so a scope can override them.
 
 ```css
 @theme {
-  --color-ink: #2B2140;       --color-paper: #FFF9F0;     --color-violet: #6C3BEA;
-  --color-sunny: #FFC93C;     --color-mint: #3DDC97;      --color-sky: #62C6FF;      --color-coral: #FF8A73;
-  --color-amber: #FFE9B0;     --color-muted: #6B6080;     --color-line: #8C81A3;
-  --color-lilac: #C9B8FF;     --color-peach: #FFC6A8;     --color-mint-tint: #D6F8E8;
-  --color-sky-tint: #DDF2FF;  --color-coral-tint: #FFE0D9; --color-sunny-tint: #FFF0C2; --color-lilac-tint: #EEE8FF;
-  --radius-card: 16px;  --radius-control: 12px;  --radius-pill: 999px;
-  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* fixed */
+  --color-ink: #2b2140;  --color-paper: #fff9f0;  --color-night: #0e0f2d;
+  --color-blurple: #5865f2;  --color-blurple-dark: #3442d9;  --color-blurple-soft: #8891f2;
+  --color-cerulean: #00b0f4;  --color-fog: #babcd9;
+  --color-sunny: #ffc93c;  --color-mint: #3ddc97;  --color-sky: #62c6ff;  --color-coral: #ff8a73;
+  --color-amber: #ffe9b0;  --color-lilac: #c9b8ff;  --color-peach: #ffc6a8;  (+ tints)
+  /* scoped: dark value here, light value in on-light */
+  --color-background: #0e0f2d / #fff9f0;   --color-foreground: #ffffff / #2b2140;
+  --color-card: #1f2257 / #ffffff;         --color-muted-foreground: #babcd9 / #6b6080;
+  --color-primary: #5865f2 / #6c3bea;      --color-secondary: #ffffff (text #23272a);
+  --color-accent: #2b2f72 / #fff0c2;
+  --color-line: #7378b8 / #8c81a3;         --color-ring: #00b0f4 / #6c3bea;
+  --radius-control: 12px;  --radius-card: 16px;  --radius-panel: 24px;  --radius-pill: 999px;
 }
 ```
 
-**shadcn mapping:** background → paper · foreground → ink · card and popover → white · primary → violet · primary-foreground → white · secondary → sunny · accent → sunny tint (menu hover) · muted → lilac tint · muted-foreground → muted · ring → violet · border and input → line. Tailwind's default palette is removed (`--color-*: initial`), so no red class exists at all. **"Destructive" maps to ink, not red** (R-09): Erase uses an ink button inside a confirmation.
+**Roles, after Discord:** Blurple only for the main action and selected choices (with a soft Blurple glow). Secondary actions are white with dark text. Body text is Fog, headings white. **No outlines.** A tappable surface is a lighter night-blue fill with a faint top light and a soft dark shadow (`--shadow-raise`); it rises on hover (`--shadow-lift`) and sinks on press. Floating panels use `--shadow-float`. Text fields are a sunken dark well with a Fog underline (`.field`), so they still read as places to type (WCAG 1.4.11). Buttons with text need no boundary under 1.4.11; the focus ring stays. Tailwind's default palette is removed (`--color-*: initial`), so no red class exists at all. **"Destructive" is white on the dark page and ink in a light scope, never red** (R-09).
 
 **Contrast, computed from the tokens** (WCAG AA needs 4.5:1 for text, 3:1 for borders and icons):
 
-| Pair | Ratio | Pair | Ratio |
+| Pair (night page) | Ratio | Pair (light patch) | Ratio |
 |---|---|---|---|
-| Ink on paper | 14.39 | White on violet (main button) | 6.08 |
-| Ink on sunny | 9.81 | Violet on paper (links, focus) | 5.81 |
-| Ink on mint | 8.52 | Muted on paper | 5.56 |
-| Ink on sky | 7.92 | Muted on amber | 4.86 |
-| Ink on coral | 6.55 | Muted on mint tint | 5.11 |
-| Ink on amber ("Not quite" panel) | 12.58 | Muted on sky tint | 5.05 |
-| Ink on lilac / peach | 8.45 / 9.97 | Border (line) on paper | 3.47 |
+| White on night | 18.67 | Ink on paper | 14.39 |
+| White on card | 16.01 | Ink on sunny / mint / sky / coral | 9.81 / 8.52 / 7.92 / 6.55 |
+| Fog on night / card | 10.03 / 8.60 | Ink on amber ("Not quite" panel) | 12.58 |
+| White on Blurple (main button) | 4.61 | Muted on amber | 4.86 |
+| Dark text on white (secondary) | 15.05 | Violet on white | 6.08 |
+| Fog underline of a text field on night | 10.03 | Line on white | 3.63 |
+| Cerulean focus ring on night | 7.57 | | |
 
-A unit test recomputes these from the CSS file, so a token change can't silently break contrast (T-05).
+A unit test recomputes these from the CSS file, for both scopes, so a token change can't silently break contrast (T-05).
 
-**Stage colours** (PRD 5.2): 0 paper · 1 sky · 2 coral · 3 mint · 4 sunny · 5 lilac · 6 peach · 7 mint tint.
+**Stage panels:** each step's question sits on its stage's own gradient (`.stage-0` to `.stage-7`, `.bg-stage`), like Discord's feature cards.
+
+**The path (changed 22 Dec 2026 at the user's request):** three looks only, so progress reads at a glance. Done: Blurple with a tick. Here: white with its number, a Blurple glow and a slow pulse (none with reduced motion or calm mode). Ahead: dim with its number. The line between two dots fills with Blurple once the first is done. Under the path, "Step 3 of 8" (`path_count`) sits above the stage name; on wide screens each dot shows its stage name on hover or keyboard focus. All dots are the same size, so the gaps stay equal. Folio peeks over the top edge of the panel, as Discord's characters overlap their cards. White text on every gradient stop is at least 4.5:1 (tested).
+
+**Background:** a fixed Blurple glow at the top of the page and a few still dots for stars, drawn with CSS gradients. Nothing moves. Calm mode (R-47) removes them.
+
+**Stage colours** (PRD 5.2), on the path dots inside `on-light`: 0 white · 1 sky · 2 coral · 3 mint · 4 sunny · 5 lilac · 6 peach · 7 mint tint.
 
 **Type and shapes**
 
@@ -755,21 +769,24 @@ A unit test recomputes these from the CSS file, so a token change can't silently
 | Body text | 18 px, line height 1.5 |
 | Step question | 26 px, semibold |
 | Small text | 15 px, never smaller |
-| Buttons | 2 px ink border, 4 px solid ink bottom edge, radius 12 px, 48 px tall at least (56 px for main buttons) |
-| Cards | 2 px ink border, radius 16 px, soft shadow |
+| Buttons | No outline, radius 12 px, 48 px tall at least (56 px for main buttons). Main: Blurple with a glow, white text. Secondary: white, dark text. "Outline" variant: a raised night-blue surface |
+| Cards | Night-blue surface (card), radius 16 px, soft shadow, no outline. Feature panels 24 px |
+| Display titles | Class `display`: Archivo at its widest (wdth 125), weight 900, italic, all capitals, -0.01em tracking, line height 0.92, like Discord's ABC Ginto Nord. Only for short titles (the welcome "Petit Pas", page titles, the header name) |
+| Headings and step questions | Archivo, wdth 112, weight 800, upright, sentence case: the same family as the titles, but long questions stay readable for our audience |
 | Spacing | Tailwind's 4 px scale |
 | Breakpoints | Tailwind defaults. The CV side panel appears at `lg` (1024 px) |
-| App font | Chosen at T-05 from a side-by-side test (`/en/lab`): Nunito, Fredoka (headings) with Nunito, or Atkinson Hyperlegible Next. **Proposed and applied for the CP3 review: Fredoka headings, Nunito text.** Loaded with `next/font`, which copies the files into the site, so there is no request to Google at runtime (R-62) |
+| App font | **Changed 22 Dec 2026 to match Discord:** Figtree for text (stand-in for gg sans) and Archivo for headings (stand-in for ABC Ginto Nord; Discord's fonts are not free to use). Both loaded with `next/font`, which copies the files into the site, so there is no request to Google at runtime (R-62). The CP3 choice (Fredoka and Nunito) stays only on `/lab` |
 
 ---
 
 ## 18. Folio, the mascot
 
 - **One React SVG component:** `<Folio mood folds bird size />`. Sizes 64, 96 or 128 px.
-- **Body:** a paper page (paper fill, 3 px ink outline, rounded corners) with a folded top corner. Two oval eyes, a mouth, and soft coral cheeks.
+- **Body:** a chunky, rounded paper page with a soft folded top corner, little feet and arms. Two glossy oval eyes, a mouth, and blurred coral cheeks.
+- **Look (changed 22 Dec 2026 at the user's request):** a smooth 3D "clay toy" style with no outline, to match the shadow-and-contrast look of section 17. The depth comes only from SVG gradients and filters inside the same component (a light top left, a darker rim bottom right, a glossy highlight, a soft ground shadow), so it stays one small vector file, every mood and fold still works, and nothing is loaded from outside.
 - **Moods:** `hello` (waving), `thinking` (eyes up, small round mouth), `happy` (smiling closed eyes), `proud` (big smile), `cosy` (half-closed eyes, soft smile). **There is no sad, angry or disappointed mood in the code at all**, so it can never appear (R-10).
 - **Folds (R-45):** one coloured triangle per finished stage, in stage colours (sky, coral, mint, sunny, lilac, peach), added in a fixed order.
-- **Bird:** at stage 7, a separate origami-bird drawing with the same face.
+- **Bird:** at stage 7, a separate origami-bird drawing with the same face, each paper piece shaded on its own so the folds show without outlines.
 - **Blink** every 4 to 7 seconds, at random. No blinking with reduced motion.
 - **Speech bubble:** real text next to Folio, from `messages/*.json`.
 
@@ -883,3 +900,25 @@ GitHub Actions runs `typecheck`, `lint`, `test` and `build` on every push. Playw
 | R-70 | Reduced motion | 14 | T-10, T-46 |
 | R-71, R-73 | Target size; 320 px and zoom | 16, 17 | T-06, T-45 |
 | R-75 | Credits | Bible 16 | T-43 |
+
+---
+
+## 24. Changes made while building CP4 (for review)
+
+Where the build differs from the sections above, and why. Each one is listed in the CP4 review.
+
+| Area | The plan said | What was built | Why |
+|---|---|---|---|
+| 12.1 Fonts | Inter as static TTF | Inter Regular and SemiBold as WOFF in `public/fonts`, copied from `@fontsource/inter` 5.3.2 (OFL 1.1, new devDependency) | No official static TTF in a package; react-pdf's fontkit reads WOFF. The glyph test (12.3) passes |
+| 12.1 Line height | `lineHeight: 1.35` | `lineHeight: '14pt'` (= 10.5 × 1.35) | react-pdf reads a bare 1.35 as a much larger gap: lines were 24 pt apart and a normal CV ran to 2 pages |
+| 12.1 Page breaks | `minPresenceAhead` on headings | Each heading is grouped with its first item (`wrap={false}`); no extra gap after a section's last entry | `minPresenceAhead` still left "Certifications" alone at the foot of page 1 |
+| 12.1 Language | Check at T-39 | Checked: the PDF's `Language` is `en-CA`, `fr-CA` or `fr-FR` (PDF test) | — |
+| 22 CSP | `connect-src 'self'` | `connect-src 'self' data:` | react-pdf loads its built-in WebAssembly from a `data:` address with `fetch`. A `data:` address never leaves the device, so R-62 still holds (the browser test checks no request goes to another site) |
+| 22 CSP | Remove `'wasm-unsafe-eval'` if the PDF works without it | Kept | Without it the PDF download fails (checked at T-39) |
+| 7, 10 Content model | One chip per row; 3 rows | `formsEn` / `formsFr` on chips; multi-choice rows; up to 4 rows a card and 6 chips a row; level-up still stops at 3 chips in total (R-22) | Needed to copy the bible's cards faithfully |
+| 9 Path map | 8 stops in one row | On narrow phones the row scrolls sideways, centred on the current stage | Eight 48 px stops don't fit in 320–375 px; the page must never scroll sideways (WCAG 1.4.10) |
+| 16 Focus | — | `scroll-padding` on the page, so focused items are never hidden under the sticky header or bottom bar | WCAG 2.2, 2.4.11 |
+| 8.6 Erase | Go back to the start | A full reload to the welcome page | A client-side move could be cancelled by the journey's address update |
+| 11 Intro | — | "Try another wording" keeps the field chosen at S6.1 and swaps the two strengths | Cycling to a field the user did not pick was surprising |
+| 13 Certificates | — | A year shows as "Name (2024)" | The bible gives no format |
+| 17 Look | Light "paper" theme | Dark "night sky" theme after Discord's website: night page, Blurple main action, white secondary, Fog body text, flat surfaces, capital display titles | The user's request on 22 Dec 2026, with the Discord DESIGN.md from UXKIN. Second pass at the user's request: Archivo (widest, heaviest, italic capitals) and Figtree in place of Fredoka and Nunito, no outlines (fill and shadow instead), a gradient panel per stage. Discord's own fonts are not free to use. Folio redrawn as a soft 3D clay toy to match (section 18). The PDF does not change |

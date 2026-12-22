@@ -28,11 +28,11 @@ export function LanguageSwitch({ className }: { className?: string }) {
         if (isAppLocale(other)) setSetting('uiLocale', other);
       }}
       className={cn(
-        'edge inline-flex min-h-12 items-center gap-2 rounded-control bg-white px-3 text-base font-bold hover:bg-accent sm:px-4',
+        'edge inline-flex min-h-12 items-center gap-2 rounded-control bg-card px-3 text-base font-bold hover:bg-accent sm:px-4',
         className,
       )}
     >
-      <Languages aria-hidden="true" className="size-5" />
+      <Languages aria-hidden="true" className="size-5 max-[22rem]:hidden" />
       {LOCALE_NAMES[other]}
     </Link>
   );

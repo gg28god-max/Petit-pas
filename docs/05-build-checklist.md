@@ -1,6 +1,6 @@
 # Checkpoint 2d: Build Checklist
 
-**Status:** approved 21 December 2026. CP3 built and pushed 22 December 2026 (T-01 to T-12 done), waiting for your review. **Date:** 21 December 2026.
+**Status:** approved 21 December 2026. CP3 approved 22 December 2026. CP4 in progress. **Date:** 21 December 2026.
 **Read with:** [02 PRD](02-PRD.md) (rules `R-xx`) · [03 Content bible](03-content-bible.md) · [04 SDD](04-SDD.md) (design sections `§`).
 
 Each task has a clear "done when" that can be checked. Tasks run in order unless the notes say otherwise. **Nothing in this file starts until you approve Checkpoint 2.**
@@ -13,7 +13,7 @@ Each task has a clear "done when" that can be checked. Tasks run in order unless
 |---|---|---|
 | 1 | **Repository name and visibility.** Suggested: `petit-pas`, public | Public makes the Vercel free plan and sharing easy. Private works too |
 | 2 | **How to create the repository.** Either you install the GitHub command-line tool (`gh`) and sign in once, or you create an empty repository on github.com and give me its address | `gh` is not installed on this machine, and I never sign in for you |
-| 3 | **App font.** I'll show three side by side at T-05 | PRD open question |
+| 3 | **App font.** Chosen at T-05: Fredoka headings, Nunito text | PRD open question (closed) |
 
 ---
 
@@ -21,7 +21,7 @@ Each task has a clear "done when" that can be checked. Tasks run in order unless
 
 Ends with a **stop for your visual and structural review**.
 
-**Progress (22 Dec 2026):** T-02 to T-11 done and checked with `npm run verify` (content check, typecheck, lint, 198 unit tests, build, 30 browser tests including axe). T-05: Fredoka headings with Nunito text is applied as the proposal; the three options are side by side at `/en/lab` for your choice. T-01 and T-12: repository `github.com/gg28god-max/Petit-pas` (public), first commit `cef5fc4` pushed to `main`.
+**Progress (22 Dec 2026):** T-02 to T-11 done and checked with `npm run verify` (content check, typecheck, lint, 198 unit tests, build, 30 browser tests including axe). T-05: you chose option B, Fredoka headings with Nunito text (22 Dec 2026). T-01 and T-12: repository `github.com/gg28god-max/Petit-pas` (public), first commit `cef5fc4` pushed to `main`.
 
 | Task | What | Done when | Rules · § |
 |---|---|---|---|

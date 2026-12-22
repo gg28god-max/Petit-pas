@@ -1,0 +1,136 @@
+import { z } from 'zod';
+
+// Content types (SDD section 6.1). Every item exists in English and French (R-34).
+// French text is one string, or a Québec version and a France version (R-37).
+
+export const Lang = z.enum(['en', 'fr']);
+export type Lang = z.infer<typeof Lang>;
+export const Market = z.enum(['CA', 'FR', 'OTHER']);
+export type Market = z.infer<typeof Market>;
+
+const text = z.string().min(1);
+export const Fr = z.union([text, z.object({ CA: text, FR: text })]);
+export type Fr = z.infer<typeof Fr>;
+export const T = z.object({ en: text, fr: Fr });
+export type T = z.infer<typeof T>;
+
+export const DeckId = z.enum(['universal', 'shops', 'office', 'digital', 'school', 'caring']);
+export type DeckId = z.infer<typeof DeckId>;
+export const Kind = z.enum(['paid', 'volunteer', 'other']);
+export type Kind = z.infer<typeof Kind>;
+
+export const SkillId = z.string().regex(/^(s|h)\.[a-z-]+$/);
+export const CardId = z.string().regex(/^[URODSC]\d\d$/);
+export const RowId = z.string().regex(/^[a-zA-Z0-9.]+$/);
+export const Proof = z.enum(['repetition', 'scale', 'responsibility']);
+export type Proof = z.infer<typeof Proof>;
+
+// A chip is one answer in a level-up row. Its CV text fills a gap in a card's line (SDD section 7).
+export const Chip = z.object({
+  id: z.string().regex(/^[a-z0-9]+$/),
+  en: text,
+  enNow: text.optional(), // present form, for chips with a verb (current jobs)
+  fr: Fr,
+  // Named forms, used as {row@form}. English and French have their own form names (bible section 7).
+  formsEn: z.record(z.string(), text).optional(),
+  formsFr: z.record(z.string(), Fr).optional(),
+  label: T.optional(), // button text; default = CV text with a capital letter
+  proof: Proof.optional(),
+  skills: z.array(SkillId).default([]),
+});
+export type Chip = z.input<typeof Chip>;
+
+export const ChipRow = z.object({
+  id: RowId,
+  question: T,
+  multi: z.boolean().optional(), // several chips can be chosen; they are joined with joinList
+  chips: z.array(Chip).min(1).max(6),
+});
+export type ChipRow = z.input<typeof ChipRow>;
+
+export const Card = z.object({
+  id: CardId,
+  deck: DeckId,
+  front: T,
+  en: z.object({ past: text, present: text, rest: z.string() }), // "Calmed" / "Calm" + pattern
+  fr: Fr, // the whole French pattern
+  rows: z.array(RowId).max(4), // level up still stops at 3 chips in total (R-22)
+  skills: z.array(SkillId).min(1),
+  noc: z.string().optional(),
+});
+export type Card = z.input<typeof Card>;
+
+export const Role = z.object({ id: z.string(), en: text, fr: z.object({ f: Fr, m: Fr }) }); // R-40
+export type Role = z.input<typeof Role>;
+export const Scene = z.object({ title: T, cards: z.array(CardId).min(2).max(4) });
+export type Scene = z.input<typeof Scene>;
+export const Deck = z.object({
+  id: DeckId,
+  tile: T,
+  kindHint: Kind.optional(),
+  cards: z.array(CardId).min(12).max(16), // R-20
+  roles: z.array(Role),
+  scenes: z.array(Scene).length(4), // R-27
+});
+export type Deck = z.input<typeof Deck>;
+
+export const SkillGroup = z.object({ id: z.string(), name: T });
+export type SkillGroup = z.input<typeof SkillGroup>;
+export const Skill = z.object({
+  id: SkillId,
+  group: z.string().optional(),
+  name: T,
+  proper: z.boolean().default(false), // ✱ in the bible: keeps its capital inside a French line
+});
+export type Skill = z.input<typeof Skill>;
+
+export const Scenario = z.object({
+  id: z.string(),
+  prompt: T,
+  options: z.array(z.object({ id: z.string(), text: T, skill: SkillId })).length(4),
+});
+export type Scenario = z.input<typeof Scenario>;
+
+export const MarketItem = z.object({ id: z.string(), market: Market, name: T });
+export type MarketItem = z.input<typeof MarketItem>;
+export const LanguageName = z.object({ code: z.string(), name: T });
+export type LanguageName = z.input<typeof LanguageName>;
+
+// Lessons (R-15, R-16): at most 3 items, a reason after each choice, an outro line.
+// reasonElsewhere: a different reason for France and "somewhere else" (L2, the photo).
+const Reasoned = { reason: T, reasonElsewhere: T.optional() };
+export const LessonItem = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('reveal'), front: T, back: T }),
+  // Two buttons; answer is the index of the right one. trueFalse uses True / False.
+  z.object({ type: z.literal('sort2'), text: T, buttons: z.tuple([T, T]), answer: z.number().int().min(0).max(1), ...Reasoned }),
+  z.object({ type: z.literal('trueFalse'), text: T, answer: z.boolean(), ...Reasoned }),
+  z.object({ type: z.literal('ab'), a: T, b: T, answer: z.enum(['a', 'b']), notQuite: T.optional(), ...Reasoned }),
+  z.object({
+    type: z.literal('fillGap'),
+    before: T,
+    after: T.optional(),
+    chips: z.array(T).min(2).max(3),
+    answer: z.number().int(),
+    dontKnow: T, // "I don't know" is always fine (L5)
+    ...Reasoned,
+  }),
+  z.object({
+    type: z.literal('spot'),
+    picture: z.enum(['columns', 'header', 'stars']),
+    areas: z.array(T).length(3),
+    answer: z.number().int().min(0).max(2),
+    ...Reasoned,
+  }),
+  // Parts in the right order; the screen shows them shuffled.
+  z.object({ type: z.literal('order'), parts: z.array(T).min(2).max(4), ...Reasoned }),
+]);
+export type LessonItem = z.input<typeof LessonItem>;
+export const LessonId = z.enum(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8']);
+export type LessonId = z.infer<typeof LessonId>;
+export const Lesson = z.object({
+  id: LessonId,
+  title: T,
+  items: z.array(LessonItem).min(1).max(3),
+  outro: T,
+});
+export type Lesson = z.input<typeof Lesson>;

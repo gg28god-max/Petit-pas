@@ -1,0 +1,130 @@
+import { cardLine } from '@/lib/cv/line';
+import { cards as allCards } from '@/content/generated/decks';
+import type { Cursor, CvState } from '@/store/schema';
+import { NEW_ITEM, STEPS, type Stage, type StepDef } from './steps';
+
+// Engine functions (SDD section 9.2). Pure: they read state and return answers.
+
+export type Entry = { def: StepDef; itemId?: string; key: string };
+
+export const stepKey = (stepId: string, itemId?: string) => (itemId ? `${stepId}#${itemId}` : stepId);
+
+const sameCursor = (a: Cursor, b: Cursor) => a.stepId === b.stepId && (a.itemId ?? '') === (b.itemId ?? '');
+
+/** Every step shown for this state, in order. Lessons already done drop out unless the cursor is on them. */
+export function timeline(s: CvState): Entry[] {
+  const out: Entry[] = [];
+  const cursor = s.progress.cursor;
+  const push = (def: StepDef, index: number, itemId?: string) => {
+    if (def.when && !def.when(s, index)) return;
+    if (def.lesson && s.progress.lessonsDone.includes(def.lesson) && !sameCursor(cursor, { stepId: def.id, itemId })) return;
+    out.push({ def, itemId, key: stepKey(def.id, itemId) });
+  };
+  for (let i = 0; i < STEPS.length; ) {
+    const def = STEPS[i] as StepDef;
+    if (!def.per) {
+      push(def, 0);
+      i++;
+      continue;
+    }
+    // A run of steps that repeat for each experience (or school).
+    const run: StepDef[] = [];
+    while (i < STEPS.length && STEPS[i]?.per === def.per) run.push(STEPS[i++] as StepDef);
+    const items = def.per === 'experience' ? s.experiences : s.education;
+    const ids = items.length ? items.map((x) => x.id) : [NEW_ITEM];
+    ids.forEach((id, index) => {
+      for (const d of run) push(d, index, id);
+    });
+  }
+  return out;
+}
+
+export function cursorIndex(s: CvState, list = timeline(s)): number {
+  const c = s.progress.cursor;
+  const exact = list.findIndex((e) => e.def.id === c.stepId && (e.itemId ?? '') === (c.itemId ?? ''));
+  if (exact !== -1) return exact;
+  const sameStep = list.findIndex((e) => e.def.id === c.stepId);
+  if (sameStep !== -1) return sameStep;
+  // The step is gone (for example a "when" changed): go to the first step not done yet.
+  const open = list.findIndex((e) => !s.progress.completed.includes(e.key));
+  return open === -1 ? list.length - 1 : open;
+}
+
+export function current(s: CvState): Entry {
+  const list = timeline(s);
+  return list[cursorIndex(s, list)] as Entry;
+}
+
+const toCursor = (e: Entry): Cursor => (e.itemId ? { stepId: e.def.id, itemId: e.itemId } : { stepId: e.def.id });
+
+/** The step after the cursor. While a finished stage is reopened, leaving it returns to where the user was (R-13). */
+export function next(s: CvState): { cursor: Cursor; returned: boolean } {
+  const list = timeline(s);
+  const i = cursorIndex(s, list);
+  const here = list[i] as Entry;
+  const after = list[i + 1];
+  if (s.progress.returnTo && (!after || after.def.stage !== here.def.stage)) {
+    return { cursor: s.progress.returnTo, returned: true };
+  }
+  return { cursor: after ? toCursor(after) : toCursor(here), returned: false };
+}
+
+/** The step shown before the cursor. Never loses answers. */
+export function back(s: CvState): Cursor | null {
+  const list = timeline(s);
+  const i = cursorIndex(s, list);
+  const before = list[i - 1];
+  return before ? toCursor(before) : null;
+}
+
+export function firstOfStage(s: CvState, stage: Stage): Cursor | null {
+  const e = timeline(s).find((x) => x.def.stage === stage);
+  return e ? toCursor(e) : null;
+}
+
+/** Steps left in the current stage, the current one included (R-05: small numbers, never a total). */
+export function remaining(s: CvState): number {
+  const list = timeline(s);
+  const i = cursorIndex(s, list);
+  const stage = list[i]?.def.stage;
+  return list.slice(i).filter((e) => e.def.stage === stage && e.def.kind !== 'lesson').length;
+}
+
+/** A stage is done when every step in it that isn't a lesson is done or was passed. */
+export function stageDone(s: CvState, stage: Stage): boolean {
+  return s.progress.completed.includes(`stage-${stage}`);
+}
+
+export function highestStageReached(s: CvState): Stage {
+  return current(s).def.stage;
+}
+
+/** For the return line (R-12): the stage worked on last, and the stage of the next step. */
+export function recap(s: CvState): { lastDone: Stage | null; next: Stage } {
+  const list = timeline(s);
+  const doneEntries = list.filter((e) => s.progress.completed.includes(e.key));
+  const last = doneEntries[doneEntries.length - 1];
+  return { lastDone: last ? last.def.stage : null, next: current(s).def.stage };
+}
+
+/** Visible CV lines for one experience (R-23): "a lot" first, then the user's order, at most 4. */
+export function visibleCards(exp: CvState['experiences'][number]) {
+  return exp.cards
+    .filter((c) => c.sort !== 'not' && !c.hidden)
+    .sort((a, b) => (a.sort === b.sort ? a.order - b.order : a.sort === 'lots' ? -1 : 1))
+    .slice(0, 4);
+}
+
+/** True when the CV has a name and one visible experience line (R-14). */
+export function canDownload(s: CvState): boolean {
+  if (!s.contact.name.trim()) return false;
+  return s.experiences.some((e) => visibleCards(e).length > 0);
+}
+
+/** Lines for an experience, ready to show (used by the level-up screen and the CV model). */
+export function experienceLines(exp: CvState['experiences'][number], lang: 'en' | 'fr', market: CvState['settings']['market']) {
+  return visibleCards(exp).flatMap((answer) => {
+    const card = allCards.find((c) => c.id === answer.cardId);
+    return card ? [{ answer, text: cardLine(card, { lang, market, picks: answer.picks, present: exp.current }) }] : [];
+  });
+}

@@ -11,6 +11,7 @@ const SOURCES = [
   { section: '3', label: null, ns: 'common', key: (c) => c[0], en: 1, fr: 2 },
   { section: '3', label: 'Notices', ns: 'notices', key: (c) => c[0], en: 1, fr: 2 },
   { section: '3', label: 'Page titles and app frame', ns: 'app', key: (c) => c[0], en: 1, fr: 2 },
+  { section: '3', label: 'Journey words', ns: 'journey', key: (c) => c[0], en: 1, fr: 2 },
   // Stage questions: "English / Français" in one cell. Keys use _ for the dot (S2.5 → S2_5).
   { section: '4', label: null, ns: 'questions', key: stepKey, both: 1 },
   { section: '6', label: null, ns: 'questions', key: stepKey, both: 1, append: true },
@@ -58,7 +59,7 @@ function readTables(markdown) {
       sub = subheading[1];
       label = null;
     }
-    const bold = line.match(/^\*\*(.+)\*\*$/);
+    const bold = line.match(/^\*\*(.+?)\*\*(?: \(.*\))?$/);
     if (bold) label = bold[1];
     if (line.startsWith('|')) {
       if (!current) {
@@ -142,6 +143,7 @@ for (const source of SOURCES) {
       continue;
     }
     if (key in en[source.ns]) problems.push(`${source.ns}.${key}: duplicate key`);
+    enText = enText.replace(/ †$/, '');
     en[source.ns][key] = polish(enText);
     fr[source.ns][key] = frenchScreen(polish(frCa));
     if (frFr) fr[source.ns][`${key}__FR`] = frenchScreen(polish(frFr));

@@ -13,8 +13,8 @@ export function ColourSwatches() {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
       {readTokens().map(([name, hex]) => (
-        <div key={name} className="overflow-hidden rounded-control border-2 border-ink bg-white">
-          <div className="h-14 border-b-2 border-ink" style={{ background: hex }} />
+        <div key={name} className="overflow-hidden rounded-control bg-card">
+          <div className="h-14" style={{ background: hex }} />
           <div className="px-2 py-1.5 text-sm">
             <div className="font-bold">{name}</div>
             <div className="text-muted-foreground">{hex.toUpperCase()}</div>

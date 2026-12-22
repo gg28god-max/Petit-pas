@@ -1,0 +1,244 @@
+import enMessages from '../../../messages/en.json';
+import frMessages from '../../../messages/fr.json';
+import { cards, decks } from '@/content/generated/decks';
+import { certificates, cvWords, education as educationLevels, introDurations, introFields, introGoals, introPatterns, languageLadder, languages as languageNames } from '@/content/generated/lists';
+import { skillLabels } from '@/content/generated/skills';
+import { pick, pickFr } from '@/content/pick';
+import type { Lang, Market } from '@/content/types';
+import { formatRange } from '@/lib/dates';
+import { visibleCards } from '@/lib/journey/engine';
+import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
+import { chosenSkills, skillById } from '@/lib/skills/infer';
+import { frTypography } from '@/lib/typography';
+import type { CvState, Experience } from '@/store/schema';
+import { cardLine } from './line';
+import { LANGUAGE_LEVELS } from './levels';
+
+// The CV model (SDD section 11). The preview, the PDF and the plain text all read it (R-60).
+
+export type SectionId = 'profile' | 'education' | 'work' | 'volunteer' | 'other' | 'skills' | 'languages' | 'certs';
+export type CvLine = { text: string; key: string; hidden?: boolean };
+export type CvEntry = {
+  key: string;
+  title: string;
+  /** The typed title is in the other language (R-39). Marked in the preview only. */
+  otherLang?: boolean;
+  subtitle: string;
+  bullets: CvLine[];
+};
+export type CvSection = { id: SectionId; heading: string; entries: CvEntry[]; lines: CvLine[] };
+export type CvView = {
+  lang: Lang;
+  langTag: 'en-CA' | 'fr-CA' | 'fr-FR';
+  paper: 'LETTER' | 'A4';
+  name: string;
+  contactLine: string;
+  sections: CvSection[];
+  empty: boolean;
+};
+
+const cardById = new Map(cards.map((c) => [c.id, c]));
+const messages = { en: enMessages, fr: frMessages };
+
+const word = (key: string, lang: Lang, market: Market) => {
+  const t = cvWords[key];
+  if (!t) throw new Error(`Missing CV word ${key}`);
+  return pick(t, lang, market);
+};
+const typo = (text: string, lang: Lang, market: Market) => (lang === 'fr' ? frTypography(text, market) : text);
+
+function roleTitle(exp: Experience, lang: Lang, market: Market): { title: string; otherLang?: boolean } {
+  if (exp.roleId) {
+    for (const deck of decks) {
+      const role = deck.roles.find((r) => r.id === exp.roleId);
+      if (role) return { title: lang === 'en' ? role.en : pickFr(role.fr[exp.titleForm], market) };
+    }
+  }
+  const typed = exp.customTitle;
+  if (typed?.[lang]?.trim()) return { title: typed[lang].trim() };
+  const other = typed?.[lang === 'en' ? 'fr' : 'en']?.trim();
+  if (other) return { title: other, otherLang: true };
+  return { title: '' };
+}
+
+const dateKey = (e: Experience) => (e.current ? 999999 : (e.end ?? e.start) ? ((e.end ?? e.start)!.year * 100 + ((e.end ?? e.start)!.month ?? 0)) : 0);
+
+export function experienceEntry(exp: Experience, lang: Lang, market: Market, withHidden = false): CvEntry {
+  const { title, otherLang } = roleTitle(exp, lang, market);
+  const dates = formatRange(exp.start, exp.end, exp.current, lang, market);
+  const answers = withHidden
+    ? exp.cards.filter((c) => c.sort !== 'not').sort((a, b) => (a.sort === b.sort ? a.order - b.order : a.sort === 'lots' ? -1 : 1))
+    : visibleCards(exp);
+  const bullets = answers.flatMap((a) => {
+    const card = cardById.get(a.cardId);
+    return card ? [{ key: `${exp.id}:${a.cardId}`, text: cardLine(card, { lang, market, picks: a.picks, present: exp.current }), hidden: a.hidden }] : [];
+  });
+  return { key: exp.id, title, otherLang, subtitle: [exp.place.trim(), dates].filter(Boolean).join(' | '), bullets };
+}
+
+function educationEntries(state: CvState, lang: Lang, market: Market): CvEntry[] {
+  return state.education
+    .filter((e) => e.levelId || e.school.trim())
+    .map((e) => {
+      const level = educationLevels.find((l) => l.id === e.levelId);
+      const year = e.year ? String(e.year) : '';
+      const status =
+        !year ? '' : e.status === 'studying' ? word('expected', lang, market).replace('{year}', year) : e.status === 'partial' ? word('partial', lang, market).replace('{year}', year) : year;
+      const where = [e.school.trim(), e.program.trim()].filter(Boolean).join(', ');
+      return {
+        key: e.id,
+        title: level ? pick(level.name, lang, market) : where,
+        subtitle: typo([level ? where : '', status].filter(Boolean).join(' | '), lang, market),
+        bullets: [],
+      };
+    });
+}
+
+/** The two intro sentences (bible section 14). Empty when stage 6 has not been answered. */
+export function introText(state: CvState, lang: Lang, market: Market, variant = state.profile.variant): string {
+  const p = state.profile;
+  // The field the user chose at S6.1 always leads (the others are kept only as options).
+  const field = p.fields[0];
+  const sentences: string[] = [];
+  const f = field ? introFields[field] : undefined;
+  if (f) {
+    const duration = introDurations.find((d) => d.id === p.duration);
+    const first = fillValues(pick(introPatterns[0], lang, market), {
+      duration: duration ? pick(duration.text, lang, market) : undefined,
+      field: pick(f.field, lang, market),
+      where: pick(f.where, lang, market),
+    });
+    // Without a duration the English sentence starts with the field ("customer service…"): capitalize it.
+    sentences.push(first.charAt(0).toLocaleUpperCase(lang) + first.slice(1));
+  }
+  const goal = introGoals.find((g) => g.id === p.goal);
+  const strengths = p.strengths.map((id) => skillById.get(id)).filter((s) => s !== undefined);
+  // "Try another wording" (S6.3) swaps the two strengths (bible section 14).
+  if (variant % 2 === 1) strengths.reverse();
+  if (goal && strengths.length === 2) {
+    const name = (s: (typeof strengths)[number]) => {
+      const n = pick(s.name, lang, market);
+      return lang === 'fr' && !s.proper ? n.charAt(0).toLocaleLowerCase('fr') + n.slice(1) : n.charAt(0).toLocaleLowerCase('en') + n.slice(1);
+    };
+    const city = state.contact.city.split(',')[0]?.trim();
+    const values = { s1: name(strengths[0]!), s2: name(strengths[1]!), goal: pick(goal.text, lang, market), city };
+    let text = pick(introPatterns[1], lang, market);
+    if (lang === 'fr' && city) text = text.replace('[ à {city}]', ` ${frCityAfterA(city)}`);
+    sentences.push(fillValues(text, values));
+  }
+  return typo(sentences.join(' '), lang, market);
+}
+
+function skillsLines(state: CvState, lang: Lang, market: Market): CvLine[] {
+  const chosen = chosenSkills(state);
+  const basics = new Set(state.tools.filter((t) => t.ladder === 'help').map((t) => t.skillId));
+  const name = (id: string, first: boolean) => {
+    const s = skillById.get(id);
+    if (!s) return '';
+    let n = pick(s.name, lang, market);
+    if (lang === 'fr' && !s.proper && !first) n = n.charAt(0).toLocaleLowerCase('fr') + n.slice(1);
+    return basics.has(id) ? `${n} ${messages[lang].journey.basics}` : n;
+  };
+  const line = (kind: 'hard' | 'soft') => {
+    const ids = chosen.filter((id) => id.startsWith(kind === 'hard' ? 'h.' : 's.'));
+    if (ids.length === 0) return [];
+    const list = ids.map((id, i) => name(id, i === 0 && lang === 'en')).join(', ');
+    return [{ key: kind, text: typo(`${pick(skillLabels[kind], lang, market)} ${list}`, lang, market) }];
+  };
+  return [...line('hard'), ...line('soft')];
+}
+
+function languageLines(state: CvState, lang: Lang, market: Market): CvLine[] {
+  if (state.languages.length < 2) return [];
+  return state.languages.map((l) => {
+    const known = languageNames.find((n) => n.code === l.code);
+    const name = known ? pick(known.name, lang, market) : (l.customName ?? '').trim();
+    const level = l.level ? languageLadder[LANGUAGE_LEVELS.indexOf(l.level)] : undefined;
+    const onCv = level ? pick(level.onCv, lang, market) : '';
+    const text = !onCv ? name : lang === 'en' ? `${name}: ${onCv}` : `${name} : ${onCv}`;
+    return { key: l.code, text: typo(text, lang, market) };
+  });
+}
+
+function certLines(state: CvState, lang: Lang, market: Market): CvLine[] {
+  return state.certificates.flatMap((c) => {
+    const cert = certificates.find((x) => x.id === c.certId);
+    if (!cert) return [];
+    const name = pick(cert.name, lang, market);
+    return [{ key: c.certId, text: typo(c.year ? `${name} (${c.year})` : name, lang, market) }];
+  });
+}
+
+export function toCvView(state: CvState, lang: Lang, market: Market, withHidden = false): CvView {
+  const heading = (key: string) => word(key, lang, market);
+  const section = (id: SectionId, key: string, entries: CvEntry[] = [], lines: CvLine[] = []): CvSection => ({ id, heading: heading(key), entries, lines });
+
+  const byKind = (kind: Experience['kind']) =>
+    state.experiences
+      .filter((e) => (e.kind ?? 'other') === kind)
+      .sort((a, b) => dateKey(b) - dateKey(a))
+      .map((e) => experienceEntry(e, lang, market, withHidden))
+      .filter((e) => e.title || e.bullets.length > 0);
+
+  const work = byKind('paid');
+  const volunteer = byKind('volunteer');
+  const other = byKind('other');
+  const edu = educationEntries(state, lang, market);
+  const intro = introText(state, lang, market);
+  const eduFirst = work.length === 0 || state.experiences.length < 2;
+
+  const sections: CvSection[] = [];
+  if (intro) sections.push(section('profile', 'h_profile', [], [{ key: 'intro', text: intro }]));
+  if (eduFirst && edu.length) sections.push(section('education', 'h_education', edu));
+  if (work.length) sections.push(section('work', 'h_work', work));
+  if (volunteer.length) sections.push(section('volunteer', 'h_volunteer', volunteer));
+  if (other.length) sections.push(section('other', 'h_other', other));
+  if (!eduFirst && edu.length) sections.push(section('education', 'h_education', edu));
+  const skills = skillsLines(state, lang, market);
+  if (skills.length) sections.push(section('skills', 'h_skills', [], skills));
+  const langs = languageLines(state, lang, market);
+  if (langs.length) sections.push(section('languages', 'h_languages', [], langs));
+  const certs = certLines(state, lang, market);
+  if (certs.length) sections.push(section('certs', 'h_certs', [], certs));
+
+  const c = state.contact;
+  return {
+    lang,
+    langTag: lang === 'en' ? 'en-CA' : market === 'CA' ? 'fr-CA' : 'fr-FR',
+    paper: market === 'CA' ? 'LETTER' : 'A4',
+    name: c.name.trim(),
+    contactLine: [c.city, c.phone, c.email].map((x) => x.trim()).filter(Boolean).join(' | '),
+    sections,
+    empty: !c.name.trim() && sections.length === 0,
+  };
+}
+
+/** Plain text for job forms (SDD section 12.2). Same model as the PDF. */
+export function toPlainText(view: CvView): string {
+  const out: string[] = [];
+  if (view.name) out.push(view.name.toLocaleUpperCase(view.lang));
+  if (view.contactLine) out.push(view.contactLine);
+  for (const s of view.sections) {
+    out.push('', s.heading.toLocaleUpperCase(view.lang));
+    for (const line of s.lines) out.push(line.text);
+    for (const e of s.entries) {
+      if (e.title) out.push(e.title);
+      if (e.subtitle) out.push(e.subtitle);
+      for (const b of e.bullets) out.push(`- ${b.text}`);
+    }
+  }
+  return `${out.join('\n').trim()}\n`;
+}
+
+/** Safe PDF file name (R-56): Amina-Diallo-CV-FR.pdf. */
+export function pdfFileName(name: string, lang: Lang): string {
+  const safe = name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/[^A-Za-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+  return `${safe ? `${safe}-` : ''}CV-${lang.toUpperCase()}.pdf`;
+}
+

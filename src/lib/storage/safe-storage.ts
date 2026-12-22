@@ -7,6 +7,14 @@ const MAX_BROKEN = 2;
 let available: boolean | null = null;
 const memory = new Map<string, string>();
 
+export type StorageProblem = 'full';
+const listeners = new Set<(problem: StorageProblem) => void>();
+/** Hears about failed saves, so the app can show notice_full (SDD section 8.7). */
+export function onStorageProblem(listener: (problem: StorageProblem) => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 /** True when localStorage works. Some private modes block it; then the app runs from memory (SDD section 8.3). */
 export function storageAvailable(): boolean {
   if (available !== null) return available;
@@ -37,7 +45,8 @@ export const safeStorage: StateStorage = {
     try {
       window.localStorage.setItem(name, value);
     } catch {
-      // Full or blocked: the copy in memory keeps the session going (notice_full, SDD section 8.7).
+      // Full: the copy in memory keeps the session going, and the app shows notice_full (SDD section 8.7).
+      for (const listener of listeners) listener('full');
     }
   },
   removeItem(name) {

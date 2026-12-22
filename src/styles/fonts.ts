@@ -1,22 +1,28 @@
-import { Atkinson_Hyperlegible_Next, Fredoka, Nunito } from 'next/font/google';
+import { Archivo, Atkinson_Hyperlegible_Next, Figtree, Fredoka, Nunito } from 'next/font/google';
 
 // next/font downloads the files at build time and serves them from our own site,
-// so visitors never contact Google (PRD R-62). Only the chosen fonts are preloaded.
+// so visitors never contact Google (PRD R-62). Only the fonts the app uses are preloaded.
 
-export const nunito = Nunito({
+// Discord look (22 Dec 2026). Discord's own fonts (ABC Ginto Nord, gg sans) are not free to use, so:
+// Archivo at its widest (wdth 125), extra bold and italic stands in for Ginto Nord in titles,
+// and Figtree stands in for gg sans in text.
+export const archivo = Archivo({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-nunito',
+  variable: '--font-archivo',
+  style: ['normal', 'italic'],
+  axes: ['wdth'],
   display: 'swap',
 });
 
-// Headings (proposed default at T-05: Fredoka headings, Nunito text).
-export const fredoka = Fredoka({
+export const figtree = Figtree({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-fredoka',
+  variable: '--font-figtree',
   display: 'swap',
 });
 
-// The third option in the T-05 comparison. Not preloaded: the browser only fetches it if used.
+// The CP3 options, kept for the /lab comparison only. Not preloaded: fetched only if used.
+export const nunito = Nunito({ subsets: ['latin', 'latin-ext'], variable: '--font-nunito', display: 'swap', preload: false });
+export const fredoka = Fredoka({ subsets: ['latin', 'latin-ext'], variable: '--font-fredoka', display: 'swap', preload: false });
 export const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-atkinson',
@@ -26,4 +32,4 @@ export const atkinson = Atkinson_Hyperlegible_Next({
   adjustFontFallback: false,
 });
 
-export const fontVariables = [nunito.variable, fredoka.variable, atkinson.variable].join(' ');
+export const fontVariables = [archivo.variable, figtree.variable, nunito.variable, fredoka.variable, atkinson.variable].join(' ');

@@ -1,0 +1,230 @@
+import { expect, test } from '@playwright/test';
+import { at, expectNoAxeViolations, open, type Seed, seed, walkthrough } from './helpers';
+
+const BARISTA = 'fkhhbcuv';
+
+/** Everything up to the end of stage 6 done, cursor on a stage 7 step. */
+function stage7(stepId: string) {
+  const s = walkthrough();
+  s.progress.cursor = { stepId };
+  s.progress.lessonsDone = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8'];
+  s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5', 'stage-6'];
+  return s;
+}
+
+test.describe('first steps (stages 0 and 1)', () => {
+  test('a first visit reaches stage 2, with points, a milestone, and the step in the address', async ({ page }) => {
+    await open(page, '/en');
+    await page.getByRole('link', { name: 'Let’s start' }).click();
+    await expect(page).toHaveURL(/\/en\/play#S0\.2$/);
+    await page.getByRole('button', { name: 'Canada' }).click();
+    await expect(page).toHaveURL(/#S0\.3$/);
+    await page.getByRole('button', { name: 'English' }).click();
+    await page.getByRole('button', { name: 'I know this, skip' }).click();
+    await page.getByRole('button', { name: 'I know this, skip' }).click();
+    await expect(page).toHaveURL(/#S1\.1$/);
+
+    await page.getByRole('textbox').fill('Amina Diallo');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Your CV has a name.' })).toBeVisible();
+    await page.getByRole('button', { name: 'Close' }).click();
+
+    // A social insurance number gets a calm warning (amber, never red).
+    await page.getByRole('textbox').fill('046 454 286');
+    await expect(page.getByText('Never put it on a CV.')).toBeVisible();
+    await page.getByRole('textbox').fill('Montréal, QC');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('textbox').fill('514-555-0123');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('textbox').fill('amina.diallo@example.com');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#L3$/);
+
+    // The browser's Back button goes to the previous step, and saved answers come back.
+    await page.goBack();
+    await expect(page).toHaveURL(/#S1\.4$/);
+    await expect(page.getByRole('textbox')).toHaveValue('amina.diallo@example.com');
+
+    // A reload comes back to the same step.
+    await page.reload();
+    await page.locator('html[data-ready="true"]').waitFor();
+    await expect(page).toHaveURL(/#S1\.4$/);
+  });
+
+  test('a returning visitor is welcomed back with where they were (R-12)', async ({ page }) => {
+    await seed(page, at('S2.1', 'new'));
+    await open(page, '/en');
+    await expect(page.getByText('Last time: About you. Next: What you’ve done.')).toBeVisible();
+    await page.getByRole('link', { name: 'Continue where I left off' }).click();
+    await expect(page).toHaveURL(/#S2\.1$/);
+  });
+});
+
+test.describe('discovery (stage 2)', () => {
+  const fresh = () =>
+    at('S2.5', BARISTA, (s) => {
+      s.experiences = [{ ...s.experiences[0]!, cards: [], sortDone: false, rounds: 1 }];
+      s.skills = [];
+    });
+
+  test('sorts a round with the keyboard, undoes one, and grows a line', async ({ page }) => {
+    await seed(page, fresh());
+    await open(page, '/en/play');
+    await expect(page).toHaveURL(/#S2\.5$/);
+    const deck = page.locator('[aria-roledescription="deck"]');
+    await deck.focus();
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('u');
+    for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) await page.keyboard.press(key);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('That’s a round. More cards, or that’s enough?');
+    await page.getByRole('button', { name: 'That’s enough for now' }).click();
+    // Lesson L5 was already done, so it drops out of the path (SDD 9.1).
+    await expect(page).toHaveURL(/#S2\.6$/);
+    await page.getByRole('button', { name: '50 to 100' }).click();
+    await expect(page.getByText('Serve 50 to 100 customers a day').first()).toBeVisible();
+  });
+
+  test('the three sort buttons are always there and big enough', async ({ page }) => {
+    await seed(page, fresh());
+    await open(page, '/en/play');
+    for (const name of ['Not me', 'Did this', 'Did this a lot!']) {
+      const box = await page.getByRole('button', { name, exact: true }).first().boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(48);
+      expect(box?.width ?? 0).toBeGreaterThanOrEqual(48);
+    }
+  });
+
+  test('the flip suggests skills, and a choice is saved', async ({ page }) => {
+    await seed(page, at('S2.7', BARISTA, (s) => (s.skills = [])));
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: 'Flip the card' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Here’s what recruiters would call it.');
+    const service = page.getByRole('group', { name: 'Customer service' });
+    await service.getByRole('button', { name: 'Add to my CV' }).click();
+    await expect(service.getByRole('button', { name: 'Add to my CV' })).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+test.describe('reduced motion (R-70)', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('the flip shows both faces at once', async ({ page }) => {
+    await seed(page, at('S2.7', BARISTA, (s) => (s.skills = [])));
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: 'Flip the card' }).click();
+    await expect(page.getByText('Serve 50 to 100 customers a day in English and French').first()).toBeVisible();
+    await expect(page.getByText('Customer service', { exact: true }).first()).toBeVisible();
+  });
+});
+
+test.describe('ready to fly (stage 7)', () => {
+  test('the checklist passes for a full CV that fits on one page', async ({ page }) => {
+    await seed(page, stage7('S7.1'));
+    await open(page, '/en/play');
+    await expect(page.getByRole('button', { name: 'Fix this' })).toHaveCount(0, { timeout: 15_000 });
+  });
+
+  test('downloads a real PDF with the right name, then celebrates once', async ({ page }) => {
+    const blocked: string[] = [];
+    page.on('console', (m) => /Content Security Policy|Refused to/i.test(m.text()) && blocked.push(m.text()));
+    await seed(page, stage7('S7.2'));
+    await open(page, '/en/play');
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download PDF' }).click()]);
+    expect(blocked).toEqual([]);
+    expect(download.suggestedFilename()).toBe('Amina-Diallo-CV-EN.pdf');
+    const bytes = await (await download.createReadStream()).toArray();
+    const head = Buffer.concat(bytes).subarray(0, 5).toString();
+    expect(head).toBe('%PDF-');
+    await expect(page.getByText('Ready to fly. You did this, one small step at a time.')).toBeVisible();
+    await expect(page.getByText('1 page')).toBeVisible();
+  });
+
+  test('saves a copy, erases everything, and opens the copy again', async ({ page }) => {
+    await seed(page, stage7('S7.2'));
+    await open(page, '/en/play');
+    const [copy] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a copy' }).click()]);
+    expect(copy.suggestedFilename()).toMatch(/^petit-pas-copy-\d{4}-\d{2}-\d{2}\.json$/);
+    const file = await copy.path();
+
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('button', { name: 'Erase everything on this device' }).click();
+    await page.getByRole('dialog', { name: 'Erase everything on this device' }).getByRole('button', { name: 'Erase everything', exact: true }).click();
+    await expect(page).toHaveURL(/\/en$/);
+    await page.locator('html[data-ready="true"]').waitFor();
+    await expect(page.getByRole('link', { name: 'Let’s start' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Open a copy' }).click()]);
+    await chooser.setFiles(file);
+    await page.getByRole('dialog', { name: 'Open a copy' }).getByRole('button', { name: 'Continue' }).click();
+    await open(page, '/en/cv');
+    await expect(page.getByRole('heading', { name: 'Amina Diallo' })).toBeVisible();
+  });
+});
+
+test.describe('the full CV page', () => {
+  test('hiding a line takes it out of the CV', async ({ page }) => {
+    await seed(page, stage7('S7.2'));
+    await open(page, '/en/cv');
+    const line = 'Process cash and card payments';
+    const cv = page.getByRole('article', { name: 'Your CV' });
+    await expect(cv.getByText(line)).toBeVisible();
+    await page.getByRole('button', { name: `Hide this line: ${line}` }).click();
+    await expect(cv.getByText(line)).toHaveCount(0);
+  });
+
+  test('shows each line’s meaning when the CV and app languages differ (R-31)', async ({ page }) => {
+    await seed(page, stage7('S7.2'));
+    await open(page, '/fr/cv');
+    await expect(page.getByText('Encaissement des paiements comptants et par carte').first()).toBeVisible();
+  });
+});
+
+test.describe('privacy (R-62)', () => {
+  test('sends the security headers, and the page breaks none of them', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    const response = await page.goto('/en');
+    const headers = response!.headers();
+    expect(headers['content-security-policy']).toContain("connect-src 'self'");
+    expect(headers['referrer-policy']).toBe('no-referrer');
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    await page.locator('html[data-ready="true"]').waitFor();
+    expect(errors.filter((e) => /Content Security Policy|Refused to/i.test(e))).toEqual([]);
+  });
+
+  test('the whole app talks only to its own site', async ({ page, baseURL }) => {
+    const others: string[] = [];
+    page.on('request', (r) => {
+      if (!r.url().startsWith(baseURL!) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) others.push(r.url());
+    });
+    await seed(page, stage7('S7.2'));
+    await open(page, '/en/play');
+    await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download PDF' }).click()]);
+    await open(page, '/fr/cv');
+    await open(page, '/fr/about');
+    expect(others).toEqual([]);
+  });
+});
+
+test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => {
+  const screens: [string, string, () => Seed][] = [
+    ['sorting', '/en/play', () => at('S2.5', BARISTA, (s) => (s.experiences[0]!.cards = []))],
+    ['level up', '/fr/play', () => at('S2.6', BARISTA)],
+    ['skill list', '/en/play', () => at('S3.6')],
+    ['languages', '/fr/play', () => at('S5.2')],
+    ['intro review', '/en/play', () => at('S6.3')],
+    ['checklist', '/fr/play', () => stage7('S7.1')],
+    ['download', '/en/play', () => stage7('S7.2')],
+    ['full CV', '/fr/cv', () => stage7('S7.2')],
+    ['about', '/en/about', () => stage7('S7.2')],
+  ];
+  for (const [name, path, state] of screens) {
+    test(`no violations: ${name} (${path})`, async ({ page }) => {
+      await seed(page, state());
+      await open(page, path);
+      await expectNoAxeViolations(page);
+    });
+  }
+});

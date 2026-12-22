@@ -3,7 +3,9 @@
 @import "shadcn/tailwind.css";
 
 /*
- * Petit Pas design tokens (SDD section 17). Light theme only in v1.
+ * Petit Pas design tokens (SDD section 17). Dark "night sky" theme after Discord's site (changed
+ * 22 Dec 2026): a deep indigo page, white headings, lavender body text, Blurple for the main action.
+ * Light things (the CV paper, "Not quite" panels, stage colours) sit inside `on-light` scopes.
  * Contrast pairs are recomputed from this file by tests/unit/contrast.test.ts.
  */
 @theme {
@@ -12,8 +14,15 @@
   --color-white: #ffffff;
   --color-black: #000000;
 
+  /* Fixed colours: the same in every scope. */
   --color-ink: #2b2140;
   --color-paper: #fff9f0;
+  --color-night: #0e0f2d;
+  --color-blurple: #5865f2;
+  --color-blurple-dark: #3442d9;
+  --color-blurple-soft: #8891f2;
+  --color-cerulean: #00b0f4;
+  --color-fog: #babcd9;
   --color-violet: #6c3bea;
   --color-sunny: #ffc93c;
   --color-mint: #3ddc97;
@@ -21,7 +30,6 @@
   --color-coral: #ff8a73;
   --color-amber: #ffe9b0;
   --color-muted: #6b6080;
-  --color-line: #8c81a3;
   --color-lilac: #c9b8ff;
   --color-peach: #ffc6a8;
   --color-mint-tint: #d6f8e8;
@@ -30,7 +38,28 @@
   --color-sunny-tint: #fff0c2;
   --color-lilac-tint: #eee8ff;
 
-  /* Shapes */
+  /* Scoped colours (shadcn names plus ours): dark values here, light values in `on-light` below.
+     Written as plain values, not var(), so a scope can override them. */
+  --color-background: #0e0f2d;
+  --color-foreground: #ffffff;
+  --color-card: #1f2257;
+  --color-card-foreground: #ffffff;
+  --color-popover: #1f2257;
+  --color-popover-foreground: #ffffff;
+  --color-primary: #5865f2;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #ffffff;
+  --color-secondary-foreground: #23272a;
+  --color-muted-foreground: #babcd9;
+  --color-accent: #2b2f72;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ffffff;
+  --color-line: #7378b8;
+  --color-border: #7378b8;
+  --color-input: #7378b8;
+  --color-ring: #00b0f4;
+
+  /* Shapes (Discord: 12 px buttons, 16 px cards, 24 px feature panels, full pills) */
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 12px;
@@ -40,6 +69,7 @@
   --radius-4xl: 28px;
   --radius-control: 12px;
   --radius-card: 16px;
+  --radius-panel: 24px;
   --radius-pill: 999px;
 
   /* Type: 18 px body, 15 px smallest, 26 px step question */
@@ -52,10 +82,13 @@
   --text-question: 1.625rem;
   --text-question--line-height: 1.25;
 
-  /* Edges and shadows: the chunky, tappable look */
-  --shadow-edge: 0 4px 0 0 #2b2140;
-  --shadow-edge-pressed: 0 2px 0 0 #2b2140;
-  --shadow-card: 0 6px 0 0 rgb(43 33 64 / 0.12);
+  /* No outlines: surfaces stand out by colour and shadow (changed 22 Dec 2026 at the user's request).
+     A raised surface has a faint top light and a soft dark drop; the main button glows Blurple. */
+  --shadow-raise: inset 0 1px 0 0 rgb(255 255 255 / 0.07), 0 6px 16px -6px rgb(0 0 0 / 0.75);
+  --shadow-lift: inset 0 1px 0 0 rgb(255 255 255 / 0.1), 0 12px 28px -8px rgb(0 0 0 / 0.8);
+  --shadow-press: inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 2px 6px -2px rgb(0 0 0 / 0.7);
+  --shadow-float: 0 24px 48px -16px rgb(0 0 0 / 0.85);
+  --shadow-glow: 0 10px 28px -8px rgb(88 101 242 / 0.75);
 
   --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -63,32 +96,40 @@
 @theme inline {
   --font-sans: var(--font-app), ui-rounded, system-ui, sans-serif;
   --font-heading: var(--font-display), var(--font-app), ui-rounded, system-ui, sans-serif;
+}
 
-  /* shadcn names, pointed at our palette. "Destructive" is ink, never red (R-09). */
-  --color-background: var(--color-paper);
-  --color-foreground: var(--color-ink);
-  --color-card: var(--color-white);
-  --color-card-foreground: var(--color-ink);
-  --color-popover: var(--color-white);
-  --color-popover-foreground: var(--color-ink);
-  --color-primary: var(--color-violet);
-  --color-primary-foreground: var(--color-white);
-  --color-secondary: var(--color-sunny);
-  --color-secondary-foreground: var(--color-ink);
-  /* "muted" is our own text token (#6b6080), so shadcn's muted backgrounds use lilac-tint by name instead. */
-  --color-muted-foreground: var(--color-muted);
-  --color-accent: var(--color-sunny-tint);
-  --color-accent-foreground: var(--color-ink);
-  --color-destructive: var(--color-ink);
-  --color-border: var(--color-line);
-  --color-input: var(--color-line);
-  --color-ring: var(--color-violet);
+/*
+ * A light patch inside the dark page: the CV paper, "Not quite" and "Nice" panels, stage colours.
+ * Text turns dark inside it. Usable with variants, e.g. data-[selected=true]:on-light.
+ */
+@utility on-light {
+  color-scheme: light;
+  color: #2b2140;
+  --color-background: #fff9f0;
+  --color-foreground: #2b2140;
+  --color-card: #ffffff;
+  --color-card-foreground: #2b2140;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #2b2140;
+  --color-primary: #6c3bea;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #2b2140;
+  --color-secondary-foreground: #ffffff;
+  --color-muted-foreground: #6b6080;
+  --color-accent: #fff0c2;
+  --color-accent-foreground: #2b2140;
+  --color-destructive: #2b2140;
+  --color-line: #8c81a3;
+  --color-border: #8c81a3;
+  --color-input: #8c81a3;
+  --color-ring: #6c3bea;
 }
 
 :root {
   /* App fonts, proposed at T-05: Nunito for text, Fredoka for headings. /lab compares the options. */
-  --font-app: var(--font-nunito);
-  --font-display: var(--font-fredoka);
+  /* Discord look: Figtree for text (for gg sans), Archivo wide and heavy for titles (for ABC Ginto Nord). */
+  --font-app: var(--font-figtree);
+  --font-display: var(--font-archivo);
 }
 
 @layer base {
@@ -97,12 +138,33 @@
   }
 
   html {
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Keeps focused or scrolled-to items clear of the sticky header and the step's bottom bar
+       (WCAG 2.2, 2.4.11 Focus Not Obscured). */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 10rem;
   }
 
   body {
     @apply bg-background text-foreground font-sans text-base antialiased;
+    letter-spacing: 0.01em;
+    /* The night sky: a Blurple glow at the top and a few still stars. Nothing moves. */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgb(88 101 242 / 0.45), transparent 70%),
+      radial-gradient(1.5px 1.5px at 12% 22%, rgb(255 255 255 / 0.55), transparent),
+      radial-gradient(1px 1px at 78% 14%, rgb(255 255 255 / 0.5), transparent),
+      radial-gradient(1.5px 1.5px at 64% 48%, rgb(255 255 255 / 0.35), transparent),
+      radial-gradient(1px 1px at 28% 72%, rgb(255 255 255 / 0.4), transparent),
+      radial-gradient(1.5px 1.5px at 90% 80%, rgb(255 255 255 / 0.35), transparent);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  /* Calm mode (R-47): a plain night page, no glow or stars. */
+  html[data-calm='on'] body {
+    background-image: none;
   }
 
   /* Written out here (not var(--font-heading)) so a panel can swap fonts by setting --font-display. */
@@ -110,30 +172,85 @@
   h2,
   h3 {
     font-family: var(--font-display), var(--font-app), ui-rounded, system-ui, sans-serif;
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
 
   /*
-   * One focus ring everywhere, as a real outline so it also shows in Windows
-   * high-contrast mode (box-shadow rings disappear there). Violet on paper: 5.81:1.
+   * One focus ring everywhere, as a real outline so it also shows in Windows high-contrast mode
+   * (box-shadow rings disappear there). Cerulean, as in Discord: 7.57:1 on the night page.
    */
   :focus-visible {
-    outline: 3px solid var(--color-violet) !important;
+    outline: 3px solid var(--color-ring) !important;
     outline-offset: 2px !important;
   }
 }
 
 @layer components {
-  /* The chunky button edge (SDD section 17). Pressing moves the button down as the edge shrinks. */
+  /*
+   * A tappable surface (SDD section 17): no outline. It stands out from the night page by a lighter
+   * fill and a soft shadow, rises 1 px on hover and sinks on press.
+   */
   .edge {
-    border: 2px solid var(--color-ink);
-    box-shadow: var(--shadow-edge);
+    border: 0;
+    box-shadow: var(--shadow-raise);
     transition:
-      transform 80ms var(--ease-soft),
-      box-shadow 80ms var(--ease-soft),
-      background-color 120ms var(--ease-soft);
+      transform 100ms var(--ease-soft),
+      box-shadow 140ms var(--ease-soft),
+      background-color 140ms var(--ease-soft);
+  }
+  .edge:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lift);
   }
   .edge:active:not(:disabled) {
-    transform: translateY(2px);
-    box-shadow: var(--shadow-edge-pressed);
+    transform: translateY(1px);
+    box-shadow: var(--shadow-press);
   }
+
+  /* A text field: no outline, a sunken dark well with a light underline, so it still reads as a
+     place to type (WCAG 1.4.11: the underline is 3:1 against the page). */
+  .field {
+    background-color: rgb(0 0 0 / 0.32);
+    border: 0;
+    border-bottom: 2px solid var(--color-fog);
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.45);
+    color: var(--color-foreground);
+  }
+
+  /* Discord's display headline: widest, heaviest, italic capitals. Only for short titles. */
+  .display {
+    font-family: var(--font-display), var(--font-app), ui-rounded, system-ui, sans-serif;
+    font-stretch: 125%;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+  }
+
+  /* Stage gradients (PRD 5.2): each stage is its own lit "scene", like Discord's feature cards.
+     White text on the lightest stop of each is at least 4.5:1 (tests/unit/contrast.test.ts). */
+  .stage-0 { --stage-from: #3442d9; --stage-to: #5865f2; }
+  .stage-1 { --stage-from: #0b5fa8; --stage-to: #3442d9; }
+  .stage-2 { --stage-from: #b8325a; --stage-to: #7a35c9; }
+  .stage-3 { --stage-from: #08765a; --stage-to: #1d5fa8; }
+  .stage-4 { --stage-from: #a8460c; --stage-to: #a8336e; }
+  .stage-5 { --stage-from: #5b3fd1; --stage-to: #9a2fb8; }
+  .stage-6 { --stage-from: #b0346f; --stage-to: #6c3bea; }
+  .stage-7 { --stage-from: #4752e0; --stage-to: #c2307e; }
+  .bg-stage {
+    background-color: var(--stage-from, #3442d9);
+    background-image: linear-gradient(140deg, var(--stage-from, #3442d9), var(--stage-to, #5865f2));
+  }
+}
+
+/* "You are here" on the path: a slow, soft Blurple pulse. Never with reduced motion or calm mode. */
+@keyframes path-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(88 101 242 / 0.7); }
+  100% { box-shadow: 0 0 0 12px rgb(88 101 242 / 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-calm='on']) .path-pulse { animation: path-pulse 2.4s ease-out infinite; }
 }

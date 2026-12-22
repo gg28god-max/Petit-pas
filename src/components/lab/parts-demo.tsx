@@ -111,7 +111,7 @@ export function PartsDemo() {
         </div>
       </Card>
 
-      <div className="rounded-card border-2 border-ink bg-amber p-5 lg:col-span-2">
+      <div className="rounded-card bg-amber p-5 lg:col-span-2">
         <p className="font-bold">{t('common.try_again')}</p>
         <p>{t('folio.not_quite_lessons')}</p>
       </div>

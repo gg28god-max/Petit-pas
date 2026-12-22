@@ -1,0 +1,106 @@
+import { cards, rows } from '@/content/generated/decks';
+import { scenarios, skills as allSkills } from '@/content/generated/skills';
+import type { CvState } from '@/store/schema';
+
+// Skill inference (SDD section 10). Signals are worked out each time from saved answers, never stored.
+
+export type Signals = { total: number; actions: number };
+type Tally = Map<string, Signals>;
+
+const cardById = new Map(cards.map((c) => [c.id, c]));
+export const skillById = new Map(allSkills.map((s) => [s.id, s]));
+
+function add(tally: Tally, skill: string, kind: 'action' | 'proof' | 'tile') {
+  const s = tally.get(skill) ?? { total: 0, actions: 0 };
+  s.total += 1;
+  if (kind === 'action') s.actions += 1;
+  tally.set(skill, s);
+}
+
+/** Signals from one experience's cards and chips. */
+function experienceSignals(tally: Tally, exp: CvState['experiences'][number]) {
+  for (const answer of exp.cards) {
+    if (answer.sort === 'not') continue;
+    const card = cardById.get(answer.cardId);
+    if (!card) continue;
+    for (const skill of card.skills) {
+      add(tally, skill, 'action');
+      if (answer.sort === 'lots') add(tally, skill, 'proof');
+    }
+    for (const [rowId, chipIds] of Object.entries(answer.picks)) {
+      const row = rows[rowId];
+      if (!row) continue;
+      for (const chipId of chipIds) {
+        const chip = row.chips.find((c) => c.id === chipId);
+        if (!chip) continue;
+        if (chip.proof) for (const skill of card.skills) add(tally, skill, 'proof');
+        for (const skill of chip.skills ?? []) add(tally, skill, 'action');
+      }
+    }
+  }
+}
+
+export function signals(state: CvState): Tally {
+  const tally: Tally = new Map();
+  for (const exp of state.experiences) experienceSignals(tally, exp);
+  for (const answer of state.scenarioAnswers) {
+    const scenario = scenarios.find((s) => s.id === answer.scenarioId);
+    const option = scenario?.options.find((o) => o.id === answer.optionId);
+    if (!option) continue;
+    add(tally, option.skill, 'tile');
+    if (answer.real) add(tally, option.skill, 'action');
+  }
+  for (const tool of state.tools) {
+    if (tool.ladder === 'help') continue; // basics never count
+    add(tally, tool.skillId, 'action');
+    if (tool.ladder === 'taught') add(tally, tool.skillId, 'proof');
+  }
+  return tally;
+}
+
+/** R-24: two signals, at least one of them an action. */
+export const passes = (s: Signals | undefined) => Boolean(s && s.total >= 2 && s.actions >= 1);
+
+const decided = (state: CvState) => new Set(state.skills.map((s) => s.skillId));
+
+/** Flip suggestions for one experience (SDD 10.3): its skills that pass, using all signals. At most 6. */
+export function flipSuggestions(state: CvState, experienceId: string): string[] {
+  const exp = state.experiences.find((e) => e.id === experienceId);
+  if (!exp) return [];
+  const own: Tally = new Map();
+  experienceSignals(own, exp);
+  const all = signals(state);
+  const done = decided(state);
+  return [...own.keys()]
+    .filter((id) => passes(all.get(id)) && !done.has(id) && skillById.has(id))
+    .sort((a, b) => (all.get(b)?.total ?? 0) - (all.get(a)?.total ?? 0))
+    .slice(0, 6);
+}
+
+/** Skills that pass and are not decided yet (for S3.6). */
+export function pendingSuggestions(state: CvState): string[] {
+  const all = signals(state);
+  const done = decided(state);
+  return [...all.entries()]
+    .filter(([id, s]) => passes(s) && !done.has(id) && skillById.has(id))
+    .sort((a, b) => b[1].total - a[1].total)
+    .map(([id]) => id);
+}
+
+/** The skills shown on the CV, in the user's order (R-30: tools taught first, then on my own). */
+export function chosenSkills(state: CvState): string[] {
+  const added = state.skills
+    .filter((s) => s.status === 'added')
+    .sort((a, b) => a.order - b.order)
+    .map((s) => s.skillId);
+  return added.slice(0, 12);
+}
+
+/** The two added soft skills with the most signals, for the intro (SDD 10.3). */
+export function topSoftSkills(state: CvState): string[] {
+  const all = signals(state);
+  return chosenSkills(state)
+    .filter((id) => id.startsWith('s.'))
+    .sort((a, b) => (all.get(b)?.total ?? 0) - (all.get(a)?.total ?? 0))
+    .slice(0, 2);
+}

@@ -1,0 +1,606 @@
+// Copies structured content from the content bible into src/content/generated/*.ts.
+// Sections: 7 chip rows, 8 decks, 9.1 scenarios, 10 skills, 11 education, 12 languages,
+// 13 certificates, 14 intro, 15 checklist, 16 credits, 17 CV words.
+// The bible (docs/03-content-bible.md) is the source of truth for every word (CLAUDE.md).
+// Run: npm run content (also part of npm run messages). It stops on anything it can't read.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+const BIBLE = 'docs/03-content-bible.md';
+const OUT = 'src/content/generated';
+const md = readFileSync(BIBLE, 'utf8').replace(/\r\n/g, '\n');
+const problems = [];
+const fail = (where, message) => problems.push(`${where}: ${message}`);
+
+// ---------- reading helpers ----------
+
+function splitRow(row) {
+  return row
+    .trim()
+    .replace(/^\||\|$/g, '')
+    .split(/(?<!\\)\|/)
+    .map((c) => c.trim().replace(/\\\|/g, '|'));
+}
+
+/** Lines of a section, from a heading line (exact start) to the next heading of the same or higher level. */
+function block(startsWith) {
+  const lines = md.split('\n');
+  const start = lines.findIndex((l) => l.startsWith(startsWith));
+  if (start === -1) throw new Error(`Heading not found: ${startsWith}`);
+  const level = startsWith.match(/^#+/)[0].length;
+  let end = lines.length;
+  for (let i = start + 1; i < lines.length; i++) {
+    const m = lines[i].match(/^(#+) /);
+    if (m && m[1].length <= level) {
+      end = i;
+      break;
+    }
+  }
+  return lines.slice(start, end);
+}
+
+/** Tables inside some lines, each with the bold label (or ### heading) above it. Header row removed. */
+function tables(lines) {
+  const out = [];
+  let label = null;
+  let current = null;
+  for (const line of lines) {
+    const bold = line.match(/^\*\*(.+?)\*\*/);
+    if (bold) label = bold[1];
+    const heading = line.match(/^#{3,4} (.+)$/);
+    if (heading) label = heading[1];
+    if (line.startsWith('|')) {
+      if (!current) {
+        current = { label, rows: [], header: null };
+        out.push(current);
+      }
+      if (/^\|[\s|:-]+\|$/.test(line)) continue;
+      if (!current.header) current.header = splitRow(line);
+      else current.rows.push(splitRow(line));
+    } else current = null;
+  }
+  return out;
+}
+
+// Curly apostrophes and quotes, as in messages (scripts/bible-to-messages.mjs).
+const polish = (s) =>
+  s
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/'/g, '\u2019')
+    .replace(/"([^"]*)"/g, '\u201C$1\u201D')
+    .trim();
+
+/** "Québec text · *France:* France text" → Fr */
+function fr(cell, where) {
+  const [ca, fra, extra] = cell.split(' · *France:* ');
+  if (extra !== undefined) fail(where, 'two France versions');
+  if (!ca) fail(where, 'missing French');
+  return fra ? { CA: polish(ca), FR: polish(fra) } : polish(ca ?? '');
+}
+
+/** "English / Français · *France:* France" → T. Splits on the first " / ". */
+function both(cell, where) {
+  const [main, fra] = cell.split(' · *France:* ');
+  const cut = main.indexOf(' / ');
+  if (cut === -1) {
+    fail(where, `no " / " between English and French in "${cell}"`);
+    return { en: polish(main), fr: polish(main) };
+  }
+  const en = polish(main.slice(0, cut));
+  const frCa = polish(main.slice(cut + 3));
+  return { en, fr: fra ? { CA: frCa, FR: polish(fra) } : frCa };
+}
+
+/** "text · label: X · *France:* text · label: Y" (bible section 7 shared rows) */
+function cellWithLabel(cell) {
+  const [ca, fra] = cell.split(' · *France:* ');
+  const read = (part) => {
+    const [text, label] = part.split(' · label: ');
+    return { text: polish(text), label: label ? polish(label) : undefined };
+  };
+  return { ca: read(ca), fr: fra ? read(fra) : undefined };
+}
+
+const capital = (s) => s.charAt(0).toLocaleUpperCase('fr') + s.slice(1);
+const frOf = (ca, fra) => (fra && fra !== ca ? { CA: ca, FR: fra } : ca);
+
+// ---------- section 7: shared rows ----------
+
+const rows = {};
+
+function rowQuestion(heading, where) {
+  // "often · How often? · À quelle fréquence ?"
+  const [id, en, frText] = heading.split(' · ');
+  if (!frText) fail(where, `cannot read row heading "${heading}"`);
+  return { id, question: { en: polish(en), fr: polish(frText ?? '') } };
+}
+
+function sharedSimpleRow(heading, proofFor = () => undefined) {
+  const lines = block(`### ${heading}`);
+  const { id, question } = rowQuestion(heading, heading);
+  const t = tables(lines)[0];
+  const chips = t.rows.map(([chipId, enCell, frCell]) => {
+    const e = cellWithLabel(enCell);
+    const f = cellWithLabel(frCell);
+    const frText = frOf(f.ca.text, f.fr?.text);
+    const frLabel = f.ca.label ? frOf(f.ca.label, f.fr?.label ?? f.ca.label) : f.fr?.label ? frOf(capital(f.ca.text), f.fr.label) : undefined;
+    const chip = { id: chipId, en: e.ca.text, fr: frText, skills: [] };
+    if (e.ca.label || frLabel) {
+      chip.label = { en: e.ca.label ?? capital(e.ca.text), fr: frLabel ?? labelFromFr(frText) };
+    }
+    const proof = proofFor(chipId);
+    if (proof) chip.proof = proof;
+    return chip;
+  });
+  rows[id] = { id, question, chips };
+}
+
+function labelFromFr(value) {
+  return typeof value === 'string' ? capital(value) : { CA: capital(value.CA), FR: capital(value.FR) };
+}
+
+sharedSimpleRow('often · How often? · À quelle fréquence ?', (id) => (id === 'occasional' ? undefined : 'repetition'));
+sharedSimpleRow('when · When? · Quand ?');
+sharedSimpleRow('team · Who with? · Avec qui ?');
+
+{
+  // perDay: named forms; v20 and v50 reuse the v10 forms with other numbers.
+  const heading = 'perDay · How many a day? · Combien par jour ?';
+  const { id, question } = rowQuestion(heading, heading);
+  const t = tables(block(`### ${heading}`))[0];
+  const readForms = (cell) =>
+    Object.fromEntries(
+      cell.split(' · ').map((part) => {
+        const m = part.match(/^([A-Za-z]+): (.+)$/);
+        if (!m) fail('perDay', `cannot read form "${part}"`);
+        return [m?.[1], polish(m?.[2] ?? '')];
+      }),
+    );
+  let base = null;
+  const chips = [];
+  for (const [chipCell, enCell, frCell] of t.rows) {
+    const m = chipCell.match(/^(v\d+) · (.+) \/ (.+)$/);
+    if (!m) {
+      fail('perDay', `cannot read chip "${chipCell}"`);
+      continue;
+    }
+    const [, chipId, labelEn, labelFr] = m;
+    let formsEn;
+    let formsFr;
+    if (enCell.startsWith('same forms with')) {
+      const enNumber = enCell.match(/"(.+)"/)?.[1];
+      const frNumber = frCell.match(/« (.+) »/)?.[1];
+      formsEn = Object.fromEntries(Object.entries(base.formsEn).map(([k, v]) => [k, v.replace(base.labelEn, enNumber)]));
+      formsFr = Object.fromEntries(Object.entries(base.formsFr).map(([k, v]) => [k, v.replace(base.labelFr, frNumber)]));
+    } else {
+      formsEn = readForms(enCell);
+      formsFr = readForms(frCell);
+      if (!base) base = { formsEn, formsFr, labelEn, labelFr };
+    }
+    const chip = {
+      id: chipId,
+      en: polish(labelEn),
+      fr: polish(labelFr),
+      formsEn,
+      formsFr,
+      label: { en: polish(labelEn), fr: polish(labelFr) },
+      skills: [],
+    };
+    if (chipId !== 'v10') chip.proof = 'scale'; // "Proof: scale for 20 and up"
+    chips.push(chip);
+  }
+  rows[id] = { id, question, chips };
+}
+
+{
+  const heading = 'who · For whom? · Pour qui ?';
+  const { id, question } = rowQuestion(heading, heading);
+  const t = tables(block(`### ${heading}`))[0];
+  rows[id] = {
+    id,
+    question,
+    chips: t.rows.map(([chipId, enCell, frCell]) => {
+      const e = cellWithLabel(enCell);
+      const formsFr = Object.fromEntries(
+        frCell.split(' · ').map((part) => {
+          const m = part.match(/^([a-z]+): (.+)$/);
+          if (!m) fail('who', `cannot read form "${part}"`);
+          return [m?.[1], polish(m?.[2] ?? '')];
+        }),
+      );
+      const chip = { id: chipId, en: e.ca.text, fr: formsFr.avec.replace(/^avec /, ''), formsFr, skills: [] };
+      if (e.ca.label) chip.label = { en: e.ca.label, fr: capital(chip.fr) };
+      // "Choosing customers also adds s.customer-service as a skill signal."
+      if (chipId === 'customers') chip.skills.push('s.customer-service');
+      return chip;
+    }),
+  };
+}
+
+{
+  // Tool rows: | Row | Chip | En | Fr | Skill |. The question is in the bible's line above the table.
+  const lines = block('### Tool rows');
+  const intro = lines.find((l) => l.startsWith('**Question:**'));
+  const q = intro ? both(intro.replace('**Question:** ', '').replace(/\.$/, ''), 'tool rows') : null;
+  if (!q) fail('tool rows', 'missing **Question:** line');
+  for (const [rowId, chipId, enCell, frCell, skill] of tables(lines)[0].rows) {
+    const e = cellWithLabel(enCell);
+    const f = cellWithLabel(frCell);
+    const frText = frOf(f.ca.text, f.fr?.text);
+    const chip = { id: chipId, en: e.ca.text, fr: frText, skills: [skill] };
+    if (e.ca.label || f.ca.label) chip.label = { en: e.ca.label ?? capital(e.ca.text), fr: f.ca.label ? frOf(f.ca.label, f.fr?.label ?? f.ca.label) : labelFromFr(frText) };
+    rows[rowId] ??= { id: rowId, question: q, chips: [] };
+    rows[rowId].chips.push(chip);
+  }
+}
+
+// ---------- section 8: decks ----------
+
+/** Card-only chips: "id: En (label: X) · now: Present → Fr (label: Y) · *France:* Fr (label: Z) · …" */
+function readChips(cell, where) {
+  const parts = cell.split(' · ');
+  const chips = [];
+  for (const part of parts) {
+    const last = chips[chips.length - 1];
+    if (part.startsWith('*France:* ')) {
+      if (!last) fail(where, 'France version before any chip');
+      else last.frFr = part.slice(10);
+      continue;
+    }
+    if (part.startsWith('now: ')) {
+      if (!last) fail(where, '"now:" before any chip');
+      else last.nowPart = part.slice(5);
+      continue;
+    }
+    const m = part.match(/^([a-z0-9]+): (.+)$/);
+    if (!m) {
+      fail(where, `cannot read chip "${part}"`);
+      continue;
+    }
+    chips.push({ id: m[1], enPart: m[2] });
+  }
+  const label = (s) => {
+    const m = s.match(/^(.*?) \(label: (.+)\)$/);
+    return m ? { text: m[1], label: m[2] } : { text: s, label: undefined };
+  };
+  return chips.map((c) => {
+    // The arrow sits after the "now:" part when there is one.
+    const arrowSource = c.nowPart ?? c.enPart;
+    const [left, right] = arrowSource.split(' → ');
+    if (right === undefined) fail(where, `chip ${c.id} has no →`);
+    const enSide = label(c.nowPart ? c.enPart : left);
+    const nowSide = c.nowPart ? label(left) : null;
+    const frSide = label(right ?? '');
+    const frFrSide = c.frFr ? label(c.frFr) : null;
+    const chip = { id: c.id, en: polish(enSide.text), fr: frOf(polish(frSide.text), frFrSide && polish(frFrSide.text)), skills: [] };
+    if (nowSide) chip.enNow = polish(nowSide.text);
+    if (enSide.label || frSide.label || frFrSide?.label) {
+      const frCa = frSide.label ? polish(frSide.label) : capital(polish(frSide.text));
+      const frFrLabel = frFrSide ? (frFrSide.label ? polish(frFrSide.label) : capital(polish(frFrSide.text))) : frCa;
+      chip.label = { en: enSide.label ? polish(enSide.label) : capital(chip.en), fr: frOf(frCa, frFrLabel) };
+    }
+    return chip;
+  });
+}
+
+/** Extra column: proof and skills per chip. */
+function applyExtra(row, extra, where) {
+  if (!extra) return;
+  const byId = Object.fromEntries(row.chips.map((c) => [c.id, c]));
+  const target = (id) => {
+    if (!byId[id]) fail(where, `extra names unknown chip ${id}`);
+    return byId[id];
+  };
+  let rest = extra;
+  const all = rest.match(/^All: proof \((\w+)\)\.\s*/);
+  if (all) {
+    for (const c of row.chips) c.proof = all[1];
+    rest = rest.slice(all[0].length);
+  }
+  const skillsList = rest.match(/^Skills: (.+)$/);
+  if (skillsList) {
+    for (const pair of skillsList[1].split(' · ')) {
+      const [id, skill] = pair.split(' ');
+      target(id)?.skills.push(skill);
+    }
+    return;
+  }
+  for (const segment of rest.split(' · ').filter(Boolean)) {
+    const m = segment.match(/^([a-z0-9, ]+): (.+)$/);
+    const ids = m ? m[1].split(', ') : row.chips.map((c) => c.id);
+    const specs = (m ? m[2] : segment).split(', ');
+    for (const spec of specs) {
+      const skill = spec.match(/^skill ([sh]\.[a-z-]+)$/);
+      const proof = spec.match(/^proof \((\w+)\)$/);
+      if (!skill && !proof) fail(where, `cannot read extra "${spec}"`);
+      for (const id of ids) {
+        const c = target(id);
+        if (!c) continue;
+        if (skill) c.skills.push(skill[1]);
+        if (proof) c.proof = proof[1];
+      }
+    }
+  }
+}
+
+function readCardLine(cell, id) {
+  const [enPart, frPart] = cell.split('<br>');
+  const e = enPart?.match(/^En: \*\*(.+?) \/ (.+?)\*\* · `([^`]*)`$/);
+  const f = frPart?.match(/^Fr: `([^`]*)`(?: · \*France:\* `([^`]*)`)?$/);
+  if (!e) fail(id, `cannot read English line "${enPart}"`);
+  if (!f) fail(id, `cannot read French line "${frPart}"`);
+  return {
+    en: { past: polish(e?.[1] ?? ''), present: polish(e?.[2] ?? ''), rest: polish(e?.[3] ?? '') },
+    fr: frOf(polish(f?.[1] ?? ''), f?.[2] && polish(f[2])),
+  };
+}
+
+const DECKS = [
+  ['universal', '### 8.1 '],
+  ['shops', '### 8.2 '],
+  ['office', '### 8.3 '],
+  ['digital', '### 8.4 '],
+  ['school', '### 8.5 '],
+  ['caring', '### 8.6 '],
+];
+const cards = [];
+const decks = [];
+const samples = [];
+
+for (const [deckId, start] of DECKS) {
+  const lines = block(start);
+  const heading = lines[0].replace(/^### 8\.\d /, '');
+  const tileLine = lines.find((l) => l.startsWith('**Tile:**')) ?? '';
+  const tile =
+    deckId === 'universal'
+      ? both(tileLine.match(/^\*\*Tile:\*\* (.+?)\. /)[1].replace(' · ', ' / '), deckId)
+      : both(heading.replace(' · ', ' / '), deckId);
+  const hint = tileLine.match(/Kind hint: ([a-z ]+)\./)?.[1];
+  const kindHint = hint === 'paid job' ? 'paid' : hint === 'something else' ? 'other' : undefined;
+  const ts = tables(lines);
+  const cardTable = ts.find((t) => t.header[0] === 'ID' && t.header[1].startsWith('Card front'));
+  const deckCards = [];
+  for (const [id, front, line, rowCell, skillCell] of cardTable.rows) {
+    const [skillPart, noc] = skillCell.split('. NOC ');
+    const card = {
+      id,
+      deck: deckId,
+      front: both(front, id),
+      ...readCardLine(line, id),
+      rows: rowCell ? rowCell.split(', ').map((r) => r.trim()) : [],
+      skills: skillPart.split(', ').map((s) => s.trim()),
+    };
+    if (noc) card.noc = noc.trim();
+    cards.push(card);
+    deckCards.push(id);
+  }
+  for (const t of ts.filter((x) => x.header[0] === 'Row')) {
+    for (const [rowId, question, chipCell, extra] of t.rows) {
+      // "(multi)" after the English question marks a row where several chips can be chosen.
+      const multi = question.includes(' (multi) / ');
+      const row = { id: rowId, question: both(question.replace(' (multi) / ', ' / '), rowId), chips: readChips(chipCell, rowId) };
+      if (multi) row.multi = true;
+      applyExtra(row, extra, rowId);
+      if (rows[rowId]) fail(rowId, 'row defined twice');
+      rows[rowId] = row;
+    }
+  }
+  const roleTable = ts.find((t) => t.label?.startsWith('Roles'));
+  const roles = (roleTable?.rows ?? []).map(([id, en, frCell]) => {
+    const [ca, fra] = frCell.split(' · *France:* ');
+    const [fCa, mCa] = ca.split(' · ');
+    const [fFr, mFr] = fra ? fra.split(' · ') : [fCa, mCa];
+    if (!mCa) fail(id, 'role needs a feminine and a masculine form');
+    return { id, en: polish(en), fr: { f: frOf(polish(fCa), polish(fFr)), m: frOf(polish(mCa ?? ''), polish(mFr ?? '')) } };
+  });
+  const sceneTable = ts.find((t) => t.label?.startsWith('"I\'m stuck"'));
+  const scenes = (sceneTable?.rows ?? []).map(([title, list]) => ({ title: both(title, `${deckId} scene`), cards: list.split(', ') }));
+  decks.push({ id: deckId, tile, ...(kindHint ? { kindHint } : {}), cards: deckCards, roles, scenes });
+
+  // Sample lines: "- U01 + customers + … → "English" / « Français » · *France:* « France »"
+  for (const l of lines.filter((x) => /^- [URODSC]\d\d /.test(x))) {
+    const m = l.match(/^- ([URODSC]\d\d)(.*?) → "(.+)" \/ « (.+?) »(?: · \*France:\* « (.+) »)?$/);
+    if (!m) {
+      fail(deckId, `cannot read sample "${l}"`);
+      continue;
+    }
+    const chipsPart = m[2].trim();
+    samples.push({
+      card: m[1],
+      chips: chipsPart === 'with no chip' ? [] : chipsPart.replace(/^\+ /, '').split(' + '),
+      en: polish(m[3]),
+      frCA: polish(m[4]),
+      ...(m[5] ? { frFR: polish(m[5]) } : {}),
+    });
+  }
+}
+
+// ---------- section 9.1: superpower scenarios ----------
+
+const scenarioLines = block('### 9.1 ');
+const [scenarioTable, scenarioDeckTable] = tables(scenarioLines);
+const scenarios = scenarioTable.rows.map(([id, prompt, options]) => ({
+  id,
+  prompt: both(prompt, id),
+  options: options.split(' · ').map((o, i) => {
+    const [textPart, skill] = o.split(' → ');
+    return { id: `o${i + 1}`, text: both(textPart, `${id} option`), skill };
+  }),
+}));
+const scenariosByDeck = Object.fromEntries(
+  scenarioDeckTable.rows.map(([deck, list]) => [deck === 'universal or none' ? 'universal' : deck, list.split(', ')]),
+);
+
+// ---------- section 10: skills ----------
+
+const skills = [];
+const skillGroups = [];
+for (const [id, en, frCell] of tables(block('### 10.1 '))[0].rows) {
+  skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: false });
+}
+{
+  let group = null;
+  for (const [groupCell, idCell, en, frCell] of tables(block('### 10.2 '))[0].rows) {
+    if (groupCell) {
+      const name = both(groupCell, 'skill group');
+      group = `g${skillGroups.length + 1}`;
+      skillGroups.push({ id: group, name });
+    }
+    const proper = idCell.includes('✱');
+    const id = idCell.replace('✱', '').trim();
+    skills.push({ id, group, name: { en: polish(en), fr: fr(frCell, id) }, proper });
+  }
+}
+const ladderTools = tables(block('### 10.3 '))[0].rows.map(([choice, onCv]) => ({ choice: both(choice, 'ladder'), onCv }));
+const skillLabels = Object.fromEntries(
+  tables(block('### 10.4 '))[0].rows.map(([group, en, frText]) => [group === 'Hard skills' ? 'hard' : 'soft', { en: polish(en), fr: polish(frText) }]),
+);
+
+// ---------- sections 11 to 13 ----------
+
+const MARKETS = { Canada: 'CA', France: 'FR', 'Somewhere else': 'OTHER' };
+function marketList(start) {
+  let market = null;
+  const t = tables(block(start)).find((x) => x.header[0] === 'Market');
+  return t.rows.map(([marketCell, id, en, frCell]) => {
+    if (marketCell) market = MARKETS[marketCell];
+    if (!market) fail(id, `unknown market "${marketCell}"`);
+    return { id, market, name: { en: polish(en), fr: fr(frCell, id) } };
+  });
+}
+const education = marketList('## 11. ');
+const educationStatus = (() => {
+  const line = block('## 11. ').find((l) => l.startsWith('**Status lines:**')) ?? '';
+  return line;
+})();
+const certificates = marketList('## 13. ');
+
+const languageLines = block('## 12. ');
+const namesLine = languageLines.find((l) => l.startsWith('**Names:**')) ?? '';
+const slug = (s) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\(.*?\)/g, '')
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const languages = namesLine
+  .replace('**Names:** ', '')
+  .replace(/\.$/, '')
+  .split(' · ')
+  .map((pair) => {
+    const name = both(pair, 'language');
+    return { code: slug(name.en) === 'other' ? 'other' : slug(name.en), name };
+  });
+const languageLadder = tables(languageLines)[0].rows.map(([choice, onCv]) => ({ choice: both(choice, 'language ladder'), onCv: both(onCv, 'language ladder') }));
+
+// ---------- section 14: intro ----------
+
+const introTables = tables(block('## 14. '));
+const introFields = Object.fromEntries(
+  introTables[0].rows.map(([deck, enCell, frCell]) => {
+    // A trailing review note such as *(changed at CP4: …)* is not part of the wording.
+    const [enField, enWhere] = enCell.replace(/\s*\*\([^)]*\)\*\s*$/, '').split(' / ');
+    const [frCa, frFra] = frCell.split(' · *France:* ');
+    // French: "field / where", with an optional France field before the "/".
+    const [frField, frWhere] = (frFra ? frCa : frCell).split(' / ');
+    const frFraField = frFra ? frFra.split(' / ')[0] : null;
+    const frWhereAll = frFra ? frFra.split(' / ')[1] : null;
+    return [
+      deck,
+      {
+        field: { en: polish(enField), fr: frOf(polish(frField), frFraField && polish(frFraField)) },
+        where: { en: polish(enWhere), fr: polish(frWhere ?? frWhereAll ?? '') },
+      },
+    ];
+  }),
+);
+const introDurations = introTables[1].rows.map(([labelCell, en, frText], i) => ({
+  id: ['lt1', 'y1to2', 'gt3'][i],
+  label: both(labelCell, 'duration'),
+  text: { en: polish(en), fr: polish(frText) },
+}));
+// The two sentence patterns: **Sentence N:** "English" / « French ».
+const introPatterns = [1, 2].map((n) => {
+  const m = [].concat(block('## 14. ')).join('\n').match(new RegExp(`\\*\\*Sentence ${n}:\\*\\* "([^"]+)" / « (.+?) »`));
+  if (!m) throw new Error(`content: cannot read intro sentence ${n}`);
+  return { en: polish(m[1]), fr: polish(m[2]) };
+});
+const introGoals = introTables[2].rows.map(([id, en, frCell]) => ({ id, text: { en: polish(en), fr: fr(frCell, id) } }));
+
+// ---------- sections 15 to 17 ----------
+
+const checklist = tables(block('## 15. '))[0].rows.map(([id, en, frCell, opens]) => ({ id, text: { en: polish(en), fr: fr(frCell, id) }, opens }));
+const credits = tables(block('## 16. '))[0].rows.map(([en, frText]) => ({ en: polish(en), fr: polish(frText) }));
+const checkWords = Object.fromEntries(
+  tables(block('## 17. '))[1].rows.map(([id, words]) => [id, words.split(',').map((w) => w.trim().toLocaleLowerCase('fr'))]),
+);
+for (const id of ['playful_email', 'title_en', 'title_fr']) if (!checkWords[id]?.length) throw new Error(`content: word list ${id} is missing`);
+const cvWords = Object.fromEntries(tables(block('## 17. '))[0].rows.map(([key, en, frCell]) => [key, { en: polish(en), fr: fr(frCell, key) }]));
+
+// ---------- checks the script can do on its own ----------
+
+const cardIds = new Set(cards.map((c) => c.id));
+const skillIds = new Set(skills.map((s) => s.id));
+for (const c of cards) {
+  for (const r of c.rows) if (!rows[r]) fail(c.id, `unknown row ${r}`);
+  for (const s of c.skills) if (!skillIds.has(s)) fail(c.id, `unknown skill ${s}`);
+}
+for (const r of Object.values(rows)) for (const ch of r.chips) for (const s of ch.skills) if (!skillIds.has(s)) fail(`${r.id}.${ch.id}`, `unknown skill ${s}`);
+for (const d of decks) for (const sc of d.scenes) for (const id of sc.cards) if (!cardIds.has(id)) fail(d.id, `scene names unknown card ${id}`);
+for (const sc of scenarios) for (const o of sc.options) if (!skillIds.has(o.skill)) fail(sc.id, `unknown skill ${o.skill}`);
+
+if (problems.length) {
+  console.error(problems.join('\n'));
+  process.exit(1);
+}
+
+// ---------- write ----------
+
+mkdirSync(OUT, { recursive: true });
+const header = '// Generated by scripts/bible-to-content.mjs from docs/03-content-bible.md. Do not edit: edit the bible.\n';
+const write = (file, body) => writeFileSync(`${OUT}/${file}`, `${header}${body}`);
+const json = (v) => JSON.stringify(v, null, 2);
+
+write(
+  'decks.ts',
+  `import type { Card, ChipRow, Deck } from '../types';\n\n` +
+    `export const rows: Record<string, ChipRow> = ${json(rows)};\n\n` +
+    `export const cards: Card[] = ${json(cards)};\n\n` +
+    `export const decks: Deck[] = ${json(decks)};\n`,
+);
+write(
+  'skills.ts',
+  `import type { Scenario, Skill, SkillGroup, T } from '../types';\n\n` +
+    `export const skills: Skill[] = ${json(skills)};\n\n` +
+    `export const skillGroups: SkillGroup[] = ${json(skillGroups)};\n\n` +
+    `export const scenarios: Scenario[] = ${json(scenarios)};\n\n` +
+    `export const scenariosByDeck: Record<string, string[]> = ${json(scenariosByDeck)};\n\n` +
+    `export const toolLadder: Array<{ choice: T; onCv: string }> = ${json(ladderTools)};\n\n` +
+    `export const skillLabels: Record<'hard' | 'soft', T> = ${json(skillLabels)};\n`,
+);
+write(
+  'lists.ts',
+  `import type { LanguageName, MarketItem, T } from '../types';\n\n` +
+    `export const education: MarketItem[] = ${json(education)};\n\n` +
+    `export const educationStatusNote = ${json(educationStatus)};\n\n` +
+    `export const certificates: MarketItem[] = ${json(certificates)};\n\n` +
+    `export const languages: LanguageName[] = ${json(languages)};\n\n` +
+    `export const languageLadder: Array<{ choice: T; onCv: T }> = ${json(languageLadder)};\n\n` +
+    `export const introFields: Record<string, { field: T; where: T }> = ${json(introFields)};\n\n` +
+    `export const introDurations: Array<{ id: string; label: T; text: T }> = ${json(introDurations)};\n\n` +
+    `export const introGoals: Array<{ id: string; text: T }> = ${json(introGoals)};\n\n` +
+    `export const introPatterns: [T, T] = ${json(introPatterns)};\n\n` +
+    `export const checklist: Array<{ id: string; text: T; opens: string }> = ${json(checklist)};\n\n` +
+    `export const credits: T[] = ${json(credits)};\n\n` +
+    `export const cvWords: Record<string, T> = ${json(cvWords)};\n\n` +
+    `export const checkWords: Record<'playful_email' | 'title_en' | 'title_fr', string[]> = ${json(checkWords)};\n`,
+);
+write('samples.ts', `export const samples: Array<{ card: string; chips: string[]; en: string; frCA: string; frFR?: string }> = ${json(samples)};\n`);
+
+console.log(
+  `content: ${cards.length} cards, ${Object.keys(rows).length} chip rows, ${decks.length} decks, ` +
+    `${decks.reduce((n, d) => n + d.roles.length, 0)} roles, ${decks.reduce((n, d) => n + d.scenes.length, 0)} scenes, ` +
+    `${skills.length} skills, ${scenarios.length} scenarios, ${samples.length} sample lines`,
+);

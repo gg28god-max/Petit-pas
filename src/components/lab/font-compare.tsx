@@ -5,7 +5,7 @@ import fr from '../../../messages/fr.json';
 // T-05: the three font options side by side, with real lines in both languages.
 const OPTIONS = [
   { id: 'A', name: 'Nunito', app: 'var(--font-nunito)', display: 'var(--font-nunito)' },
-  { id: 'B', name: 'Fredoka headings + Nunito text (current)', app: 'var(--font-nunito)', display: 'var(--font-fredoka)' },
+  { id: 'B', name: 'Fredoka headings + Nunito text (chosen)', app: 'var(--font-nunito)', display: 'var(--font-fredoka)' },
   { id: 'C', name: 'Atkinson Hyperlegible Next', app: 'var(--font-atkinson)', display: 'var(--font-atkinson)' },
 ] as const;
 
@@ -15,7 +15,7 @@ export function FontCompare() {
       {OPTIONS.map((option) => (
         <div
           key={option.id}
-          className="font-sans flex flex-col gap-3 rounded-card border-2 border-ink bg-white p-5 shadow-card"
+          className="font-sans flex flex-col gap-3 rounded-card bg-card p-5"
           style={{ '--font-app': option.app, '--font-display': option.display } as CSSProperties}
         >
           <p className="text-sm font-bold text-muted-foreground">

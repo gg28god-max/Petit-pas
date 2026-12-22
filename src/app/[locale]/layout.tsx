@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#fff9f0',
+  themeColor: '#0e0f2d',
 };
 
 export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'>) {

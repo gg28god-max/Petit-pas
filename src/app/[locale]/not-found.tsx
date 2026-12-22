@@ -7,7 +7,7 @@ export default function LocaleNotFound() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 p-6 text-center">
       <h1 className="text-question font-bold">{t('not_found')}</h1>
-      <Link href="/" className="edge flex min-h-14 items-center justify-center rounded-control bg-white px-6 font-bold">
+      <Link href="/" className="edge flex min-h-14 items-center justify-center rounded-control bg-card px-6 font-bold">
         {t('back_home')}
       </Link>
     </main>

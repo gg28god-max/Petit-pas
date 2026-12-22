@@ -1,11 +1,9 @@
 import { z } from 'zod';
+import { CardId, DeckId, Lang, Market, RowId, SkillId } from '@/content/types';
 
-// Saved state, version 1 (SDD section 8.1). CP3 holds the settings; CP4 (T-20 onwards) adds the CV parts.
-export const Lang = z.enum(['en', 'fr']);
-export type Lang = z.infer<typeof Lang>;
-
-export const Market = z.enum(['CA', 'FR', 'OTHER']);
-export type Market = z.infer<typeof Market>;
+// Saved state, version 1 (SDD section 8.1). Choices only, never sentences: lines are rebuilt from content.
+// Every part has a default, so a save that only holds settings (CP3) still loads.
+export { Lang, Market };
 
 export const Settings = z.object({
   uiLocale: Lang,
@@ -18,11 +16,104 @@ export const Settings = z.object({
 });
 export type Settings = z.infer<typeof Settings>;
 
+export const YearMonth = z.object({ year: z.number().int().min(1950).max(2100), month: z.number().int().min(1).max(12).optional() });
+export type YearMonth = z.infer<typeof YearMonth>;
+
+export const Sort = z.enum(['not', 'did', 'lots']);
+export type Sort = z.infer<typeof Sort>;
+
+export const CardAnswer = z.object({
+  cardId: CardId,
+  sort: Sort,
+  // Chosen chip IDs per row. [] means "I don't know" was chosen; a missing row was not asked yet.
+  picks: z.record(RowId, z.array(z.string())).default({}),
+  order: z.number().int().default(0),
+  hidden: z.boolean().default(false), // R-23
+});
+export type CardAnswer = z.infer<typeof CardAnswer>;
+
+export const Experience = z.object({
+  id: z.string(),
+  kind: z.enum(['paid', 'volunteer', 'other']).optional(),
+  decks: z.array(DeckId).max(2).default([]),
+  roleId: z.string().optional(),
+  customTitle: z.object({ en: z.string(), fr: z.string() }).partial().optional(),
+  titleForm: z.enum(['f', 'm']).default('f'), // R-40
+  place: z.string().default(''),
+  start: YearMonth.optional(),
+  end: YearMonth.optional(),
+  current: z.boolean().default(false),
+  cards: z.array(CardAnswer).default([]),
+  rounds: z.number().int().min(1).default(1), // sort rounds opened with "Show me more" (R-20)
+  stuck: z.array(CardId).default([]), // cards moved to the front by "I'm stuck" (R-27)
+  sortDone: z.boolean().default(false), // "That's enough for now", or the deck ran out
+});
+export type Experience = z.infer<typeof Experience>;
+
+export const Education = z.object({
+  id: z.string(),
+  levelId: z.string().default(''),
+  school: z.string().default(''),
+  program: z.string().default(''),
+  status: z.enum(['done', 'studying', 'partial']).optional(),
+  year: z.number().int().optional(),
+});
+export type Education = z.infer<typeof Education>;
+
+export const LanguageLevel = z.enum(['native', 'fluent', 'intermediate', 'basic']);
+export type LanguageLevel = z.infer<typeof LanguageLevel>;
+
+export const Cursor = z.object({ stepId: z.string(), itemId: z.string().optional() });
+export type Cursor = z.infer<typeof Cursor>;
+
+export const Progress = z.object({
+  completed: z.array(z.string()).default([]), // step keys, e.g. "S2.5#<experience id>"
+  cursor: Cursor.default({ stepId: 'S0.2' }),
+  returnTo: Cursor.optional(), // set while a finished stage is reopened from the path (R-13)
+  xp: z.number().int().default(0),
+  streak: z.number().int().default(0),
+  lastStepAt: z.number().default(0),
+  daysCount: z.number().int().default(0), // only a count and the last date (R-44)
+  lastDay: z.string().default(''),
+  milestones: z.array(z.number().int()).default([]),
+  lessonsDone: z.array(z.string()).default([]),
+  noticesSeen: z.array(z.string()).default([]),
+  confettiShown: z.boolean().default(false), // R-48: once
+});
+export type Progress = z.infer<typeof Progress>;
+
 export const CvState = z.object({
   schemaVersion: z.literal(1),
   settings: Settings,
+  contact: z.object({ name: z.string(), city: z.string(), phone: z.string(), email: z.string() }).default({ name: '', city: '', phone: '', email: '' }),
+  experiences: z.array(Experience).default([]),
+  scenarioAnswers: z
+    .array(z.object({ scenarioId: z.string(), optionId: z.string().nullable(), real: z.boolean().optional() }))
+    .default([]),
+  toolPicks: z.array(SkillId).default([]), // S3.4: tools tapped, before the ladder
+  tools: z.array(z.object({ skillId: SkillId, ladder: z.enum(['help', 'own', 'taught']) })).default([]), // R-30
+  skills: z
+    .array(z.object({ skillId: SkillId, status: z.enum(['added', 'notNow', 'leftOut']), order: z.number().int() }))
+    .default([]),
+  education: z.array(Education).default([]),
+  languages: z
+    .array(z.object({ code: z.string(), customName: z.string().optional(), level: LanguageLevel.optional() }))
+    .default([]),
+  certificates: z.array(z.object({ certId: z.string(), year: z.number().int().optional() })).default([]),
+  noCertificates: z.boolean().default(false),
+  profile: z
+    .object({
+      duration: z.string().optional(),
+      fields: z.array(DeckId).max(3).default([]),
+      strengths: z.array(SkillId).max(2).default([]),
+      goal: z.string().optional(),
+      variant: z.number().int().default(0),
+    })
+    .default({ fields: [], strengths: [], variant: 0 }),
+  progress: Progress.default(Progress.parse({})),
 });
 export type CvState = z.infer<typeof CvState>;
+export type CvData = Omit<CvState, 'schemaVersion' | 'settings'>;
 
 export const SCHEMA_VERSION = 1;
 
@@ -39,5 +130,5 @@ export function defaultSettings(uiLocale: Lang = 'en'): Settings {
 }
 
 export function defaultState(uiLocale: Lang = 'en'): CvState {
-  return { schemaVersion: 1, settings: defaultSettings(uiLocale) };
+  return CvState.parse({ schemaVersion: 1, settings: defaultSettings(uiLocale) });
 }
