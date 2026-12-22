@@ -4,7 +4,7 @@ import { roleById, roleCatalog } from '@/content/roles';
 import { toCvView } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
 import { timeline } from '@/lib/journey/engine';
-import { searchRoles, starterRolesFor, suggestRolesFromCards } from '@/lib/roles/match';
+import { findExactRole, searchRoles, starterRolesFor, suggestRolesFromCards } from '@/lib/roles/match';
 import { defaultState } from '@/store/schema';
 
 describe('bilingual role catalog', () => {
@@ -60,9 +60,12 @@ describe('synonym & bilingual role search', () => {
     expect(searchRoles('barissta')[0]?.role.id).toBe('barista');
   });
 
-  it('caps results to keep cognitive load low', () => {
+  it('caps results to keep cognitive load low and detects exact canonical titles', () => {
     expect(searchRoles('clerk').length).toBeLessThanOrEqual(5);
     expect(searchRoles('a')).toEqual([]);
+    expect(findExactRole('barista')?.id).toBe('barista');
+    expect(findExactRole("Commis d'entrepot")?.id).toBe('warehouse-clerk');
+    expect(findExactRole('Ceramic artist')).toBeUndefined();
   });
 });
 

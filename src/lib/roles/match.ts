@@ -108,6 +108,13 @@ function scorePhrase(q: string, qTokens: string[], target: string, base: number)
   return Math.round(base * 0.65 * ratio + 6 * coverage);
 }
 
+/** Return the catalog role if the query is an exact normalized match to any canonical EN or FR title. */
+export function findExactRole(query: string): CatalogRole | undefined {
+  const q = normalizeText(query);
+  if (!q) return undefined;
+  return roleCatalog.find((role) => canonicalStrings(role).includes(q));
+}
+
 /**
  * Search the bilingual role catalog using everyday words, typos, accents, and both EN & FR terms.
  * Returns at most `limit` (default 5) ranked matches so the list stays calm (W3C COGA).

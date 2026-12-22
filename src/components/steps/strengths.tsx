@@ -38,7 +38,7 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
 
   if (option) {
     return (
-      <StepFrame {...frame} stepKey={`${frame.stepKey}:real`} question={t('journey.for_real')} mood="thinking">
+      <StepFrame {...frame} stepKey={`${frame.stepKey}:real`} question={t('journey.for_real')} mood="thinking" onBack={() => setOption(null)}>
         <ChoiceList>
           <ChoiceButton onClick={() => save(option, true)}>{t('journey.yes')}</ChoiceButton>
           <ChoiceButton onClick={() => save(option, false)}>{t('journey.not_yet')}</ChoiceButton>
@@ -155,7 +155,7 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
 
   if (!skill) return null;
   return (
-    <StepFrame {...frame} stepKey={`${frame.stepKey}:${index}`} question={t('questions.S3_5')} left={tools.length - index}>
+    <StepFrame {...frame} stepKey={`${frame.stepKey}:${index}`} question={t('questions.S3_5')} left={tools.length - index} onBack={index > 0 ? () => setIndex(index - 1) : frame.onBack}>
       <p className="rounded-card bg-card p-5 text-center text-2xl font-bold shadow-lift">{say(skill.name)}</p>
       <ChoiceList label={say(skill.name)}>
         {LADDER.map((ladder, i) => (
@@ -206,8 +206,8 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
             {added.map((s, i) => {
               const name = skillById.get(s.skillId);
               return (
-                <li key={s.skillId} className={`flex items-center gap-2 rounded-control bg-card py-1 pr-1 pl-3 shadow-raise ${i >= 12 ? 'opacity-60' : ''}`}>
-                  <span className="min-w-0 flex-1 font-semibold break-words">{name ? say(name.name) : s.skillId}</span>
+                <li key={s.skillId} className="flex items-center gap-2 rounded-control bg-card py-1 pr-1 pl-3 shadow-raise">
+                  <span className={`min-w-0 flex-1 font-semibold break-words ${i >= 12 ? 'text-muted-foreground' : ''}`}>{name ? say(name.name) : s.skillId}</span>
                   <Button variant="ghost" size="icon" aria-label={`${t('common.move_up')}: ${name ? say(name.name) : ''}`} disabled={i === 0} onClick={() => move(s.skillId, -1)}>
                     <ArrowUp aria-hidden="true" />
                   </Button>

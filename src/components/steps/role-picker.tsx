@@ -23,6 +23,7 @@ type RolePickerProps = {
   customText: string;
   form: 'f' | 'm';
   onSelectRole: (id: string) => void;
+  onClearRole: () => void;
   onCustomChange: (text: string) => void;
   onFormChange: (form: 'f' | 'm') => void;
   onSubmit?: () => void;
@@ -45,6 +46,7 @@ export function RolePicker({
   customText,
   form,
   onSelectRole,
+  onClearRole,
   onCustomChange,
   onFormChange,
   onSubmit,
@@ -136,14 +138,22 @@ export function RolePicker({
 
       {/* Selected catalog role summary when chosen and search box is clear. */}
       {selectedRole && trimmed.length === 0 ? (
-        <div className="flex items-center gap-3 rounded-control bg-primary px-4 py-3 text-primary-foreground shadow-raise">
-          <span className="flex-1">
+        <div className="flex items-center gap-3 rounded-control bg-primary py-2 pr-2 pl-4 text-primary-foreground shadow-raise">
+          <Check aria-hidden="true" className="size-5 shrink-0" strokeWidth={3} />
+          <span className="flex-1 py-1">
             <span className="block text-base font-semibold" lang={cv}>
               {cvTitleFor(selectedRole)}
             </span>
             <span className="block text-sm text-primary-foreground">{hintFor(selectedRole)}</span>
           </span>
-          <Check aria-hidden="true" className="size-5 shrink-0" strokeWidth={3} />
+          <button
+            type="button"
+            aria-label={t('journey.role_clear_search')}
+            onClick={onClearRole}
+            className="grid size-12 shrink-0 place-items-center rounded-control text-primary-foreground hover:bg-blurple-dark"
+          >
+            <X aria-hidden="true" className="size-5" />
+          </button>
         </div>
       ) : null}
 

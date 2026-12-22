@@ -36,19 +36,37 @@ function LineControls({ exp, state }: { exp: Experience; state: CvState }) {
     <section className="flex flex-col gap-2 rounded-card bg-card p-4 shadow-raise">
       <h2 className="font-semibold">{entry.title || entry.subtitle}</h2>
       {entry.otherLang ? (
-        <TextField
-          label={`${t('journey.role_typed')} (${cv === 'en' ? 'English' : 'Français'})`}
-          value={typed}
-          onChange={setTyped}
-          lang={cv}
-          onEnter={() =>
-            typed.trim() &&
-            nav.apply((d) => {
-              const e = d.experiences.find((x) => x.id === exp.id);
-              if (e) e.customTitle = { ...e.customTitle, [cv]: typed.trim() };
-            })
-          }
-        />
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+          <div className="flex-1">
+            <TextField
+              label={`${t('journey.role_typed')} (${cv === 'en' ? 'English' : 'Français'})`}
+              value={typed}
+              onChange={setTyped}
+              lang={cv}
+              onEnter={() => {
+                if (!typed.trim()) return;
+                nav.apply((d) => {
+                  const e = d.experiences.find((x) => x.id === exp.id);
+                  if (e) e.customTitle = { ...e.customTitle, [cv]: typed.trim() };
+                });
+                setTyped('');
+              }}
+            />
+          </div>
+          <Button
+            disabled={!typed.trim()}
+            onClick={() => {
+              if (!typed.trim()) return;
+              nav.apply((d) => {
+                const e = d.experiences.find((x) => x.id === exp.id);
+                if (e) e.customTitle = { ...e.customTitle, [cv]: typed.trim() };
+              });
+              setTyped('');
+            }}
+          >
+            {t('common.continue')}
+          </Button>
+        </div>
       ) : null}
       <ul className="flex flex-col gap-2">
         {sorted.map((answer, i) => {

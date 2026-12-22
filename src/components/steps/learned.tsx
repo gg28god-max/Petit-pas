@@ -60,22 +60,16 @@ export function EduSchoolStep({ entry, state, nav, frame }: StepProps) {
   const edu = eduOf(state, entry.itemId);
   const [school, setSchool] = useState(edu?.school ?? '');
   const [program, setProgram] = useState(edu?.program ?? '');
+  const save = () =>
+    nav.finish((d) => {
+      const e = educationHere(d);
+      e.school = school.trim();
+      e.program = program.trim();
+    });
   return (
-    <StepFrame
-      {...frame}
-      question={t('questions.S4_2')}
-      mood="cosy"
-      onContinue={() =>
-        nav.finish((d) => {
-          const e = educationHere(d);
-          e.school = school.trim();
-          e.program = program.trim();
-        })
-      }
-      continueDisabled={!school.trim()}
-    >
-      <TextField label={t('journey.school_label')} value={school} onChange={setSchool} />
-      <TextField label={t('journey.program_label')} value={program} onChange={setProgram} />
+    <StepFrame {...frame} question={t('questions.S4_2')} mood="cosy" onContinue={save} continueDisabled={!school.trim()}>
+      <TextField label={t('journey.school_label')} value={school} onChange={setSchool} onEnter={school.trim() ? save : undefined} />
+      <TextField label={t('journey.program_label')} value={program} onChange={setProgram} onEnter={school.trim() ? save : undefined} />
     </StepFrame>
   );
 }
@@ -160,22 +154,17 @@ export function LanguagesStep({ state, nav, frame }: StepProps) {
   const [all, setAll] = useState(false);
   const list = all ? languages : languages.slice(0, 12);
   const toggle = (code: string) => setCodes((c) => (c.includes(code) ? c.filter((x) => x !== code) : [...c, code]));
+  const save = () =>
+    nav.finish((d) => {
+      const keep = (code: string) => d.languages.find((l) => l.code === code);
+      d.languages = [
+        ...codes.map((code) => keep(code) ?? { code }),
+        ...(typing && other.trim() ? [{ ...(keep('other') ?? {}), code: 'other', customName: other.trim() }] : []),
+      ];
+    });
+  const canSave = codes.length > 0 || Boolean(typing && other.trim());
   return (
-    <StepFrame
-      {...frame}
-      question={t('questions.S5_1')}
-      mood="happy"
-      onContinue={() =>
-        nav.finish((d) => {
-          const keep = (code: string) => d.languages.find((l) => l.code === code);
-          d.languages = [
-            ...codes.map((code) => keep(code) ?? { code }),
-            ...(typing && other.trim() ? [{ ...(keep('other') ?? {}), code: 'other', customName: other.trim() }] : []),
-          ];
-        })
-      }
-      continueDisabled={codes.length === 0 && !(typing && other.trim())}
-    >
+    <StepFrame {...frame} question={t('questions.S5_1')} mood="happy" onContinue={save} continueDisabled={!canSave}>
       <ChipGroup items={list.map((l) => ({ id: l.code, label: say(l.name) }))} selected={codes} onToggle={toggle} label={t('questions.S5_1')} />
       <div className="flex flex-wrap gap-2">
         {!all ? (
@@ -187,7 +176,7 @@ export function LanguagesStep({ state, nav, frame }: StepProps) {
           {t('journey.other_language')}
         </Chip>
       </div>
-      {typing ? <TextField label={t('journey.other_language')} value={other} onChange={setOther} /> : null}
+      {typing ? <TextField label={t('journey.other_language')} value={other} onChange={setOther} onEnter={canSave ? save : undefined} /> : null}
     </StepFrame>
   );
 }
@@ -216,7 +205,14 @@ export function LanguageLadderStep({ state, nav, frame }: StepProps) {
     }
   };
   return (
-    <StepFrame {...frame} stepKey={`${frame.stepKey}:${index}`} question={t('questions.S5_2')} left={state.languages.length - index} mood="happy">
+    <StepFrame
+      {...frame}
+      stepKey={`${frame.stepKey}:${index}`}
+      question={t('questions.S5_2')}
+      left={state.languages.length - index}
+      mood="happy"
+      onBack={index > 0 ? () => setIndex(index - 1) : frame.onBack}
+    >
       <p className="rounded-card bg-card p-5 text-center text-2xl font-bold shadow-lift">{name}</p>
       <ChoiceList label={name}>
         {languageLadder.map((rung, i) => (

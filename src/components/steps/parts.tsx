@@ -37,7 +37,7 @@ export function ChoiceButton({
       {icon ? <span className="grid w-12 shrink-0 place-items-center">{icon}</span> : null}
       <span className="flex-1">
         {children}
-        {hint ? <span className="block text-sm font-normal text-muted-foreground">{hint}</span> : null}
+        {hint ? <span className={cn('block text-sm font-normal', selected ? 'text-primary-foreground' : 'text-muted-foreground')}>{hint}</span> : null}
       </span>
       {selected ? <Check aria-hidden="true" className="size-6 shrink-0" strokeWidth={3} /> : null}
     </button>
@@ -126,6 +126,7 @@ export function TextField({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && onEnter) {
+            if (e.nativeEvent.isComposing || e.keyCode === 229) return;
             e.preventDefault();
             onEnter();
           }

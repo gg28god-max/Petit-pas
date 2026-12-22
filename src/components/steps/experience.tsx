@@ -13,7 +13,7 @@ import { pick } from '@/content/pick';
 import type { DeckId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { blankExperience, experienceHere } from '@/lib/journey/actions';
-import { suggestRolesFromCards } from '@/lib/roles/match';
+import { findExactRole, suggestRolesFromCards } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience, YearMonth } from '@/store/schema';
 import { ChoiceButton, ChoiceList, TextField } from './parts';
@@ -161,10 +161,11 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
 
   const save = () => {
     if (!canSave) return;
+    const resolvedId = roleId ?? findExactRole(customText)?.id;
     nav.finish((d) => {
       const e = experienceHere(d);
-      if (roleId) {
-        e.roleId = roleId;
+      if (resolvedId) {
+        e.roleId = resolvedId;
         e.customTitle = undefined;
         e.titleForm = form;
       } else {
@@ -212,6 +213,7 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
           setRoleId(id);
           setCustomText('');
         }}
+        onClearRole={() => setRoleId(undefined)}
         onCustomChange={(text) => {
           setCustomText(text);
           setRoleId(undefined);
@@ -235,12 +237,16 @@ function MonthYear({
   onChange,
   noMonth,
   ui,
+  minYear = 1960,
+  minMonth,
 }: {
   label: string;
   value?: YearMonth;
   onChange: (v: YearMonth | undefined) => void;
   noMonth: boolean;
   ui: 'en' | 'fr';
+  minYear?: number;
+  minMonth?: number;
 }) {
   const t = useMarketT();
   const now = new Date().getFullYear();
@@ -251,7 +257,7 @@ function MonthYear({
       <YearPicker
         label={`${label}, ${t('journey.year')}`}
         value={value?.year}
-        min={1960}
+        min={minYear}
         max={now}
         onChange={(y) => onChange(y ? { year: y, month: noMonth ? undefined : value?.month } : undefined)}
       />
@@ -261,20 +267,25 @@ function MonthYear({
           aria-label={`${label}, ${t('journey.month')}`}
           className="grid grid-cols-3 gap-1.5 rounded-card bg-black/25 p-2 shadow-[inset_0_2px_6px_rgb(0_0_0/0.45)] sm:grid-cols-4"
         >
-          {months.map((m, i) => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={value.month === i + 1}
-              onClick={() => onChange({ year: value.year, month: value.month === i + 1 ? undefined : i + 1 })}
-              className={cn(
-                'min-h-12 rounded-control px-1 text-sm font-semibold shadow-raise transition-colors',
-                value.month === i + 1 ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-accent',
-              )}
-            >
-              {m}
-            </button>
-          ))}
+          {months.map((m, i) => {
+            const monthNum = i + 1;
+            const tooEarly = Boolean(minMonth && monthNum < minMonth);
+            return (
+              <button
+                key={m}
+                type="button"
+                disabled={tooEarly}
+                aria-pressed={value.month === monthNum}
+                onClick={() => onChange({ year: value.year, month: value.month === monthNum ? undefined : monthNum })}
+                className={cn(
+                  'min-h-12 rounded-control px-1 text-sm font-semibold shadow-raise transition-colors disabled:opacity-40',
+                  value.month === monthNum ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-accent',
+                )}
+              >
+                {m}
+              </button>
+            );
+          })}
         </div>
       ) : null}
     </fieldset>
@@ -291,6 +302,15 @@ export function PlaceDatesStep({ entry, state, nav, frame, ui }: StepProps) {
   const [current, setCurrent] = useState(exp?.current ?? false);
   const [noMonth, setNoMonth] = useState(Boolean(exp?.start && !exp.start.month));
   const strip = (v?: YearMonth) => (v && noMonth ? { year: v.year } : v);
+
+  const handleStart = (next: YearMonth | undefined) => {
+    setStart(next);
+    if (next && end) {
+      if (end.year < next.year) setEnd(undefined);
+      else if (end.year === next.year && next.month && end.month && end.month < next.month) setEnd({ year: end.year });
+    }
+  };
+
   return (
     <StepFrame
       {...frame}
@@ -307,8 +327,18 @@ export function PlaceDatesStep({ entry, state, nav, frame, ui }: StepProps) {
     >
       <div className="flex flex-col gap-5">
         <TextField label={t('journey.place_label')} value={place} onChange={setPlace} placeholder={t('journey.place_example')} />
-        <MonthYear label={t('journey.start_label')} value={start} onChange={setStart} noMonth={noMonth} ui={ui} />
-        {!current ? <MonthYear label={t('journey.end_label')} value={end} onChange={setEnd} noMonth={noMonth} ui={ui} /> : null}
+        <MonthYear label={t('journey.start_label')} value={start} onChange={handleStart} noMonth={noMonth} ui={ui} />
+        {!current ? (
+          <MonthYear
+            label={t('journey.end_label')}
+            value={end}
+            onChange={setEnd}
+            noMonth={noMonth}
+            ui={ui}
+            minYear={start?.year ?? 1960}
+            minMonth={start?.year && end?.year === start.year ? start.month : undefined}
+          />
+        ) : null}
         <div className="flex flex-wrap gap-2 pt-1">
           <Chip selected={current} onSelectedChange={setCurrent}>
             {t('journey.still_here')}

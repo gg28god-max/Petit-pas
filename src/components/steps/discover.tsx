@@ -201,6 +201,18 @@ export function LevelUpStep({ entry, state, nav, frame, ui, cv, market }: StepPr
   }
 
   const showDone = upgraded || cardDone;
+  const stepBack = () => {
+    if (upgraded) {
+      setUpgraded(false);
+      setRowIndex(Math.max(0, (card?.rows.length ?? 1) - 1));
+    } else if (rowIndex > 0) {
+      setRowIndex(rowIndex - 1);
+    } else if (cardIndex > 0) {
+      setCardIndex(cardIndex - 1);
+      setRowIndex(0);
+      setUpgraded(false);
+    }
+  };
 
   return (
     <StepFrame
@@ -210,6 +222,7 @@ export function LevelUpStep({ entry, state, nav, frame, ui, cv, market }: StepPr
       hint={showDone ? undefined : cardIndex === 0 && rowIndex === 0 ? t('folio.level_up_start') : say(card.front)}
       mood={showDone ? 'happy' : 'thinking'}
       left={targets.length - cardIndex}
+      onBack={upgraded || rowIndex > 0 || cardIndex > 0 ? stepBack : frame.onBack}
       ways={
         !showDone ? (
           <Button
@@ -308,6 +321,7 @@ export function SkillDecision({ skillId, state, nav }: { skillId: string; state:
 /** S2.7: the flip. What you did on the front, what recruiters call it on the back (SDD 10.3). */
 export function FlipStep({ entry, state, nav, frame, cv, market }: StepProps) {
   const t = useMarketT();
+  const say = useSay();
   const play = useSound();
   const exp = expOf(state, entry.itemId);
   const [flipped, setFlipped] = useState(false);
@@ -337,7 +351,22 @@ export function FlipStep({ entry, state, nav, frame, cv, market }: StepProps) {
             <p className="text-lg">{t('common.flip_empty')}</p>
           )
         }
-        back={skills.length ? <p className="font-semibold">{t('questions.S2_7')}</p> : <p className="text-lg">{t('common.flip_empty')}</p>}
+        back={
+          skills.length ? (
+            <ul className="flex flex-wrap gap-2">
+              {skills.map((id) => {
+                const s = skillById.get(id);
+                return s ? (
+                  <li key={id} className="rounded-pill bg-card px-3.5 py-1.5 text-base font-bold text-card-foreground shadow-raise">
+                    {say(s.name)}
+                  </li>
+                ) : null;
+              })}
+            </ul>
+          ) : (
+            <p className="text-lg">{t('common.flip_empty')}</p>
+          )
+        }
       />
       {flipped && skills.length ? (
         <ul className="flex flex-col gap-3">
