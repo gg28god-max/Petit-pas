@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Petit Pas design tokens (SDD section 17). Light theme only in v1.
+ * Contrast pairs are recomputed from this file by tests/unit/contrast.test.ts.
+ */
+@theme {
+  /* Remove Tailwind's default palette, so no red can sneak in (PRD R-09). */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-ink: #2b2140;
+  --color-paper: #fff9f0;
+  --color-violet: #6c3bea;
+  --color-sunny: #ffc93c;
+  --color-mint: #3ddc97;
+  --color-sky: #62c6ff;
+  --color-coral: #ff8a73;
+  --color-amber: #ffe9b0;
+  --color-muted: #6b6080;
+  --color-line: #8c81a3;
+  --color-lilac: #c9b8ff;
+  --color-peach: #ffc6a8;
+  --color-mint-tint: #d6f8e8;
+  --color-sky-tint: #ddf2ff;
+  --color-coral-tint: #ffe0d9;
+  --color-sunny-tint: #fff0c2;
+  --color-lilac-tint: #eee8ff;
+
+  /* Shapes */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* Type: 18 px body, 15 px smallest, 26 px step question */
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.5;
+  --text-question: 1.625rem;
+  --text-question--line-height: 1.25;
+
+  /* Edges and shadows: the chunky, tappable look */
+  --shadow-edge: 0 4px 0 0 #2b2140;
+  --shadow-edge-pressed: 0 2px 0 0 #2b2140;
+  --shadow-card: 0 6px 0 0 rgb(43 33 64 / 0.12);
+
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-app), ui-rounded, system-ui, sans-serif;
+  --font-heading: var(--font-display), var(--font-app), ui-rounded, system-ui, sans-serif;
+
+  /* shadcn names, pointed at our palette. "Destructive" is ink, never red (R-09). */
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-violet);
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-sunny);
+  --color-secondary-foreground: var(--color-ink);
+  /* "muted" is our own text token (#6b6080), so shadcn's muted backgrounds use lilac-tint by name instead. */
+  --color-muted-foreground: var(--color-muted);
+  --color-accent: var(--color-sunny-tint);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-ink);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-violet);
+}
+
+:root {
+  /* App fonts, proposed at T-05: Nunito for text, Fredoka for headings. /lab compares the options. */
+  --font-app: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans text-base antialiased;
+  }
+
+  /* Written out here (not var(--font-heading)) so a panel can swap fonts by setting --font-display. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-app), ui-rounded, system-ui, sans-serif;
+  }
+
+  /*
+   * One focus ring everywhere, as a real outline so it also shows in Windows
+   * high-contrast mode (box-shadow rings disappear there). Violet on paper: 5.81:1.
+   */
+  :focus-visible {
+    outline: 3px solid var(--color-violet) !important;
+    outline-offset: 2px !important;
+  }
+}
+
+@layer components {
+  /* The chunky button edge (SDD section 17). Pressing moves the button down as the edge shrinks. */
+  .edge {
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-edge);
+    transition:
+      transform 80ms var(--ease-soft),
+      box-shadow 80ms var(--ease-soft),
+      background-color 120ms var(--ease-soft);
+  }
+  .edge:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-edge-pressed);
+  }
+}

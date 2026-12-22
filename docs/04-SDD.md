@@ -1,0 +1,885 @@
+# Checkpoint 2c: Software Design (SDD)
+
+**Status:** for your approval. **Date:** 21 December 2026.
+**Read with:** [02 PRD](02-PRD.md) (rules `R-xx`, the *what*) · [03 Content bible](03-content-bible.md) (every word) · [05 Build checklist](05-build-checklist.md) (tasks `T-xx`, the *order*).
+
+**How to read this file.** Each section says *how* the PRD rules are met. Code blocks are design sketches, not final code. "**Check at T-xx**" marks a library fact we confirm against the official docs when building that task, instead of trusting memory. Section 23 maps every rule to a section here and a task in the checklist.
+
+---
+
+## 1. Overview
+
+The app is a **static website that runs fully in the browser**. There is no server code, no database, no account and no AI. Vercel only serves files.
+
+```
+ content (src/content, messages/*.json)          engine (src/lib)
+ cards, chips, lessons, skills, UI words   ──▶   patterns · skill inference · journey · CV model
+                                                        │
+ store (Zustand + localStorage)  ◀────────────▶  UI (src/app, src/components)
+ the user's choices, never sentences                    │
+                                                        ▼
+                                  outputs from ONE CV model (R-60):
+                                  HTML preview · PDF (@react-pdf/renderer, loaded on demand) · plain text
+```
+
+**Six design rules**
+
+1. **Store choices, not sentences.** The store keeps card IDs and chip IDs. Lines are rebuilt from content each time, so switching the CV language rebuilds every line (R-33).
+2. **Never glue French by code.** Joining happens only at gaps a writer marked in a pattern, and tests check every combination (R-35).
+3. **The journey is data.** Steps are a list of objects. A small engine decides what comes next.
+4. **One CV model.** `toCvView()` feeds the preview, the PDF and the plain text.
+5. **Plan for data loss.** Versioned saving, safe loading, "Save a copy", and friendly notices (R-61 to R-67).
+6. **Three separate settings.** App language, CV language and market (Canada, France, somewhere else) never depend on each other (R-32).
+
+---
+
+## 2. Stack
+
+Versions are the latest on npm on 21 December 2026. At T-02 we check them again and pin exact versions in `package.json`.
+
+| Package | Version | Why |
+|---|---|---|
+| next | 16.5.3 | App Router, static pages, Vercel hosting |
+| react, react-dom | 19.3.1 | UI |
+| typescript | 5.x (latest at T-02) | Types everywhere, `strict: true` |
+| tailwindcss | 4.3.5 | Styling. Tokens live in CSS with `@theme` (section 17) |
+| shadcn (CLI) | 4.24.1 | Copies accessible base parts (dialog, sheet, switch, slider, menu) into our code |
+| motion | 15.0.3 | Animation (the new name of Framer Motion) |
+| next-intl | 4.17.4 | UI words, plurals, `/en` and `/fr` pages |
+| zustand | 5.1.0 | Store, with its `persist` helper for localStorage |
+| zod | 4.6.7 | Checks content at build time and saved data at load time |
+| @react-pdf/renderer | 4.9.2 | Real-text PDF (R-53). Never `html2canvas` |
+| canvas-confetti | 1.9.4 | The one confetti moment (R-48) |
+| vitest | 5.1.2 | Unit and content tests |
+| @playwright/test | 1.66.1 | Browser tests (journey, keyboard, mobile, storage, PDF download) |
+| @axe-core/playwright | latest at T-03 | Automatic accessibility checks |
+| pdfjs-dist | 6.5.438 | Tests only: reads the PDF text back to prove it is selectable |
+
+- **Node:** at least 20.9 (Next 16 needs it). Local machine has Node 24.16. `package.json` sets `"engines": { "node": ">=20.9" }`.
+- **Next 16 notes. Check at T-02:** Turbopack is the default bundler, and the `next lint` command is gone, so we call ESLint directly.
+
+**Scripts**
+
+| Script | Runs |
+|---|---|
+| `dev` | `next dev` |
+| `build` | `npm run content:check && next build` (the build fails if content is broken, R-34) |
+| `typecheck` | `tsc --noEmit` |
+| `lint` | `eslint .` |
+| `test` | `vitest run` (unit and content tests) |
+| `test:e2e` | `playwright test` |
+| `content:check` | Checks every content file against its schema, plus EN/FR parity |
+| `content:report` | Writes `reports/content-review.md`: every French and English CV line, for the human reviewer |
+| `verify` | typecheck, lint, test, build, test:e2e, in that order |
+
+---
+
+## 3. Folders
+
+```
+petit-pas/
+├─ CLAUDE.md                     house rules for anyone (or any AI assistant) working on the code
+├─ docs/                         01 research · 02 PRD · 03 content bible · 04 SDD · 05 checklist
+├─ messages/en.json, fr.json     UI words, Folio lines, notices (ICU format, with plurals)
+├─ public/fonts/                 Inter-Regular.ttf, Inter-SemiBold.ttf, OFL.txt (for the PDF)
+├─ public/illustrations/         deck tiles and scene drawings (SVG)
+├─ scripts/content-report.ts
+├─ scripts/bible-to-messages.mjs  copies bible sections 2 and 3 into messages/*.json (npm run messages)
+├─ src/
+│  ├─ app/
+│  │  ├─ (picker)/layout.tsx     root layout for "/" only (its own <html>)
+│  │  ├─ (picker)/page.tsx       picks a language, then goes to /en or /fr
+│  │  ├─ global-not-found.tsx    one bilingual 404 for any unknown address
+│  │  └─ [locale]/
+│  │     ├─ layout.tsx           root layout: <html lang>, fonts, providers
+│  │     ├─ page.tsx             welcome, or "welcome back"
+│  │     ├─ play/page.tsx        the journey (one client page)
+│  │     ├─ cv/page.tsx          full CV view, line controls, download
+│  │     ├─ about/page.tsx       credits and privacy (R-75, R-62)
+│  │     └─ error.tsx
+│  ├─ i18n/                      routing.ts · request.ts · navigation.ts · use-market-t.ts
+│  ├─ content/                   all structured words (section 6)
+│  │  ├─ types.ts · pick.ts · lessons.ts · rows.ts · skills.ts · scenarios.ts
+│  │  ├─ decks/universal.ts, shops.ts, office.ts, digital.ts, school.ts, caring.ts, index.ts
+│  │  └─ education.ts · languages.ts · certificates.ts · profile.ts · checklist.ts · cv-words.ts
+│  ├─ lib/
+│  │  ├─ pattern/parse.ts, fill.ts, join-list.ts
+│  │  ├─ typography.ts · dates.ts · inference.ts · economy.ts · text-checks.ts
+│  │  ├─ journey/steps.ts, engine.ts
+│  │  ├─ cv/to-cv-view.ts, to-plain-text.ts, file-name.ts
+│  │  ├─ storage/safe-storage.ts, migrations.ts, copy-file.ts
+│  │  └─ sound/engine.ts, cues.ts
+│  ├─ store/schema.ts · store.ts · selectors.ts · ui-store.ts
+│  ├─ pdf/CvDocument.tsx · fonts.ts · download.ts
+│  ├─ components/
+│  │  ├─ ui/                     shadcn parts
+│  │  ├─ folio/ · shell/ · steps/ · lessons/ · deck/ · levelup/ · flip/ · cv/ · game/
+│  └─ styles/globals.css         design tokens (section 17)
+└─ tests/unit/ · tests/content/ · tests/e2e/ · tests/pdf/
+```
+
+---
+
+## 4. Pages and language routing
+
+| Path | What it shows |
+|---|---|
+| `/` | A tiny page that picks the language, then moves to `/en` or `/fr` |
+| `/en`, `/fr` | Welcome (first visit) or "Welcome back" with the return recap (R-12) |
+| `/en/play`, `/fr/play` | The whole journey. The current step is in the store, and in the address as `#S2.5` |
+| `/en/cv`, `/fr/cv` | The full CV, line controls, download, copy as text |
+| `/en/about`, `/fr/about` | Credits (R-75), privacy promise (R-62), how saving works |
+
+**Language without a proxy or cookie.**
+
+- All `/[locale]` pages are built ahead of time for `en` and `fr` with `generateStaticParams` in `[locale]/layout.tsx`. **Checked at T-04 (22 Dec 2026):** next-intl 4.17 reads the language from the root segment with `next/root-params` in `src/i18n/request.ts`; `setRequestLocale` is no longer needed. This only works because `[locale]/layout.tsx` is the root layout, so `/` has its own root layout in the `(picker)` route group.
+- **Unknown addresses.** With Cache Components, `dynamicParams = false` is not available, so `/de` would reach `[locale]`. An `afterFiles` rewrite in `next.config.ts` sends any first segment other than `en` or `fr` to an address with no page, so every unknown address gets the bilingual `global-not-found.tsx` with status 404.
+- The root `/` page picks the language in the browser: the saved app language first, then the browser language ("fr…" gives French), then English. A `<noscript>` block shows two plain links.
+- We do **not** use Next's `proxy.ts` (the new name for middleware) or next-intl's locale cookie (`localeCookie: false` in `routing.ts`). A cookie would break R-62, and the site stays fully static. Checked at T-04: no response sets a cookie.
+- **Switching the app language** replaces `/en/…` with `/fr/…` on the same page and updates the store. The saved CV is shared, because localStorage belongs to the whole site.
+- **Browser Back** inside `/play`: each step change adds `#<stepId>` to the address. Pressing Back goes to the previous step, the same as the in-app Back button.
+
+---
+
+## 5. Component tree
+
+```
+[locale]/layout
+└─ Providers: NextIntlClientProvider · MotionConfig · SoundProvider · StoreGate (waits for loading)
+   ├─ SkipLink ("Skip to the step" / « Aller à l'étape »)
+   ├─ TopBar: logo · SoundSwitch (R-50) · LanguageMenu · MainMenu
+   │          MainMenu: Save a copy · Open a copy · Calm mode · Reduce motion · Volume · About · Erase
+   ├─ Notices (role="status"): storage problems, "updated from your other tab"
+   └─ page
+      ├─ play → Journey
+      │   ├─ PathMap: stages 0–7 as a path; finished stages can be reopened (R-13)
+      │   ├─ StepFrame: question heading (gets focus) · Folio + speech bubble · step body
+      │   │   · WaysOut: Back · Skip for now · None of these / I'm not sure (R-03)
+      │   │   · "2 quick taps left" (R-05)
+      │   │   └─ step body, by kind:
+      │   │      Choice · TextField · MonthYearPicker · LessonPlayer · WorldPicker · RolePicker
+      │   │      SortDeck · LevelUp · FlipCard · ScenarioPick · ToolGrid · LadderDeck · SkillList
+      │   │      EducationForm · LanguagePick · CertificatePick · IntroBuilder · Checklist · DownloadPanel
+      │   ├─ CvPanel: side panel from 1024 px wide; below that, a "Your CV" button opens a sheet
+      │   │   └─ CvPreview (never blank: soft example lines, R-07)
+      │   └─ GameLayer: XpToast · StreakBadge · MilestoneBanner · Confetti (hidden in calm mode)
+      ├─ cv → CvPreview (full size) · LineControls (hide, move up, move down) · DownloadPanel
+      └─ about → Credits · Privacy
+```
+
+---
+
+## 6. Content model
+
+All words come from the content bible. Structured content lives in typed files in `src/content/`. Simple UI words live in `messages/*.json`.
+
+### 6.1 Types (checked with zod)
+
+```ts
+type Lang = 'en' | 'fr'
+type Market = 'CA' | 'FR' | 'OTHER'
+// French text: one string, or a Québec version and a France version (R-37)
+const Fr = z.union([z.string().min(1), z.object({ CA: z.string().min(1), FR: z.string().min(1) })])
+const T  = z.object({ en: z.string().min(1), fr: Fr })
+
+// pick(t, lang, market): 'en' → t.en; 'fr' → the string, or CA for Canada and FR for France and OTHER
+const Chip = z.object({
+  id: z.string(),
+  en: z.string(), enNow: z.string().optional(),     // present form for chips with a verb
+  fr: Fr,
+  forms: z.record(z.string(), T).optional(),        // named forms, e.g. perDay@customers, perDay@dePersonnes
+  label: T.optional(),                              // button text; default = CV text with a capital letter
+  proof: z.enum(['repetition', 'scale', 'responsibility']).optional(),
+  skills: z.array(SkillId).default([]),
+})
+const ChipRow = z.object({ id: RowId, question: T, multi: z.boolean().default(false),
+                           chips: z.array(Chip).min(2).max(5) })
+const Card = z.object({
+  id: z.string().regex(/^[URODSC]\d\d$/), deck: DeckId, front: T,
+  en: z.object({ past: z.string(), present: z.string(), rest: z.string() }),  // "Calmed" / "Calm" + pattern
+  fr: Fr,                                                                     // whole pattern
+  rows: z.array(RowId).max(3), skills: z.array(SkillId).min(1), noc: z.string().optional(),
+})
+const Role  = z.object({ id: z.string(), en: z.string(), fr: z.object({ f: Fr, m: Fr }) })   // R-40
+const Scene = z.object({ title: T, cards: z.array(CardId).min(2).max(4) })
+const Deck  = z.object({ id: DeckId, tile: T, kindHint: Kind.optional(), cards: z.array(CardId).min(12).max(16),
+                         roles: z.array(Role), scenes: z.array(Scene).length(4) })              // R-20, R-27
+const Skill = z.object({ id: z.string().regex(/^(s|h)\.[a-z-]+$/), group: GroupId.optional(),
+                         name: T, proper: z.boolean().default(false) })                       // ✱ in the bible
+const Scenario = z.object({ id: z.string(), prompt: T,
+                            options: z.array(z.object({ id: z.string(), text: T, skill: SkillId })).length(4) })
+const Lesson = z.object({ id: LessonId, title: T, items: z.array(LessonItem).min(1).max(3), outro: T })  // R-15
+// LessonItem is a union on `type`: reveal | sort2 | trueFalse | ab | fillGap | spot | order
+```
+
+### 6.2 Where each kind of word lives
+
+| Words | File | Why |
+|---|---|---|
+| Buttons, notices, Folio lines, stage questions | `messages/en.json`, `messages/fr.json` | ICU plurals ("1 quick tap left") come free with next-intl |
+| Lessons, cards, chip rows, roles, scenes, skills, scenarios, lists, intro templates, checklist, CV headings | `src/content/*.ts` | They have structure and IDs, and tests walk through them |
+
+- **Messages come from the bible.** `npm run messages` reads the tables in bible sections 2 and 3 and writes `messages/en.json` and `messages/fr.json`, with curly apostrophes and French screen spacing. It stops if a row misses a language or the `{placeholders}` differ. Edit the bible, then run it; never edit the JSON by hand.
+- **France variants in messages** use a sibling key ending in `__FR`, for example `folio.deckIntro.shops__FR`. The helper `useMarketT()` uses that key when the app language is French and the market is not Canada, and falls back to the normal key otherwise (next-intl's `t.has()`; **check at T-08**).
+- **Parity (R-34).** `content:check` fails the build if any content item misses English or French, if the two message files have different keys, or if a message uses different `{placeholders}` in each language.
+
+---
+
+## 7. Patterns and CV lines
+
+This is the core of "no AI": people write whole sentence patterns, and code only fills marked gaps.
+
+### 7.1 Pattern grammar
+
+```
+pattern   := ( text | slot | optional )*
+optional  := '[' ( text | slot )* ']'            no nesting
+slot      := '{' rowId ( '@' form )? ( '|' fallback )? '}'
+```
+
+- **English line** = verb (past or present form) + space + filled `rest` pattern.
+- **French line** = the whole filled pattern. It starts with a noun of action, so it has no tense (R-36).
+
+### 7.2 Filling a pattern
+
+1. Each slot becomes the text of the chosen chips in that row, using the named form if there is one (`{perDay@customers}`).
+2. Several chips in a multi row are joined with `joinList()` (7.3).
+3. No chip chosen: the slot uses its fallback. No fallback: the slot is empty.
+4. An optional `[ … ]` part is **removed whole** if any slot inside it is empty.
+5. Clean-up: collapse double spaces, remove a space before a comma, trim. CV lines have no final full stop.
+6. French CV text then goes through the typography pass (section 11.3).
+
+**Example.** U01, French, chips `who = customers`, `often = several`:
+`Désamorçage de situations tendues[ {who@avec}][, {often}][, {U01.result}]`
+→ « Désamorçage de situations tendues avec la clientèle, plusieurs fois par semaine »
+
+### 7.3 Joining lists
+
+`joinList(items, lang)` gives "A, B and C" or « A, B et C », with no comma before "and" or « et ». We write this small function ourselves instead of using the browser's `Intl.ListFormat`, because that one adds a comma before "and" in some English settings and can differ between browsers.
+
+### 7.4 Tense
+
+- English uses the **present** form when the experience is current ("I still do this" at S2.4). Otherwise it uses the past form.
+- Chips with a verb have an `enNow` present form ("train others on them").
+- French needs nothing: nouns of action have no tense.
+
+### 7.5 Text the user typed
+
+Typed text stays exactly as typed (R-39), with one exception. In the French intro, « à {city} » becomes « au … » for cities starting with « Le » and « aux … » for « Les » (« à Le Havre » → « au Havre »). The intro uses only the part of the city before the first comma ("Montréal, QC" → "Montréal").
+
+### 7.6 What tests check on every card
+
+For every card, both languages, both French markets, and **every combination of up to 3 chips** (R-22):
+
+| Check | Why |
+|---|---|
+| No `{`, `}`, `[` or `]` left | A gap was not filled |
+| No double spaces, no space before a comma | Clean text |
+| At most 160 characters | Fits on one or two PDF lines |
+| Every slot outside `[ ]` has a fallback | "I don't know" always works (R-22) |
+| No « de », « à », « d' », « du », « des », « au », « aux » right before a gap | French contractions are never made by code (R-35, bible 0.2) |
+| Every row and skill named by a card exists | No broken links in content |
+| Every card has at least one skill. Every deck has 12 to 16 cards and 4 scenes | PRD R-20, R-27 |
+
+### 7.7 Report for the French reviewer
+
+`npm run content:report` writes `reports/content-review.md`. For each card, it lists the line with no chip, the line with each single chip, and up to 20 sample combinations, in English, Québec French and France French. A native French reader reviews this file before launch (PRD section 14).
+
+---
+
+## 8. Saving
+
+### 8.1 Saved state, version 1
+
+```ts
+const CvState = z.object({
+  schemaVersion: z.literal(1),
+  settings: z.object({
+    uiLocale: Lang, cvLocale: Lang, market: Market,                      // R-32
+    sound: z.boolean(),           // false at first visit (R-50)
+    volume: z.number().min(0).max(1),
+    calmMode: z.boolean(), motion: z.enum(['system', 'reduced']),
+  }),
+  contact: z.object({ name: z.string(), city: z.string(), phone: z.string(), email: z.string() }),
+  experiences: z.array(z.object({
+    id: z.string(), kind: z.enum(['paid', 'volunteer', 'other']),
+    decks: z.array(DeckId).min(1).max(2),
+    roleId: z.string().optional(), customTitle: z.object({ en: z.string(), fr: z.string() }).partial().optional(),
+    titleForm: z.enum(['f', 'm']),                                       // R-40
+    place: z.string(), start: YearMonth.optional(), end: YearMonth.optional(), current: z.boolean(),
+    cards: z.array(z.object({
+      cardId: CardId, sort: z.enum(['not', 'did', 'lots']),
+      picks: z.record(RowId, z.array(ChipId)),                           // choices, never sentences
+      order: z.number().int(), hidden: z.boolean(),                      // R-23
+    })),
+  })),
+  scenarioAnswers: z.array(z.object({ scenarioId: z.string(), optionId: z.string().nullable(),
+                                      real: z.boolean().optional() })),
+  tools: z.array(z.object({ skillId: SkillId, ladder: z.enum(['help', 'own', 'taught']) })),   // R-30
+  skills: z.array(z.object({ skillId: SkillId, status: z.enum(['added', 'notNow', 'leftOut']),
+                             order: z.number().int() })),
+  education: z.array(z.object({ id: z.string(), levelId: z.string(), school: z.string(), program: z.string(),
+                                status: z.enum(['done', 'studying', 'partial']), year: z.number().optional() })),
+  languages: z.array(z.object({ code: z.string(), customName: z.string().optional(),
+                                level: z.enum(['native', 'fluent', 'intermediate', 'basic']) })),
+  certificates: z.array(z.object({ certId: z.string(), year: z.number().optional() })),
+  profile: z.object({ duration: z.string().optional(), fields: z.array(DeckId).max(3),
+                      strengths: z.array(SkillId).max(2), goal: z.string().optional(), variant: z.number() }),
+  progress: z.object({
+    completed: z.array(z.string()),             // step keys, e.g. "S2.5#<experience id>"
+    cursor: z.object({ stepId: z.string(), expId: z.string().optional() }),
+    xp: z.number(), streak: z.number(), lastStepAt: z.number(),
+    daysCount: z.number(), lastDay: z.string(),  // only a count and the last date (R-44)
+    milestones: z.array(z.number()), lessonsDone: z.array(z.string()),
+    noticesSeen: z.array(z.string()),
+  }),
+})
+```
+
+- **No free-text CV lines.** Users never edit a line by typing (R-06). They choose chips, hide lines or move them. This keeps both languages in step.
+- **Nothing sensitive is asked** (R-59): no photo, birth date, age, marital status, religion or social insurance number.
+
+### 8.2 Storage keys
+
+| Key | Holds |
+|---|---|
+| `petit-pas:state` | The saved state, as written by Zustand's `persist` helper (`{ state, version }`) |
+| `petit-pas:pre-migration:v<N>` | A copy made before upgrading data from version N. The newest one only |
+| `petit-pas:broken:<date>` | Data that could not be read, kept aside. At most two; the oldest is removed |
+
+### 8.3 Loading safely (R-67)
+
+1. `safeStorage` wraps `localStorage` in `try/catch`. If storage is blocked (some private modes), it reports "unavailable" and the app runs from memory with a notice (8.7).
+2. Zustand's `persist` reads the data and runs `migrate(old, version)` when the version is older. Before migrating, it keeps a copy under `pre-migration`.
+3. The result is checked with `CvState.safeParse()` inside persist's `merge` step.
+4. If anything fails, the raw data moves to `petit-pas:broken:<date>`, the app starts fresh, and the user sees `notice_broken`. **The app never crashes on bad data.**
+5. `StoreGate` shows a calm loading state until loading has finished, so the first screen never flashes the wrong content.
+
+### 8.4 Saving (R-61, R-11)
+
+- Every change to the store is written at once. The data is small (under 50 KB).
+- There is no "unsaved changes" warning anywhere. Leaving is always safe (R-11).
+
+### 8.5 Two tabs (R-66)
+
+Each tab listens for the browser's `storage` event on `petit-pas:state`. When another tab saves, this tab reloads the store from storage (`persist.rehydrate()`) and shows `notice_other_tab`. The newest save wins.
+
+### 8.6 Save a copy, Open a copy, Erase (R-63, R-64)
+
+- **Save a copy** downloads `petit-pas-copy-2026-12-21.json`:
+  `{ "app": "petit-pas", "schemaVersion": 1, "savedAt": "<ISO date>", "state": { … } }`
+- **Open a copy** accepts one `.json` file up to 1 MB. It checks `app`, runs the same migrate and validate path as loading, asks `open_replace`, then replaces the state.
+- **Erase** shows `erase_confirm` with "Save a copy first?" and "Erase everything". It removes all `petit-pas:*` keys and returns to the welcome screen.
+- After the first finished stage, Folio offers "Save a copy" once. It is always in the menu.
+
+### 8.7 Storage problems (R-65)
+
+| Problem | How we detect it | What the user sees |
+|---|---|---|
+| Storage blocked | Writing a test key throws at start | `notice_private`, with "Save a copy" |
+| Storage full | A write throws `QuotaExceededError` | `notice_full`, with "Save a copy" |
+| Some browsers clear data after 7 days without a visit (Safari) | We can't detect it in advance | `notice_safari` once, after stage 1 |
+
+We do not call `navigator.storage.persist()`. Firefox shows a permission prompt for it, and a surprise prompt is exactly what this audience doesn't need.
+
+
+### 8.8 Checks on typed text (`text-checks.ts`)
+
+All three checks are gentle hints. They never block the user.
+
+| Check | How | Shows |
+|---|---|---|
+| Looks like an insurance number (R-59) | Canada: 9 digits, in groups of 3 or not, passing the Luhn check digit test. France: 15 digits starting with 1 or 2 | `sin_warning` |
+| Playful email | The part before "@" is split into words. A short list of words (kept in content, reviewed by people) is matched as whole words only, so "hotmail" or "photo" never match | The tip at S1.4, once |
+| Typed in the other language (R-39) | Only for typed job titles. A small list of common words and accents for each language. Marked only when the signal is clear: at least 2 hits for the other language and none for the CV language. When unsure, it does not mark | `typed_other_lang` in the CV view |
+
+---
+
+## 9. The journey engine
+
+### 9.1 Steps as data
+
+```ts
+type StepDef = {
+  id: StepId                    // 'S0.1' … 'S7.2', or a lesson 'L1' … 'L8'
+  stage: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+  kind: StepKind                // which body component to show (section 5)
+  perExperience?: true          // S2.1 … S2.8 repeat for each experience
+  when?: (s: CvState, exp?: Experience) => boolean    // e.g. L4 only for the first experience
+  isDone: (s: CvState, exp?: Experience) => boolean
+}
+```
+
+The order follows PRD section 5.2 exactly, including the lessons:
+
+| Lesson | Where |
+|---|---|
+| L1 | End of stage 0 |
+| L2 | Start of stage 1 |
+| L3 | Start of stage 2 |
+| L4 | After S2.4, first experience only |
+| L5 | Before the first level-up (S2.6), first experience only |
+| L6 | Start of stage 3 |
+| L8 | Start of stage 6 |
+| L7 | Start of stage 7 |
+
+### 9.2 Engine functions
+
+| Function | Does |
+|---|---|
+| `next(state)` | Finds the first step after the cursor whose `when` is true |
+| `back(state)` | Goes to the previous shown step. Never loses answers |
+| `openStage(n)` | Opens a finished stage from the path (R-13). After its last step, returns to the cursor |
+| `remaining(state)` | Counts the steps left in the current stage, for "2 quick taps left" (R-05). Never a total |
+| `recap(state)` | Gives `{ lastDone, next }` for the return line (R-12) |
+| `canDownload(state)` | True when the CV has a name and one visible experience line (R-14) |
+
+- **"Skip for now"** moves on without marking the step done. The step shows again on the final checklist only if it matters there (bible section 15).
+- **Rounds of cards (R-20).** The first round shows 6 cards, later rounds 8 to 10, most common first. A round never repeats a card the user already sorted. From round 2, cards from the universal deck are mixed in. After each round: "Show me more" or "That's enough for now".
+- **"I'm stuck" (R-27)** plays the deck's 4 scenes. The cards named in the scenes move to the front of the remaining deck.
+- **Level up (R-22, R-23).** It runs on up to 4 cards per experience, "Did this a lot!" cards first. It shows one row at a time, and stops at 3 chips in total or when the rows run out.
+
+### 9.3 Points and progress (R-42 to R-49)
+
+`economy.ts` holds pure functions, called by the store when a step finishes:
+
+| Event | Effect |
+|---|---|
+| Step finished | +10 XP. Streak +1 if the last step was less than 10 minutes ago, otherwise streak = 1 (R-43) |
+| Lesson finished, or skipped with "I know this" | +5 XP |
+| Stage finished | +25 XP. Folio gets a fold (R-45). Milestone 2, 3 or 4 when it applies (R-46) |
+| Name typed at S1.1 | Milestone 1 |
+| First finished step on a new calendar day | `daysCount` +1. It never goes down (R-44) |
+| "Skip for now" | Nothing: no XP, no penalty |
+| Sort choice | The same +10 for the sort step whatever the choice. "Not me" counts as much as "Did this a lot!" (R-28) |
+
+- The streak badge shows only at 3, 5 and 10. A streak that resets is never mentioned (R-43).
+- XP is never taken away. There are no hearts, lives, leaderboards or boosts (R-49).
+- **Calm mode** hides XP, streaks, banners and confetti, and mutes celebration sounds. The path and the growing CV stay (R-47).
+
+---
+
+## 10. Skill inference (R-24 to R-26)
+
+The app suggests a skill only when two things the user said point to it.
+
+### 10.1 Signals
+
+| Source | Signal it gives |
+|---|---|
+| Card sorted "Did this" | **action** for each of the card's skills |
+| Card sorted "Did this a lot!" | **action** + **proof** (repetition) |
+| Chip with a `proof` mark | **proof** for each of the card's skills |
+| Chip with `skills` | **action** for those skills |
+| Superpower option picked | **tile** for its skill |
+| "Yes, for real" after a superpower | **action** for its skill |
+| Tool ladder "I can do it on my own" | **action** |
+| Tool ladder "I've shown someone else how" | **action** + **proof** (responsibility) |
+| Tool ladder "I've tried it with help" | **basics** (never counted) |
+
+### 10.2 The rule
+
+```ts
+suggest(skill) = signals(skill) >= 2 && actions(skill) >= 1      // basics never count
+```
+
+- A superpower tile alone is never enough. Two tiles still have no action (R-24).
+- Signals are **worked out each time** from the saved answers. They are never stored, so they can't get out of step.
+- **Direct claims skip the rule.** A tool the user rated "on my own" or "shown someone" goes on the list as their own choice. The rule only controls what the app *suggests*.
+
+### 10.3 Where suggestions appear
+
+- **Flip (S2.7).** Skills from this experience's cards and chips that pass the rule, using all signals so far. At most 6, most signals first. Skills already decided don't show again. If none pass: `flip_empty`.
+- **Each skill** has "Add to my CV", "Not now" and "Not sure it counts", all the same size (R-25). "Not sure" shows Folio's question, then "Yes, fair" or "Leave it out" (R-26).
+- **Skill list (S3.6).** Added skills, passing skills not yet decided, and directly claimed tools. The user keeps up to 12 and orders them with "Move up" and "Move down".
+- **Intro strengths (stage 6)** start with the two added soft skills that have the most signals. The user can swap them.
+
+---
+
+## 11. The CV model
+
+### 11.1 `toCvView(state, lang, market)`
+
+It returns plain data that the preview, the PDF and the plain text all read (R-60):
+
+```ts
+type CvView = {
+  lang: 'en' | 'fr'; langTag: 'en-CA' | 'fr-CA' | 'fr-FR'; paper: 'LETTER' | 'A4'   // R-54
+  name: string; contactLine: string                                              // "Montréal, QC | 514-… | …"
+  sections: Array<{ id: SectionId; heading: string; entries: Entry[] }>
+}
+type Entry = { title: string; subtitle: string; bullets: string[] }   // subtitle = "Place | dates"
+```
+
+- **Section order** follows PRD section 10.1. Education moves to the top when there is no paid job or fewer than 2 experiences.
+- **Inside a section:** most recent first. Current experiences come first.
+- **Experience lines:** cards sorted "Did this" or "a lot", not hidden, "a lot" first, then the user's order. At most 4 per experience (R-23).
+- **Title:** the role in the CV language, in the chosen French form (R-40), or the typed title. A typed title with no version in the CV language shows a soft marker in the preview and the offer `typed_other_lang` (R-39). It is never marked in the PDF.
+- **Skills:** two lines, "Tools and techniques:" and "Personal strengths:" (bible 10.4). In French, skill names start in lowercase inside the line unless they are proper names.
+- **Languages:** shown when there is more than one. **Certifications:** shown when there is any.
+- **Empty CV:** the preview shows soft grey example lines where content will go (R-07). They never reach the PDF or the plain text.
+
+### 11.2 Dates (R-55)
+
+`formatRange(start, end, current, lang, market)` uses the month names and patterns in bible section 17:
+
+| Case | English | Québec French | France French |
+|---|---|---|---|
+| Finished | January 2024 – December 2025 | Janvier 2024 à décembre 2025 | Janvier 2024 – Décembre 2025 |
+| Current | January 2024 – Present | Depuis janvier 2024 | Depuis janvier 2024 |
+| No month | 2023 – 2024 | 2023 à 2024 | 2023 – 2024 |
+
+### 11.3 French typography (R-38)
+
+The CV follows the market exactly. The app's own screens use one style for both markets (the Canada column), because the app language is not tied to a market.
+
+| Before | Canada (Québec) | France |
+|---|---|---|
+| `:` | no-break space (U+00A0) | no-break space (U+00A0) |
+| `;` `!` `?` | no space | narrow no-break space (U+202F) |
+| inside `«  »` | no-break space | narrow no-break space |
+| thousands, as in "1 000" | no-break space | narrow no-break space |
+
+Content is written with ordinary spaces. `frTypography(text, market)` swaps them in one pass. Tests run it on every line.
+
+### 11.4 Two languages on screen (R-31)
+
+When the CV language differs from the app language, each line in the preview shows its meaning in the app language underneath, in small muted text. It is built from the same choices with the app language. Each block has the right `lang` attribute (`lang="fr-CA"` and so on), so screen readers pronounce it properly.
+
+---
+
+## 12. PDF and plain text
+
+### 12.1 Making the PDF (R-52 to R-57)
+
+- **Loaded on demand.** `await import('@react-pdf/renderer')` runs when the user first presses Download, or quietly once they reach stage 7. The first page load never pays for it.
+- **Fonts.** Inter Regular and SemiBold, static TTF files served from `/fonts` and embedded in the PDF (`Font.register`). Inter is under the SIL Open Font License. If the glyph test (12.3) fails, we switch to the built-in Helvetica and replace narrow no-break spaces with ordinary no-break spaces.
+- **No word splitting:** `Font.registerHyphenationCallback(word => [word])` (R-53).
+- **Layout:** one column; text only; no tables, icons, photos, bars or stars; contact details in the page body, never in `fixed` headers or footers (R-52).
+
+| Part | Style |
+|---|---|
+| Page | Letter (612 × 792 pt) for Canada; A4 (595 × 842 pt) for France and elsewhere. Margins 54 pt (0.75 in) |
+| Name | 22 pt, SemiBold |
+| Contact line | 10 pt, muted ink |
+| Section heading | 13 pt, SemiBold, 0.75 pt rule under it, 14 pt space above |
+| Entry title | 11 pt, SemiBold |
+| Subtitle (place, dates) | 10 pt, muted ink |
+| Bullet line | 10.5 pt, line height 1.35, "•" with a 12 pt hanging indent |
+| Colours | Ink #2B2140 for text, #6B6080 for muted text, #8C81A3 for rules |
+
+- **Document details:** title "Amina Diallo – CV", author = name, subject "CV", creator and producer "Petit Pas", language = `langTag` (R-53). **Check at T-39** that react-pdf's `Document` writes the language, and confirm it with the PDF test.
+- **Page count (R-57):** a hidden render-callback text (`render={({ totalPages }) => …}`) reports the page count after each build. The preview shows it, with the kind tip `page_count_over` above one page. Download is never blocked.
+- **File name (R-56):** `Amina-Diallo-CV-FR.pdf`. Accents are removed (NFD normalization), spaces become hyphens, and other characters are dropped. If the name is empty, the file is `CV-EN.pdf`.
+- **Download:** `pdf(doc).toBlob()`, then a temporary link with `download`. The link is freed after a minute. If the browser ignores `download` (old iOS), the PDF opens in a new tab.
+
+### 12.2 Plain text (R-58)
+
+`toPlainText(view)` reads the same model:
+
+```
+AMINA DIALLO
+Montréal, QC | 514-555-0123 | amina.diallo@example.com
+
+PROFILE
+1 to 2 years of customer service experience in shops, cafés and restaurants. …
+
+WORK EXPERIENCE
+Barista
+Café du Coin, Montréal | June 2024 – Present
+- Serve 50 to 100 customers a day on weekends
+```
+
+Headings use `toLocaleUpperCase(lang)`. Bullets are "- ", which pastes safely into job forms. Copying uses `navigator.clipboard.writeText()`. If that fails, a dialog shows the text already selected.
+
+### 12.3 What the PDF tests prove
+
+Run on PDFs downloaded by Playwright, read back with `pdfjs-dist` (T-47):
+
+- Every word of the CV model comes back **as text, in reading order**, for EN, Québec FR and France FR.
+- Accents, « », ’ and the dash come back exactly. No word is split at a line end.
+- Words with "fi", "fl" and "ff" ("office", « fiabilité », "Profile") come back whole. This catches font ligatures that break job-site software.
+- The fonts are embedded. The title, author and language are set.
+- The page size matches the market, and the page count matches the preview.
+- Every character used in content exists in the font (glyph test, in Vitest with the font file).
+
+---
+
+## 13. Languages in the code
+
+- **next-intl setup:** `routing.ts` (`locales: ['en', 'fr']`, `defaultLocale: 'en'`, `localePrefix: 'always'`), `request.ts` (loads `messages/<locale>.json`), `navigation.ts` (locale-aware `Link` and `useRouter`).
+- **Message groups:** `common`, `folio`, `notices`, `steps`, `lessons.ui`, `game`, `cv`, `about`. Plurals use ICU: `{n, plural, one {…} other {…}}`.
+- **Market words:** `useMarketT()` (section 6.2). Content files use `pick(t, lang, market)`.
+- **Two languages at once:** the app's UI follows `uiLocale`. The CV preview, PDF and plain text follow `cvLocale`. Any block in the other language gets its own `lang` attribute.
+- **French screen typography:** the build step that loads messages runs the Canada column of `frTypography` over French UI text (section 11.3).
+- **"vous" (R-41) and tone (R-08):** reviewed by people in the content report. Not testable by code.
+
+---
+
+## 14. Motion
+
+`MotionConfig reducedMotion` follows the in-app setting: "system" maps to `"user"` (follow the device), and "reduced" maps to `"always"`. Motion's own default is `"never"`, so we always set it (R-70). With reduced motion, Motion turns off movement and keeps fades.
+
+**Tokens:** fast 120 ms · base 200 ms · slow 320 ms · easing `cubic-bezier(0.2, 0.8, 0.2, 1)` · spring `{ stiffness: 380, damping: 30 }`.
+
+| Moment | Full motion | Reduced motion | Sound cue |
+|---|---|---|---|
+| Step change | New step slides 24 px and fades in, 200 ms | Fade, 150 ms | — |
+| Button press | Moves down 2 px as its 4 px edge shrinks, 80 ms | Same (tiny, not a movement effect) | tap |
+| Sort: dragging a card | Card follows the finger and tilts with it (x ÷ 20, at most ±12°). Pile labels with words and icons appear after 60 px | No drag. The three buttons only | — |
+| Sort: deciding | Decided past 120 px or faster than 600 px/s sideways. Up past 100 px, or faster than 600 px/s upward, means "a lot". The card flies to its pile in 300 ms and the next card grows from 96% | Fade out, fade in | notMe · did · lots |
+| Undo | The card springs back from its pile | Fade in | undo |
+| Chip picked | Chip pops (scale 1 → 1.06 → 1, 160 ms). Its words travel into the line (shared `layoutId`), 280 ms spring | Colour change. Words fade into the line | chip1 · chip2 · chip3 |
+| Line lands in the CV | Amber highlight fades over 1.2 s. The preview scrolls to the line | Highlight only, no scroll animation | lineLands |
+| Flip | `rotateY` 0 → 180°, 450 ms, perspective 1000 px, `backfaceVisibility: hidden` | **Split card:** both faces shown, front above back, with a fade | flip |
+| Not quite | Amber panel rises 12 px and fades in, 180 ms. Never a shake | Fade | notQuite |
+| XP | "+10" floats up 16 px and fades, 700 ms | Fade | — |
+| Streak at 3, 5, 10 | Badge pops in with a spring | Fade | streak |
+| Stage done | Folio gains a fold: a coloured layer unfolds from a corner, 400 ms spring | Fade | sectionDone |
+| Milestone banner | Slides down 16 px, stays 4 s, pauses while hovered or focused | Fade | — |
+| CV ready | Confetti once, under 2 s (`canvas-confetti`, about 80 pieces, `disableForReducedMotion: true`). Folio folds into a bird, 600 ms | No confetti. The bird fades in | cvReady |
+
+- **Calm mode** removes XP floats, streaks, banners and confetti (R-47, R-48).
+- **Keyboard shortcuts for the deck** work only while the deck has focus: ← Not me, → Did this, ↑ Did this a lot!, U Undo (R-19, R-21). The three big buttons are always on screen.
+
+---
+
+## 15. Sound (R-50, R-51)
+
+All sounds are made in the browser with the Web Audio API. There are no audio files.
+
+- **Engine:** one `AudioContext`, created on the first sound after the user switches sound on (a click, so browsers allow it). Chain: each cue → master gain (volume × 0.5) → compressor → speakers.
+- **Off at first visit.** When sound is off, no `AudioContext` is created at all.
+- **Throttle:** the same cue never plays twice within 40 ms.
+- **Calm mode** mutes the celebration cues: streak, sectionDone, cvReady.
+- **Never a buzzer:** only sine and triangle waves, and filtered noise. No square or sawtooth waves, no low harsh tones.
+- **Envelope:** 5 ms attack, then exponential fade, unless the table says otherwise.
+
+| Cue | Recipe | Length | Gain |
+|---|---|---|---|
+| tap | White noise through a band-pass filter at 1800 Hz | 18 ms | 0.18 |
+| select | Triangle wave gliding 660 → 740 Hz | 70 ms | 0.20 |
+| chip1, chip2, chip3 | Sine E5 (659 Hz), G5 (784 Hz), B5 (988 Hz): rising as more chips are picked | 90 ms | 0.20 |
+| notMe | Soft sine "tock" at 440 Hz. Neutral, not sad | 60 ms | 0.12 |
+| did | Triangle C5 (523 Hz) then E5 (659 Hz) | 2 × 70 ms | 0.18 |
+| lots | Two quick pops (sine 880 Hz with a fast pitch drop), 50 ms apart | 120 ms | 0.18 |
+| flip | Noise through a band-pass filter sweeping 600 → 2400 Hz | 220 ms | 0.15 |
+| lineLands | Chime: sine C6 (1047 Hz), then E6 (1319 Hz) 90 ms later | 270 ms | 0.18 |
+| notQuite | Warm sine pair, 220 + 330 Hz, 20 ms attack | 220 ms | 0.12 |
+| sectionDone | Triangle C5, D5, E5, G5, 90 ms apart | 450 ms | 0.18 |
+| cvReady | C5, E5, G5, then C6 held 600 ms with gentle vibrato (5.5 Hz) | 1 s | 0.20 |
+| undo | The select glide in reverse, 740 → 660 Hz | 70 ms | 0.20 |
+| streak | Soft sparkle: sine G6 (1568 Hz), three quick taps | 180 ms | 0.10 |
+
+The developer page `/en/lab` (development builds only, or with `PETIT_PAS_LAB=1`) plays every cue, for tuning at CP3. It also shows the fonts, colours, parts and Folio.
+
+---
+
+## 16. Accessibility (R-68 to R-74)
+
+Target: WCAG 2.2 level AA (R-68).
+
+**Keyboard (R-69)**
+
+| Where | Keys |
+|---|---|
+| Everywhere | Tab and Shift+Tab move. Enter or Space presses. Esc closes dialogs and sheets. A skip link comes first |
+| Sort deck (with focus) | ← Not me · → Did this · ↑ Did this a lot! · U Undo |
+| Chip rows | Tab to a chip, Space to press it. Pressing another chip in a one-choice row moves the choice |
+| Path | Tab to a finished stage, Enter opens it |
+| Lists you can reorder | "Move up" and "Move down" buttons, never drag-only |
+
+**Screen readers (R-72)**
+
+| Part | How it is built |
+|---|---|
+| Step change | Focus moves to the step's question heading (`tabIndex={-1}`), after the transition |
+| Sort deck | Each card is an `article` named "Card 3 of 6". After a choice, a polite live message: "Did this. 4 cards to go." |
+| Chip rows | `role="group"` named by the question. Chips are buttons with `aria-pressed` |
+| Live CV line | A polite live region reads the updated line, 400 ms after the last tap |
+| New CV line | "Added to your CV: …" in a polite live region |
+| Flip card | The hidden face gets `inert` and `aria-hidden="true"`. Focus moves to the face now shown |
+| Path | `nav` named "Your path", stages in a list, the current one with `aria-current="step"` |
+| Dialogs and sheets | shadcn (Radix) dialogs: focus stays inside, Esc closes, focus returns where it was |
+| Notices and lesson feedback | `role="status"` |
+| Folio | Decorative (`aria-hidden`). The speech bubble is real text |
+
+**More rules**
+
+- **Never colour alone (R-74):** piles, pressed chips and lesson feedback always have words and an icon (✓, a pile icon). Pressed chips also get a thicker border, so they still show in Windows high-contrast mode (`forced-colors`).
+- **Targets (R-71):** every control is at least 48 × 48 px. Main buttons are 56 px tall.
+- **Small screens and zoom (R-73):** works from 320 px wide and at 200% text zoom. We use `rem` units and no fixed heights. The card width is `min(92vw, 420px)`.
+- **Focus ring:** 3 px violet (#6C3BEA), 2 px offset. Contrast with paper is 5.81:1.
+- **Automatic checks:** axe runs on every stage in Playwright, with no violations allowed for WCAG A and AA (T-44).
+
+---
+
+## 17. Design tokens
+
+Tokens live in `src/styles/globals.css` with Tailwind v4's `@theme`. shadcn's own variables point to them.
+
+```css
+@theme {
+  --color-ink: #2B2140;       --color-paper: #FFF9F0;     --color-violet: #6C3BEA;
+  --color-sunny: #FFC93C;     --color-mint: #3DDC97;      --color-sky: #62C6FF;      --color-coral: #FF8A73;
+  --color-amber: #FFE9B0;     --color-muted: #6B6080;     --color-line: #8C81A3;
+  --color-lilac: #C9B8FF;     --color-peach: #FFC6A8;     --color-mint-tint: #D6F8E8;
+  --color-sky-tint: #DDF2FF;  --color-coral-tint: #FFE0D9; --color-sunny-tint: #FFF0C2; --color-lilac-tint: #EEE8FF;
+  --radius-card: 16px;  --radius-control: 12px;  --radius-pill: 999px;
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+```
+
+**shadcn mapping:** background → paper · foreground → ink · card and popover → white · primary → violet · primary-foreground → white · secondary → sunny · accent → sunny tint (menu hover) · muted → lilac tint · muted-foreground → muted · ring → violet · border and input → line. Tailwind's default palette is removed (`--color-*: initial`), so no red class exists at all. **"Destructive" maps to ink, not red** (R-09): Erase uses an ink button inside a confirmation.
+
+**Contrast, computed from the tokens** (WCAG AA needs 4.5:1 for text, 3:1 for borders and icons):
+
+| Pair | Ratio | Pair | Ratio |
+|---|---|---|---|
+| Ink on paper | 14.39 | White on violet (main button) | 6.08 |
+| Ink on sunny | 9.81 | Violet on paper (links, focus) | 5.81 |
+| Ink on mint | 8.52 | Muted on paper | 5.56 |
+| Ink on sky | 7.92 | Muted on amber | 4.86 |
+| Ink on coral | 6.55 | Muted on mint tint | 5.11 |
+| Ink on amber ("Not quite" panel) | 12.58 | Muted on sky tint | 5.05 |
+| Ink on lilac / peach | 8.45 / 9.97 | Border (line) on paper | 3.47 |
+
+A unit test recomputes these from the CSS file, so a token change can't silently break contrast (T-05).
+
+**Stage colours** (PRD 5.2): 0 paper · 1 sky · 2 coral · 3 mint · 4 sunny · 5 lilac · 6 peach · 7 mint tint.
+
+**Type and shapes**
+
+| Item | Value |
+|---|---|
+| Body text | 18 px, line height 1.5 |
+| Step question | 26 px, semibold |
+| Small text | 15 px, never smaller |
+| Buttons | 2 px ink border, 4 px solid ink bottom edge, radius 12 px, 48 px tall at least (56 px for main buttons) |
+| Cards | 2 px ink border, radius 16 px, soft shadow |
+| Spacing | Tailwind's 4 px scale |
+| Breakpoints | Tailwind defaults. The CV side panel appears at `lg` (1024 px) |
+| App font | Chosen at T-05 from a side-by-side test (`/en/lab`): Nunito, Fredoka (headings) with Nunito, or Atkinson Hyperlegible Next. **Proposed and applied for the CP3 review: Fredoka headings, Nunito text.** Loaded with `next/font`, which copies the files into the site, so there is no request to Google at runtime (R-62) |
+
+---
+
+## 18. Folio, the mascot
+
+- **One React SVG component:** `<Folio mood folds bird size />`. Sizes 64, 96 or 128 px.
+- **Body:** a paper page (paper fill, 3 px ink outline, rounded corners) with a folded top corner. Two oval eyes, a mouth, and soft coral cheeks.
+- **Moods:** `hello` (waving), `thinking` (eyes up, small round mouth), `happy` (smiling closed eyes), `proud` (big smile), `cosy` (half-closed eyes, soft smile). **There is no sad, angry or disappointed mood in the code at all**, so it can never appear (R-10).
+- **Folds (R-45):** one coloured triangle per finished stage, in stage colours (sky, coral, mint, sunny, lilac, peach), added in a fixed order.
+- **Bird:** at stage 7, a separate origami-bird drawing with the same face.
+- **Blink** every 4 to 7 seconds, at random. No blinking with reduced motion.
+- **Speech bubble:** real text next to Folio, from `messages/*.json`.
+
+---
+
+## 19. Testing
+
+| Layer | Tool | What it checks | Task |
+|---|---|---|---|
+| Content | Vitest + zod | Schemas, EN/FR parity, links between IDs, deck sizes, scenes, every chip combination (section 7.6) | T-24 |
+| Logic | Vitest | Pattern filling, `joinList`, French typography, dates, inference rule, journey engine, economy, CV order, migrations, file names, contrast | T-25 to T-27, T-38 |
+| Glyphs | Vitest + font file | Every character in content exists in the PDF font | T-39 |
+| Journey | Playwright | Full run in EN and FR; Canada and France; desktop and phone sizes (down to 320 px) | T-46 |
+| Keyboard only | Playwright | The full journey with no mouse | T-46 |
+| Reduced motion | Playwright (`reducedMotion: 'reduce'`) | Split card, no confetti, everything still works | T-46 |
+| Storage | Playwright | Blocked storage, full storage, broken data, two tabs, Save and Open a copy, Erase | T-46 |
+| Language | Playwright | Switching app language keeps data. Switching CV language rebuilds every line | T-46 |
+| PDF | Playwright + pdfjs-dist | Section 12.3 | T-47 |
+| Accessibility | @axe-core/playwright | No WCAG A or AA violations on any stage | T-44 |
+| Network | Playwright | No request leaves the site during a full run (R-62) | T-46 |
+| Speed | Lighthouse (manual at CP4) | Section 20 | T-48 |
+
+GitHub Actions runs `typecheck`, `lint`, `test` and `build` on every push. Playwright runs on pull requests and before each checkpoint.
+
+---
+
+## 20. Performance
+
+| Measure | Budget |
+|---|---|
+| JavaScript on first load, compressed | At most 180 KB, not counting the PDF code |
+| PDF code | Its own chunk, loaded on demand (section 12.1) |
+| Lighthouse on a phone profile | Performance 90 or more, Accessibility 95 or more |
+| Response to a tap | Visible feedback within 100 ms |
+| Images | SVG only. No photos |
+
+---
+
+## 21. Errors
+
+- **Each step** sits inside a React error boundary. If a step breaks: "Something went wrong on this step. Your CV is safe." with "Try again" and "Skip for now".
+- **Whole page:** `error.tsx` with the same message and a link back to the journey.
+- **Saved data** problems follow section 8.3. **PDF** problems: "We couldn't make the PDF this time. Try again, or copy your CV as plain text."
+- **No error reporting service.** Nothing leaves the device (R-62).
+
+---
+
+## 22. Deployment and security
+
+- **GitHub:** a new repository. Default branch `main`. Pull requests for each larger task.
+- **Vercel:** connected to the GitHub repository. Each pull request gets a preview link; `main` goes to production. Node version set to match local (22 or 24). **No Vercel Analytics or Speed Insights** (R-62).
+- **Security headers** (set in `next.config.ts`, production only):
+
+| Header | Value |
+|---|---|
+| Content-Security-Policy | `default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` |
+| Referrer-Policy | `no-referrer` |
+| X-Content-Type-Options | `nosniff` |
+| Permissions-Policy | `camera=(), microphone=(), geolocation=()` |
+
+- **Why `'unsafe-inline'` for scripts:** static Next pages carry small inline start-up scripts. Per-request nonces need a server, which a static site doesn't have. The real protection here is `connect-src 'self'`: the page cannot send anything to another site, which enforces R-62. The app also never shows HTML from users.
+- **Why `'wasm-unsafe-eval'`:** react-pdf's layout engine may use WebAssembly. **Check at T-39:** run the PDF test with this policy, and remove the keyword if the PDF works without it.
+
+---
+
+## 23. Traceability: rule → design → task
+
+| Rules | What | SDD section | Tasks |
+|---|---|---|---|
+| R-01 to R-05 | Screen rules: one decision, under 60 s, ways out, no timers, small numbers | 5, 9.2 | T-10, T-27 |
+| R-06 | Typing only where needed | 8.1 | T-28, T-30 |
+| R-07 | Preview never blank | 11.1 | T-37 |
+| R-08, R-41 | Tone, « vous » | Bible 1; 13 | T-21, T-24 |
+| R-09 | No red | 17 | T-05, T-29 |
+| R-10 | Folio never sad | 18 | T-07 |
+| R-11 | Leaving is safe | 8.4 | T-26 |
+| R-12, R-13 | Return recap; stage order and reopening | 9.2 | T-27 |
+| R-14 | Download early | 9.2, 12 | T-39, T-40 |
+| R-15, R-16 | Lessons | 6.1, 9.1 | T-29 |
+| R-17 | Intro last | 9.1 | T-36 |
+| R-18 | Loop order | 9.1 | T-30 to T-33 |
+| R-19, R-21 | Three sort buttons, shortcuts, undo | 14, 16 | T-31 |
+| R-20, R-27 | Rounds; "I'm stuck" | 9.2 | T-31 |
+| R-22, R-23 | Level up (3 chips); 4 lines, hide and move | 7, 9.2, 11.1 | T-32, T-37 |
+| R-24 to R-26 | Two-signal rule; user's yes; "Not sure it counts" | 10 | T-33 |
+| R-28 | Points don't reward bigger claims | 9.3 | T-38 |
+| R-29 | Ranges, "I don't know" | 7.6 | T-24 |
+| R-30 | Behaviour ladders | 8.1, 10.1 | T-34, T-35 |
+| R-31 | Meaning lines in the app language | 11.4 | T-37 |
+| R-32, R-33 | Separate settings; CV language rebuild | 1, 8.1 | T-08, T-37, T-46 |
+| R-34 | EN/FR parity breaks the build | 6.2, 19 | T-24 |
+| R-35, R-36 | No French gluing; nouns of action | 7 | T-24, T-25 |
+| R-37 | Market wording | 6.1, 6.2 | T-20 |
+| R-38 | French punctuation | 11.3 | T-25 |
+| R-39 | Typed text | 7.5, 8.8, 11.1 | T-37 |
+| R-40 | Feminine or masculine job titles | 6.1, 11.1 | T-30 |
+| R-42 to R-46, R-49 | XP, streak, days, folds, milestones, no dark patterns | 9.3 | T-38 |
+| R-47, R-48 | Calm mode; confetti | 9.3, 14, 15 | T-38 |
+| R-50, R-51 | Sound | 15 | T-09 |
+| R-52 to R-54 | ATS-safe PDF, real text, paper size | 12.1 | T-39, T-47 |
+| R-55 | Dates | 11.2 | T-25 |
+| R-56, R-57 | File name; page count | 12.1 | T-39 |
+| R-58 | Plain text | 12.2 | T-40 |
+| R-59 | No sensitive data, insurance number warning | 8.1, 8.8 | T-28 |
+| R-60 | One CV model | 1, 11.1 | T-37, T-47 |
+| R-61, R-67 | Save every tap; versions and safe loading | 8.3, 8.4 | T-26 |
+| R-62 | No tracking or third-party requests | 4, 17, 21, 22 | T-43, T-46, T-62 |
+| R-63, R-64 | Save a copy, Open a copy, Erase | 8.6 | T-41 |
+| R-65, R-66 | Storage problems; two tabs | 8.5, 8.7 | T-26, T-46 |
+| R-68, R-69, R-72, R-74 | WCAG AA, keyboard, screen readers, not colour alone | 16 | T-44, T-46 |
+| R-70 | Reduced motion | 14 | T-10, T-46 |
+| R-71, R-73 | Target size; 320 px and zoom | 16, 17 | T-06, T-45 |
+| R-75 | Credits | Bible 16 | T-43 |

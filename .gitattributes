@@ -1,0 +1,5 @@
+# Store every text file with LF line endings, on Windows too, so CI (Linux) and local checkouts match.
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.woff2 binary

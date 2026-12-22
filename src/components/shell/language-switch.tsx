@@ -1,0 +1,39 @@
+'use client';
+
+import { Languages } from 'lucide-react';
+import { useLocale } from 'next-intl';
+import { LOCALE_NAMES } from '@/content/locale-names';
+import { Link, usePathname } from '@/i18n/navigation';
+import { isAppLocale } from '@/i18n/routing';
+import { cn } from '@/lib/utils';
+import { useStore } from '@/store/store';
+
+/**
+ * Moves the same page to the other language (/en/… ↔ /fr/…). The saved CV is shared, because
+ * localStorage belongs to the whole site (SDD section 4). No cookie is written.
+ */
+export function LanguageSwitch({ className }: { className?: string }) {
+  const locale = useLocale();
+  const pathname = usePathname();
+  const setSetting = useStore((state) => state.setSetting);
+  const other = locale === 'en' ? 'fr' : 'en';
+
+  return (
+    <Link
+      href={pathname}
+      locale={other}
+      hrefLang={other}
+      lang={other}
+      onClick={() => {
+        if (isAppLocale(other)) setSetting('uiLocale', other);
+      }}
+      className={cn(
+        'edge inline-flex min-h-12 items-center gap-2 rounded-control bg-white px-3 text-base font-bold hover:bg-accent sm:px-4',
+        className,
+      )}
+    >
+      <Languages aria-hidden="true" className="size-5" />
+      {LOCALE_NAMES[other]}
+    </Link>
+  );
+}
