@@ -279,6 +279,7 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
     ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
     ['where did it happen', '/en/play', () => at('S2.2', BARISTA)],
     ['role picker', '/en/play', () => at('S2.3', BARISTA, (s) => { s.experiences[0]!.roleId = undefined; s.experiences[0]!.customTitle = { en: 'warehouse' }; })],
+    ['place and dates', '/en/play', () => at('S2.4', BARISTA)],
     ['role after tasks', '/fr/play', () => at('S2.5b', BARISTA, (s) => { s.experiences[0]!.nameLater = true; })],
     ['sorting', '/en/play', () => at('S2.5', BARISTA, (s) => (s.experiences[0]!.cards = []))],
     ['level up', '/fr/play', () => at('S2.6', BARISTA)],

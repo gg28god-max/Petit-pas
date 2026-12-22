@@ -246,8 +246,8 @@ function MonthYear({
   const now = new Date().getFullYear();
   const months = monthNames(ui);
   return (
-    <fieldset className="flex flex-col gap-2 rounded-card bg-card p-3 shadow-raise">
-      <legend className="px-1 font-semibold">{label}</legend>
+    <fieldset className="flex flex-col gap-2 border-0 p-0">
+      <legend className="mb-1.5 block font-semibold">{label}</legend>
       <YearPicker
         label={`${label}, ${t('journey.year')}`}
         value={value?.year}
@@ -256,14 +256,21 @@ function MonthYear({
         onChange={(y) => onChange(y ? { year: y, month: noMonth ? undefined : value?.month } : undefined)}
       />
       {!noMonth && value?.year ? (
-        <div role="group" aria-label={`${label}, ${t('journey.month')}`} className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
+        <div
+          role="group"
+          aria-label={`${label}, ${t('journey.month')}`}
+          className="grid grid-cols-3 gap-1.5 rounded-card bg-black/25 p-2 shadow-[inset_0_2px_6px_rgb(0_0_0/0.45)] sm:grid-cols-4"
+        >
           {months.map((m, i) => (
             <button
               key={m}
               type="button"
               aria-pressed={value.month === i + 1}
               onClick={() => onChange({ year: value.year, month: value.month === i + 1 ? undefined : i + 1 })}
-              className={cn('min-h-12 rounded-control px-1 text-sm font-semibold shadow-raise hover:bg-accent', value.month === i + 1 ? 'bg-primary text-primary-foreground' : 'bg-accent')}
+              className={cn(
+                'min-h-12 rounded-control px-1 text-sm font-semibold shadow-raise transition-colors',
+                value.month === i + 1 ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-accent',
+              )}
             >
               {m}
             </button>
@@ -298,17 +305,19 @@ export function PlaceDatesStep({ entry, state, nav, frame, ui }: StepProps) {
         })
       }
     >
-      <TextField label={t('journey.place_label')} value={place} onChange={setPlace} placeholder={t('journey.place_example')} />
-      <MonthYear label={t('journey.start_label')} value={start} onChange={setStart} noMonth={noMonth} ui={ui} />
-      <div className="flex flex-wrap gap-2">
-        <Chip selected={current} onSelectedChange={setCurrent}>
-          {t('journey.still_here')}
-        </Chip>
-        <Chip selected={noMonth} onSelectedChange={setNoMonth}>
-          {t('journey.no_month')}
-        </Chip>
+      <div className="flex flex-col gap-5">
+        <TextField label={t('journey.place_label')} value={place} onChange={setPlace} placeholder={t('journey.place_example')} />
+        <MonthYear label={t('journey.start_label')} value={start} onChange={setStart} noMonth={noMonth} ui={ui} />
+        {!current ? <MonthYear label={t('journey.end_label')} value={end} onChange={setEnd} noMonth={noMonth} ui={ui} /> : null}
+        <div className="flex flex-wrap gap-2 pt-1">
+          <Chip selected={current} onSelectedChange={setCurrent}>
+            {t('journey.still_here')}
+          </Chip>
+          <Chip selected={noMonth} onSelectedChange={setNoMonth}>
+            {t('journey.no_month')}
+          </Chip>
+        </div>
       </div>
-      {!current ? <MonthYear label={t('journey.end_label')} value={end} onChange={setEnd} noMonth={noMonth} ui={ui} /> : null}
     </StepFrame>
   );
 }

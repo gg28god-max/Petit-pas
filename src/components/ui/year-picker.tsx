@@ -52,7 +52,7 @@ export function YearPicker({
         aria-controls={panel}
         aria-label={value ? `${label}: ${value}` : label}
         onClick={toggle}
-        className="edge flex min-h-12 w-full items-center justify-between gap-3 rounded-control bg-accent pr-4 pl-4 text-left text-lg font-semibold"
+        className="edge flex min-h-14 w-full items-center justify-between gap-3 rounded-control bg-card px-4 text-left text-lg font-semibold hover:bg-accent"
       >
         <span className={cn(!value && 'text-muted-foreground')}>{value ?? t('journey.year')}</span>
         <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 transition-transform duration-200', open && 'rotate-180')} />

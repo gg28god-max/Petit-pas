@@ -269,7 +269,7 @@ export function CertificatesStep({ state, nav, frame, market }: StepProps) {
         const cert = list.find((x) => x.id === c.certId);
         if (!cert) return null;
         return (
-          <div key={c.certId} className="flex flex-col gap-1.5 rounded-card bg-card p-3 shadow-raise">
+          <div key={c.certId} className="flex flex-col gap-1.5">
             <span className="font-semibold">{say(cert.name)}</span>
             <YearPicker
               label={`${say(cert.name)}, ${t('journey.year')}`}
