@@ -107,8 +107,8 @@ export function YearPicker({
                     setOpen(false);
                   }}
                   className={cn(
-                    'flex min-h-12 items-center justify-center gap-1.5 rounded-control text-base font-semibold tabular-nums transition-colors',
-                    on ? 'bg-primary text-primary-foreground shadow-glow' : 'bg-card shadow-raise hover:bg-accent',
+                    'flex min-h-12 items-center justify-center gap-1.5 rounded-control text-base font-semibold tabular-nums shadow-raise transition-colors',
+                    on ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-accent',
                   )}
                 >
                   {on ? <Check aria-hidden="true" className="size-4" strokeWidth={3} /> : null}

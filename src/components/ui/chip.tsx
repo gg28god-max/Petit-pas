@@ -26,7 +26,7 @@ export function Chip({ selected, onSelectedChange, className, children, onClick,
       className={cn(
         'inline-flex min-h-12 items-center gap-2 rounded-pill px-4 text-base font-semibold transition-[background-color,box-shadow,transform] duration-100 select-none',
         'bg-card shadow-raise hover:bg-accent active:translate-y-px',
-        'data-[selected=true]:border-transparent data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground data-[selected=true]:shadow-glow',
+        'data-[selected=true]:border-transparent data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground',
         'disabled:pointer-events-none disabled:opacity-50',
         className,
       )}

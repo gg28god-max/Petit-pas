@@ -106,7 +106,7 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
                 onClick={() => toggle(d.id)}
                 className={cn(
                   'edge flex min-h-24 items-center gap-4 rounded-card bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent disabled:opacity-50',
-                  on && 'bg-primary text-primary-foreground shadow-glow hover:bg-blurple-dark',
+                  on && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
                 )}
               >
                 {d.id !== 'universal' ? <ClayIcon name={WORLD_ICONS[d.id]} className="size-14" /> : null}
@@ -236,7 +236,7 @@ function MonthYear({
               type="button"
               aria-pressed={value.month === i + 1}
               onClick={() => onChange({ year: value.year, month: value.month === i + 1 ? undefined : i + 1 })}
-              className={cn('min-h-12 rounded-control px-1 text-sm font-semibold hover:bg-accent', value.month === i + 1 ? 'bg-primary text-primary-foreground shadow-glow' : 'bg-accent shadow-raise')}
+              className={cn('min-h-12 rounded-control px-1 text-sm font-semibold shadow-raise hover:bg-accent', value.month === i + 1 ? 'bg-primary text-primary-foreground' : 'bg-accent')}
             >
               {m}
             </button>

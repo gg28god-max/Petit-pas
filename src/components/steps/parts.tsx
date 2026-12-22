@@ -31,7 +31,7 @@ export function ChoiceButton({
       className={cn(
         'edge flex min-h-14 w-full items-center gap-3 rounded-control bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent',
         icon && 'min-h-[4.5rem]',
-        selected && 'bg-primary text-primary-foreground shadow-glow hover:bg-blurple-dark',
+        selected && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
       )}
     >
       {icon ? <span className="grid w-12 shrink-0 place-items-center">{icon}</span> : null}
