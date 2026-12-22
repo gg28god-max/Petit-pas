@@ -18,7 +18,7 @@ If documents disagree: PRD wins on *what*, the content bible on *words*, the SDD
 
 - CP1 research: approved 21 Dec 2026.
 - CP2 planning (PRD, content bible, SDD, checklist): approved 21 Dec 2026.
-- CP3 scaffold and core shell: **built 22 Dec 2026**, waiting for the GitHub repository (T-01, T-12) and your review. Stop for review at the end of CP3, again at the end of CP4, and before deploying (CP5).
+- CP3 scaffold and core shell: **built and pushed 22 Dec 2026** to `github.com/gg28god-max/Petit-pas` (public, branch `main`), waiting for your review. Stop for review at the end of CP3, again at the end of CP4, and before deploying (CP5).
 - Next.js 16 differs from older versions: read the guides in `node_modules/next/dist/docs/` before using an API (see `AGENTS.md`).
 
 ## Never
