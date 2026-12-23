@@ -38,7 +38,7 @@ Each task card has a line pattern in each language. When the user taps chips, th
 
 ### 0.3 IDs
 
-Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U01`, `R01` (shops), `O01`, `D01`, `S01`, `C01`. Soft skills start with `s.`, hard skills with `h.`. Steps are `S0.1` and so on (PRD section 5.2). Lessons are `L1` to `L8`.
+Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U01`, `R01` (shops), `O01`, `D01`, `S01`, `C01`. Role kits (section 8.7): `it`, with cards `IT1`, and `T01` for cards several tech kits share. Soft skills start with `s.`, hard skills with `h.`, knowledge with `k.`. Steps are `S0.1` and so on (PRD section 5.2). Lessons are `L1` to `L8`.
 
 ---
 
@@ -300,6 +300,11 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | skills_count | {n} of 12 chosen | {n} sur 12 choisies |
 | level_line | Your line | Votre ligne |
 | no_skill_yet | No skills from this one yet. That's fine. | Pas de compétence pour celle-ci. Aucun souci. |
+| know_hint | Tap only what you really used. | Touchez seulement ce que vous avez vraiment utilisé. |
+| know_none | None of these | Rien de tout ça |
+| skills_can | What you can do | Ce que vous savez faire |
+| skills_know | What you know | Ce que vous savez |
+| skills_how | How you work | Votre façon de travailler |
 | milestone | Milestone | Étape clé |
 
 
@@ -914,6 +919,63 @@ C07.need names a health condition, so it is shown as optional and the help text 
 
 - C01 + 2 or 3 + every week + meals, homework, bedtime → "Cared for 2 or 3 children every week, including meals, homework and bedtime routines" / « Garde de 2 ou 3 enfants, chaque semaine : repas, devoirs et routine du coucher »
 
+### 8.7 Role kits
+
+A kit is a small set of cards, tools, knowledge and situations written for one role (PRD R-76). It starts when the person picks a role listed below. Its first cards replace the usual first round at S2.5, and its other cards come at the start of the next round. In stage 3, its tools come first, then its knowledge, then its situations (section 9.1) in place of the general ones.
+
+**Kits**
+
+| Kit | Name (En / Fr) | Roles | First cards | More cards | Tools | Situations |
+|---|---|---|---|---|---|---|
+| it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | h.windows, h.macos, h.ms-suite, h.zendesk, h.jira, h.teamviewer | TS1, TS2 |
+
+**Kit cards** (`T` cards are written to fit any tech kit)
+
+| ID | Card front (En / Fr) | CV line | Rows | Skills |
+|---|---|---|---|---|
+| IT1 | You figured out why a computer, an app or an account wasn't working. / Vous trouviez pourquoi un ordinateur, une application ou un compte ne fonctionnait pas. | En: **Diagnosed and fixed / Diagnose and fix** · `{IT1.what\|computer and software problems}[ for {tech.for}][ {often}]`<br>Fr: `Diagnostic et résolution {IT1.what\|de problèmes informatiques}[ {tech.for}][, {often}]` | IT1.what, tech.for, often | h.tech-support, s.problem-solving |
+| IT2 | You set up computers, phones or accounts for people. / Vous prépariez des ordinateurs, des téléphones ou des comptes pour les gens. | En: **Set up / Set up** · `{IT2.what\|equipment and accounts} for {tech.for\|users}[ ({IT2.size})]`<br>Fr: `Préparation {IT2.what\|d'appareils et de comptes}[ {tech.for}][ ({IT2.size})]` | IT2.what, tech.for, IT2.size | h.computer-setup, s.organization |
+| IT3 | You helped people one at a time, in person, by phone or on screen. / Vous aidiez les gens un à un, en personne, au téléphone ou à l'écran. | En: **Gave / Give** · `one-on-one technical help[ to {tech.for}][ {IT3.how}][ {often}]`<br>Fr: `Soutien technique individuel[ {IT3.how}][ {tech.for}][, {often}]` · *France:* `Support technique individuel[ {IT3.how}][ {tech.for}][, {often}]` | tech.for, IT3.how, often | h.tech-support, s.customer-service, s.patience |
+| IT4 | You kept a record of problems and how they were solved. / Vous notiez les problèmes et leurs solutions. | En: **Kept / Keep** · `clear records of {IT4.what\|problems and solutions}[ {IT4.where}][ {often}]`<br>Fr: `Suivi écrit {IT4.what\|des problèmes et des solutions}[ {IT4.where}][, {often}]` | IT4.what, IT4.where, often | h.documentation, s.attention-to-detail |
+| T03 | You explained something technical in simple words. / Vous expliquiez un sujet technique en mots simples. | En: **Explained / Explain** · `technical topics in plain language[ to {tech.for}][ {T03.how}][ {often}]`<br>Fr: `Vulgarisation de sujets techniques[ {T03.how}][ {tech.for}][, {often}]` | tech.for, T03.how, often | s.communication, s.patience |
+| T01 | You wrote a guide or notes to help others. / Vous rédigiez un guide ou des notes pour aider les autres. | En: **Wrote / Write** · `{T01.what\|guides and notes} for {tech.for\|others}[ {often}]`<br>Fr: `Rédaction {T01.what\|de guides et de notes d'aide}[ {tech.for}][, {often}]` | T01.what, tech.for, often | h.documentation, s.communication |
+| T02 | You were in a team that shared its progress often. / Vous étiez dans une équipe qui faisait souvent le point. | En: **Took part / Take part** · `in {T02.often\|regular} team check-ins`<br>Fr: `Participation à des rencontres d'équipe {T02.often\|régulières}` · *France:* `Participation à des points d'équipe {T02.often\|réguliers}` | T02.often | s.teamwork, s.communication |
+
+**Kit rows**
+
+| Row | Question (En / Fr) | Chips: En → Fr | Extra |
+|---|---|---|---|
+| tech.for | For whom? / Pour qui ? | coworkers: coworkers → pour des collègues (label: Des collègues) · customers: customers → pour la clientèle (label: La clientèle) · school: students and staff → pour des élèves et du personnel scolaire (label: Des élèves et du personnel scolaire) · community: a community group → pour un organisme communautaire (label: Un organisme communautaire) · *France:* pour une association (label: Une association) · relatives: family and friends → pour des proches (label: Des proches) | customers: skill s.customer-service |
+| IT1.what | What wasn't working? / Qu'est-ce qui ne marchait pas ? | devices: computer and printer problems (label: Computers and printers) → de problèmes d'ordinateurs et d'imprimantes (label: Ordinateurs et imprimantes) · apps: software and app problems (label: Software and apps) → de problèmes de logiciels et d'applications (label: Logiciels et applications) · accounts: login and password problems (label: Logins and passwords) → de problèmes de connexion et de mots de passe (label: Connexions et mots de passe) · wifi: Wi-Fi and network problems (label: Wi-Fi and network) → de problèmes de Wi-Fi et de réseau (label: Wi-Fi et réseau) | |
+| IT2.what | What did you set up? / Qu'est-ce que vous prépariez ? | computers: computers and laptops → d'ordinateurs et de portables (label: Ordinateurs et portables) · phones: phones and tablets → de téléphones et de tablettes (label: Téléphones et tablettes) · accounts: user accounts and passwords → de comptes et de mots de passe (label: Comptes et mots de passe) · all: computers, phones and accounts (label: A bit of everything) → d'ordinateurs, de téléphones et de comptes (label: Un peu de tout) | |
+| IT2.size | About how many people? / Environ combien de personnes ? | few: fewer than 10 people → moins de 10 personnes · mid: 10 to 50 people → 10 à 50 personnes · many: more than 50 people → plus de 50 personnes | mid, many: proof (scale) |
+| IT3.how | How? / Comment ? | person: in person → en personne · phone: by phone → par téléphone · screen: by screen sharing (label: On their screen) → par partage d'écran (label: À l'écran) · chat: by chat or email → par clavardage ou par courriel · *France:* par chat ou par e-mail | |
+| IT4.what | Records of what? / Un suivi de quoi ? | problems: problems and solutions → des problèmes et des solutions (label: Problèmes et solutions) · requests: support requests → des demandes de soutien (label: Demandes de soutien) · *France:* des demandes de support (label: Demandes de support) · equipment: equipment and repairs → du matériel et des réparations (label: Matériel et réparations) | |
+| IT4.where | Where did you write it down? / Où est-ce que vous le notiez ? | ticketing: in a ticketing system → dans un système de billetterie · *France:* dans un outil de ticketing · sheet: in a shared spreadsheet → dans un tableur partagé · document: in a shared document → dans un document partagé · logbook: in a logbook → dans un journal de bord | |
+| T03.how | How? / Comment ? | one: one on one → en individuel · group: in small groups → en petits groupes · writing: in writing → par écrit | |
+| T01.what | What did you write? / Qu'est-ce que vous rédigiez ? | steps: step-by-step guides → de guides étape par étape (label: Guides étape par étape) · faq: answers to common questions → de réponses aux questions fréquentes (label: Réponses aux questions fréquentes) · install: installation notes → de notes d'installation (label: Notes d'installation) | |
+| T02.often | How often? / À quelle fréquence ? | daily: daily (label: Every day) → quotidiennes (label: Tous les jours) · *France:* quotidiens (label: Tous les jours) · weekly: weekly (label: Every week) → hebdomadaires (label: Chaque semaine) · monthly: monthly (label: Every month) → mensuelles (label: Chaque mois) · *France:* mensuels (label: Chaque mois) | All: proof (repetition). |
+
+**Kit knowledge** (names in section 10.5). A person only sees the items linked to a card they said yes to, so each one they tap can count.
+
+| Kit | Knowledge | Used in |
+|---|---|---|
+| it | k.os | IT1, IT2 |
+| it | k.networks | IT1, IT2 |
+| it | k.security | IT1, IT2 |
+| it | k.privacy | IT2, IT3, IT4 |
+| it | k.priorities | IT3, IT4 |
+
+**Sample lines**
+
+- IT1 with no chip → "Diagnosed and fixed computer and software problems" / « Diagnostic et résolution de problèmes informatiques »
+- IT1 + wifi + relatives + every week → "Diagnosed and fixed Wi-Fi and network problems for family and friends every week" / « Diagnostic et résolution de problèmes de Wi-Fi et de réseau pour des proches, chaque semaine »
+- IT2 with no chip → "Set up equipment and accounts for users" / « Préparation d'appareils et de comptes »
+- IT3 + customers + phone → "Gave one-on-one technical help to customers by phone" / « Soutien technique individuel par téléphone pour la clientèle » · *France:* « Support technique individuel par téléphone pour la clientèle »
+- IT4 + ticketing + daily → "Kept clear records of problems and solutions in a ticketing system daily" / « Suivi écrit des problèmes et des solutions dans un système de billetterie, au quotidien » · *France:* « Suivi écrit des problèmes et des solutions dans un outil de ticketing, au quotidien »
+- T03 with no chip → "Explained technical topics in plain language" / « Vulgarisation de sujets techniques »
+- T02 + weekly → "Took part in weekly team check-ins" / « Participation à des rencontres d'équipe hebdomadaires » · *France:* « Participation à des points d'équipe hebdomadaires »
+
 ---
 
 ## 9. Stage 3: superpowers and tools
@@ -930,6 +992,8 @@ Each screen says: "There's no wrong answer." / « Il n'y a pas de mauvaise répo
 | SC4 | Something breaks right before the busiest time. What do you do first? / Quelque chose tombe en panne juste avant la période de pointe. Que faites-vous d'abord ? | Find a quick workaround / Trouver une solution de rechange rapide → s.problem-solving · Tell everyone and change the plan / Prévenir tout le monde et changer de plan → s.adaptability · Stay calm and keep going / Garder mon calme et continuer → s.calm-under-pressure · Call the person who can fix it / Appeler la personne qui peut réparer → s.responsibility |
 | SC5 | You have five things to do and one hour left. What do you do first? / Vous avez cinq choses à faire et il reste une heure. Que faites-vous d'abord ? | List them and start with the most urgent / Les lister et commencer par la plus urgente → s.time-management · Do two at once where I can / En faire deux à la fois quand c'est possible → s.multitasking · Ask someone to take one / Demander à quelqu'un d'en prendre une → s.teamwork · Make sure each one is done right / M'assurer que chacune est bien faite → s.attention-to-detail |
 | SC6 | Someone asks you to do something you've never done. What do you do first? / On vous demande de faire quelque chose que vous n'avez jamais fait. Que faites-vous d'abord ? | Look it up and learn it fast / Chercher l'information et apprendre vite → s.learning-agility · Try my own idea / Essayer ma propre idée → s.creativity · Say so honestly and ask who knows / Le dire franchement et demander qui sait → s.communication · Break it into small steps / Découper la tâche en petites étapes → s.planning |
+| TS1 | Someone's computer stops working just before a big meeting. They're stressed. What do you do first? / L'ordinateur de quelqu'un tombe en panne juste avant une grosse réunion. La personne est stressée. Que faites-vous d'abord ? | Let them explain what happened / La laisser expliquer ce qui s'est passé → s.active-listening · Find another computer fast / Trouver vite un autre ordinateur → s.problem-solving · Tell them simply what I'm going to do / Lui dire simplement ce que je vais faire → s.communication · Stay calm and check the basics / Garder mon calme et vérifier l'essentiel → s.calm-under-pressure |
+| TS2 | Ten requests are waiting. Everyone says theirs is urgent. What do you do first? / Dix demandes attendent. Chaque personne dit que la sienne est urgente. Que faites-vous d'abord ? | Sort them by what blocks people most / Les trier selon ce qui bloque le plus → s.time-management · Tell everyone when to expect an answer / Dire à chaque personne quand elle aura une réponse → s.communication · Ask a teammate to share the load / Demander à une ou un collègue de partager la charge → s.teamwork · Write them all in one list / Tout noter dans une seule liste → s.organization |
 
 Every scenario also has "I'm not sure" / « Je ne sais pas trop », which adds no signal.
 
@@ -944,12 +1008,15 @@ Every scenario also has "I'm not sure" / « Je ne sais pas trop », which adds n
 | caring | SC3, SC1, SC5 |
 | universal or none | SC1, SC2, SC5 |
 
+With a role kit (section 8.7), the kit's two situations (`TS`) are shown instead.
+
 ### 9.2 Stage 3 to 7 questions
 
 | Step | Folio asks (En / Fr) | Answers |
 |---|---|---|
 | S3.4 | Tap anything you've used, even once. / Touchez tout ce que vous avez déjà utilisé, même une fois. | Hard skills grouped as in section 10.2, 6 at a time, then "Show me more" |
 | S3.5 | How well do you know each one? / Jusqu'où connaissez-vous chacun ? | A deck, one tool at a time: I've tried it with help / J'ai essayé avec de l'aide · I can do it on my own / Je me débrouille sans aide · I've shown someone else how / J'ai montré à quelqu'un comment faire |
+| S3.5b | What did you need to know for this work? / Que fallait-il savoir pour faire ce travail ? | Only with a role kit: the kit's knowledge (section 8.7), plus "None of these" / « Rien de tout ça » |
 | S3.6 | Here's your skill list. Pick the ones you want on your CV. / Voici votre liste de compétences. Choisissez celles que vous voulez sur votre CV. | Suggested skills to confirm (flip style), then up to 12 chosen, with Move up / Move down |
 | S4.1 | What's the highest level you've reached, or are working on? / Quel est le niveau le plus élevé que vous avez atteint, ou que vous visez en ce moment ? | Section 11, by market |
 | S4.2 | Which school, and which program? The program is optional. / Quel établissement, et quel programme ? Le programme est facultatif. | Two typed fields |
@@ -999,7 +1066,7 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 | s.teamwork | Teamwork | Travail d'équipe |
 | s.time-management | Time management | Gestion du temps |
 
-### 10.2 Hard skills (59), by group for the S3.4 grid
+### 10.2 Hard skills (66), by group for the S3.4 grid
 
 | Group (En / Fr) | ID | En | Fr |
 |---|---|---|---|
@@ -1062,6 +1129,13 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 | Stock and upkeep / Stocks et entretien | h.stocking | Shelf stocking | Remplissage des tablettes · *France:* Mise en rayon |
 | | h.receiving | Receiving deliveries | Réception de marchandises |
 | | h.cleaning-standards | Cleaning and sanitation | Entretien et salubrité · *France:* Nettoyage et hygiène des locaux |
+| Computers and IT / Informatique | h.documentation | Technical documentation | Documentation technique |
+| | h.windows ✱ | Windows | Windows |
+| | h.macos ✱ | macOS | macOS |
+| | h.ms-suite ✱ | Microsoft 365 | Microsoft 365 |
+| | h.zendesk ✱ | Zendesk | Zendesk |
+| | h.jira ✱ | Jira | Jira |
+| | h.teamviewer ✱ | TeamViewer | TeamViewer |
 
 ### 10.3 Behaviour ladder for tools (S3.5)
 
@@ -1076,7 +1150,20 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 | Group | En | Fr |
 |---|---|---|
 | Hard skills | Tools and techniques: | Outils et techniques : |
+| Knowledge | Knowledge: | Connaissances : |
 | Soft skills | Personal strengths: | Qualités personnelles : |
+
+### 10.5 Knowledge (5)
+
+What someone knows, used by the role kits (section 8.7). It is suggested only when the person says they used it **and** said yes to a task that uses it.
+
+| ID | En | Fr |
+|---|---|---|
+| k.os | Windows and macOS systems | Systèmes Windows et macOS |
+| k.networks | Network and Wi-Fi basics | Notions de réseaux et de Wi-Fi |
+| k.security | Cybersecurity basics | Notions de cybersécurité |
+| k.privacy | Protecting personal information | Protection des renseignements personnels · *France:* Protection des données personnelles |
+| k.priorities | Support priorities and response times | Priorités et délais de réponse en soutien technique · *France:* Priorités et délais de réponse en support technique |
 
 ---
 

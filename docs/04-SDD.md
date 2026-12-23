@@ -461,6 +461,22 @@ The order follows PRD section 5.2 exactly. When lessons are on:
 - XP is never taken away. There are no hearts, lives, leaderboards or boosts (R-49).
 - **Calm mode** hides XP, streaks, banners and confetti, and mutes celebration sounds. The path and the growing CV stay (R-47).
 
+### 9.5 Role kits (R-76)
+
+A kit is written in bible section 8.7 and generated into `src/content/generated/kits.ts`. `src/lib/kits.ts` finds it from the role: `kitForRole(roleId)` for one experience, `kitOf(state)` for stage 3 (the first experience whose role has a kit).
+
+| Where | With a kit |
+|---|---|
+| `rounds.ts` | Queue: "I'm stuck" cards, the kit's 5 cards, its extra cards, then the deck as usual. Round 1 has 5 cards |
+| S2.5c | Same sort deck with the kit's cards, only when the role was named after sorting (S2.5b) |
+| S3.1 to S3.3 | Left out |
+| S3.4 | The kit's tools first, then the full list under "Show me more" |
+| S3.5b | `KnowledgeStep`. Shows only knowledge linked to a card they said yes to, and is left out when there is none |
+| S3.5c, S3.5d | `ScenarioStep` with the kit's two situations |
+| S3.6 | Suggestions grouped: what you can do, what you know, how you work |
+
+Saved as `knowledge: SkillId[]` (default `[]`, so CVs saved before kits still open). To add a kit: write it in the bible and run `npm run messages`. The screens need no change.
+
 ---
 
 ## 10. Skill inference (R-24 to R-26)
@@ -480,6 +496,8 @@ The app suggests a skill only when two things the user said point to it.
 | Tool ladder "I can do it on my own" | **action** |
 | Tool ladder "I've shown someone else how" | **action** + **proof** (responsibility) |
 | Tool ladder "I've tried it with help" | **basics** (never counted) |
+| Knowledge tapped at S3.5b | **tile** |
+| The same knowledge, with a yes to a linked task card | **action** |
 
 ### 10.2 The rule
 
@@ -519,7 +537,7 @@ type Entry = { title: string; subtitle: string; bullets: string[] }   // subtitl
 - **Inside a section:** most recent first. Current experiences come first.
 - **Experience lines:** cards sorted "Did this" or "a lot", not hidden, "a lot" first, then the user's order. At most 4 per experience (R-23).
 - **Title:** the role in the CV language, in the chosen French form (R-40), or the typed title. A typed title with no version in the CV language shows a soft marker in the preview and the offer `typed_other_lang` (R-39). It is never marked in the PDF.
-- **Skills:** two lines, "Tools and techniques:" and "Personal strengths:" (bible 10.4). In French, skill names start in lowercase inside the line unless they are proper names.
+- **Skills:** up to three lines, "Tools and techniques:", "Knowledge:" (role kits only) and "Personal strengths:" (bible 10.4). In French, skill names start in lowercase inside the line unless they are proper names.
 - **Languages:** shown when there is more than one. **Certifications:** shown when there is any.
 - **Empty CV:** the preview shows soft grey example lines where content will go (R-07). They never reach the PDF or the plain text.
 
@@ -910,6 +928,7 @@ GitHub Actions runs `typecheck`, `lint`, `test` and `build` on every push. Playw
 | R-70 | Reduced motion | 14 | T-10, T-46 |
 | R-71, R-73 | Target size; 320 px and zoom | 16, 17 | T-06, T-45 |
 | R-75 | Credits | Bible 16 | T-43 |
+| R-76 | Role kits | 9.5, 10.1 | After CP5 |
 
 ---
 
@@ -936,3 +955,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 17 Home screen | One welcome screen | Three simple screens (start, hello, roadmap), clay icons on choices, flags beside the app language, CV language and country | The user's request on 22 Dec 2026, inspired by Duolingo and Brilliant, with our own drawings |
 | 9.1 Lessons | 8 quick lessons between steps | Switched off (`LESSONS_ON`), content kept | The user's request on 22 Dec 2026: go straight to building the CV |
 | 9.2 Card order | Most common first | Cards that fit the chosen role come first, then most common first | The user's request on 22 Dec 2026: two people in the same place but with different roles saw the same cards |
+| 9.5 Role kits | Same tools and situations for every role | IT support has its own cards, tools, knowledge and situations, and the CV can show a "Knowledge" line | The user's request on 23 Dec 2026. Plan for five more tech kits: `docs/06-tech-skill-kits.md` |

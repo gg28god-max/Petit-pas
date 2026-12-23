@@ -5,6 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { it } from 'vitest';
 import { pick } from '@/content/pick';
 import { cards, decks, rows } from '@/content/generated/decks';
+import { kits } from '@/content/generated/kits';
 import { introDurations, introFields, introGoals } from '@/content/generated/lists';
 import { skills } from '@/content/generated/skills';
 import { introText } from '@/lib/cv/view';
@@ -36,9 +37,10 @@ it('writes the content review file', () => {
   out.push('For each task card: the line with no chip, with each single chip, and up to 20 sample combinations (R-22 allows 3 chips at most). Columns: English (past job), English (current job), Québec French, France French.', '');
 
   let total = 0;
-  for (const deck of decks) {
-    out.push(`## ${pick(deck.tile, 'en', 'CA')} / ${pick(deck.tile, 'fr', 'CA')}`, '');
-    for (const id of deck.cards) {
+  const groups = [...decks.map((d) => ({ name: d.tile, cards: d.cards })), ...kits.map((k) => ({ name: k.name, cards: [...k.cards, ...k.more] }))];
+  for (const group of groups) {
+    out.push(`## ${pick(group.name, 'en', 'CA')} / ${pick(group.name, 'fr', 'CA')}`, '');
+    for (const id of group.cards) {
       const card = cards.find((c) => c.id === id)!;
       out.push(`### ${card.id} · ${pick(card.front, 'en', 'CA')}`, '', `*${pick(card.front, 'fr', 'CA')}*`, '');
       out.push('| Chips | English, past | English, current | Québec French | France French |', '|---|---|---|---|---|');

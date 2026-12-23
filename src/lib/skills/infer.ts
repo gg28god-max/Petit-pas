@@ -1,5 +1,6 @@
 import { cards, rows } from '@/content/generated/decks';
 import { scenarios, skills as allSkills } from '@/content/generated/skills';
+import { knowledgeBacked } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
 // Skill inference (SDD section 10). Signals are worked out each time from saved answers, never stored.
@@ -49,6 +50,11 @@ export function signals(state: CvState): Tally {
     if (!option) continue;
     add(tally, option.skill, 'tile');
     if (answer.real) add(tally, option.skill, 'action');
+  }
+  // Knowledge counts when they say they used it (tile) and said yes to a task that uses it (action).
+  for (const id of state.knowledge) {
+    add(tally, id, 'tile');
+    if (knowledgeBacked(state, id)) add(tally, id, 'action');
   }
   for (const tool of state.tools) {
     if (tool.ladder === 'help') continue; // basics never count

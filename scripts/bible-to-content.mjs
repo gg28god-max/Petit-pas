@@ -1,5 +1,5 @@
 // Copies structured content from the content bible into src/content/generated/*.ts.
-// Sections: 7 chip rows, 8 decks, 9.1 scenarios, 10 skills, 11 education, 12 languages,
+// Sections: 7 chip rows, 8 decks and role kits, 9.1 scenarios, 10 skills, 11 education, 12 languages,
 // 13 certificates, 14 intro, 15 checklist, 16 credits, 17 CV words.
 // The bible (docs/03-content-bible.md) is the source of truth for every word (CLAUDE.md).
 // Run: npm run content (also part of npm run messages). It stops on anything it can't read.
@@ -346,6 +346,61 @@ const cards = [];
 const decks = [];
 const samples = [];
 
+/** A card table (decks and kits). Adds the cards and returns their IDs. */
+function readCards(rowsOfTable, deckId) {
+  return rowsOfTable.map(([id, front, line, rowCell, skillCell]) => {
+    const [skillPart, noc] = skillCell.split('. NOC ');
+    const card = {
+      id,
+      deck: deckId,
+      front: both(front, id),
+      ...readCardLine(line, id),
+      rows: rowCell ? rowCell.split(', ').map((r) => r.trim()) : [],
+      skills: skillPart.split(', ').map((s) => s.trim()),
+    };
+    if (noc) card.noc = noc.trim();
+    if (cards.some((c) => c.id === id)) fail(id, 'card defined twice');
+    cards.push(card);
+    return id;
+  });
+}
+
+/** Card-only rows (decks and kits). */
+function readRows(ts) {
+  for (const t of ts.filter((x) => x.header[0] === 'Row')) {
+    for (const [rowId, question, chipCell, extra] of t.rows) {
+      // "(multi)" after the English question marks a row where several chips can be chosen.
+      const multi = question.includes(' (multi) / ');
+      const row = { id: rowId, question: both(question.replace(' (multi) / ', ' / '), rowId), chips: readChips(chipCell, rowId) };
+      if (multi) row.multi = true;
+      applyExtra(row, extra, rowId);
+      if (rows[rowId]) fail(rowId, 'row defined twice');
+      rows[rowId] = row;
+    }
+  }
+}
+
+// Sample lines: "- U01 + customers + … → "English" / « Français » · *France:* « France »"
+const SAMPLE_LINE = /^- ([URODSCT]\d\d|[A-Z]{2}\d)(?= )(.*)$/;
+function readSamples(lines, where) {
+  for (const l of lines.filter((x) => SAMPLE_LINE.test(x))) {
+    const [, card, rest] = l.match(SAMPLE_LINE);
+    const m = rest.match(/^(.*?) → "(.+)" \/ « (.+?) »(?: · \*France:\* « (.+) »)?$/);
+    if (!m) {
+      fail(where, `cannot read sample "${l}"`);
+      continue;
+    }
+    const chipsPart = m[1].trim();
+    samples.push({
+      card,
+      chips: chipsPart === 'with no chip' ? [] : chipsPart.replace(/^\+ /, '').split(' + '),
+      en: polish(m[2]),
+      frCA: polish(m[3]),
+      ...(m[4] ? { frFR: polish(m[4]) } : {}),
+    });
+  }
+}
+
 for (const [deckId, start] of DECKS) {
   const lines = block(start);
   const heading = lines[0].replace(/^### 8\.\d /, '');
@@ -358,32 +413,8 @@ for (const [deckId, start] of DECKS) {
   const kindHint = hint === 'paid job' ? 'paid' : hint === 'something else' ? 'other' : undefined;
   const ts = tables(lines);
   const cardTable = ts.find((t) => t.header[0] === 'ID' && t.header[1].startsWith('Card front'));
-  const deckCards = [];
-  for (const [id, front, line, rowCell, skillCell] of cardTable.rows) {
-    const [skillPart, noc] = skillCell.split('. NOC ');
-    const card = {
-      id,
-      deck: deckId,
-      front: both(front, id),
-      ...readCardLine(line, id),
-      rows: rowCell ? rowCell.split(', ').map((r) => r.trim()) : [],
-      skills: skillPart.split(', ').map((s) => s.trim()),
-    };
-    if (noc) card.noc = noc.trim();
-    cards.push(card);
-    deckCards.push(id);
-  }
-  for (const t of ts.filter((x) => x.header[0] === 'Row')) {
-    for (const [rowId, question, chipCell, extra] of t.rows) {
-      // "(multi)" after the English question marks a row where several chips can be chosen.
-      const multi = question.includes(' (multi) / ');
-      const row = { id: rowId, question: both(question.replace(' (multi) / ', ' / '), rowId), chips: readChips(chipCell, rowId) };
-      if (multi) row.multi = true;
-      applyExtra(row, extra, rowId);
-      if (rows[rowId]) fail(rowId, 'row defined twice');
-      rows[rowId] = row;
-    }
-  }
+  const deckCards = readCards(cardTable.rows, deckId);
+  readRows(ts);
   const roleTable = ts.find((t) => t.label?.startsWith('Roles'));
   const roles = (roleTable?.rows ?? []).map(([id, en, frCell]) => {
     const [ca, fra] = frCell.split(' · *France:* ');
@@ -395,23 +426,34 @@ for (const [deckId, start] of DECKS) {
   const sceneTable = ts.find((t) => t.label?.startsWith('"I\'m stuck"'));
   const scenes = (sceneTable?.rows ?? []).map(([title, list]) => ({ title: both(title, `${deckId} scene`), cards: list.split(', ') }));
   decks.push({ id: deckId, tile, ...(kindHint ? { kindHint } : {}), cards: deckCards, roles, scenes });
+  readSamples(lines, deckId);
+}
 
-  // Sample lines: "- U01 + customers + … → "English" / « Français » · *France:* « France »"
-  for (const l of lines.filter((x) => /^- [URODSC]\d\d /.test(x))) {
-    const m = l.match(/^- ([URODSC]\d\d)(.*?) → "(.+)" \/ « (.+?) »(?: · \*France:\* « (.+) »)?$/);
-    if (!m) {
-      fail(deckId, `cannot read sample "${l}"`);
-      continue;
-    }
-    const chipsPart = m[2].trim();
-    samples.push({
-      card: m[1],
-      chips: chipsPart === 'with no chip' ? [] : chipsPart.replace(/^\+ /, '').split(' + '),
-      en: polish(m[3]),
-      frCA: polish(m[4]),
-      ...(m[5] ? { frFR: polish(m[5]) } : {}),
+// ---------- section 8.7: role kits ----------
+
+const kits = [];
+{
+  const lines = block('### 8.7 ');
+  const ts = tables(lines);
+  const list = (cell) => cell.split(', ').map((x) => x.trim());
+  // Kit cards belong to the digital world, so naming a role after sorting still works (match.ts).
+  readCards(ts.find((t) => t.header[0] === 'ID').rows, 'digital');
+  readRows(ts);
+  const knowledgeRows = ts.find((t) => t.header[1] === 'Knowledge').rows;
+  for (const [id, name, roles, first, more, tools, situations] of ts.find((t) => t.header[1].startsWith('Name')).rows) {
+    kits.push({
+      id,
+      name: both(name, `kit ${id}`),
+      roles: list(roles),
+      cards: list(first),
+      more: list(more),
+      tools: list(tools),
+      knowledge: knowledgeRows.filter((r) => r[0] === id).map(([, skill, usedIn]) => ({ skill, usedIn: list(usedIn) })),
+      scenarios: list(situations),
     });
   }
+  for (const [kitId] of knowledgeRows) if (!kits.some((k) => k.id === kitId)) fail('kit knowledge', `unknown kit ${kitId}`);
+  readSamples(lines, 'kits');
 }
 
 // ---------- section 9.1: superpower scenarios ----------
@@ -450,9 +492,12 @@ for (const [id, en, frCell] of tables(block('### 10.1 '))[0].rows) {
     skills.push({ id, group, name: { en: polish(en), fr: fr(frCell, id) }, proper });
   }
 }
+for (const [id, en, frCell] of tables(block('### 10.5 '))[0].rows) {
+  skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: false });
+}
 const ladderTools = tables(block('### 10.3 '))[0].rows.map(([choice, onCv]) => ({ choice: both(choice, 'ladder'), onCv }));
 const skillLabels = Object.fromEntries(
-  tables(block('### 10.4 '))[0].rows.map(([group, en, frText]) => [group === 'Hard skills' ? 'hard' : 'soft', { en: polish(en), fr: polish(frText) }]),
+  tables(block('### 10.4 '))[0].rows.map(([group, en, frText]) => [{ 'Hard skills': 'hard', Knowledge: 'knowledge', 'Soft skills': 'soft' }[group], { en: polish(en), fr: polish(frText) }]),
 );
 
 // ---------- sections 11 to 13 ----------
@@ -550,6 +595,11 @@ for (const c of cards) {
 for (const r of Object.values(rows)) for (const ch of r.chips) for (const s of ch.skills) if (!skillIds.has(s)) fail(`${r.id}.${ch.id}`, `unknown skill ${s}`);
 for (const d of decks) for (const sc of d.scenes) for (const id of sc.cards) if (!cardIds.has(id)) fail(d.id, `scene names unknown card ${id}`);
 for (const sc of scenarios) for (const o of sc.options) if (!skillIds.has(o.skill)) fail(sc.id, `unknown skill ${o.skill}`);
+for (const k of kits) {
+  for (const id of [...k.cards, ...k.more, ...k.knowledge.flatMap((x) => x.usedIn)]) if (!cardIds.has(id)) fail(`kit ${k.id}`, `unknown card ${id}`);
+  for (const id of [...k.tools, ...k.knowledge.map((x) => x.skill)]) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
+  for (const id of k.scenarios) if (!scenarios.some((s) => s.id === id)) fail(`kit ${k.id}`, `unknown situation ${id}`);
+}
 
 if (problems.length) {
   console.error(problems.join('\n'));
@@ -570,6 +620,7 @@ write(
     `export const cards: Card[] = ${json(cards)};\n\n` +
     `export const decks: Deck[] = ${json(decks)};\n`,
 );
+write('kits.ts', `import type { Kit } from '../types';\n\nexport const kits: Kit[] = ${json(kits)};\n`);
 write(
   'skills.ts',
   `import type { Scenario, Skill, SkillGroup, T } from '../types';\n\n` +
@@ -578,7 +629,7 @@ write(
     `export const scenarios: Scenario[] = ${json(scenarios)};\n\n` +
     `export const scenariosByDeck: Record<string, string[]> = ${json(scenariosByDeck)};\n\n` +
     `export const toolLadder: Array<{ choice: T; onCv: string }> = ${json(ladderTools)};\n\n` +
-    `export const skillLabels: Record<'hard' | 'soft', T> = ${json(skillLabels)};\n`,
+    `export const skillLabels: Record<'hard' | 'knowledge' | 'soft', T> = ${json(skillLabels)};\n`,
 );
 write(
   'lists.ts',
@@ -602,5 +653,5 @@ write('samples.ts', `export const samples: Array<{ card: string; chips: string[]
 console.log(
   `content: ${cards.length} cards, ${Object.keys(rows).length} chip rows, ${decks.length} decks, ` +
     `${decks.reduce((n, d) => n + d.roles.length, 0)} roles, ${decks.reduce((n, d) => n + d.scenes.length, 0)} scenes, ` +
-    `${skills.length} skills, ${scenarios.length} scenarios, ${samples.length} sample lines`,
+    `${skills.length} skills, ${scenarios.length} scenarios, ${kits.length} role kits, ${samples.length} sample lines`,
 );

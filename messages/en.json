@@ -222,6 +222,11 @@
     "skills_count": "{n} of 12 chosen",
     "level_line": "Your line",
     "no_skill_yet": "No skills from this one yet. That’s fine.",
+    "know_hint": "Tap only what you really used.",
+    "know_none": "None of these",
+    "skills_can": "What you can do",
+    "skills_know": "What you know",
+    "skills_how": "How you work",
     "milestone": "Milestone"
   },
   "questions": {
@@ -241,6 +246,7 @@
     "S2_8": "Want to add another experience?",
     "S3_4": "Tap anything you’ve used, even once.",
     "S3_5": "How well do you know each one?",
+    "S3_5b": "What did you need to know for this work?",
     "S3_6": "Here’s your skill list. Pick the ones you want on your CV.",
     "S4_1": "What’s the highest level you’ve reached, or are working on?",
     "S4_2": "Which school, and which program? The program is optional.",

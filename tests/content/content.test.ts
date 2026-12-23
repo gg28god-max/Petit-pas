@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { cards, decks, rows } from '@/content/generated/decks';
+import { kits } from '@/content/generated/kits';
 import { certificates, education, languages } from '@/content/generated/lists';
 import { samples } from '@/content/generated/samples';
 import { scenarios, scenariosByDeck, skills } from '@/content/generated/skills';
-import { Card, ChipRow, Deck, MarketItem, Scenario, Skill } from '@/content/types';
+import { Card, ChipRow, Deck, Kit, MarketItem, Scenario, Skill } from '@/content/types';
 import { pickFr } from '@/content/pick';
+import { catalogRoleById } from '@/content/roles';
 import { cardLine } from '@/lib/cv/line';
 import { parsePattern, slotsOf } from '@/lib/pattern/parse';
 import { combos } from './combos';
@@ -23,16 +25,19 @@ describe('content shapes (zod)', () => {
     for (const d of decks) expect(Deck.safeParse(d).error, d.id).toBeUndefined();
     for (const s of skills) expect(Skill.safeParse(s).error, s.id).toBeUndefined();
     for (const s of scenarios) expect(Scenario.safeParse(s).error, s.id).toBeUndefined();
+    for (const k of kits) expect(Kit.safeParse(k).error, k.id).toBeUndefined();
     for (const m of [...education, ...certificates]) expect(MarketItem.safeParse(m).error, m.id).toBeUndefined();
   });
 
   it('has the counts the PRD expects', () => {
-    expect(cards).toHaveLength(76);
+    expect(decks.flatMap((d) => d.cards)).toHaveLength(76);
+    expect(cards).toHaveLength(76 + new Set(kits.flatMap((k) => [...k.cards, ...k.more])).size);
     expect(decks).toHaveLength(6);
     expect(decks.flatMap((d) => d.roles)).toHaveLength(34);
     expect(decks.flatMap((d) => d.scenes)).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('s.'))).toHaveLength(24);
-    expect(skills.filter((s) => s.id.startsWith('h.'))).toHaveLength(59);
+    expect(skills.filter((s) => s.id.startsWith('h.'))).toHaveLength(66);
+    expect(skills.filter((s) => s.id.startsWith('k.'))).toHaveLength(5);
     expect(new Set(languages.map((l) => l.code)).size).toBe(languages.length);
   });
 
@@ -40,11 +45,18 @@ describe('content shapes (zod)', () => {
     const skillIds = new Set(skills.map((s) => s.id));
     const cardIds = new Set(cards.map((c) => c.id));
     for (const c of cards) {
-      expect(decks.find((d) => d.id === c.deck)?.cards, c.id).toContain(c.id);
+      const home = [...(decks.find((d) => d.id === c.deck)?.cards ?? []), ...kits.flatMap((k) => [...k.cards, ...k.more])];
+      expect(home, c.id).toContain(c.id);
       for (const r of c.rows) expect(rows[r], `${c.id} row ${r}`).toBeDefined();
       for (const s of c.skills) expect(skillIds.has(s), `${c.id} skill ${s}`).toBe(true);
     }
     for (const d of decks) for (const sc of d.scenes) for (const id of sc.cards) expect(cardIds.has(id), id).toBe(true);
+    for (const k of kits) {
+      for (const id of k.roles) expect(catalogRoleById(id), `${k.id} role ${id}`).toBeDefined();
+      for (const id of [...k.tools, ...k.knowledge.map((x) => x.skill)]) expect(skillIds.has(id), `${k.id} ${id}`).toBe(true);
+      for (const id of k.knowledge.flatMap((x) => x.usedIn)) expect(k.cards, `${k.id} used in ${id}`).toContain(id);
+      for (const id of k.scenarios) expect(scenarios.some((s) => s.id === id), id).toBe(true);
+    }
     for (const list of Object.values(scenariosByDeck))
       for (const id of list) expect(scenarios.some((s) => s.id === id), id).toBe(true);
     for (const r of Object.values(rows))

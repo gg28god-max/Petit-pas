@@ -1,4 +1,5 @@
 import type { LessonId } from '@/content/types';
+import { kitForRole, kitOf, knowledgeOptions } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
 // The journey as data (SDD section 9.1). Order follows PRD section 5.2, lessons placed as in SDD 9.1.
@@ -26,6 +27,7 @@ export type StepKind =
   | 'scenario'
   | 'toolGrid'
   | 'toolLadder'
+  | 'knowledge'
   | 'skillList'
   | 'eduLevel'
   | 'eduSchool'
@@ -53,6 +55,8 @@ export type StepDef = {
 
 const lesson = (id: LessonId, stage: Stage, when?: StepDef['when']): StepDef => ({ id, stage, kind: 'lesson', lesson: id, when });
 const first = (_s: CvState, index: number) => index === 0;
+const hasKit = (s: CvState) => Boolean(kitOf(s));
+const noKit = (s: CvState) => !hasKit(s);
 
 /**
  * Quick lessons are off for now (the user's decision, 22 Dec 2026): people come to build a CV, so the journey
@@ -81,17 +85,23 @@ export const ALL_STEPS: StepDef[] = [
   { ...lesson('L4', 2, first), per: 'experience' },
   { id: 'S2.5', stage: 2, kind: 'sort', per: 'experience' },
   { id: 'S2.5b', stage: 2, kind: 'roleAfter', per: 'experience', when: (s, i) => Boolean(s.experiences[i]?.nameLater) },
+  // The role was named after sorting, and it has a kit: its cards come now (R-76).
+  { id: 'S2.5c', stage: 2, kind: 'sort', per: 'experience', when: (s, i) => Boolean(s.experiences[i]?.nameLater && kitForRole(s.experiences[i]?.roleId)) },
   { ...lesson('L5', 2, first), per: 'experience' },
   { id: 'S2.6', stage: 2, kind: 'levelUp', per: 'experience', when: (s, i) => (s.experiences[i]?.cards ?? []).some((c) => c.sort !== 'not') },
   { id: 'S2.7', stage: 2, kind: 'flip', per: 'experience' },
   { id: 'S2.8', stage: 2, kind: 'another', per: 'experience' },
   // 3 What you're good at
   lesson('L6', 3),
-  { id: 'S3.1', stage: 3, kind: 'scenario', scenario: 0 },
-  { id: 'S3.2', stage: 3, kind: 'scenario', scenario: 1 },
-  { id: 'S3.3', stage: 3, kind: 'scenario', scenario: 2 },
+  { id: 'S3.1', stage: 3, kind: 'scenario', scenario: 0, when: noKit },
+  { id: 'S3.2', stage: 3, kind: 'scenario', scenario: 1, when: noKit },
+  { id: 'S3.3', stage: 3, kind: 'scenario', scenario: 2, when: noKit },
   { id: 'S3.4', stage: 3, kind: 'toolGrid' },
   { id: 'S3.5', stage: 3, kind: 'toolLadder', when: (s) => s.toolPicks.length > 0 },
+  // With a role kit (R-76): tools, then knowledge, then the kit's two situations.
+  { id: 'S3.5b', stage: 3, kind: 'knowledge', when: (s) => knowledgeOptions(s).length > 0 },
+  { id: 'S3.5c', stage: 3, kind: 'scenario', scenario: 0, when: hasKit },
+  { id: 'S3.5d', stage: 3, kind: 'scenario', scenario: 1, when: hasKit },
   { id: 'S3.6', stage: 3, kind: 'skillList' },
   // 4 What you've learned: S4.1 to S4.4 repeat for each school
   { id: 'S4.1', stage: 4, kind: 'eduLevel', per: 'education' },

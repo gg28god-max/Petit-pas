@@ -137,6 +137,61 @@ test.describe('discovery (stage 2)', () => {
   });
 });
 
+/** The walkthrough CV turned into an IT support one, on a given step. */
+function itSupport(stepId: string, itemId?: string, change?: (s: Seed) => void) {
+  return at(stepId, itemId, (s) => {
+    const cards = (['IT1', 'IT2', 'IT3', 'IT4', 'T03'] as const).map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
+    s.experiences = [{ ...s.experiences[0]!, decks: ['digital'], worlds: ['digital'], roleId: 'support', current: false, cards }];
+    s.skills = [];
+    s.tools = [];
+    s.toolPicks = [];
+    s.scenarioAnswers = [];
+    change?.(s);
+  });
+}
+
+test.describe('IT support kit (R-76)', () => {
+  test('shows its own cards, tools, knowledge and situations, and they reach the CV', async ({ page }) => {
+    await seed(page, itSupport('S2.5', BARISTA, (s) => { s.experiences[0]!.cards = []; s.experiences[0]!.sortDone = false; }));
+    await open(page, '/en/play');
+    const deck = page.locator('[aria-roledescription="deck"]');
+    await expect(deck).toContainText('You figured out why a computer, an app or an account wasn’t working.');
+    await deck.focus();
+    for (const key of ['ArrowUp', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowRight']) await page.keyboard.press(key);
+    await page.getByRole('button', { name: 'That’s enough for now' }).click();
+    await expect(page).toHaveURL(/#S2\.6$/);
+    await page.getByRole('button', { name: 'Wi-Fi and network' }).click();
+    await page.getByRole('button', { name: 'Family and friends' }).click();
+    await expect(page.getByText('Diagnosed and fixed Wi-Fi and network problems for family and friends').first()).toBeVisible();
+  });
+
+  test('stage 3 goes from tools to knowledge to two situations, then groups the skills', async ({ page }) => {
+    await seed(page, itSupport('S3.4'));
+    await open(page, '/en/play');
+    const tools = page.getByRole('group', { name: 'IT support' });
+    await expect(tools.getByRole('button')).toHaveText(['Windows', 'macOS', 'Microsoft 365', 'Zendesk', 'Jira', 'TeamViewer']);
+    await tools.getByRole('button', { name: 'Windows' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'I can do it on my own' }).click();
+    await expect(page).toHaveURL(/#S3\.5b$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What did you need to know for this work?');
+    await page.getByRole('button', { name: 'Network and Wi-Fi basics' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Stay calm and check the basics' }).click();
+    await page.getByRole('button', { name: 'Yes', exact: true }).click();
+    await expect(page).toHaveURL(/#S3\.5d$/);
+    await page.getByRole('button', { name: 'Sort them by what blocks people most' }).click();
+    await page.getByRole('button', { name: 'Not yet' }).click();
+    await expect(page).toHaveURL(/#S3\.6$/);
+    for (const name of ['What you can do', 'What you know', 'How you work']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+    await page.getByRole('group', { name: 'Network and Wi-Fi basics' }).getByRole('button', { name: 'Add to my CV' }).click();
+    // One situation that never happened is not enough to name a skill (R-24).
+    await expect(page.getByRole('group', { name: 'Time management' })).toHaveCount(0);
+    await open(page, '/en/cv');
+    await expect(page.getByRole('article', { name: 'Your CV' }).getByText('Knowledge: Network and Wi-Fi basics')).toBeVisible();
+  });
+});
+
 test.describe('reduced motion (R-70)', () => {
   test.use({ reducedMotion: 'reduce' });
 
@@ -287,6 +342,9 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
     ['sorting', '/en/play', () => at('S2.5', BARISTA, (s) => (s.experiences[0]!.cards = []))],
     ['level up', '/fr/play', () => at('S2.6', BARISTA)],
     ['skill list', '/en/play', () => at('S3.6')],
+    ['IT kit: tools', '/fr/play', () => itSupport('S3.4')],
+    ['IT kit: knowledge', '/fr/play', () => itSupport('S3.5b')],
+    ['IT kit: skill list', '/fr/play', () => itSupport('S3.6', undefined, (s) => { s.knowledge = ['k.os', 'k.privacy']; })],
     ['languages', '/fr/play', () => at('S5.2')],
     ['intro review', '/en/play', () => at('S6.3')],
     ['checklist', '/fr/play', () => stage7('S7.1')],

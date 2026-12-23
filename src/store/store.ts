@@ -88,7 +88,7 @@ export function mergeSaved(persisted: unknown, current: Store): Store {
 
 /** Only the saved parts: runtime flags and actions stay out of storage. */
 export function savedPart(state: CvState): CvState {
-  const { schemaVersion, settings, contact, experiences, scenarioAnswers, toolPicks, tools, skills, education } = state;
+  const { schemaVersion, settings, contact, experiences, scenarioAnswers, toolPicks, tools, knowledge, skills, education } = state;
   const { languages, certificates, noCertificates, profile, progress } = state;
   return {
     schemaVersion,
@@ -98,6 +98,7 @@ export function savedPart(state: CvState): CvState {
     scenarioAnswers,
     toolPicks,
     tools,
+    knowledge,
     skills,
     education,
     languages,

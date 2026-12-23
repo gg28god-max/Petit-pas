@@ -3644,6 +3644,435 @@ export const rows: Record<string, ChipRow> = {
         "skills": []
       }
     ]
+  },
+  "tech.for": {
+    "id": "tech.for",
+    "question": {
+      "en": "For whom?",
+      "fr": "Pour qui ?"
+    },
+    "chips": [
+      {
+        "id": "coworkers",
+        "en": "coworkers",
+        "fr": "pour des collègues",
+        "skills": [],
+        "label": {
+          "en": "Coworkers",
+          "fr": "Des collègues"
+        }
+      },
+      {
+        "id": "customers",
+        "en": "customers",
+        "fr": "pour la clientèle",
+        "skills": [
+          "s.customer-service"
+        ],
+        "label": {
+          "en": "Customers",
+          "fr": "La clientèle"
+        }
+      },
+      {
+        "id": "school",
+        "en": "students and staff",
+        "fr": "pour des élèves et du personnel scolaire",
+        "skills": [],
+        "label": {
+          "en": "Students and staff",
+          "fr": "Des élèves et du personnel scolaire"
+        }
+      },
+      {
+        "id": "community",
+        "en": "a community group",
+        "fr": {
+          "CA": "pour un organisme communautaire",
+          "FR": "pour une association"
+        },
+        "skills": [],
+        "label": {
+          "en": "A community group",
+          "fr": {
+            "CA": "Un organisme communautaire",
+            "FR": "Une association"
+          }
+        }
+      },
+      {
+        "id": "relatives",
+        "en": "family and friends",
+        "fr": "pour des proches",
+        "skills": [],
+        "label": {
+          "en": "Family and friends",
+          "fr": "Des proches"
+        }
+      }
+    ]
+  },
+  "IT1.what": {
+    "id": "IT1.what",
+    "question": {
+      "en": "What wasn’t working?",
+      "fr": "Qu’est-ce qui ne marchait pas ?"
+    },
+    "chips": [
+      {
+        "id": "devices",
+        "en": "computer and printer problems",
+        "fr": "de problèmes d’ordinateurs et d’imprimantes",
+        "skills": [],
+        "label": {
+          "en": "Computers and printers",
+          "fr": "Ordinateurs et imprimantes"
+        }
+      },
+      {
+        "id": "apps",
+        "en": "software and app problems",
+        "fr": "de problèmes de logiciels et d’applications",
+        "skills": [],
+        "label": {
+          "en": "Software and apps",
+          "fr": "Logiciels et applications"
+        }
+      },
+      {
+        "id": "accounts",
+        "en": "login and password problems",
+        "fr": "de problèmes de connexion et de mots de passe",
+        "skills": [],
+        "label": {
+          "en": "Logins and passwords",
+          "fr": "Connexions et mots de passe"
+        }
+      },
+      {
+        "id": "wifi",
+        "en": "Wi-Fi and network problems",
+        "fr": "de problèmes de Wi-Fi et de réseau",
+        "skills": [],
+        "label": {
+          "en": "Wi-Fi and network",
+          "fr": "Wi-Fi et réseau"
+        }
+      }
+    ]
+  },
+  "IT2.what": {
+    "id": "IT2.what",
+    "question": {
+      "en": "What did you set up?",
+      "fr": "Qu’est-ce que vous prépariez ?"
+    },
+    "chips": [
+      {
+        "id": "computers",
+        "en": "computers and laptops",
+        "fr": "d’ordinateurs et de portables",
+        "skills": [],
+        "label": {
+          "en": "Computers and laptops",
+          "fr": "Ordinateurs et portables"
+        }
+      },
+      {
+        "id": "phones",
+        "en": "phones and tablets",
+        "fr": "de téléphones et de tablettes",
+        "skills": [],
+        "label": {
+          "en": "Phones and tablets",
+          "fr": "Téléphones et tablettes"
+        }
+      },
+      {
+        "id": "accounts",
+        "en": "user accounts and passwords",
+        "fr": "de comptes et de mots de passe",
+        "skills": [],
+        "label": {
+          "en": "User accounts and passwords",
+          "fr": "Comptes et mots de passe"
+        }
+      },
+      {
+        "id": "all",
+        "en": "computers, phones and accounts",
+        "fr": "d’ordinateurs, de téléphones et de comptes",
+        "skills": [],
+        "label": {
+          "en": "A bit of everything",
+          "fr": "Un peu de tout"
+        }
+      }
+    ]
+  },
+  "IT2.size": {
+    "id": "IT2.size",
+    "question": {
+      "en": "About how many people?",
+      "fr": "Environ combien de personnes ?"
+    },
+    "chips": [
+      {
+        "id": "few",
+        "en": "fewer than 10 people",
+        "fr": "moins de 10 personnes",
+        "skills": []
+      },
+      {
+        "id": "mid",
+        "en": "10 to 50 people",
+        "fr": "10 à 50 personnes",
+        "skills": [],
+        "proof": "scale"
+      },
+      {
+        "id": "many",
+        "en": "more than 50 people",
+        "fr": "plus de 50 personnes",
+        "skills": [],
+        "proof": "scale"
+      }
+    ]
+  },
+  "IT3.how": {
+    "id": "IT3.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "person",
+        "en": "in person",
+        "fr": "en personne",
+        "skills": []
+      },
+      {
+        "id": "phone",
+        "en": "by phone",
+        "fr": "par téléphone",
+        "skills": []
+      },
+      {
+        "id": "screen",
+        "en": "by screen sharing",
+        "fr": "par partage d’écran",
+        "skills": [],
+        "label": {
+          "en": "On their screen",
+          "fr": "À l’écran"
+        }
+      },
+      {
+        "id": "chat",
+        "en": "by chat or email",
+        "fr": {
+          "CA": "par clavardage ou par courriel",
+          "FR": "par chat ou par e-mail"
+        },
+        "skills": []
+      }
+    ]
+  },
+  "IT4.what": {
+    "id": "IT4.what",
+    "question": {
+      "en": "Records of what?",
+      "fr": "Un suivi de quoi ?"
+    },
+    "chips": [
+      {
+        "id": "problems",
+        "en": "problems and solutions",
+        "fr": "des problèmes et des solutions",
+        "skills": [],
+        "label": {
+          "en": "Problems and solutions",
+          "fr": "Problèmes et solutions"
+        }
+      },
+      {
+        "id": "requests",
+        "en": "support requests",
+        "fr": {
+          "CA": "des demandes de soutien",
+          "FR": "des demandes de support"
+        },
+        "skills": [],
+        "label": {
+          "en": "Support requests",
+          "fr": {
+            "CA": "Demandes de soutien",
+            "FR": "Demandes de support"
+          }
+        }
+      },
+      {
+        "id": "equipment",
+        "en": "equipment and repairs",
+        "fr": "du matériel et des réparations",
+        "skills": [],
+        "label": {
+          "en": "Equipment and repairs",
+          "fr": "Matériel et réparations"
+        }
+      }
+    ]
+  },
+  "IT4.where": {
+    "id": "IT4.where",
+    "question": {
+      "en": "Where did you write it down?",
+      "fr": "Où est-ce que vous le notiez ?"
+    },
+    "chips": [
+      {
+        "id": "ticketing",
+        "en": "in a ticketing system",
+        "fr": {
+          "CA": "dans un système de billetterie",
+          "FR": "dans un outil de ticketing"
+        },
+        "skills": []
+      },
+      {
+        "id": "sheet",
+        "en": "in a shared spreadsheet",
+        "fr": "dans un tableur partagé",
+        "skills": []
+      },
+      {
+        "id": "document",
+        "en": "in a shared document",
+        "fr": "dans un document partagé",
+        "skills": []
+      },
+      {
+        "id": "logbook",
+        "en": "in a logbook",
+        "fr": "dans un journal de bord",
+        "skills": []
+      }
+    ]
+  },
+  "T03.how": {
+    "id": "T03.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "one",
+        "en": "one on one",
+        "fr": "en individuel",
+        "skills": []
+      },
+      {
+        "id": "group",
+        "en": "in small groups",
+        "fr": "en petits groupes",
+        "skills": []
+      },
+      {
+        "id": "writing",
+        "en": "in writing",
+        "fr": "par écrit",
+        "skills": []
+      }
+    ]
+  },
+  "T01.what": {
+    "id": "T01.what",
+    "question": {
+      "en": "What did you write?",
+      "fr": "Qu’est-ce que vous rédigiez ?"
+    },
+    "chips": [
+      {
+        "id": "steps",
+        "en": "step-by-step guides",
+        "fr": "de guides étape par étape",
+        "skills": [],
+        "label": {
+          "en": "Step-by-step guides",
+          "fr": "Guides étape par étape"
+        }
+      },
+      {
+        "id": "faq",
+        "en": "answers to common questions",
+        "fr": "de réponses aux questions fréquentes",
+        "skills": [],
+        "label": {
+          "en": "Answers to common questions",
+          "fr": "Réponses aux questions fréquentes"
+        }
+      },
+      {
+        "id": "install",
+        "en": "installation notes",
+        "fr": "de notes d’installation",
+        "skills": [],
+        "label": {
+          "en": "Installation notes",
+          "fr": "Notes d’installation"
+        }
+      }
+    ]
+  },
+  "T02.often": {
+    "id": "T02.often",
+    "question": {
+      "en": "How often?",
+      "fr": "À quelle fréquence ?"
+    },
+    "chips": [
+      {
+        "id": "daily",
+        "en": "daily",
+        "fr": {
+          "CA": "quotidiennes",
+          "FR": "quotidiens"
+        },
+        "skills": [],
+        "label": {
+          "en": "Every day",
+          "fr": "Tous les jours"
+        },
+        "proof": "repetition"
+      },
+      {
+        "id": "weekly",
+        "en": "weekly",
+        "fr": "hebdomadaires",
+        "skills": [],
+        "label": {
+          "en": "Every week",
+          "fr": "Chaque semaine"
+        },
+        "proof": "repetition"
+      },
+      {
+        "id": "monthly",
+        "en": "monthly",
+        "fr": {
+          "CA": "mensuelles",
+          "FR": "mensuels"
+        },
+        "skills": [],
+        "label": {
+          "en": "Every month",
+          "fr": "Chaque mois"
+        },
+        "proof": "repetition"
+      }
+    ]
   }
 };
 
@@ -5458,6 +5887,172 @@ export const cards: Card[] = [
       "s.patience",
       "s.mentoring",
       "h.tech-support"
+    ]
+  },
+  {
+    "id": "IT1",
+    "deck": "digital",
+    "front": {
+      "en": "You figured out why a computer, an app or an account wasn’t working.",
+      "fr": "Vous trouviez pourquoi un ordinateur, une application ou un compte ne fonctionnait pas."
+    },
+    "en": {
+      "past": "Diagnosed and fixed",
+      "present": "Diagnose and fix",
+      "rest": "{IT1.what|computer and software problems}[ for {tech.for}][ {often}]"
+    },
+    "fr": "Diagnostic et résolution {IT1.what|de problèmes informatiques}[ {tech.for}][, {often}]",
+    "rows": [
+      "IT1.what",
+      "tech.for",
+      "often"
+    ],
+    "skills": [
+      "h.tech-support",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "IT2",
+    "deck": "digital",
+    "front": {
+      "en": "You set up computers, phones or accounts for people.",
+      "fr": "Vous prépariez des ordinateurs, des téléphones ou des comptes pour les gens."
+    },
+    "en": {
+      "past": "Set up",
+      "present": "Set up",
+      "rest": "{IT2.what|equipment and accounts} for {tech.for|users}[ ({IT2.size})]"
+    },
+    "fr": "Préparation {IT2.what|d’appareils et de comptes}[ {tech.for}][ ({IT2.size})]",
+    "rows": [
+      "IT2.what",
+      "tech.for",
+      "IT2.size"
+    ],
+    "skills": [
+      "h.computer-setup",
+      "s.organization"
+    ]
+  },
+  {
+    "id": "IT3",
+    "deck": "digital",
+    "front": {
+      "en": "You helped people one at a time, in person, by phone or on screen.",
+      "fr": "Vous aidiez les gens un à un, en personne, au téléphone ou à l’écran."
+    },
+    "en": {
+      "past": "Gave",
+      "present": "Give",
+      "rest": "one-on-one technical help[ to {tech.for}][ {IT3.how}][ {often}]"
+    },
+    "fr": {
+      "CA": "Soutien technique individuel[ {IT3.how}][ {tech.for}][, {often}]",
+      "FR": "Support technique individuel[ {IT3.how}][ {tech.for}][, {often}]"
+    },
+    "rows": [
+      "tech.for",
+      "IT3.how",
+      "often"
+    ],
+    "skills": [
+      "h.tech-support",
+      "s.customer-service",
+      "s.patience"
+    ]
+  },
+  {
+    "id": "IT4",
+    "deck": "digital",
+    "front": {
+      "en": "You kept a record of problems and how they were solved.",
+      "fr": "Vous notiez les problèmes et leurs solutions."
+    },
+    "en": {
+      "past": "Kept",
+      "present": "Keep",
+      "rest": "clear records of {IT4.what|problems and solutions}[ {IT4.where}][ {often}]"
+    },
+    "fr": "Suivi écrit {IT4.what|des problèmes et des solutions}[ {IT4.where}][, {often}]",
+    "rows": [
+      "IT4.what",
+      "IT4.where",
+      "often"
+    ],
+    "skills": [
+      "h.documentation",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "T03",
+    "deck": "digital",
+    "front": {
+      "en": "You explained something technical in simple words.",
+      "fr": "Vous expliquiez un sujet technique en mots simples."
+    },
+    "en": {
+      "past": "Explained",
+      "present": "Explain",
+      "rest": "technical topics in plain language[ to {tech.for}][ {T03.how}][ {often}]"
+    },
+    "fr": "Vulgarisation de sujets techniques[ {T03.how}][ {tech.for}][, {often}]",
+    "rows": [
+      "tech.for",
+      "T03.how",
+      "often"
+    ],
+    "skills": [
+      "s.communication",
+      "s.patience"
+    ]
+  },
+  {
+    "id": "T01",
+    "deck": "digital",
+    "front": {
+      "en": "You wrote a guide or notes to help others.",
+      "fr": "Vous rédigiez un guide ou des notes pour aider les autres."
+    },
+    "en": {
+      "past": "Wrote",
+      "present": "Write",
+      "rest": "{T01.what|guides and notes} for {tech.for|others}[ {often}]"
+    },
+    "fr": "Rédaction {T01.what|de guides et de notes d’aide}[ {tech.for}][, {often}]",
+    "rows": [
+      "T01.what",
+      "tech.for",
+      "often"
+    ],
+    "skills": [
+      "h.documentation",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "T02",
+    "deck": "digital",
+    "front": {
+      "en": "You were in a team that shared its progress often.",
+      "fr": "Vous étiez dans une équipe qui faisait souvent le point."
+    },
+    "en": {
+      "past": "Took part",
+      "present": "Take part",
+      "rest": "in {T02.often|regular} team check-ins"
+    },
+    "fr": {
+      "CA": "Participation à des rencontres d’équipe {T02.often|régulières}",
+      "FR": "Participation à des points d’équipe {T02.often|réguliers}"
+    },
+    "rows": [
+      "T02.often"
+    ],
+    "skills": [
+      "s.teamwork",
+      "s.communication"
     ]
   }
 ];

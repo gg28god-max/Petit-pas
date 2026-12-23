@@ -230,6 +230,11 @@
     "skills_count": "{n} sur 12 choisies",
     "level_line": "Votre ligne",
     "no_skill_yet": "Pas de compétence pour celle-ci. Aucun souci.",
+    "know_hint": "Touchez seulement ce que vous avez vraiment utilisé.",
+    "know_none": "Rien de tout ça",
+    "skills_can": "Ce que vous savez faire",
+    "skills_know": "Ce que vous savez",
+    "skills_how": "Votre façon de travailler",
     "milestone": "Étape clé"
   },
   "questions": {
@@ -250,6 +255,7 @@
     "S2_8": "Voulez-vous ajouter une autre expérience?",
     "S3_4": "Touchez tout ce que vous avez déjà utilisé, même une fois.",
     "S3_5": "Jusqu’où connaissez-vous chacun?",
+    "S3_5b": "Que fallait-il savoir pour faire ce travail?",
     "S3_6": "Voici votre liste de compétences. Choisissez celles que vous voulez sur votre CV.",
     "S4_1": "Quel est le niveau le plus élevé que vous avez atteint, ou que vous visez en ce moment?",
     "S4_2": "Quel établissement, et quel programme? Le programme est facultatif.",

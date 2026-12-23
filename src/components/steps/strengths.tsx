@@ -6,6 +6,7 @@ import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { scenarios, scenariosByDeck, skillGroups, skills as allSkills, toolLadder } from '@/content/generated/skills';
 import { useMarketT } from '@/i18n/use-market-t';
+import { kitOf, knowledgeOptions } from '@/lib/kits';
 import { chosenSkills, pendingSuggestions, skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
@@ -14,13 +15,15 @@ import { ChipGroup, ChoiceButton, ChoiceList } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
 
-/** The 3 scenarios for this person: from their first world (bible 9.1). */
+/** The scenarios for this person: the two of their role kit (R-76), or three from their first world (bible 9.1). */
 export function scenarioIds(state: CvState): string[] {
+  const kit = kitOf(state);
+  if (kit) return kit.scenarios;
   const first = state.experiences.find((e) => e.decks.length)?.decks[0];
   return scenariosByDeck[first ?? 'universal'] ?? scenariosByDeck.universal ?? [];
 }
 
-/** S3.1 to S3.3: superpower tiles. No wrong answer; then "Has this happened to you for real?" (R-24). */
+/** S3.1 to S3.3, S3.5c and S3.5d: superpower tiles. No wrong answer; then "Has this happened to you for real?" (R-24). */
 export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const say = useSay();
@@ -69,14 +72,21 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
   );
 }
 
-const hardSkills = skillGroups.flatMap((g) => allSkills.filter((s) => s.group === g.id).map((s) => ({ ...s, groupName: g.name })));
+const everyHardSkill = skillGroups.flatMap((g) => allSkills.filter((s) => s.group === g.id).map((s) => ({ ...s, groupName: g.name })));
 const PAGE = 6;
 
-/** S3.4: tools used, even once. Grouped, 6 at a time, then "Show me more". */
+/** S3.4: tools used, even once. Grouped, 6 at a time, then "Show me more". A role kit's own tools come first (R-76). */
 export function ToolGridStep({ state, nav, frame }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const [picked, setPicked] = useState<string[]>(state.toolPicks);
+  const kit = kitOf(state);
+  const hardSkills = kit
+    ? [
+        ...kit.tools.map((id) => ({ ...skillById.get(id)!, group: 'kit', groupName: kit.name })),
+        ...everyHardSkill.filter((s) => !kit.tools.includes(s.id)),
+      ]
+    : everyHardSkill;
   const [shown, setShown] = useState(Math.max(PAGE, Math.ceil((hardSkills.findLastIndex((s) => state.toolPicks.includes(s.id)) + 1) / PAGE) * PAGE));
   const visible = hardSkills.slice(0, shown);
   const groups = [...new Set(visible.map((s) => s.group))];
@@ -168,6 +178,44 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
   );
 }
 
+/** S3.5b: what they needed to know, from the role kit (R-76). Only items linked to a task they did. */
+export function KnowledgeStep({ state, nav, frame }: StepProps) {
+  const t = useMarketT();
+  const say = useSay();
+  const [options] = useState(() => knowledgeOptions(state));
+  const [picked, setPicked] = useState<string[]>(state.knowledge.filter((id) => options.includes(id)));
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const save = (ids: string[]) =>
+    nav.finish((d) => {
+      d.knowledge = ids;
+      // Taken back here means taken off the CV too.
+      d.skills = d.skills.filter((s) => !s.skillId.startsWith('k.') || ids.includes(s.skillId));
+    });
+  return (
+    <StepFrame
+      {...frame}
+      question={t('questions.S3_5b')}
+      hint={t('journey.know_hint')}
+      ways={
+        <Button variant="ghost" size="sm" onClick={() => save([])}>
+          {t('journey.know_none')}
+        </Button>
+      }
+      onContinue={() => save(picked)}
+      continueDisabled={picked.length === 0}
+    >
+      <ChipGroup items={options.map((id) => ({ id, label: say(skillById.get(id)!.name) }))} selected={picked} onToggle={toggle} label={t('questions.S3_5b')} />
+    </StepFrame>
+  );
+}
+
+/** With a role kit, suggestions are grouped in three kinds: can do, know, how you work. */
+const KINDS = [
+  { prefix: 'h.', label: 'journey.skills_can' },
+  { prefix: 'k.', label: 'journey.skills_know' },
+  { prefix: 's.', label: 'journey.skills_how' },
+] as const;
+
 /** S3.6: the skill list. Confirm suggestions (flip style), then keep up to 12 and order them. */
 export function SkillListStep({ state, nav, frame }: StepProps) {
   const t = useMarketT();
@@ -176,6 +224,9 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
     const basics = state.tools.filter((x) => x.ladder === 'help' && !state.skills.some((s) => s.skillId === x.skillId)).map((x) => x.skillId);
     return [...pendingSuggestions(state), ...basics];
   });
+  const groups = (kitOf(state) ? KINDS.map((k) => ({ label: k.label, ids: pending.filter((id) => id.startsWith(k.prefix)) })) : [{ label: undefined, ids: pending }]).filter(
+    (g) => g.ids.length > 0,
+  );
   const added = state.skills.filter((s) => s.status === 'added').sort((a, b) => a.order - b.order);
   const chosen = chosenSkills(state);
 
@@ -191,13 +242,16 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
 
   return (
     <StepFrame {...frame} question={t('questions.S3_6')} mood="proud" onContinue={() => nav.finish()}>
-      {pending.length ? (
-        <ul className="flex flex-col gap-3">
-          {pending.map((id) => (
-            <SkillDecision key={id} skillId={id} state={state} nav={nav} />
-          ))}
-        </ul>
-      ) : null}
+      {groups.map((g) => (
+        <section key={g.label ?? 'all'} className="flex flex-col gap-3">
+          {g.label ? <h2 className="font-heading text-lg font-semibold">{t(g.label)}</h2> : null}
+          <ul className="flex flex-col gap-3">
+            {g.ids.map((id) => (
+              <SkillDecision key={id} skillId={id} state={state} nav={nav} />
+            ))}
+          </ul>
+        </section>
+      ))}
       {added.length ? (
         <section className="flex flex-col gap-2">
           <h2 className="font-heading text-lg font-semibold">{t('common.your_cv')}</h2>

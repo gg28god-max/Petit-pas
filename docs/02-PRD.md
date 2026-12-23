@@ -112,7 +112,7 @@ The lessons in this table are not shown for now (see above). Step and lesson IDs
 | **0 Welcome** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
 | **1 About you** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. **Milestone 1** when the name appears |
 | **2 What you've done** (coral) | Lesson L3 · then for each experience: S2.1 Kind (paid, volunteering, something else) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
-| **3 What you're good at** (mint) | Lesson L6 · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list | Skills. **Milestone 3** at the end |
+| **3 What you're good at** (mint) | Lesson L6 · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.5, S3.5b What you needed to know, S3.5c–S3.5d two situations, S3.6 | Skills. **Milestone 3** at the end |
 | **4 What you've learned** (sunny) | S4.1 Level reached · S4.2 School and program · S4.3 Status and year · S4.4 Another? | Education |
 | **5 Little extras** (lilac) | S5.1 Languages · S5.2 How well? (a deck) · S5.3 Certificates | Languages, certifications |
 | **6 Your intro** (peach) | Lesson L8 · S6.1 Sentence 1 · S6.2 Sentence 2 · S6.3 Review | Profile |
@@ -151,6 +151,12 @@ This turns section 8 of the research report into rules.
 | R-30 | Tool and language levels use behaviour ladders ("I've shown someone else how"), never self-ratings like "expert" |
 | R-31 | When the CV language differs from the app language, every CV line shows its meaning in the app language underneath |
 
+**Role kits** (the user's request, 23 Dec 2026)
+
+| ID | Rule |
+|---|---|
+| R-76 | Some roles have a kit: 5 task cards for the first round (instead of 6 from the deck), 6 tools, 5 knowledge items and 2 situations written for that role. In stage 3 the order is tools, how well, knowledge, situations, skill list. The kit's tools come first and "Show me more" still opens all the others. Knowledge is suggested only when the person says they used it **and** said yes to a task that uses it; items with no such task are not shown. Roles without a kit keep the usual journey. First kit: IT support |
+
 ### 6.2 Where an experience goes on the CV
 
 | Kind chosen at S2.1 | CV section (EN / FR) |
@@ -186,10 +192,11 @@ This turns section 8 of the research report into rules.
 |---|---|
 | Lessons | 8, with 3 items each |
 | Decks | 5 starter decks and 1 universal deck |
-| Task cards | 76 |
+| Task cards | 76 in decks, 7 in role kits |
 | Roles | 34 (each with feminine and masculine French forms) |
-| Skills | 24 soft, 59 hard |
-| Superpower scenarios | 6 (3 shown, chosen by world) |
+| Skills | 24 soft, 66 hard, 5 knowledge |
+| Superpower scenarios | 6 (3 shown, chosen by world), plus 2 for each role kit |
+| Role kits | 1 (IT support) |
 | School levels, languages, certificates | lists for each market |
 
 ---
@@ -338,7 +345,7 @@ Inside each section: most recent first.
 |---|---|
 | Screens | R-01 to R-12 |
 | Journey | R-13 to R-17 |
-| Discovery | R-18 to R-31 |
+| Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |
 | CV output | R-52 to R-60 |

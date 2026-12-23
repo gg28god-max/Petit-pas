@@ -94,6 +94,7 @@ export const CvState = z.object({
     .default([]),
   toolPicks: z.array(SkillId).default([]), // S3.4: tools tapped, before the ladder
   tools: z.array(z.object({ skillId: SkillId, ladder: z.enum(['help', 'own', 'taught']) })).default([]), // R-30
+  knowledge: z.array(SkillId).default([]), // S3.5b: knowledge used, from a role kit (R-76)
   skills: z
     .array(z.object({ skillId: SkillId, status: z.enum(['added', 'notNow', 'leftOut']), order: z.number().int() }))
     .default([]),

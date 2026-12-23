@@ -64,5 +64,62 @@ export const samples: Array<{ card: string; chips: string[]; en: string; frCA: s
     ],
     "en": "Cared for 2 or 3 children every week, including meals, homework and bedtime routines",
     "frCA": "Garde de 2 ou 3 enfants, chaque semaine : repas, devoirs et routine du coucher"
+  },
+  {
+    "card": "IT1",
+    "chips": [],
+    "en": "Diagnosed and fixed computer and software problems",
+    "frCA": "Diagnostic et résolution de problèmes informatiques"
+  },
+  {
+    "card": "IT1",
+    "chips": [
+      "wifi",
+      "relatives",
+      "every week"
+    ],
+    "en": "Diagnosed and fixed Wi-Fi and network problems for family and friends every week",
+    "frCA": "Diagnostic et résolution de problèmes de Wi-Fi et de réseau pour des proches, chaque semaine"
+  },
+  {
+    "card": "IT2",
+    "chips": [],
+    "en": "Set up equipment and accounts for users",
+    "frCA": "Préparation d’appareils et de comptes"
+  },
+  {
+    "card": "IT3",
+    "chips": [
+      "customers",
+      "phone"
+    ],
+    "en": "Gave one-on-one technical help to customers by phone",
+    "frCA": "Soutien technique individuel par téléphone pour la clientèle",
+    "frFR": "Support technique individuel par téléphone pour la clientèle"
+  },
+  {
+    "card": "IT4",
+    "chips": [
+      "ticketing",
+      "daily"
+    ],
+    "en": "Kept clear records of problems and solutions in a ticketing system daily",
+    "frCA": "Suivi écrit des problèmes et des solutions dans un système de billetterie, au quotidien",
+    "frFR": "Suivi écrit des problèmes et des solutions dans un outil de ticketing, au quotidien"
+  },
+  {
+    "card": "T03",
+    "chips": [],
+    "en": "Explained technical topics in plain language",
+    "frCA": "Vulgarisation de sujets techniques"
+  },
+  {
+    "card": "T02",
+    "chips": [
+      "weekly"
+    ],
+    "en": "Took part in weekly team check-ins",
+    "frCA": "Participation à des rencontres d’équipe hebdomadaires",
+    "frFR": "Participation à des points d’équipe hebdomadaires"
   }
 ];

@@ -15,6 +15,7 @@ import { experienceLines } from '@/lib/journey/engine';
 import { experienceHere } from '@/lib/journey/actions';
 import { levelUpCards, MAX_CHIPS, nextRound, remaining } from '@/lib/journey/rounds';
 import { flipSuggestions, skillById } from '@/lib/skills/infer';
+import { kitForRole } from '@/lib/kits';
 import { useSound } from '@/lib/sound/use-sound';
 import { frScreen } from '@/lib/typography';
 import type { CvState } from '@/store/schema';
@@ -36,13 +37,17 @@ export function LinePreview({ text, meaning, cv }: { text: string; meaning?: str
   );
 }
 
-/** S2.5: the sort deck in rounds (R-19 to R-21, R-27, R-28). Every choice is saved at once. */
+/**
+ * S2.5: the sort deck in rounds (R-19 to R-21, R-27, R-28). Every choice is saved at once.
+ * S2.5c: the same deck with a kit's own cards, when the role was named after sorting (R-76).
+ */
 export function SortStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const exp = expOf(state, entry.itemId);
   const deckIds = exp?.decks.length ? exp.decks : (['universal'] as const);
-  const [round, setRound] = useState<string[]>(() => (exp ? nextRound(exp) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
+  const kitCards = entry.def.id === 'S2.5c' ? kitForRole(exp?.roleId)?.cards : undefined;
+  const [round, setRound] = useState<string[]>(() => kitCards ?? (exp ? nextRound(exp) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
   const [stuckOpen, setStuckOpen] = useState(false);
 
   const answers = exp?.cards ?? [];

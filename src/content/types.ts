@@ -19,8 +19,8 @@ export type DeckId = z.infer<typeof DeckId>;
 export const Kind = z.enum(['paid', 'volunteer', 'other']);
 export type Kind = z.infer<typeof Kind>;
 
-export const SkillId = z.string().regex(/^(s|h)\.[a-z-]+$/);
-export const CardId = z.string().regex(/^[URODSC]\d\d$/);
+export const SkillId = z.string().regex(/^(s|h|k)\.[a-z-]+$/); // soft skill, hard skill, knowledge
+export const CardId = z.string().regex(/^(?:[URODSCT]\d\d|[A-Z]{2}\d)$/); // decks U01, kits T01 and IT1
 export const RowId = z.string().regex(/^[a-zA-Z0-9.]+$/);
 export const Proof = z.enum(['repetition', 'scale', 'responsibility']);
 export type Proof = z.infer<typeof Proof>;
@@ -90,6 +90,19 @@ export const Scenario = z.object({
   options: z.array(z.object({ id: z.string(), text: T, skill: SkillId })).length(4),
 });
 export type Scenario = z.input<typeof Scenario>;
+
+// A role kit (R-76): the cards, tools, knowledge and situations written for one role.
+export const Kit = z.object({
+  id: z.string().regex(/^[a-z-]+$/),
+  name: T,
+  roles: z.array(z.string()).min(1),
+  cards: z.array(CardId).length(5), // the first round
+  more: z.array(CardId), // the start of the next round
+  tools: z.array(SkillId).length(6),
+  knowledge: z.array(z.object({ skill: SkillId, usedIn: z.array(CardId).min(1) })).length(5),
+  scenarios: z.array(z.string()).length(2),
+});
+export type Kit = z.infer<typeof Kit>;
 
 export const MarketItem = z.object({ id: z.string(), market: Market, name: T });
 export type MarketItem = z.input<typeof MarketItem>;

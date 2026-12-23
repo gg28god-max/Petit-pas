@@ -1,10 +1,12 @@
 import { cards, decks } from '@/content/generated/decks';
 import { catalogRoleById } from '@/content/roles';
 import type { DeckId } from '@/content/types';
+import { kitForRole } from '@/lib/kits';
 import type { Experience } from '@/store/schema';
 
 // Rounds of cards (R-20, SDD 9.2): 6 cards first, then 8, most common first, never a card twice.
 // From round 2, universal cards are mixed in. The chosen role brings its own cards forward.
+// A role with a kit (R-76) starts with the kit's own cards instead.
 // "I'm stuck" (R-27) moves a scene's cards to the front, before everything else.
 
 export const FIRST_ROUND = 6;
@@ -48,7 +50,8 @@ export function fullQueue(exp: QueueInput): string[] {
     if (i % 4 === 3 && universal[u]) mixed.push(universal[u++]!);
   });
   mixed.push(...universal.slice(u));
-  const unique = [...new Set([...exp.stuck, ...roleFirst(mixed, exp.roleId)])];
+  const kit = kitForRole(exp.roleId);
+  const unique = [...new Set([...exp.stuck, ...(kit ? [...kit.cards, ...kit.more] : []), ...roleFirst(mixed, exp.roleId)])];
   return unique;
 }
 
@@ -61,7 +64,7 @@ export function remaining(exp: RoundInput): string[] {
 
 /** The cards of a new round. */
 export function nextRound(exp: RoundInput & { rounds: number }): string[] {
-  return remaining(exp).slice(0, exp.rounds <= 1 ? FIRST_ROUND : LATER_ROUND);
+  return remaining(exp).slice(0, exp.rounds <= 1 ? (kitForRole(exp.roleId)?.cards.length ?? FIRST_ROUND) : LATER_ROUND);
 }
 
 /** Cards that will be levelled up (R-22, R-23): "a lot" first, at most 4, only cards with rows. */

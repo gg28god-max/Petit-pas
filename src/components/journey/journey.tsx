@@ -12,7 +12,7 @@ import { AnotherStep, KindStep, PlaceDatesStep, RoleStep, WorldStep } from '@/co
 import { ChecklistStep, DownloadStep } from '@/components/steps/finish';
 import { Intro1Step, Intro2Step, IntroReviewStep } from '@/components/steps/intro';
 import { CertificatesStep, EduAnotherStep, EduLevelStep, EduSchoolStep, EduStatusStep, LanguageLadderStep, LanguagesStep } from '@/components/steps/learned';
-import { ScenarioStep, SkillListStep, ToolGridStep, ToolLadderStep } from '@/components/steps/strengths';
+import { KnowledgeStep, ScenarioStep, SkillListStep, ToolGridStep, ToolLadderStep } from '@/components/steps/strengths';
 import type { FrameBase, StepProps } from '@/components/steps/types';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -49,6 +49,7 @@ const BODY: Record<StepKind, ComponentType<StepProps>> = {
   scenario: ScenarioStep,
   toolGrid: ToolGridStep,
   toolLadder: ToolLadderStep,
+  knowledge: KnowledgeStep,
   skillList: SkillListStep,
   eduLevel: EduLevelStep,
   eduSchool: EduSchoolStep,

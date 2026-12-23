@@ -138,13 +138,14 @@ function skillsLines(state: CvState, lang: Lang, market: Market): CvLine[] {
     if (lang === 'fr' && !s.proper && !first) n = n.charAt(0).toLocaleLowerCase('fr') + n.slice(1);
     return basics.has(id) ? `${n} ${messages[lang].journey.basics}` : n;
   };
-  const line = (kind: 'hard' | 'soft') => {
-    const ids = chosen.filter((id) => id.startsWith(kind === 'hard' ? 'h.' : 's.'));
+  const prefix = { hard: 'h.', knowledge: 'k.', soft: 's.' };
+  const line = (kind: keyof typeof prefix) => {
+    const ids = chosen.filter((id) => id.startsWith(prefix[kind]));
     if (ids.length === 0) return [];
     const list = ids.map((id, i) => name(id, i === 0 && lang === 'en')).join(', ');
     return [{ key: kind, text: typo(`${pick(skillLabels[kind], lang, market)} ${list}`, lang, market) }];
   };
-  return [...line('hard'), ...line('soft')];
+  return [...line('hard'), ...line('knowledge'), ...line('soft')];
 }
 
 function languageLines(state: CvState, lang: Lang, market: Market): CvLine[] {

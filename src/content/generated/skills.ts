@@ -787,6 +787,115 @@ export const skills: Skill[] = [
       }
     },
     "proper": false
+  },
+  {
+    "id": "h.documentation",
+    "group": "g8",
+    "name": {
+      "en": "Technical documentation",
+      "fr": "Documentation technique"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.windows",
+    "group": "g8",
+    "name": {
+      "en": "Windows",
+      "fr": "Windows"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.macos",
+    "group": "g8",
+    "name": {
+      "en": "macOS",
+      "fr": "macOS"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-suite",
+    "group": "g8",
+    "name": {
+      "en": "Microsoft 365",
+      "fr": "Microsoft 365"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.zendesk",
+    "group": "g8",
+    "name": {
+      "en": "Zendesk",
+      "fr": "Zendesk"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.jira",
+    "group": "g8",
+    "name": {
+      "en": "Jira",
+      "fr": "Jira"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.teamviewer",
+    "group": "g8",
+    "name": {
+      "en": "TeamViewer",
+      "fr": "TeamViewer"
+    },
+    "proper": true
+  },
+  {
+    "id": "k.os",
+    "name": {
+      "en": "Windows and macOS systems",
+      "fr": "Systèmes Windows et macOS"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.networks",
+    "name": {
+      "en": "Network and Wi-Fi basics",
+      "fr": "Notions de réseaux et de Wi-Fi"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.security",
+    "name": {
+      "en": "Cybersecurity basics",
+      "fr": "Notions de cybersécurité"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.privacy",
+    "name": {
+      "en": "Protecting personal information",
+      "fr": {
+        "CA": "Protection des renseignements personnels",
+        "FR": "Protection des données personnelles"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.priorities",
+    "name": {
+      "en": "Support priorities and response times",
+      "fr": {
+        "CA": "Priorités et délais de réponse en soutien technique",
+        "FR": "Priorités et délais de réponse en support technique"
+      }
+    },
+    "proper": false
   }
 ];
 
@@ -838,6 +947,13 @@ export const skillGroups: SkillGroup[] = [
     "name": {
       "en": "Stock and upkeep",
       "fr": "Stocks et entretien"
+    }
+  },
+  {
+    "id": "g8",
+    "name": {
+      "en": "Computers and IT",
+      "fr": "Informatique"
     }
   }
 ];
@@ -1091,6 +1207,88 @@ export const scenarios: Scenario[] = [
         "skill": "s.planning"
       }
     ]
+  },
+  {
+    "id": "TS1",
+    "prompt": {
+      "en": "Someone’s computer stops working just before a big meeting. They’re stressed. What do you do first?",
+      "fr": "L’ordinateur de quelqu’un tombe en panne juste avant une grosse réunion. La personne est stressée. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Let them explain what happened",
+          "fr": "La laisser expliquer ce qui s’est passé"
+        },
+        "skill": "s.active-listening"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Find another computer fast",
+          "fr": "Trouver vite un autre ordinateur"
+        },
+        "skill": "s.problem-solving"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Tell them simply what I’m going to do",
+          "fr": "Lui dire simplement ce que je vais faire"
+        },
+        "skill": "s.communication"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Stay calm and check the basics",
+          "fr": "Garder mon calme et vérifier l’essentiel"
+        },
+        "skill": "s.calm-under-pressure"
+      }
+    ]
+  },
+  {
+    "id": "TS2",
+    "prompt": {
+      "en": "Ten requests are waiting. Everyone says theirs is urgent. What do you do first?",
+      "fr": "Dix demandes attendent. Chaque personne dit que la sienne est urgente. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Sort them by what blocks people most",
+          "fr": "Les trier selon ce qui bloque le plus"
+        },
+        "skill": "s.time-management"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Tell everyone when to expect an answer",
+          "fr": "Dire à chaque personne quand elle aura une réponse"
+        },
+        "skill": "s.communication"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Ask a teammate to share the load",
+          "fr": "Demander à une ou un collègue de partager la charge"
+        },
+        "skill": "s.teamwork"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Write them all in one list",
+          "fr": "Tout noter dans une seule liste"
+        },
+        "skill": "s.organization"
+      }
+    ]
   }
 ];
 
@@ -1151,10 +1349,14 @@ export const toolLadder: Array<{ choice: T; onCv: string }> = [
   }
 ];
 
-export const skillLabels: Record<'hard' | 'soft', T> = {
+export const skillLabels: Record<'hard' | 'knowledge' | 'soft', T> = {
   "hard": {
     "en": "Tools and techniques:",
     "fr": "Outils et techniques :"
+  },
+  "knowledge": {
+    "en": "Knowledge:",
+    "fr": "Connaissances :"
   },
   "soft": {
     "en": "Personal strengths:",

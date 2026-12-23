@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import { kits } from '@/content/generated/kits';
+import { toCvView, toPlainText } from '@/lib/cv/view';
+import { blankExperience } from '@/lib/journey/actions';
+import { current, timeline } from '@/lib/journey/engine';
+import { fullQueue, nextRound } from '@/lib/journey/rounds';
+import { knowledgeOptions } from '@/lib/kits';
+import { pendingSuggestions } from '@/lib/skills/infer';
+import { CvState, defaultState, type Sort } from '@/store/schema';
+import { savedPart } from '@/store/store';
+
+const KIT = ['IT1', 'IT2', 'IT3', 'IT4', 'T03'];
+
+/** Someone who picked IT support and sorted the kit's cards. */
+function support(sorts: Record<string, Sort> = {}, roleId = 'support'): CvState {
+  const s = defaultState();
+  const cards = Object.entries(sorts).map(([cardId, sort], order) => ({ cardId, sort, picks: {}, order, hidden: false }));
+  s.experiences = [{ ...blankExperience('a'), decks: ['digital'], roleId, cards }];
+  return s;
+}
+const steps = (s: CvState, stage: number) => timeline(s).filter((e) => e.def.stage === stage).map((e) => e.def.id);
+
+/** Sam, the worked example in docs/06-tech-skill-kits.md, section 6. */
+function sam(): CvState {
+  const s = support({ IT1: 'lots', IT2: 'did', IT3: 'lots', IT4: 'not', T03: 'did' });
+  s.knowledge = ['k.os', 'k.networks'];
+  s.scenarioAnswers = [
+    { scenarioId: 'TS1', optionId: 'o4', real: true },
+    { scenarioId: 'TS2', optionId: 'o1', real: false },
+  ];
+  return s;
+}
+
+describe('role kits (R-76)', () => {
+  it('starts with the 5 kit cards, then the shared tech cards, then the usual deck', () => {
+    const exp = { decks: ['digital' as const], stuck: [] as string[], cards: [] as Array<{ cardId: string }>, rounds: 1, roleId: 'support' };
+    expect(nextRound(exp)).toEqual(KIT);
+    const second = nextRound({ ...exp, rounds: 2, cards: KIT.map((cardId) => ({ cardId })) });
+    expect(second).toHaveLength(8);
+    expect(second.slice(0, 2)).toEqual(['T01', 'T02']);
+    const usual = fullQueue({ ...exp, roleId: undefined });
+    expect([...fullQueue(exp)].sort()).toEqual([...usual, ...KIT, 'T01', 'T02'].sort());
+    expect(fullQueue({ ...exp, stuck: ['D07'] })[0]).toBe('D07');
+  });
+
+  it('never shows kit cards to another role', () => {
+    const kitCards = kits.flatMap((k) => [...k.cards, ...k.more]);
+    for (const roleId of [undefined, 'webdev', 'barista']) {
+      const queue = fullQueue({ decks: ['digital'], stuck: [], roleId });
+      expect(queue.filter((id) => kitCards.includes(id))).toEqual([]);
+    }
+  });
+
+  it('asks tools, then knowledge, then the two kit situations', () => {
+    expect(steps(support({ IT1: 'did' }), 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
+    expect(steps(support({}, 'barista'), 3)).toEqual(['S3.1', 'S3.2', 'S3.3', 'S3.4', 'S3.6']);
+  });
+
+  it('only asks about knowledge linked to a task they did', () => {
+    expect(knowledgeOptions(support({ IT1: 'did' }))).toEqual(['k.os', 'k.networks', 'k.security']);
+    expect(knowledgeOptions(support({ IT1: 'not', IT4: 'did' }))).toEqual(['k.privacy', 'k.priorities']);
+    // No linked task: the screen is left out.
+    expect(steps(support({ T03: 'did' }), 3)).not.toContain('S3.5b');
+  });
+
+  it('shows the kit cards when the role was named after sorting', () => {
+    const s = support();
+    expect(steps(s, 2)).not.toContain('S2.5c');
+    s.experiences[0]!.nameLater = true;
+    const ids = steps(s, 2);
+    expect(ids[ids.indexOf('S2.5b') + 1]).toBe('S2.5c');
+  });
+
+  it('suggests what the worked example promises, and nothing on one signal', () => {
+    expect(pendingSuggestions(sam()).sort()).toEqual(
+      ['h.tech-support', 'k.networks', 'k.os', 's.calm-under-pressure', 's.customer-service', 's.patience', 's.problem-solving'].sort(),
+    );
+    // Knowledge without a linked task never counts, even if it was saved.
+    const unlinked = support({ T03: 'did' });
+    unlinked.knowledge = ['k.os'];
+    expect(pendingSuggestions(unlinked)).toEqual([]);
+  });
+
+  it('puts knowledge on its own CV line, in both languages', () => {
+    const s = sam();
+    s.skills = ['h.tech-support', 'k.os', 'k.networks', 's.patience'].map((skillId, order) => ({ skillId, status: 'added' as const, order }));
+    expect(toPlainText(toCvView(s, 'en', 'CA'))).toContain('Knowledge: Windows and macOS systems, Network and Wi-Fi basics');
+    const fr = toPlainText(toCvView(s, 'fr', 'CA')).replace(/\u00A0/g, ' ');
+    expect(fr).toContain('Connaissances : systèmes Windows et macOS, notions de réseaux et de Wi-Fi');
+    expect(fr).toContain('Diagnostic et résolution de problèmes informatiques');
+  });
+
+  it('keeps knowledge when saving, and still opens a CV saved before kits', () => {
+    expect(savedPart(sam()).knowledge).toEqual(['k.os', 'k.networks']);
+    const old: Record<string, unknown> = { ...support() };
+    delete old.knowledge;
+    expect(CvState.parse(old).knowledge).toEqual([]);
+    // Saved on a general situation that an IT support CV no longer shows: go to the first open step.
+    const s = support();
+    s.progress.cursor = { stepId: 'S3.1' };
+    s.progress.completed = timeline(s).filter((e) => e.def.stage < 3).map((e) => e.key);
+    expect(current(s).def.id).toBe('S3.4');
+  });
+});
