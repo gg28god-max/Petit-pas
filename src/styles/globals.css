@@ -267,6 +267,19 @@
 @keyframes road-hop { 0% { translate: 0 0; } 35% { translate: 0 -20px; } 65% { translate: 0 0; } 82% { translate: 0 -6px; } 100% { translate: 0 0; } }
 @keyframes road-beam { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
 @keyframes road-card { from { transform: translateY(8px); } }
+@keyframes folio-idle { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-2.5px) scaleY(1.014); } }
+@keyframes folio-jump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes folio-pop { 0% { transform: scale(1); } 35% { transform: scale(1.06, 0.95) translateY(-4px); } 70% { transform: scale(0.98, 1.03); } 100% { transform: scale(1); } }
+@keyframes folio-shadow-idle { 0%, 100% { transform: scaleX(1); opacity: 0.38; } 50% { transform: scaleX(0.94); opacity: 0.3; } }
+@keyframes folio-shadow-jump { 0%, 100% { transform: scaleX(1); opacity: 0.28; } 50% { transform: scaleX(0.84); opacity: 0.2; } }
+@keyframes folio-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-14deg); } 55% { transform: rotate(8deg); } 80% { transform: rotate(-10deg); } }
+@keyframes folio-sway-left { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3deg); } }
+@keyframes folio-sway-right { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg); } }
+@keyframes folio-briefcase-swing { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(5deg) translateY(1px); } }
+@keyframes folio-thumbs { 0%, 100% { transform: rotate(0deg) translateY(0); } 40% { transform: rotate(-8deg) translateY(-2px); } }
+@keyframes folio-arm-pump { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+@keyframes folio-arm-lift { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+@keyframes folio-confetti { 0%, 100% { transform: translateY(0); opacity: 0.95; } 50% { transform: translateY(-4px); opacity: 1; } }
 .road-stop[data-look='here'] .road-icon { translate: 0 -12px; }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-calm='on']) {
@@ -275,5 +288,18 @@
     .road-stop:not([data-look='here'])[aria-pressed='true'] .road-icon { animation: road-hop 520ms var(--ease-soft); }
     .hero-float { animation: hero-float 5s ease-in-out infinite; }
     .road-card { animation: road-card 200ms var(--ease-soft); }
+    .folio-idle { transform-origin: 80px 140px; animation: folio-idle 3.6s ease-in-out infinite; }
+    .folio-jump { transform-origin: 80px 80px; animation: folio-jump 1.5s ease-in-out infinite; }
+    .folio-pop { transform-origin: 80px 130px; animation: folio-pop 420ms var(--ease-soft); }
+    .folio-shadow-idle { transform-origin: 80px 147px; animation: folio-shadow-idle 3.6s ease-in-out infinite; }
+    .folio-shadow-jump { transform-origin: 80px 147px; animation: folio-shadow-jump 1.5s ease-in-out infinite; }
+    .folio-wave { animation: folio-wave 1.35s ease-in-out infinite; }
+    .folio-sway-left { animation: folio-sway-left 3.6s ease-in-out infinite; }
+    .folio-sway-right { animation: folio-sway-right 3.6s ease-in-out infinite; }
+    .folio-briefcase-swing { transform-origin: 0px 0px; animation: folio-briefcase-swing 3.2s ease-in-out infinite; }
+    .folio-thumbs { animation: folio-thumbs 1.8s ease-in-out infinite; }
+    .folio-arm-pump { animation: folio-arm-pump 1.5s ease-in-out infinite; }
+    .folio-arm-lift { animation: folio-arm-lift 1.5s ease-in-out infinite; }
+    .folio-confetti { animation: folio-confetti 2.4s ease-in-out infinite; }
   }
 }

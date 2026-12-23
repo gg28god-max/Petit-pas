@@ -356,7 +356,7 @@ export function PlaceDatesStep({ entry, state, nav, frame, ui }: StepProps) {
 export function AnotherStep({ nav, frame }: StepProps) {
   const t = useMarketT();
   return (
-    <StepFrame {...frame} question={t('questions.S2_8')} mood="happy">
+    <StepFrame {...frame} question={t('questions.S2_8')} mood="eager-ready">
       <ChoiceList>
         <ChoiceButton
           onClick={() =>

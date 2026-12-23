@@ -141,7 +141,7 @@ export function IntroReviewStep({ state, nav, frame, cv, ui, market }: StepProps
     <StepFrame
       {...frame}
       question={t('questions.S6_3')}
-      mood="proud"
+      mood="eager-ready"
       ways={
         text ? (
           <Button variant="ghost" size="sm" onClick={() => nav.apply((d) => void (d.profile.variant += 1))}>
