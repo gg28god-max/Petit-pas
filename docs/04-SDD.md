@@ -439,7 +439,7 @@ The order follows PRD section 5.2 exactly. When lessons are on:
 | `canDownload(state)` | True when the CV has a name and one visible experience line (R-14) |
 
 - **"Skip for now"** moves on without marking the step done. The step shows again on the final checklist only if it matters there (bible section 15).
-- **Rounds of cards (R-20).** The first round shows 6 cards, later rounds 8 to 10, most common first. A round never repeats a card the user already sorted. From round 2, cards from the universal deck are mixed in. After each round: "Show me more" or "That's enough for now".
+- **Rounds of cards (R-20).** The first round shows 6 cards, later rounds 8 to 10, most common first. A round never repeats a card the user already sorted. From round 2, cards from the universal deck are mixed in. When the experience has a `roleId`, cards that share skills with that role move to the front, best fit first (a hands-on skill counts 3, a people skill 1, and a total under 2 is ignored); this can bring a universal card into round 1. The world still decides which cards are in the queue: the role only changes their order. After each round: "Show me more" or "That's enough for now".
 - **"I'm stuck" (R-27)** plays the deck's 4 scenes. The cards named in the scenes move to the front of the remaining deck.
 - **Level up (R-22, R-23).** It runs on up to 4 cards per experience, "Did this a lot!" cards first. It shows one row at a time, and stops at 3 chips in total or when the rows run out.
 
@@ -935,3 +935,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 5, 17 Question screens | Top bar, eight numbered circles, question banner with Folio on its corner | Left menu, one slim progress bar with the back arrow, Folio beside the question in a speech bubble | The user's request on 22 Dec 2026: menu on the left, less empty space, clearer hierarchy |
 | 17 Home screen | One welcome screen | Three simple screens (start, hello, roadmap), clay icons on choices, flags beside the app language, CV language and country | The user's request on 22 Dec 2026, inspired by Duolingo and Brilliant, with our own drawings |
 | 9.1 Lessons | 8 quick lessons between steps | Switched off (`LESSONS_ON`), content kept | The user's request on 22 Dec 2026: go straight to building the CV |
+| 9.2 Card order | Most common first | Cards that fit the chosen role come first, then most common first | The user's request on 22 Dec 2026: two people in the same place but with different roles saw the same cards |

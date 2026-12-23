@@ -73,11 +73,14 @@ test.describe('discovery (stage 2)', () => {
     await open(page, '/en/play');
     await expect(page).toHaveURL(/#S2\.5$/);
     const deck = page.locator('[aria-roledescription="deck"]');
+    // The role is barista, so taking orders comes before the shop's usual first card (serving customers).
+    await expect(deck).toContainText('You took orders and got them right.');
     await deck.focus();
+    await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('u');
-    for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) await page.keyboard.press(key);
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) await page.keyboard.press(key);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('That’s a round. More cards, or that’s enough?');
     await page.getByRole('button', { name: 'That’s enough for now' }).click();
     await expect(page).toHaveURL(/#S2\.6$/);

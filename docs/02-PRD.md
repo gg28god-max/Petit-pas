@@ -138,7 +138,7 @@ This turns section 8 of the research report into rules.
 |---|---|
 | R-18 | Each experience runs the loop in this order: world, sort, level up, flip |
 | R-19 | Sorting uses three big buttons that are always visible. Swiping and keyboard keys are shortcuts, never the only way |
-| R-20 | The first round has 6 cards and later rounds 8 to 10. A deck has 12 to 16 cards. The most common cards come first. After each round: "Show me more" or "That's enough for now" |
+| R-20 | The first round has 6 cards and later rounds 8 to 10. A deck has 12 to 16 cards. The most common cards come first. When the user has picked a role from the list, the cards that fit that role come before the others. After each round: "Show me more" or "That's enough for now" |
 | R-21 | "Undo last card" is always available while sorting |
 | R-22 | Level up shows one row of chips at a time, at most 3 chips in total. "I don't know" is always a chip. The finished line is visible after every tap |
 | R-23 | At most 4 lines per experience. Cards marked "A lot" are offered first. In the CV view, the user can hide a line or move it up or down with buttons |

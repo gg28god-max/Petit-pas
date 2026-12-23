@@ -110,4 +110,21 @@ describe('rounds of cards (R-20)', async () => {
     expect(remaining({ ...exp, cards: [{ cardId: first }] })).not.toContain(first);
     expect(fullQueue({ ...exp, stuck: ['U03'] })[0]).toBe('U03');
   });
+
+  it('shows the cards of the chosen role first, without adding or losing any', () => {
+    const q = fullQueue(exp);
+    const cashier = fullQueue({ ...exp, roleId: 'cashier' });
+    expect(cashier.slice(0, 2)).toEqual(['R02', 'R03']); // cash and card payments, then counting the cash
+    expect(fullQueue({ ...exp, roleId: 'cook' }).slice(0, 2)).toEqual(['R07', 'R08']); // food, then cleaning
+    expect(fullQueue({ ...exp, roleId: 'warehouse-clerk' }).slice(0, 3).sort()).toEqual(['R05', 'R10', 'U04']); // deliveries and stock
+    expect([...cashier].sort()).toEqual([...q].sort());
+    // Cards that do not fit the role stay in "most common first" order.
+    expect(cashier.slice(2)).toEqual(q.filter((id) => id !== 'R02' && id !== 'R03'));
+  });
+
+  it('keeps the usual order without a known role, and "I\'m stuck" still wins over the role', () => {
+    expect(fullQueue({ ...exp, roleId: undefined })).toEqual(fullQueue(exp));
+    expect(fullQueue({ ...exp, roleId: 'not-a-role' })).toEqual(fullQueue(exp));
+    expect(fullQueue({ ...exp, roleId: 'cashier', stuck: ['U03'] }).slice(0, 2)).toEqual(['U03', 'R02']);
+  });
 });
