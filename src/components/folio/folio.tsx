@@ -1,8 +1,13 @@
 'use client';
 
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { useEffect, useId, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { FOLIO_POSE_INDEX, FOLIO_RIVE_SRC, FOLIO_RIVE_STATE_MACHINE } from '@/lib/rive/runtime';
 import { cn } from '@/lib/utils';
+
+// Lazy-loaded only when a .riv file is active, keeping the initial bundle lightweight.
+const RiveGraphic = dynamic(() => import('@/components/motion/rive-graphic').then((m) => m.RiveGraphic), { ssr: false });
 
 /**
  * The 6 canonical poses from the Folio character sheet (no sad/angry/disappointed Folio, R-10).
@@ -34,6 +39,8 @@ type FolioProps = {
   size?: FolioSize;
   /** Enable playful hover/click reaction (defaults to true). */
   interactive?: boolean;
+  /** Optional .riv override (defaults to FOLIO_RIVE_SRC in src/lib/rive/runtime.ts). */
+  riveSrc?: string | null;
   className?: string;
 };
 
@@ -77,9 +84,14 @@ let preloaded = false;
 function preloadPoses() {
   if (preloaded || typeof window === 'undefined') return;
   preloaded = true;
-  for (const pose of FOLIO_POSES) {
+  const srcs = [
+    ...FOLIO_POSES.map((pose) => `/folio/${pose}.webp`),
+    '/folio/cheerful-wave-body.webp',
+    '/folio/cheerful-wave-arm.webp',
+  ];
+  for (const src of srcs) {
     const img = new window.Image();
-    img.src = `/folio/${pose}.webp`;
+    img.src = src;
   }
 }
 
@@ -187,6 +199,7 @@ export function Folio({
   bird = false,
   size = 96,
   interactive = true,
+  riveSrc = FOLIO_RIVE_SRC,
   className,
 }: FolioProps) {
   const reduce = useReducedMotionConfig() ?? false;
@@ -195,6 +208,7 @@ export function Folio({
 
   const [hovered, setHovered] = useState(false);
   const [clickedPose, setClickedPose] = useState<FolioPose | null>(null);
+  const [reactCount, setReactCount] = useState(0);
   const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -220,6 +234,7 @@ export function Folio({
 
   const triggerPlayfulClick = () => {
     if (!interactive) return;
+    setReactCount((c) => c + 1);
     const next: FolioPose =
       basePose === 'cheerful-wave'
         ? 'eager-ready'
@@ -231,16 +246,88 @@ export function Folio({
     clickTimer.current = setTimeout(() => setClickedPose(null), 1600);
   };
 
+  const riveInputs = useMemo(
+    () => ({ pose: FOLIO_POSE_INDEX[basePose], isHovered: hovered }),
+    [basePose, hovered],
+  );
+  const riveTrigger = useMemo(() => ({ name: 'react', count: reactCount }), [reactCount]);
+
   const isAirborne = activePose === 'victory-jump';
-  const motionClass = !animated
+  const isWaving = activePose === 'cheerful-wave';
+  // Keep Cheerful Wave's body completely still so only the waving arm moves cleanly.
+  const motionClass = !animated || isWaving
     ? undefined
     : activePose === 'victory-jump'
       ? 'folio-jump'
-      : activePose === 'cheerful-wave'
-        ? 'folio-wave-rock'
-        : activePose === 'thrilled'
-          ? 'folio-thrilled'
-          : 'folio-idle';
+      : activePose === 'thrilled'
+        ? 'folio-thrilled'
+        : 'folio-idle';
+
+  const webpVisual = (
+    <>
+      {/* Soft centered ground shadow */}
+      <span
+        className={cn(
+          'pointer-events-none absolute inset-x-0 bottom-[3%] mx-auto h-[8%] rounded-full bg-black/45 blur-[4px]',
+          isAirborne ? 'w-[42%] opacity-60' : 'w-[58%] opacity-85',
+          animated && !isWaving && (isAirborne ? 'folio-shadow-jump' : 'folio-shadow-idle'),
+        )}
+      />
+
+      {/* Idle breathing / floating loop container (still on Cheerful Wave so only the arm waves) */}
+      <span className={cn('relative block size-full', motionClass)}>
+        {/* Smooth spring transition when switching poses or reacting on hover/click */}
+        <motion.span
+          key={activePose}
+          className="relative block size-full"
+          initial={animated ? { opacity: 0.55, scale: 0.93, y: 3 } : false}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={animated ? { type: 'spring', stiffness: 420, damping: 24, mass: 0.7 } : { duration: 0 }}
+        >
+          {isWaving ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/folio/cheerful-wave-arm.webp"
+                alt=""
+                width={512}
+                height={512}
+                draggable={false}
+                decoding="async"
+                loading="eager"
+                style={{ transformOrigin: '23.44% 53.22%' }}
+                className={cn('pointer-events-none absolute inset-0 block size-full object-contain', animated && 'folio-arm-wave')}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/folio/cheerful-wave-body.webp"
+                alt=""
+                width={512}
+                height={512}
+                draggable={false}
+                decoding="async"
+                loading="eager"
+                className="relative block size-full object-contain"
+              />
+            </>
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={`/folio/${activePose}.webp`}
+              alt=""
+              width={512}
+              height={512}
+              draggable={false}
+              decoding="async"
+              loading="eager"
+              className="block size-full object-contain"
+            />
+          )}
+          {blink && eyes ? <BlinkOverlay eyes={eyes} id={id} /> : null}
+        </motion.span>
+      </span>
+    </>
+  );
 
   return (
     <span
@@ -259,39 +346,17 @@ export function Folio({
       data-folds={folds}
       data-animated={animated ? 'true' : 'false'}
     >
-      {/* Soft synced ground shadow */}
-      <span
-        className={cn(
-          'pointer-events-none absolute bottom-[3%] left-1/2 h-[8%] -translate-x-1/2 rounded-full bg-black/45 blur-[4px]',
-          isAirborne ? 'w-[42%] opacity-60' : 'w-[60%] opacity-85',
-          animated && (isAirborne ? 'folio-shadow-jump' : 'folio-shadow-idle'),
-        )}
-      />
-
-      {/* Idle breathing / floating loop container (GPU-composited CSS transform) */}
-      <span className={cn('relative block size-full', motionClass)}>
-        {/* Smooth spring transition when switching poses or reacting on hover/click */}
-        <motion.span
-          key={activePose}
-          className="relative block size-full"
-          initial={animated ? { opacity: 0.55, scale: 0.93, y: 3 } : false}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={animated ? { type: 'spring', stiffness: 420, damping: 24, mass: 0.7 } : { duration: 0 }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`/folio/${activePose}.webp`}
-            alt=""
-            width={512}
-            height={512}
-            draggable={false}
-            decoding="async"
-            loading="eager"
-            className="block size-full object-contain"
-          />
-          {blink && eyes ? <BlinkOverlay eyes={eyes} id={id} /> : null}
-        </motion.span>
-      </span>
+      {riveSrc ? (
+        <RiveGraphic
+          src={riveSrc}
+          stateMachine={FOLIO_RIVE_STATE_MACHINE}
+          inputs={riveInputs}
+          trigger={riveTrigger}
+          fallback={webpVisual}
+        />
+      ) : (
+        webpVisual
+      )}
     </span>
   );
 }

@@ -267,12 +267,12 @@
 @keyframes road-hop { 0% { translate: 0 0; } 35% { translate: 0 -20px; } 65% { translate: 0 0; } 82% { translate: 0 -6px; } 100% { translate: 0 0; } }
 @keyframes road-beam { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
 @keyframes road-card { from { transform: translateY(8px); } }
-@keyframes folio-idle { 0%, 100% { transform: translateY(0) scaleY(1) rotate(0deg); } 50% { transform: translateY(-3px) scaleY(1.016) rotate(0.8deg); } }
-@keyframes folio-wave-rock { 0%, 100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-3px) rotate(-2.5deg); } 70% { transform: translateY(-1.5px) rotate(2deg); } }
-@keyframes folio-thrilled { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4.5px) scale(1.02); } }
-@keyframes folio-jump { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-1.5deg); } }
-@keyframes folio-shadow-idle { 0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.85; } 50% { transform: translateX(-50%) scaleX(0.92); opacity: 0.68; } }
-@keyframes folio-shadow-jump { 0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.6; } 50% { transform: translateX(-50%) scaleX(0.82); opacity: 0.42; } }
+@keyframes folio-idle { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-2.5px) scaleY(1.012); } }
+@keyframes folio-arm-wave { 0%, 68%, 100% { transform: rotate(0deg); } 12% { transform: rotate(-12deg); } 26% { transform: rotate(11deg); } 40% { transform: rotate(-10deg); } 54% { transform: rotate(8deg); } }
+@keyframes folio-thrilled { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.018); } }
+@keyframes folio-jump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes folio-shadow-idle { 0%, 100% { transform: scaleX(1); opacity: 0.85; } 50% { transform: scaleX(0.93); opacity: 0.68; } }
+@keyframes folio-shadow-jump { 0%, 100% { transform: scaleX(1); opacity: 0.6; } 50% { transform: scaleX(0.82); opacity: 0.42; } }
 .road-stop[data-look='here'] .road-icon { translate: 0 -12px; }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-calm='on']) {
@@ -282,7 +282,7 @@
     .hero-float { animation: hero-float 5s ease-in-out infinite; }
     .road-card { animation: road-card 200ms var(--ease-soft); }
     .folio-idle { transform-origin: 50% 92%; animation: folio-idle 3.6s ease-in-out infinite; }
-    .folio-wave-rock { transform-origin: 50% 92%; animation: folio-wave-rock 2.2s ease-in-out infinite; }
+    .folio-arm-wave { animation: folio-arm-wave 2.8s ease-in-out infinite; }
     .folio-thrilled { transform-origin: 50% 92%; animation: folio-thrilled 1.8s ease-in-out infinite; }
     .folio-jump { transform-origin: 50% 85%; animation: folio-jump 1.5s ease-in-out infinite; }
     .folio-shadow-idle { animation: folio-shadow-idle 3.6s ease-in-out infinite; }

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "postinstall": "node scripts/copy-rive-wasm.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -18,6 +19,7 @@
   },
   "dependencies": {
     "@react-pdf/renderer": "4.9.2",
+    "@rive-app/react-canvas": "^4.45.0",
     "canvas-confetti": "1.9.4",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
