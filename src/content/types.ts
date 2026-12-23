@@ -16,6 +16,10 @@ export type T = z.infer<typeof T>;
 
 export const DeckId = z.enum(['universal', 'shops', 'office', 'digital', 'school', 'caring']);
 export type DeckId = z.infer<typeof DeckId>;
+
+/** What the intro talks about (bible 14): a world, or a role kit such as "it". */
+export const IntroFieldId = z.string().regex(/^[a-z-]+$/);
+export type IntroFieldId = z.infer<typeof IntroFieldId>;
 export const Kind = z.enum(['paid', 'volunteer', 'other']);
 export type Kind = z.infer<typeof Kind>;
 

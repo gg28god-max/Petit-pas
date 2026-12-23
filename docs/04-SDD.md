@@ -325,7 +325,7 @@ const CvState = z.object({
   languages: z.array(z.object({ code: z.string(), customName: z.string().optional(),
                                 level: z.enum(['native', 'fluent', 'intermediate', 'basic']) })),
   certificates: z.array(z.object({ certId: z.string(), year: z.number().optional() })),
-  profile: z.object({ duration: z.string().optional(), fields: z.array(DeckId).max(3),
+  profile: z.object({ duration: z.string().optional(), fields: z.array(IntroFieldId).max(3),   // a deck, or a role kit
                       strengths: z.array(SkillId).max(2), goal: z.string().optional(), variant: z.number() }),
   progress: z.object({
     completed: z.array(z.string()),             // step keys, e.g. "S2.5#<experience id>"
@@ -474,6 +474,7 @@ A kit is written in bible section 8.7 and generated into `src/content/generated/
 | S3.5b | `KnowledgeStep`. Shows only knowledge linked to a card they said yes to, and is left out when there is none |
 | S3.5c, S3.5d | `ScenarioStep` with the kit's two situations |
 | S3.6 | Suggestions grouped: what you can do, what you know, how you work |
+| S6.1 | `src/lib/cv/intro-fields.ts`: the kit's own intro wording (bible 14) in place of "digital" for that job. A saved choice follows the role, so older CVs and changed roles never keep the wrong field |
 
 Saved as `knowledge: SkillId[]` (default `[]`, so CVs saved before kits still open). To add a kit: write it in the bible and run `npm run messages`. The screens need no change.
 

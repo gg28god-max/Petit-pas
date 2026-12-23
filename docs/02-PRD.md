@@ -155,7 +155,7 @@ This turns section 8 of the research report into rules.
 
 | ID | Rule |
 |---|---|
-| R-76 | Some roles have a kit: 5 task cards for the first round (instead of 6 from the deck), 6 tools, 5 knowledge items and 2 situations written for that role. In stage 3 the order is tools, how well, knowledge, situations, skill list. The kit's tools come first and "Show me more" still opens all the others. Knowledge is suggested only when the person says they used it **and** said yes to a task that uses it; items with no such task are not shown. Roles without a kit keep the usual journey. First kit: IT support |
+| R-76 | Some roles have a kit: 5 task cards for the first round (instead of 6 from the deck), 6 tools, 5 knowledge items and 2 situations written for that role. In stage 3 the order is tools, how well, knowledge, situations, skill list. The kit's tools come first and "Show me more" still opens all the others. Knowledge is suggested only when the person says they used it **and** said yes to a task that uses it; items with no such task are not shown. The intro (S6.1) names the role's own field. Roles without a kit keep the usual journey. First kit: IT support |
 
 ### 6.2 Where an experience goes on the CV
 

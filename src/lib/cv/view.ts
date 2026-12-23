@@ -12,6 +12,7 @@ import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
 import { chosenSkills, skillById } from '@/lib/skills/infer';
 import { frTypography } from '@/lib/typography';
 import type { CvState, Experience } from '@/store/schema';
+import { introField } from './intro-fields';
 import { cardLine } from './line';
 import { LANGUAGE_LEVELS } from './levels';
 
@@ -97,7 +98,7 @@ function educationEntries(state: CvState, lang: Lang, market: Market): CvEntry[]
 export function introText(state: CvState, lang: Lang, market: Market, variant = state.profile.variant): string {
   const p = state.profile;
   // The field the user chose at S6.1 always leads (the others are kept only as options).
-  const field = p.fields[0];
+  const field = introField(state);
   const sentences: string[] = [];
   const f = field ? introFields[field] : undefined;
   if (f) {

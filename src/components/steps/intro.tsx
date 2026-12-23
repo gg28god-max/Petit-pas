@@ -6,8 +6,9 @@ import { Button } from '@/components/ui/button';
 import { introDurations, introFields, introGoals } from '@/content/generated/lists';
 import { skills as allSkills } from '@/content/generated/skills';
 import { pick } from '@/content/pick';
-import type { DeckId } from '@/content/types';
+import type { IntroFieldId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
+import { introField, introFieldOptions } from '@/lib/cv/intro-fields';
 import { introText } from '@/lib/cv/view';
 import { chosenSkills, topSoftSkills } from '@/lib/skills/infer';
 import type { CvState } from '@/store/schema';
@@ -15,12 +16,6 @@ import { LinePreview } from './discover';
 import { ChipGroup, ChoiceButton, ChoiceList } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
-
-/** Worlds the person worked in, up to 3 (bible 14). With none, the universal one. */
-function fieldsFrom(state: CvState): DeckId[] {
-  const ids = [...new Set(state.experiences.flatMap((e) => e.decks))].filter((id) => introFields[id]);
-  return (ids.length ? ids : (['universal'] as DeckId[])).slice(0, 3);
-}
 
 /** Preselects the duration from the experience dates (bible 14). */
 function durationFrom(state: CvState): string | undefined {
@@ -42,12 +37,12 @@ function Preview({ state, cv, ui, market }: { state: CvState } & Pick<StepProps,
   return <LinePreview text={text} meaning={ui !== cv ? introText(state, ui, market) : undefined} cv={cv} />;
 }
 
-/** S6.1: sentence 1, from the worlds used and how long (R-17: built from earlier answers). */
+/** S6.1: sentence 1, from the worlds or role kit used and how long (R-17: built from earlier answers). */
 export function Intro1Step({ state, nav, frame, cv, ui, market }: StepProps) {
   const t = useMarketT();
   const say = useSay();
-  const options = fieldsFrom(state);
-  const [field, setField] = useState<DeckId>(state.profile.fields[0] ?? options[0]!);
+  const options = introFieldOptions(state);
+  const [field, setField] = useState<IntroFieldId>(introField(state) ?? options[0]!);
   const [duration, setDuration] = useState(state.profile.duration ?? durationFrom(state));
   const draft: CvState = { ...state, profile: { ...state.profile, fields: [field, ...options.filter((o) => o !== field)], duration, strengths: [], variant: 0 } };
   return (

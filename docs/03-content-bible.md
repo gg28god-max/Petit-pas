@@ -1248,7 +1248,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 
 ## 14. Your intro (stage 6)
 
-**Sentence 1:** "[{duration} of ]{field} experience {where}." / « {duration|Expérience} {field} {where}. » One option per deck the user worked in, up to 3.
+**Sentence 1:** "[{duration} of ]{field} experience {where}." / « {duration|Expérience} {field} {where}. » One option per deck the user worked in, up to 3. A role kit (section 8.7) has its own row, used in place of "digital" for that job.
 
 | Deck | En field / where | Fr field / where |
 |---|---|---|
@@ -1258,6 +1258,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | school | teamwork and event planning / through school, clubs and sports | en travail d'équipe et en organisation d'événements / dans le cadre scolaire, associatif et sportif |
 | caring | caregiving / with children and older adults, at home and in the community *(changed at CP4: the old wording did not fit "{field} experience")* | auprès d'enfants et de personnes âgées / à la maison et dans la communauté |
 | universal | working with people / in busy environments | auprès du public / dans des environnements animés |
+| it (role kit) | IT support / with hardware and software | en soutien informatique · *France:* en support informatique / pour le matériel et les logiciels |
 
 | Duration chip (label En / Fr) | En | Fr |
 |---|---|---|
@@ -1266,6 +1267,8 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | More than 3 years / Plus de 3 ans | More than 3 years | Plus de 3 ans d'expérience |
 
 The chip is preselected from the experience dates when they exist. Example: "1 to 2 years of customer service experience in shops, cafés and restaurants." / « 1 à 2 ans d'expérience en service à la clientèle dans le commerce et la restauration. »
+
+IT support: "1 to 2 years of IT support experience with hardware and software." / « 1 à 2 ans d'expérience en soutien informatique pour le matériel et les logiciels. »
 
 **Sentence 2:** "Strengths: {s1} and {s2}; looking for {goal}[ in {city}]." / « Atouts : {s1} et {s2} ; à la recherche {goal}[ à {city}]. » The strengths are the top two confirmed soft skills, and the user can swap them.
 

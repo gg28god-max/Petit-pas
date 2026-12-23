@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { kits } from '@/content/generated/kits';
-import { toCvView, toPlainText } from '@/lib/cv/view';
+import { introFieldOptions } from '@/lib/cv/intro-fields';
+import { introText, toCvView, toPlainText } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
 import { current, timeline } from '@/lib/journey/engine';
 import { fullQueue, nextRound } from '@/lib/journey/rounds';
@@ -88,6 +89,34 @@ describe('role kits (R-76)', () => {
     const fr = toPlainText(toCvView(s, 'fr', 'CA')).replace(/\u00A0/g, ' ');
     expect(fr).toContain('Connaissances : systèmes Windows et macOS, notions de réseaux et de Wi-Fi');
     expect(fr).toContain('Diagnostic et résolution de problèmes informatiques');
+  });
+
+  it('writes an IT support intro, in both languages and markets', () => {
+    const s = support();
+    expect(introFieldOptions(s)).toEqual(['it']);
+    s.profile.fields = ['it'];
+    s.profile.duration = 'y1to2';
+    expect(introText(s, 'en', 'CA')).toBe('1 to 2 years of IT support experience with hardware and software.');
+    expect(introText(s, 'fr', 'CA')).toBe('1 à 2 ans d’expérience en soutien informatique pour le matériel et les logiciels.');
+    expect(introText(s, 'fr', 'FR')).toBe('1 à 2 ans d’expérience en support informatique pour le matériel et les logiciels.');
+    s.profile.duration = undefined;
+    expect(introText(s, 'en', 'CA')).toBe('IT support experience with hardware and software.');
+    expect(introText(s, 'fr', 'CA')).toMatch(/^Expérience en soutien informatique/);
+  });
+
+  it('keeps the intro in step with the roles', () => {
+    // Saved before kits had their own wording.
+    const s = support();
+    s.profile.fields = ['digital'];
+    expect(introText(s, 'en', 'CA')).toContain('IT support experience');
+    // Another digital job: both are offered, and the saved choice stays.
+    s.experiences.push({ ...blankExperience('b'), decks: ['digital', 'shops'], roleId: 'webdev' });
+    expect(introFieldOptions(s)).toEqual(['it', 'digital', 'shops']);
+    expect(introText(s, 'en', 'CA')).toContain('Digital content and design experience');
+    // The IT support job is gone: its wording goes too.
+    s.profile.fields = ['it'];
+    s.experiences.shift();
+    expect(introText(s, 'en', 'CA')).toContain('Digital content and design experience');
   });
 
   it('keeps knowledge when saving, and still opens a CV saved before kits', () => {

@@ -165,6 +165,14 @@ test.describe('IT support kit (R-76)', () => {
     await expect(page.getByText('Diagnosed and fixed Wi-Fi and network problems for family and friends').first()).toBeVisible();
   });
 
+  test('writes an IT support intro', async ({ page }) => {
+    await seed(page, itSupport('S6.1', undefined, (s) => { s.profile.fields = ['digital']; }));
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: '1 to 2 years' }).click();
+    await expect(page.getByText('1 to 2 years of IT support experience with hardware and software.').first()).toBeVisible();
+    await expect(page.getByText(/digital content/i)).toHaveCount(0);
+  });
+
   test('stage 3 goes from tools to knowledge to two situations, then groups the skills', async ({ page }) => {
     await seed(page, itSupport('S3.4'));
     await open(page, '/en/play');

@@ -553,7 +553,7 @@ const introFields = Object.fromEntries(
     const frFraField = frFra ? frFra.split(' / ')[0] : null;
     const frWhereAll = frFra ? frFra.split(' / ')[1] : null;
     return [
-      deck,
+      deck.replace(' (role kit)', ''),
       {
         field: { en: polish(enField), fr: frOf(polish(frField), frFraField && polish(frFraField)) },
         where: { en: polish(enWhere), fr: polish(frWhere ?? frWhereAll ?? '') },
@@ -596,6 +596,7 @@ for (const r of Object.values(rows)) for (const ch of r.chips) for (const s of c
 for (const d of decks) for (const sc of d.scenes) for (const id of sc.cards) if (!cardIds.has(id)) fail(d.id, `scene names unknown card ${id}`);
 for (const sc of scenarios) for (const o of sc.options) if (!skillIds.has(o.skill)) fail(sc.id, `unknown skill ${o.skill}`);
 for (const k of kits) {
+  if (!introFields[k.id]) fail(`kit ${k.id}`, 'no intro wording in section 14');
   for (const id of [...k.cards, ...k.more, ...k.knowledge.flatMap((x) => x.usedIn)]) if (!cardIds.has(id)) fail(`kit ${k.id}`, `unknown card ${id}`);
   for (const id of [...k.tools, ...k.knowledge.map((x) => x.skill)]) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
   for (const id of k.scenarios) if (!scenarios.some((s) => s.id === id)) fail(`kit ${k.id}`, `unknown situation ${id}`);

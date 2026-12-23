@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CardId, DeckId, Lang, Market, RowId, SkillId } from '@/content/types';
+import { CardId, DeckId, IntroFieldId, Lang, Market, RowId, SkillId } from '@/content/types';
 
 // Saved state, version 1 (SDD section 8.1). Choices only, never sentences: lines are rebuilt from content.
 // Every part has a default, so a save that only holds settings (CP3) still loads.
@@ -107,7 +107,7 @@ export const CvState = z.object({
   profile: z
     .object({
       duration: z.string().optional(),
-      fields: z.array(DeckId).max(3).default([]),
+      fields: z.array(IntroFieldId).max(3).default([]),
       strengths: z.array(SkillId).max(2).default([]),
       goal: z.string().optional(),
       variant: z.number().int().default(0),

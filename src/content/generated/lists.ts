@@ -692,6 +692,19 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "en": "in busy environments",
       "fr": "dans des environnements animés"
     }
+  },
+  "it": {
+    "field": {
+      "en": "IT support",
+      "fr": {
+        "CA": "en soutien informatique",
+        "FR": "en support informatique"
+      }
+    },
+    "where": {
+      "en": "with hardware and software",
+      "fr": "pour le matériel et les logiciels"
+    }
   }
 };
 
