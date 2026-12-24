@@ -1,10 +1,11 @@
 'use client';
 
-import { AnimatePresence, type MotionValue, motion, useMotionValue, useReducedMotionConfig, useSpring, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useMotionValue, useReducedMotionConfig, useSpring, useTransform } from 'motion/react';
 import dynamic from 'next/dynamic';
-import { type PointerEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { FOLIO_POSE_INDEX, FOLIO_RIVE_SRC, FOLIO_RIVE_STATE_MACHINE } from '@/lib/rive/runtime';
 import { cn } from '@/lib/utils';
+import { FolioSticker } from './folio-sticker';
 
 // Lazy-loaded only when a .riv file is active, keeping the initial bundle lightweight.
 const RiveGraphic = dynamic(() => import('@/components/motion/rive-graphic').then((m) => m.RiveGraphic), { ssr: false });
@@ -60,43 +61,6 @@ export function resolveFolioPose(mood: FolioMood, bird?: boolean): FolioPose {
   return MOOD_TO_POSE[mood as LegacyFolioMood] ?? 'proud-smile';
 }
 
-type EyeSpec = { cx: number; cy: number; rx: number; ry: number };
-
-/** Pixel-measured eye coordinates mapped to the 512×512 SVG blink overlay for the 1024×1024 3D WebP poses. */
-const POSE_EYES: Partial<Record<FolioPose, [EyeSpec, EyeSpec]>> = {
-  'proud-smile': [
-    { cx: 199.5, cy: 229.5, rx: 17.5, ry: 21.5 },
-    { cx: 313.5, cy: 229.0, rx: 17.5, ry: 21.0 },
-  ],
-  'cheerful-wave': [
-    { cx: 198.5, cy: 230.0, rx: 17.5, ry: 21.0 },
-    { cx: 313.5, cy: 230.0, rx: 17.5, ry: 21.0 },
-  ],
-  thrilled: [
-    { cx: 196.0, cy: 214.0, rx: 18.0, ry: 22.0 },
-    { cx: 308.0, cy: 203.5, rx: 17.0, ry: 21.5 },
-  ],
-  'eager-ready': [
-    { cx: 199.5, cy: 222.0, rx: 16.5, ry: 21.0 },
-    { cx: 306.0, cy: 228.0, rx: 17.0, ry: 21.0 },
-  ],
-};
-
-let preloaded = false;
-function preloadPoses() {
-  if (preloaded || typeof window === 'undefined') return;
-  preloaded = true;
-  const srcs = [
-    ...FOLIO_POSES.map((pose) => `/folio/${pose}.webp`),
-    '/folio/cheerful-wave-body.webp',
-    '/folio/cheerful-wave-arm.webp',
-  ];
-  for (const src of srcs) {
-    const img = new window.Image();
-    img.src = src;
-  }
-}
-
 /**
  * Natural periodic blinking every 3–5 seconds with organic variation (and occasional quick double-blink).
  * Disabled automatically when reduced motion is active or on closed-eye poses.
@@ -148,94 +112,6 @@ function useNaturalBlink(enabled: boolean) {
   return closed && enabled;
 }
 
-/** Soft warm-cream eyelid overlay matched to Folio's 3D face shading for seamless blinking. */
-function BlinkOverlay({ eyes, id }: { eyes: [EyeSpec, EyeSpec]; id: string }) {
-  return (
-    <svg
-      viewBox="0 0 512 512"
-      aria-hidden="true"
-      focusable="false"
-      className="pointer-events-none absolute inset-0 size-full"
-    >
-      <defs>
-        <radialGradient id={`${id}-lid`} cx="45%" cy="40%" r="65%">
-          <stop offset="0%" stopColor="#fff4df" />
-          <stop offset="72%" stopColor="#fbead0" />
-          <stop offset="100%" stopColor="#f5dfb9" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      {eyes.map((e, i) => (
-        <g key={i}>
-          {/* Soft cream mask blending naturally over the glossy eye */}
-          <ellipse cx={e.cx} cy={e.cy} rx={e.rx + 7} ry={e.ry + 6} fill={`url(#${id}-lid)`} />
-          {/* Gentle closed-eye curve */}
-          <path
-            d={`M${e.cx - e.rx * 0.85} ${e.cy + 2} Q${e.cx} ${e.cy + 10} ${e.cx + e.rx * 0.85} ${e.cy + 2}`}
-            fill="none"
-            stroke="#4b3228"
-            strokeWidth={7.5}
-            strokeLinecap="round"
-          />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-/** Subtle cursor-tracking eye overlay clipped inside Folio's glossy dark eyes when hovered. */
-function EyeTrackOverlay({
-  eyes,
-  id,
-  active,
-  eyeX,
-  eyeY,
-}: {
-  eyes: [EyeSpec, EyeSpec];
-  id: string;
-  active: boolean;
-  eyeX: MotionValue<number>;
-  eyeY: MotionValue<number>;
-}) {
-  return (
-    <motion.svg
-      viewBox="0 0 512 512"
-      aria-hidden="true"
-      focusable="false"
-      initial={false}
-      animate={{ opacity: active ? 1 : 0 }}
-      transition={{ duration: 0.16, ease: 'easeOut' }}
-      className="pointer-events-none absolute inset-0 size-full"
-    >
-      <defs>
-        <radialGradient id={`${id}-eye-bg`} cx="55%" cy="62%" r="68%">
-          <stop offset="0%" stopColor="#3e3542" />
-          <stop offset="65%" stopColor="#2d2734" />
-          <stop offset="100%" stopColor="#201921" />
-        </radialGradient>
-        {eyes.map((e, i) => (
-          <clipPath key={i} id={`${id}-eye-clip-${i}`}>
-            <ellipse cx={e.cx} cy={e.cy} rx={e.rx * 0.88} ry={e.ry * 0.88} />
-          </clipPath>
-        ))}
-      </defs>
-      {eyes.map((e, i) => (
-        <g key={i} clipPath={`url(#${id}-eye-clip-${i})`}>
-          {/* Matches Folio's native glossy dark eye interior so the static highlight never doubles */}
-          <ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} fill={`url(#${id}-eye-bg)`} />
-          <motion.g style={{ x: eyeX, y: eyeY }}>
-            {/* Subtle deep pupil core */}
-            <ellipse cx={e.cx} cy={e.cy + 1} rx={e.rx * 0.56} ry={e.ry * 0.58} fill="#1b1521" opacity={0.55} />
-            {/* Crisp upper-left specular highlight */}
-            <ellipse cx={e.cx - e.rx * 0.28} cy={e.cy - e.ry * 0.3} rx={4.8} ry={5.4} fill="#ffffff" />
-            {/* Tiny lower-right ambient catchlight */}
-            <circle cx={e.cx + e.rx * 0.3} cy={e.cy + e.ry * 0.34} r={2} fill="#ffffff" opacity={0.45} />
-          </motion.g>
-        </g>
-      ))}
-    </motion.svg>
-  );
-}
-
 const SPARKLES = [
   { x: -34, y: -26, delay: 0, size: 12, color: '#ffc93c', top: '16%', left: '16%' },
   { x: 34, y: -24, delay: 0.04, size: 11, color: '#62c6ff', top: '14%', left: '78%' },
@@ -273,10 +149,10 @@ const SIZE_CLASS: Record<FolioSize, string> = {
 };
 
 /**
- * Folio, the redesigned 3D resume mascot:
- * Renders self-hosted transparent 3D WebP poses from the character sheet, driven by
- * Framer Motion spring transitions, GPU-composited CSS idle motion, organic periodic blinking,
- * playful hover/click reactions, and full prefers-reduced-motion / Calm Mode support.
+ * Folio, Petit Pas's Cream Paper & Royal-Ink die-cut vinyl sticker mascot:
+ * Renders pure-vector 60fps animated sticker poses matching the app's icon style, with
+ * elastic 3D cursor tilt, cursor-tracking eyes, excited wave boost, bilingual greeting pill,
+ * squishy click boop + sparkle burst, and full prefers-reduced-motion / Calm Mode support.
  * Uses the same 6-pose API so a Rive (.riv) state machine can drop in cleanly later.
  */
 export function Folio({
@@ -305,20 +181,18 @@ export function Folio({
   const smoothY = useSpring(pointerY, { stiffness: 240, damping: 20, mass: 0.6 });
   const tiltY = useTransform(smoothX, [-1, 1], [-10, 10]);
   const tiltX = useTransform(smoothY, [-1, 1], [8, -8]);
-  const eyeX = useTransform(smoothX, [-1, 1], [-4.5, 4.5]);
-  const eyeY = useTransform(smoothY, [-1, 1], [-3.5, 3.5]);
+  const eyeX = useTransform(smoothX, [-1, 1], [-3.2, 3.2]);
+  const eyeY = useTransform(smoothY, [-1, 1], [-2.4, 2.4]);
 
   useEffect(() => {
-    preloadPoses();
     return () => {
       if (sparkleTimer.current) clearTimeout(sparkleTimer.current);
     };
   }, []);
 
   const activePose: FolioPose = basePose;
-  const eyes = POSE_EYES[activePose];
-  const blink = useNaturalBlink(animated && Boolean(eyes));
-  const id = `folio${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const hasOpenEyes = activePose !== 'blissful' && activePose !== 'victory-jump';
+  const blink = useNaturalBlink(animated && hasOpenEyes);
 
   const handlePointerMove = (event: PointerEvent<HTMLSpanElement>) => {
     if (!interactive || !animated) return;
@@ -353,16 +227,17 @@ export function Folio({
 
   const isAirborne = activePose === 'victory-jump';
   const isWaving = activePose === 'cheerful-wave';
-  // Keep Cheerful Wave's body completely still so only the waving arm moves cleanly.
-  const motionClass = !animated || isWaving
-    ? undefined
-    : activePose === 'victory-jump'
-      ? 'folio-jump'
-      : activePose === 'thrilled'
-        ? 'folio-thrilled'
-        : 'folio-idle';
+  // Keep Cheerful Wave's body completely still so only the waving baby hand & briefcase move cleanly.
+  const motionClass =
+    !animated || isWaving
+      ? undefined
+      : activePose === 'victory-jump'
+        ? 'folio-jump'
+        : activePose === 'thrilled'
+          ? 'folio-thrilled'
+          : 'folio-idle';
 
-  const webpVisual = (
+  const stickerVisual = (
     <>
       {/* Soft centered ground shadow — subtly softens as Folio lifts on hover */}
       <span
@@ -407,55 +282,14 @@ export function Folio({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={animated ? { type: 'spring', stiffness: 420, damping: 24, mass: 0.7 } : { duration: 0 }}
             >
-              {isWaving ? (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/folio/cheerful-wave-arm.webp"
-                    alt=""
-                    width={1024}
-                    height={1024}
-                    draggable={false}
-                    decoding="async"
-                    loading="eager"
-                    fetchPriority={size >= 128 ? 'high' : undefined}
-                    style={{ transformOrigin: '22.95% 54.64%' }}
-                    className={cn(
-                      'pointer-events-none absolute inset-0 block size-full object-contain',
-                      animated && (hovered ? 'folio-arm-wave-excited' : 'folio-arm-wave'),
-                    )}
-                  />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/folio/cheerful-wave-body.webp"
-                    alt=""
-                    width={1024}
-                    height={1024}
-                    draggable={false}
-                    decoding="async"
-                    loading="eager"
-                    fetchPriority={size >= 128 ? 'high' : undefined}
-                    className="relative block size-full object-contain"
-                  />
-                </>
-              ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={`/folio/${activePose}.webp`}
-                  alt=""
-                  width={1024}
-                  height={1024}
-                  draggable={false}
-                  decoding="async"
-                  loading="eager"
-                  fetchPriority={size >= 128 ? 'high' : undefined}
-                  className="block size-full object-contain"
-                />
-              )}
-              {animated && eyes && !blink ? (
-                <EyeTrackOverlay eyes={eyes} id={id} active={hovered} eyeX={eyeX} eyeY={eyeY} />
-              ) : null}
-              {blink && eyes ? <BlinkOverlay eyes={eyes} id={id} /> : null}
+              <FolioSticker
+                pose={activePose}
+                animated={animated}
+                hovered={hovered}
+                blink={blink}
+                eyeX={eyeX}
+                eyeY={eyeY}
+              />
             </motion.span>
           </motion.span>
         </motion.span>
@@ -507,10 +341,10 @@ export function Folio({
           stateMachine={FOLIO_RIVE_STATE_MACHINE}
           inputs={riveInputs}
           trigger={riveTrigger}
-          fallback={webpVisual}
+          fallback={stickerVisual}
         />
       ) : (
-        webpVisual
+        stickerVisual
       )}
     </span>
   );
