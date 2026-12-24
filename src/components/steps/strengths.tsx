@@ -46,10 +46,10 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
     return (
       <StepFrame {...frame} stepKey={`${frame.stepKey}:real`} question={t('journey.for_real')} mood="thinking" onBack={() => setOption(null)}>
         <ChoiceList>
-          <ChoiceButton icon={<ClayIcon name="star" className="size-8" />} onClick={() => save(option, true)}>
+          <ChoiceButton icon={<ClayIcon name="star" className="size-11" />} onClick={() => save(option, true)}>
             {t('journey.yes')}
           </ChoiceButton>
-          <ChoiceButton icon={<ClayIcon name="bulb" className="size-8" />} onClick={() => save(option, false)}>
+          <ChoiceButton icon={<ClayIcon name="bulb" className="size-11" />} onClick={() => save(option, false)}>
             {t('journey.not_yet')}
           </ChoiceButton>
         </ChoiceList>
@@ -72,7 +72,7 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
         {scenario.options.map((o) => (
           <ChoiceButton
             key={o.id}
-            icon={<ClayIcon name={SENTENCE_ICONS[o.skill] ?? 'star'} className="size-8" />}
+            icon={<ClayIcon name={SENTENCE_ICONS[o.skill] ?? 'star'} className="size-11" />}
             selected={saved?.optionId === o.id}
             onClick={() => setOption(o.id)}
           >
@@ -130,7 +130,7 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
         {LADDER.map((ladder, i) => (
           <ChoiceButton
             key={ladder}
-            icon={<ClayIcon name={LADDER_ICONS[ladder]} className="size-8" />}
+            icon={<ClayIcon name={LADDER_ICONS[ladder]} className="size-11" />}
             selected={current === ladder}
             onClick={() => choose(ladder)}
           >

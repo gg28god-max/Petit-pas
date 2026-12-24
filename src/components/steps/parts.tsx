@@ -44,13 +44,7 @@ export function ChoiceCard({
     >
       <span className="flex w-full items-start justify-between gap-3">
         {icon ? (
-          <span
-            aria-hidden="true"
-            className={cn(
-              'grid size-12 shrink-0 place-items-center rounded-xl transition-colors duration-150',
-              selected ? 'bg-blurple-dark/45' : 'bg-background/35 group-hover:bg-background/45',
-            )}
-          >
+          <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center">
             {icon}
           </span>
         ) : (
@@ -124,13 +118,7 @@ export function ChoiceButton({
       )}
     >
       {icon ? (
-        <span
-          aria-hidden="true"
-          className={cn(
-            'grid size-12 shrink-0 place-items-center rounded-xl transition-colors duration-150',
-            selected ? 'bg-blurple-dark/45' : 'bg-background/35 group-hover:bg-background/45',
-          )}
-        >
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center">
           {icon}
         </span>
       ) : null}

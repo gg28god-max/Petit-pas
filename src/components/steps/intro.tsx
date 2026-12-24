@@ -70,7 +70,7 @@ export function Intro1Step({ state, nav, frame, cv, ui, market }: StepProps) {
           {options.map((o) => (
             <ChoiceButton
               key={o}
-              icon={<ClayIcon name={INTRO_FIELD_ICONS[o] ?? 'briefcase'} className="size-8" />}
+              icon={<ClayIcon name={INTRO_FIELD_ICONS[o] ?? 'briefcase'} className="size-11" />}
               selected={field === o}
               onClick={() => chooseField(o)}
             >

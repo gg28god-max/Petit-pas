@@ -45,7 +45,7 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
         {kinds.map((k) => (
           <ChoiceButton
             key={k.id}
-            icon={<ClayIcon name={k.icon} className="size-8" />}
+            icon={<ClayIcon name={k.icon} className="size-11" />}
             selected={exp?.kind === k.id}
             onClick={() =>
               nav.finish((d) => {
@@ -127,7 +127,7 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
               key={w.id}
               selected={on}
               disabled={!on && chosen.length >= 2}
-              icon={<ClayIcon name={w.icon} className="size-8" />}
+              icon={<ClayIcon name={w.icon} className="size-11" />}
               onClick={() => toggle(w.id)}
             >
               {labelOf(w)}
@@ -352,7 +352,7 @@ export function AnotherStep({ nav, frame }: StepProps) {
     <StepFrame {...frame} question={t('questions.S2_8')} mood="eager-ready">
       <ChoiceList>
         <ChoiceButton
-          icon={<ClayIcon name="briefcase" className="size-8" />}
+          icon={<ClayIcon name="briefcase" className="size-11" />}
           onClick={() =>
             nav.finish((d) => {
               d.experiences.push(blankExperience());
@@ -361,7 +361,7 @@ export function AnotherStep({ nav, frame }: StepProps) {
         >
           {t('journey.another_yes')}
         </ChoiceButton>
-        <ChoiceButton icon={<ClayIcon name="plane" className="size-8" />} onClick={() => nav.finish()}>
+        <ChoiceButton icon={<ClayIcon name="plane" className="size-11" />} onClick={() => nav.finish()}>
           {t('common.not_now')}
         </ChoiceButton>
       </ChoiceList>

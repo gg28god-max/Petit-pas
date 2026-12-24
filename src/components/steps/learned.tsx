@@ -69,7 +69,7 @@ export function EduLevelStep({ entry, state, nav, frame, market }: StepProps) {
         {forMarket(levels, market).map((level) => (
           <ChoiceButton
             key={level.id}
-            icon={<ClayIcon name={EDU_ICONS[level.id] ?? 'cap'} className="size-8" />}
+            icon={<ClayIcon name={EDU_ICONS[level.id] ?? 'cap'} className="size-11" />}
             selected={edu?.levelId === level.id}
             onClick={() =>
               nav.finish((d) => {
@@ -168,10 +168,10 @@ export function EduAnotherStep({ nav, frame }: StepProps) {
   return (
     <StepFrame {...frame} question={t('questions.S4_4')} mood="cosy">
       <ChoiceList>
-        <ChoiceButton icon={<ClayIcon name="cap" className="size-8" />} onClick={() => nav.finish((d) => void d.education.push(blankEducation()))}>
+        <ChoiceButton icon={<ClayIcon name="cap" className="size-11" />} onClick={() => nav.finish((d) => void d.education.push(blankEducation()))}>
           {t('journey.yes')}
         </ChoiceButton>
-        <ChoiceButton icon={<ClayIcon name="plane" className="size-8" />} onClick={() => nav.finish()}>
+        <ChoiceButton icon={<ClayIcon name="plane" className="size-11" />} onClick={() => nav.finish()}>
           {t('common.not_now')}
         </ChoiceButton>
       </ChoiceList>
@@ -253,7 +253,7 @@ export function LanguageLadderStep({ state, nav, frame }: StepProps) {
         {languageLadder.map((rung, i) => (
           <ChoiceButton
             key={i}
-            icon={<ClayIcon name={LANGUAGE_ICONS[i] ?? 'chat'} className="size-8" />}
+            icon={<ClayIcon name={LANGUAGE_ICONS[i] ?? 'chat'} className="size-11" />}
             selected={lang.level === LANGUAGE_LEVELS[i]}
             onClick={() => choose(i)}
           >
