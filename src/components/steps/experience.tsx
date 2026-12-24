@@ -1,7 +1,6 @@
 'use client';
 
 import { YearPicker } from '@/components/ui/year-picker';
-import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { StepFrame } from '@/components/shell/step-frame';
@@ -16,7 +15,7 @@ import { blankExperience, experienceHere } from '@/lib/journey/actions';
 import { findExactRole, suggestRolesFromCards } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience, YearMonth } from '@/store/schema';
-import { ChoiceButton, ChoiceList, TextField } from './parts';
+import { ChoiceButton, ChoiceCard, ChoiceList, TextField } from './parts';
 import { RolePicker } from './role-picker';
 import { useSay } from './say';
 import type { StepProps } from './types';
@@ -46,7 +45,7 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
         {kinds.map((k) => (
           <ChoiceButton
             key={k.id}
-            icon={<ClayIcon name={k.icon} />}
+            icon={<ClayIcon name={k.icon} className="size-8" />}
             selected={exp?.kind === k.id}
             onClick={() =>
               nav.finish((d) => {
@@ -120,25 +119,19 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(chosen)}
       continueDisabled={chosen.length === 0}
     >
-      <div role="group" aria-label={t('questions.S2_2')} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div role="group" aria-label={t('questions.S2_2')} className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
         {WORLD_OPTIONS.map((w) => {
           const on = chosen.includes(w.id);
           return (
-            <button
+            <ChoiceCard
               key={w.id}
-              type="button"
-              aria-pressed={on}
+              selected={on}
               disabled={!on && chosen.length >= 2}
+              icon={<ClayIcon name={w.icon} className="size-8" />}
               onClick={() => toggle(w.id)}
-              className={cn(
-                'edge flex min-h-24 items-center gap-4 rounded-card bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent disabled:opacity-50',
-                on && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
-              )}
             >
-              <ClayIcon name={w.icon} className="size-14" />
-              <span className="flex-1">{labelOf(w)}</span>
-              {on ? <Check aria-hidden="true" className="size-6 shrink-0" strokeWidth={3} /> : null}
-            </button>
+              {labelOf(w)}
+            </ChoiceCard>
           );
         })}
       </div>
@@ -359,6 +352,7 @@ export function AnotherStep({ nav, frame }: StepProps) {
     <StepFrame {...frame} question={t('questions.S2_8')} mood="eager-ready">
       <ChoiceList>
         <ChoiceButton
+          icon={<ClayIcon name="briefcase" className="size-8" />}
           onClick={() =>
             nav.finish((d) => {
               d.experiences.push(blankExperience());
@@ -367,7 +361,9 @@ export function AnotherStep({ nav, frame }: StepProps) {
         >
           {t('journey.another_yes')}
         </ChoiceButton>
-        <ChoiceButton onClick={() => nav.finish()}>{t('common.not_now')}</ChoiceButton>
+        <ChoiceButton icon={<ClayIcon name="plane" className="size-8" />} onClick={() => nav.finish()}>
+          {t('common.not_now')}
+        </ChoiceButton>
       </ChoiceList>
     </StepFrame>
   );

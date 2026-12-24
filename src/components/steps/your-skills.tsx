@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { ClayIcon } from '@/components/icons/clay-icon';
+import { SENTENCE_ICONS } from '@/components/icons/sentence-icons';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { canDo } from '@/content/generated/kits';
@@ -12,7 +14,7 @@ import { skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
 import { expOf } from './experience';
-import { ChoiceButton } from './parts';
+import { ChoiceCard } from './parts';
 import { useSay } from './say';
 import { SkillPicker } from './skill-picker';
 import type { StepProps } from './types';
@@ -83,23 +85,24 @@ function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]
   const full = max !== undefined && picked.length >= max;
   return (
     <>
-      <div role="group" className="grid gap-3 sm:grid-cols-2">
+      <div role="group" className="grid gap-3.5 sm:grid-cols-2 sm:gap-4">
         {lines.slice(0, shown).map((line) => {
           const on = picked.includes(line.id);
+          const icon = SENTENCE_ICONS[line.id] ?? SENTENCE_ICONS[line.skill] ?? 'star';
           return (
-            <ChoiceButton
+            <ChoiceCard
               key={line.id}
-              compact
               selected={on}
               disabled={full && !on}
-              hint={on ? say(skillById.get(line.skill)!.name) : undefined}
+              icon={<ClayIcon name={icon} className="size-8" />}
+              badge={on ? say(skillById.get(line.skill)!.name) : undefined}
               onClick={() => {
                 play('select');
                 onToggle(line.id);
               }}
             >
               {say(line.text)}
-            </ChoiceButton>
+            </ChoiceCard>
           );
         })}
       </div>

@@ -42,7 +42,7 @@ export function useNav(): Nav {
     else if (out.streak) {
       play('streak');
       ui.showToast(t('common.streak', { n: out.streak }));
-    } else if (out.xp > 0) ui.showToast(t('common.xp', { n: out.xp }));
+    }
   };
 
   const move = (fn: (d: CvState) => Outcome | void, push = true) => {

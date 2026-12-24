@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { introDurations, introFields, introGoals } from '@/content/generated/lists';
@@ -16,6 +17,21 @@ import { LinePreview } from './discover';
 import { ChipGroup, ChoiceButton, ChoiceList } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
+
+const INTRO_FIELD_ICONS: Record<IntroFieldId, ClayIconName> = {
+  shops: 'cup',
+  office: 'clipboard',
+  digital: 'palette',
+  school: 'backpack',
+  caring: 'home',
+  universal: 'briefcase',
+  it: 'monitor',
+  ux: 'palette',
+  dev: 'code',
+  qa: 'bug',
+  data: 'chart',
+  pm: 'calendar',
+};
 
 function Preview({ state, cv, ui, market }: { state: CvState } & Pick<StepProps, 'cv' | 'ui' | 'market'>) {
   const text = introText(state, cv, market);
@@ -52,7 +68,12 @@ export function Intro1Step({ state, nav, frame, cv, ui, market }: StepProps) {
       {options.length > 1 ? (
         <ChoiceList>
           {options.map((o) => (
-            <ChoiceButton key={o} selected={field === o} onClick={() => chooseField(o)}>
+            <ChoiceButton
+              key={o}
+              icon={<ClayIcon name={INTRO_FIELD_ICONS[o] ?? 'briefcase'} className="size-8" />}
+              selected={field === o}
+              onClick={() => chooseField(o)}
+            >
               {`${say(introFields[o]!.field)} ${say(introFields[o]!.where)}`.replace(/^./, (c) => c.toLocaleUpperCase(ui))}
             </ChoiceButton>
           ))}

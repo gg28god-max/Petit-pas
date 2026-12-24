@@ -5,7 +5,88 @@ import { useId, type ReactNode } from 'react';
 import { Chip } from '@/components/ui/chip';
 import { cn } from '@/lib/utils';
 
-/** A big single-choice answer. Picking it answers the question at once (R-01). */
+/**
+ * Shared spacious 2-column tile card (used for multi-select grids like "Where did it happen?",
+ * "What can you do?", and "What do people count on you for?"):
+ * framed icon well on the top-left, pinned circular check slot on the top-right (zero text crowding),
+ * full-width bold label, and optional dark-blurple skill pill when selected.
+ */
+export function ChoiceCard({
+  selected,
+  disabled,
+  onClick,
+  icon,
+  children,
+  badge,
+  lang,
+}: {
+  selected?: boolean;
+  disabled?: boolean;
+  onClick: () => void;
+  icon?: ReactNode;
+  children: ReactNode;
+  badge?: ReactNode;
+  lang?: string;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      lang={lang}
+      aria-pressed={selected}
+      onClick={onClick}
+      className={cn(
+        'edge group relative flex min-h-[8.25rem] w-full cursor-pointer flex-col justify-start gap-3.5 rounded-card bg-card p-5 text-left transition-[background-color,transform,opacity] duration-150 select-none',
+        'hover:bg-accent active:translate-y-px',
+        selected && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
+        disabled && 'cursor-not-allowed opacity-55 hover:bg-card active:translate-y-0',
+      )}
+    >
+      <span className="flex w-full items-start justify-between gap-3">
+        {icon ? (
+          <span
+            aria-hidden="true"
+            className={cn(
+              'grid size-12 shrink-0 place-items-center rounded-xl transition-colors duration-150',
+              selected ? 'bg-blurple-dark/45' : 'bg-background/35 group-hover:bg-background/45',
+            )}
+          >
+            {icon}
+          </span>
+        ) : (
+          <span />
+        )}
+        <span
+          aria-hidden="true"
+          className={cn(
+            'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
+            selected
+              ? 'scale-100 bg-white text-blurple-dark shadow-xs'
+              : 'border-2 border-white/20 bg-background/25 group-hover:border-white/40',
+          )}
+        >
+          {selected ? <Check className="size-4" strokeWidth={3.5} /> : null}
+        </span>
+      </span>
+
+      <span className="flex flex-col items-start gap-2">
+        <span className="text-base leading-snug font-bold">{children}</span>
+        {badge ? (
+          <span
+            className={cn(
+              'inline-flex items-center rounded-pill px-2.5 py-0.5 text-xs font-semibold',
+              selected ? 'bg-blurple-dark/55 text-primary-foreground' : 'bg-background/40 text-muted-foreground',
+            )}
+          >
+            {badge}
+          </span>
+        ) : null}
+      </span>
+    </button>
+  );
+}
+
+/** A spacious single-choice answer card (R-01) matching ChoiceCard's framed icon well and circular check slot. */
 export function ChoiceButton({
   selected,
   onClick,
@@ -35,25 +116,55 @@ export function ChoiceButton({
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        'edge flex min-h-14 w-full items-center gap-3 rounded-control bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent',
-        icon && 'min-h-[4.5rem]',
-        compact && 'min-h-[4.75rem] text-base leading-snug disabled:text-muted-foreground disabled:hover:bg-card',
+        'edge group flex min-h-[4.75rem] w-full cursor-pointer items-center gap-4 rounded-card bg-card px-5 py-4 text-left text-lg font-bold transition-[background-color,transform,opacity] duration-150 select-none',
+        'hover:bg-accent active:translate-y-px',
+        compact && 'min-h-[5rem] text-base leading-snug',
         selected && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
+        disabled && 'cursor-not-allowed opacity-55 hover:bg-card active:translate-y-0',
       )}
     >
-      {icon ? <span className="grid w-12 shrink-0 place-items-center">{icon}</span> : null}
-      <span className="flex-1">
+      {icon ? (
+        <span
+          aria-hidden="true"
+          className={cn(
+            'grid size-12 shrink-0 place-items-center rounded-xl transition-colors duration-150',
+            selected ? 'bg-blurple-dark/45' : 'bg-background/35 group-hover:bg-background/45',
+          )}
+        >
+          {icon}
+        </span>
+      ) : null}
+      <span className="min-w-0 flex-1 leading-snug">
         {children}
-        {hint ? <span className={cn('block text-sm font-normal', selected ? 'text-primary-foreground' : 'text-muted-foreground')}>{hint}</span> : null}
+        {hint ? (
+          <span
+            className={cn(
+              'mt-1 block text-sm font-medium',
+              selected ? 'text-primary-foreground/95' : 'text-muted-foreground',
+            )}
+          >
+            {hint}
+          </span>
+        ) : null}
       </span>
-      {selected ? <Check aria-hidden="true" className="size-6 shrink-0" strokeWidth={3} /> : null}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
+          selected
+            ? 'scale-100 bg-white text-blurple-dark shadow-xs'
+            : 'border-2 border-white/20 bg-background/25 group-hover:border-white/40',
+        )}
+      >
+        {selected ? <Check className="size-4" strokeWidth={3.5} /> : null}
+      </span>
     </button>
   );
 }
 
 export function ChoiceList({ children, label }: { children: ReactNode; label?: string }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-col gap-3">
+    <div role="group" aria-label={label} className="flex flex-col gap-3.5">
       {children}
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { YearPicker } from '@/components/ui/year-picker';
 import { useState } from 'react';
+import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
@@ -18,6 +19,35 @@ import type { StepProps } from './types';
 const forMarket = <T extends { market: Market }>(items: T[], market: Market) => items.filter((i) => i.market === market);
 
 const eduOf = (state: StepProps['state'], itemId?: string) => state.education.find((e) => e.id === itemId);
+
+const EDU_ICONS: Record<string, ClayIconName> = {
+  'ca.hs': 'backpack',
+  'ca.dep': 'wrench',
+  'ca.dec': 'clipboard',
+  'ca.aec': 'badge',
+  'ca.trade': 'gear',
+  'ca.ucert': 'bulb',
+  'ca.bachelor': 'cap',
+  'ca.master': 'star',
+  'ca.foreign': 'globe',
+  'fr.brevet': 'backpack',
+  'fr.cap': 'wrench',
+  'fr.bac': 'clipboard',
+  'fr.bacpro': 'gear',
+  'fr.bts': 'badge',
+  'fr.but': 'bulb',
+  'fr.licence': 'cap',
+  'fr.master': 'star',
+  'fr.foreign': 'globe',
+  'ot.secondary': 'backpack',
+  'ot.vocational': 'wrench',
+  'ot.college': 'clipboard',
+  'ot.bachelor': 'cap',
+  'ot.master': 'star',
+  'ot.other': 'globe',
+};
+
+const LANGUAGE_ICONS: readonly ClayIconName[] = ['star', 'briefcase', 'chat', 'wave'];
 
 /** S4.1: highest level reached or in progress, by market (bible 11). */
 export function EduLevelStep({ entry, state, nav, frame, market }: StepProps) {
@@ -39,6 +69,7 @@ export function EduLevelStep({ entry, state, nav, frame, market }: StepProps) {
         {forMarket(levels, market).map((level) => (
           <ChoiceButton
             key={level.id}
+            icon={<ClayIcon name={EDU_ICONS[level.id] ?? 'cap'} className="size-8" />}
             selected={edu?.levelId === level.id}
             onClick={() =>
               nav.finish((d) => {
@@ -137,8 +168,12 @@ export function EduAnotherStep({ nav, frame }: StepProps) {
   return (
     <StepFrame {...frame} question={t('questions.S4_4')} mood="cosy">
       <ChoiceList>
-        <ChoiceButton onClick={() => nav.finish((d) => void d.education.push(blankEducation()))}>{t('journey.yes')}</ChoiceButton>
-        <ChoiceButton onClick={() => nav.finish()}>{t('common.not_now')}</ChoiceButton>
+        <ChoiceButton icon={<ClayIcon name="cap" className="size-8" />} onClick={() => nav.finish((d) => void d.education.push(blankEducation()))}>
+          {t('journey.yes')}
+        </ChoiceButton>
+        <ChoiceButton icon={<ClayIcon name="plane" className="size-8" />} onClick={() => nav.finish()}>
+          {t('common.not_now')}
+        </ChoiceButton>
       </ChoiceList>
     </StepFrame>
   );
@@ -216,7 +251,12 @@ export function LanguageLadderStep({ state, nav, frame }: StepProps) {
       <p className="rounded-card bg-card p-5 text-center text-2xl font-bold shadow-lift">{name}</p>
       <ChoiceList label={name}>
         {languageLadder.map((rung, i) => (
-          <ChoiceButton key={i} selected={lang.level === LANGUAGE_LEVELS[i]} onClick={() => choose(i)}>
+          <ChoiceButton
+            key={i}
+            icon={<ClayIcon name={LANGUAGE_ICONS[i] ?? 'chat'} className="size-8" />}
+            selected={lang.level === LANGUAGE_LEVELS[i]}
+            onClick={() => choose(i)}
+          >
             {say(rung.choice)}
           </ChoiceButton>
         ))}

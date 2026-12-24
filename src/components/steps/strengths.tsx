@@ -2,6 +2,8 @@
 
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { useState } from 'react';
+import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
+import { SENTENCE_ICONS } from '@/components/icons/sentence-icons';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { scenarios, scenariosByDeck, toolLadder } from '@/content/generated/skills';
@@ -43,8 +45,12 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
     return (
       <StepFrame {...frame} stepKey={`${frame.stepKey}:real`} question={t('journey.for_real')} mood="thinking" onBack={() => setOption(null)}>
         <ChoiceList>
-          <ChoiceButton onClick={() => save(option, true)}>{t('journey.yes')}</ChoiceButton>
-          <ChoiceButton onClick={() => save(option, false)}>{t('journey.not_yet')}</ChoiceButton>
+          <ChoiceButton icon={<ClayIcon name="star" className="size-8" />} onClick={() => save(option, true)}>
+            {t('journey.yes')}
+          </ChoiceButton>
+          <ChoiceButton icon={<ClayIcon name="bulb" className="size-8" />} onClick={() => save(option, false)}>
+            {t('journey.not_yet')}
+          </ChoiceButton>
         </ChoiceList>
       </StepFrame>
     );
@@ -63,7 +69,12 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
     >
       <ChoiceList>
         {scenario.options.map((o) => (
-          <ChoiceButton key={o.id} selected={saved?.optionId === o.id} onClick={() => setOption(o.id)}>
+          <ChoiceButton
+            key={o.id}
+            icon={<ClayIcon name={SENTENCE_ICONS[o.skill] ?? 'star'} className="size-8" />}
+            selected={saved?.optionId === o.id}
+            onClick={() => setOption(o.id)}
+          >
             {say(o.text)}
           </ChoiceButton>
         ))}
@@ -73,6 +84,7 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
 }
 
 const LADDER = ['help', 'own', 'taught'] as const;
+const LADDER_ICONS: Record<(typeof LADDER)[number], ClayIconName> = { help: 'bulb', own: 'wrench', taught: 'star' };
 
 /** S3.5: how well, one tool at a time (R-30). "On my own" and "shown someone" go on the list as the person's own choice. */
 export function ToolLadderStep({ state, nav, frame }: StepProps) {
@@ -115,7 +127,12 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
       <p className="rounded-card bg-card p-5 text-center text-2xl font-bold shadow-lift">{say(skill.name)}</p>
       <ChoiceList label={say(skill.name)}>
         {LADDER.map((ladder, i) => (
-          <ChoiceButton key={ladder} selected={current === ladder} onClick={() => choose(ladder)}>
+          <ChoiceButton
+            key={ladder}
+            icon={<ClayIcon name={LADDER_ICONS[ladder]} className="size-8" />}
+            selected={current === ladder}
+            onClick={() => choose(ladder)}
+          >
             {say(toolLadder[i]!.choice)}
           </ChoiceButton>
         ))}
