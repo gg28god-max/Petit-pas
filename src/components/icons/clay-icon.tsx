@@ -342,12 +342,12 @@ const ICONS = {
     halo: <circle cx={32} cy={32} r={20} />,
     art: (
       <>
-        <circle cx={32} cy={32} r={20} fill={PAPER} stroke={INK} strokeWidth={2.5} />
-        <path d="M17 20 C23 22 25 28 22 35 C19.5 39 14.5 39 13 35 A20 20 0 0 1 17 20 Z" fill={INK} />
-        <path d="M39 14.5 C46 18 50 24 51.5 30 C46 31.5 41.5 28 40 23.5 C39 20.5 37.5 17 39 14.5 Z" fill={INK} />
-        <circle cx={32} cy={32} r={20} fill="none" stroke={INK} strokeWidth={2.5} />
-        <ellipse cx={32} cy={32} rx={9.5} ry={20} fill="none" stroke={INK} strokeWidth={2.2} />
-        <line x1={12} y1={32} x2={52} y2={32} stroke={INK} strokeWidth={2.2} />
+        <circle cx={32} cy={32} r={19.5} fill="#dceeff" stroke={INK} strokeWidth={2.5} />
+        <ellipse cx={32} cy={32} rx={9.5} ry={19.5} fill="none" stroke={INK} strokeWidth={2.2} />
+        <line x1={32} y1={12.5} x2={32} y2={51.5} stroke={INK} strokeWidth={2} />
+        <line x1={12.5} y1={32} x2={51.5} y2={32} stroke={INK} strokeWidth={2.2} />
+        <path d="M16 22.5 C21.5 25.5 42.5 25.5 48 22.5" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+        <path d="M16 41.5 C21.5 38.5 42.5 38.5 48 41.5" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
       </>
     ),
   },

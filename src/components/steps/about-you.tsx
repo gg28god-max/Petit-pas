@@ -37,7 +37,7 @@ export function MarketStep({ entry, state, nav, frame }: StepProps) {
         {MARKETS.map((m) => (
           <ChoiceButton
             key={m.id}
-            icon={m.id === 'OTHER' ? <ClayIcon name="globe" className="size-11" /> : <Flag name={m.id === 'CA' ? 'ca' : 'fr'} className="h-7" />}
+            icon={m.id === 'OTHER' ? <ClayIcon name="globe" className="size-11" /> : <Flag name={m.id === 'CA' ? 'ca' : 'fr'} className="h-9" />}
             selected={answered && state.settings.market === m.id}
             onClick={() =>
               nav.finish((d) => {
@@ -63,7 +63,7 @@ export function CvLangStep({ entry, state, nav, frame }: StepProps) {
           <ChoiceButton
             key={lang}
             lang={lang}
-            icon={<Flag name={languageFlag(lang)} className="h-7" />}
+            icon={<Flag name={languageFlag(lang)} className="h-9" />}
             selected={state.settings.cvLocale === lang}
             onClick={() =>
               nav.finish((d) => {
