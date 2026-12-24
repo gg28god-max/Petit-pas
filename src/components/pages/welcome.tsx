@@ -1,14 +1,15 @@
 'use client';
 
+import { motion, useReducedMotionConfig } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Flag, languageFlag } from '@/components/icons/flag';
 import { useCvState } from '@/components/journey/use-journey';
-import { Chip } from '@/components/ui/chip';
 import { LOCALE_NAMES } from '@/content/locale-names';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { useMarketT } from '@/i18n/use-market-t';
 import { recap, stageDone } from '@/lib/journey/engine';
+import { cn } from '@/lib/utils';
 import { useStore } from '@/store/store';
 import { HeroArt } from './hero-art';
 
@@ -27,6 +28,7 @@ export function Welcome() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const reduce = useReducedMotionConfig() ?? false;
   const state = useCvState();
   const setSetting = useStore((s) => s.setSetting);
   const returning = state.progress.completed.length > 0;
@@ -69,28 +71,55 @@ export function Welcome() {
           </div>
         </div>
       </div>
-      <div role="group" aria-label={t('common.app_language')} className="flex justify-center gap-3 px-6 pt-4 pb-8">
-        {routing.locales.map((code) => (
-          <Chip
-            key={code}
-            lang={code}
-            // Quieter than usual, so the main button stays the only Blurple thing on the screen.
-            className="bg-transparent shadow-none data-[selected=true]:bg-accent data-[selected=true]:text-foreground data-[selected=true]:shadow-none"
-            selected={locale === code}
-            onSelectedChange={() => {
-              if (code === locale) return;
-              setSetting('uiLocale', code);
-              // Before the CV is started, its language follows the app language (R-32).
-              if (!returning) setSetting('cvLocale', code);
-              router.replace(pathname, { locale: code });
-            }}
-          >
-            <span className="flex items-center gap-2.5">
-              <Flag name={languageFlag(code, state.settings.market)} />
-              {LOCALE_NAMES[code]}
-            </span>
-          </Chip>
-        ))}
+      <div className="flex justify-center px-6 pt-4 pb-8">
+        <div
+          role="group"
+          aria-label={t('common.app_language')}
+          className="inline-grid grid-cols-2 items-center rounded-pill bg-card/65 p-1.5 shadow-[inset_0_2px_6px_rgb(0_0_0/0.45),0_1px_0_rgb(255_255_255/0.06)]"
+        >
+          {routing.locales.map((code) => {
+            const selected = locale === code;
+            return (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                aria-pressed={selected}
+                data-selected={selected}
+                onClick={() => {
+                  if (selected) return;
+                  setSetting('uiLocale', code);
+                  // Before the CV is started, its language follows the app language (R-32).
+                  if (!returning) setSetting('cvLocale', code);
+                  router.replace(pathname, { locale: code });
+                }}
+                className={cn(
+                  'group relative inline-flex min-h-11 min-w-[8.25rem] cursor-pointer items-center justify-center gap-2 rounded-pill px-4 text-sm transition-colors duration-150 select-none sm:min-w-[8.75rem] sm:px-5',
+                  selected ? 'font-bold text-foreground' : 'font-semibold text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {selected ? (
+                  <motion.span
+                    layoutId="welcome-lang-pill"
+                    aria-hidden="true"
+                    transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 450, damping: 34 }}
+                    className="absolute inset-0 rounded-pill bg-accent shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_4px_12px_-3px_rgb(0_0_0/0.65)]"
+                  />
+                ) : null}
+                <span className="relative z-10 flex items-center gap-2">
+                  <Flag
+                    name={languageFlag(code)}
+                    className={cn(
+                      'h-[18px] transition-opacity duration-150',
+                      selected ? 'opacity-100' : 'opacity-75 group-hover:opacity-100',
+                    )}
+                  />
+                  <span>{LOCALE_NAMES[code]}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </main>
   );

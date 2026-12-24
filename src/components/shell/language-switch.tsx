@@ -16,7 +16,6 @@ export function LanguageSwitch({ className }: { className?: string }) {
   const locale = useLocale();
   const pathname = usePathname();
   const setSetting = useStore((state) => state.setSetting);
-  const market = useStore((state) => state.settings.market);
   const other = locale === 'en' ? 'fr' : 'en';
 
   return (
@@ -33,7 +32,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
         className,
       )}
     >
-      <Flag name={languageFlag(other, market)} className="h-5 max-[22rem]:hidden" />
+      <Flag name={languageFlag(other)} className="h-5 max-[22rem]:hidden" />
       {LOCALE_NAMES[other]}
     </Link>
   );

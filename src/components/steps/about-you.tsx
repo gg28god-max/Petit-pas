@@ -63,7 +63,7 @@ export function CvLangStep({ entry, state, nav, frame }: StepProps) {
           <ChoiceButton
             key={lang}
             lang={lang}
-            icon={<Flag name={languageFlag(lang, state.settings.market)} className="h-8" />}
+            icon={<Flag name={languageFlag(lang)} className="h-8" />}
             selected={state.settings.cvLocale === lang}
             onClick={() =>
               nav.finish((d) => {

@@ -60,23 +60,23 @@ export function resolveFolioPose(mood: FolioMood, bird?: boolean): FolioPose {
 
 type EyeSpec = { cx: number; cy: number; rx: number; ry: number };
 
-/** Pixel-measured eye coordinates inside the normalized 512×512 3D WebP poses for natural blinking. */
+/** Pixel-measured eye coordinates mapped to the 512×512 SVG blink overlay for the 1024×1024 3D WebP poses. */
 const POSE_EYES: Partial<Record<FolioPose, [EyeSpec, EyeSpec]>> = {
   'proud-smile': [
-    { cx: 198.5, cy: 229.5, rx: 17.5, ry: 21.5 },
-    { cx: 313.0, cy: 229.5, rx: 18.0, ry: 21.5 },
+    { cx: 199.5, cy: 229.5, rx: 17.5, ry: 21.5 },
+    { cx: 313.5, cy: 229.0, rx: 17.5, ry: 21.0 },
   ],
   'cheerful-wave': [
-    { cx: 202.5, cy: 223.0, rx: 17.5, ry: 21.0 },
-    { cx: 315.5, cy: 223.0, rx: 17.5, ry: 21.0 },
+    { cx: 198.5, cy: 230.0, rx: 17.5, ry: 21.0 },
+    { cx: 313.5, cy: 230.0, rx: 17.5, ry: 21.0 },
   ],
   thrilled: [
-    { cx: 196.0, cy: 213.5, rx: 18.0, ry: 21.5 },
-    { cx: 308.5, cy: 203.5, rx: 17.5, ry: 21.5 },
+    { cx: 196.0, cy: 214.0, rx: 18.0, ry: 22.0 },
+    { cx: 308.0, cy: 203.5, rx: 17.0, ry: 21.5 },
   ],
   'eager-ready': [
-    { cx: 199.0, cy: 220.5, rx: 16.0, ry: 20.5 },
-    { cx: 306.0, cy: 226.0, rx: 17.0, ry: 21.0 },
+    { cx: 199.5, cy: 222.0, rx: 16.5, ry: 21.0 },
+    { cx: 306.0, cy: 228.0, rx: 17.0, ry: 21.0 },
   ],
 };
 
@@ -290,23 +290,25 @@ export function Folio({
               <img
                 src="/folio/cheerful-wave-arm.webp"
                 alt=""
-                width={512}
-                height={512}
+                width={1024}
+                height={1024}
                 draggable={false}
                 decoding="async"
                 loading="eager"
-                style={{ transformOrigin: '23.44% 53.22%' }}
+                fetchPriority={size >= 128 ? 'high' : undefined}
+                style={{ transformOrigin: '22.95% 54.64%' }}
                 className={cn('pointer-events-none absolute inset-0 block size-full object-contain', animated && 'folio-arm-wave')}
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/folio/cheerful-wave-body.webp"
                 alt=""
-                width={512}
-                height={512}
+                width={1024}
+                height={1024}
                 draggable={false}
                 decoding="async"
                 loading="eager"
+                fetchPriority={size >= 128 ? 'high' : undefined}
                 className="relative block size-full object-contain"
               />
             </>
@@ -315,11 +317,12 @@ export function Folio({
             <img
               src={`/folio/${activePose}.webp`}
               alt=""
-              width={512}
-              height={512}
+              width={1024}
+              height={1024}
               draggable={false}
               decoding="async"
               loading="eager"
+              fetchPriority={size >= 128 ? 'high' : undefined}
               className="block size-full object-contain"
             />
           )}

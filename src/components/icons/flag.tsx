@@ -1,14 +1,14 @@
 import { useId } from 'react';
-import type { Lang, Market } from '@/content/types';
+import type { Lang } from '@/content/types';
 import { cn } from '@/lib/utils';
 
 export type FlagName = 'ca' | 'qc' | 'fr' | 'uk';
 
 /**
  * The flag beside a language. A flag stands for a place, not a language, so the language name is always
- * written next to it. French shows the wording the app will use (R-32): Québec by default, France otherwise.
+ * written next to it.
  */
-export const languageFlag = (lang: Lang, market: Market): FlagName => (lang === 'en' ? 'uk' : market === 'CA' ? 'qc' : 'fr');
+export const languageFlag = (lang: Lang): FlagName => (lang === 'en' ? 'uk' : 'fr');
 
 const FLEUR =
   'M0 -4.6 C1.5 -2.9 1.7 -1.6 0.9 0.2 C1.6 -1.5 3.6 -1.7 3.9 0 C4 1.2 2.8 1.7 2.1 1 C2.1 1.6 1.6 1.9 1 1.9 L1.5 3.9 L0 4.8 L-1.5 3.9 L-1 1.9 C-1.6 1.9 -2.1 1.6 -2.1 1 C-2.8 1.7 -4 1.2 -3.9 0 C-3.6 -1.7 -1.6 -1.5 -0.9 0.2 C-1.7 -1.6 -1.5 -2.9 0 -4.6 Z';

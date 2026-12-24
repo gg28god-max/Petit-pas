@@ -8,7 +8,7 @@ export function HeroArt({ folds, bird }: { folds: number; bird: boolean }) {
         folds={folds}
         bird={bird}
         size={128}
-        className="size-[min(17rem,70vw)] sm:size-[21rem] lg:size-[24rem]"
+        className="size-[min(12.5rem,52vw)] sm:size-[15rem] lg:size-[18.5rem]"
       />
     </div>
   );
