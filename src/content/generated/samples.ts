@@ -251,5 +251,82 @@ export const samples: Array<{ card: string; chips: string[]; en: string; frCA: s
     ],
     "en": "Coordinated work between design and development teams",
     "frCA": "Coordination du travail entre les équipes de design et de développement"
+  },
+  {
+    "card": "SA1",
+    "chips": [],
+    "en": "Contacted potential clients",
+    "frCA": "Prospection auprès d’une nouvelle clientèle"
+  },
+  {
+    "card": "SA1",
+    "chips": [
+      "small",
+      "phone",
+      "mid"
+    ],
+    "en": "Contacted small businesses by phone (20 to 50 a week)",
+    "frCA": "Prospection auprès de petites entreprises par téléphone (20 à 50 par semaine)"
+  },
+  {
+    "card": "SA2",
+    "chips": [],
+    "en": "Identified client needs to recommend the right solution",
+    "frCA": "Analyse des besoins de la clientèle pour recommander la bonne solution"
+  },
+  {
+    "card": "SA3",
+    "chips": [
+      "software",
+      "managers",
+      "demo"
+    ],
+    "en": "Presented software to company managers with live demos",
+    "frCA": "Présentation de logiciels à des responsables d’entreprise avec des démonstrations en direct"
+  },
+  {
+    "card": "SA4",
+    "chips": [
+      "contracts",
+      "small",
+      "target"
+    ],
+    "en": "Negotiated and closed new contracts with small businesses, meeting sales targets",
+    "frCA": "Négociation et conclusion de nouveaux contrats avec de petites entreprises, ce qui a permis d’atteindre les objectifs de vente"
+  },
+  {
+    "card": "SA5",
+    "chips": [
+      "regular",
+      "mid",
+      "loyal"
+    ],
+    "en": "Followed up with regular clients after the sale (20 to 100 clients), building customer loyalty",
+    "frCA": "Suivi après-vente auprès de la clientèle régulière (20 à 100 comptes), ce qui a contribué à fidéliser la clientèle"
+  },
+  {
+    "card": "SA6",
+    "chips": [
+      "salesforce",
+      "daily"
+    ],
+    "en": "Kept client records up to date in Salesforce daily",
+    "frCA": "Mise à jour des dossiers clients dans Salesforce, au quotidien"
+  },
+  {
+    "card": "SA7",
+    "chips": [],
+    "en": "Prepared quotes and proposals",
+    "frCA": "Préparation de soumissions et de propositions",
+    "frFR": "Préparation de devis et de propositions"
+  },
+  {
+    "card": "SA8",
+    "chips": [
+      "monthly",
+      "excel"
+    ],
+    "en": "Tracked monthly sales against targets in Excel",
+    "frCA": "Suivi des ventes mensuelles par rapport aux objectifs dans Excel"
   }
 ];

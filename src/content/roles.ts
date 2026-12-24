@@ -39,7 +39,7 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   sales: {
     gloss: { en: 'Help shoppers and keep shelves neat', fr: 'Conseiller les clients en magasin' },
     aliases: {
-      en: ['retail', 'shop worker', 'store clerk', 'salesperson', 'sales rep', 'clothing store', 'floor staff', 'helped customers'],
+      en: ['retail', 'shop worker', 'store clerk', 'salesperson', 'clothing store', 'floor staff', 'helped customers'],
       fr: ['vendeuse', 'vendeur', 'vente', 'magasin', 'boutique', 'commis de magasin', 'service clientele'],
     },
     decks: ['shops'],
@@ -747,11 +747,11 @@ const EXTRA_ROLES: CatalogRole[] = [
     },
     gloss: { en: 'Meet clients, explain products and close sales', fr: 'Rencontrer les clients, présenter l’offre et conclure les ventes' },
     aliases: {
-      en: ['account executive', 'b2b', 'sales', 'business development', 'inside sales', 'door to door', 'telemarketing'],
-      fr: ['ventes', 'representation', 'developpement affaires', 'prospection', 'commerciale', 'chargee de compte'],
+      en: ['sales rep', 'account executive', 'account manager', 'b2b', 'sales', 'business development', 'sales development', 'sdr', 'bdr', 'inside sales', 'outside sales', 'field sales', 'door to door', 'telemarketing'],
+      fr: ['ventes', 'vendeur', 'vendeuse', 'representante des ventes', 'representant des ventes', 'representation', 'developpement des affaires', 'prospection', 'commerciale', 'commercial', 'chargee de compte', 'charge de compte', 'televente'],
     },
     decks: ['office', 'shops'],
-    skills: ['s.communication', 's.customer-service', 'h.crm', 's.initiative'],
+    skills: ['h.prospecting', 'h.client-needs', 'h.sales-presentations', 'h.negotiation', 'h.account-management', 'h.crm', 's.communication', 's.customer-service', 's.initiative'],
     kindHint: 'paid',
   },
   {

@@ -1,6 +1,6 @@
 # Skill kits: office jobs in technology
 
-**Status:** all six kits are built (IT support on 23 December 2026, the others on 24 December 2026). This page is the record of the plan.
+**Status:** all six kits are built (IT support on 23 December 2026, the others on 24 December 2026). This page is the record of the plan. A seventh kit, sales, came later: see the content bible.
 **Words:** the [content bible](03-content-bible.md), sections 8.7, 9.1, 10 and 14, is now the only source for app text. It also has the "Level up" details, the profile sentences and a "Knowledge" line for the CV, which this plan did not have.
 
 ---

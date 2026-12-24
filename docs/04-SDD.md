@@ -480,7 +480,7 @@ A kit is written in bible section 8.7 and generated into `src/content/generated/
 | S3.5c, S3.5d | `ScenarioStep` with the kit's two situations |
 | S2.4f, S2.4g, S3.4b, S3.5e | "Pick your best" (R-78), `pick-best.tsx` and `src/lib/skills/best.ts`. Saved as `best`. `bestOf` gives the picks the tool ladder, the signals and S3.6 work with: all of them when they fit, or else the best ones |
 | S3.6 | Suggestions grouped: what you can do, what you know, how you work |
-| S6.1 | `src/lib/cv/intro-fields.ts`: the kit's own intro wording (bible 14) in place of "digital" for that job. A saved choice follows the role, so older CVs and changed roles never keep the wrong field. For everyone, `introDuration` counts only the jobs in the chosen field, and months worked in two jobs at once count once |
+| S6.1 | `src/lib/cv/intro-fields.ts`: the kit's own intro wording (bible 14) in place of "digital", and of the kit's `world`, for that job. A saved choice follows the role, so older CVs and changed roles never keep the wrong field. For everyone, `introDuration` counts only the jobs in the chosen field, and months worked in two jobs at once count once |
 
 Saved as `knowledge: SkillId[]` (default `[]`, so CVs saved before kits still open). To add a kit: write it in the bible and run `npm run messages`. The screens need no change.
 
@@ -964,6 +964,7 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9.1 Lessons | 8 quick lessons between steps | Switched off (`LESSONS_ON`), content kept | The user's request on 22 Dec 2026: go straight to building the CV |
 | 9.2 Card order | Most common first | Cards that fit the chosen role come first, then most common first | The user's request on 22 Dec 2026: two people in the same place but with different roles saw the same cards |
 | 9.5 Role kits | Same tools and situations for every role | Seven tech roles have their own cards, tools, knowledge and situations (six kits), and the CV can show a "Knowledge" line | The user's request on 23 Dec 2026. The five other tech kits added on 24 Dec 2026. Where they come from: `docs/06-tech-skill-kits.md` |
+| 9.5 Role kits | Tech roles only | A seventh kit, sales, for the sales representative. Each kit now names its `world` (the tech kits: digital; sales: office) | The user's request on 24 Dec 2026. Duties checked against NOC 64101 (Job Bank, Québec.ca) |
 | 9.2 Worlds and roles | The place decided which cards a person saw | The role's own worlds come first, then the place | Reported by the user on 24 Dec 2026: a UX / UI designer in an office saw "You answered phones" |
 | 9.5 Your skills | Skills were worked out only after the cards | With a kit, three picking screens come before the cards (R-77). The seven tech roles first | The user's request on 24 Dec 2026: help people see which skills they have before they sort cards |
 | 9.5 Tools and topics | One screen with 6 tools and 5 topics, then "Show me more" for every skill in the app | Two screens, 39 to 92 tools and 19 to 27 topics for each kit in named groups, a search box, and nothing from another line of work | Reported by the user on 24 Dec 2026: a software developer saw "Money and tills" |

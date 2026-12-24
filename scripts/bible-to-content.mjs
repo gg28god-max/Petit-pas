@@ -437,8 +437,10 @@ const canDo = [];
   const lines = block('### 8.7 ');
   const ts = tables(lines);
   const list = (cell) => cell.split(', ').map((x) => x.trim());
-  // Kit cards belong to the digital world, so naming a role after sorting still works (match.ts).
-  readCards(ts.find((t) => t.header[0] === 'ID').rows, 'digital');
+  const kitRows = ts.find((t) => t.header[1].startsWith('Name')).rows;
+  // A kit's own cards belong to its world, so naming a role after sorting still works (match.ts). Shared T cards: digital.
+  const worldOf = new Map(kitRows.flatMap(([, , , first, , , world]) => list(first).filter((c) => !c.startsWith('T')).map((c) => [c.slice(0, 2), world])));
+  for (const row of ts.find((t) => t.header[0] === 'ID').rows) readCards([row], worldOf.get(row[0].slice(0, 2)) ?? 'digital');
   readRows(ts);
   // "k.apis (DV1 DV3)": a topic, and the cards that use it.
   const topic = (cell, where) => {
@@ -450,10 +452,11 @@ const canDo = [];
   const topicRows = ts.find((t) => t.header[1].startsWith('Topic group')).rows;
   for (const [card, sentence, skill] of ts.find((t) => t.header[0] === 'Card').rows) canDo.push({ card, text: both(sentence, `what you can do, ${card}`), skill });
   const strengthRows = ts.find((t) => t.header[1] === 'Shown first').rows;
-  for (const [id, name, roles, first, more, situations] of ts.find((t) => t.header[1].startsWith('Name')).rows) {
+  for (const [id, name, roles, first, more, situations, world] of kitRows) {
     kits.push({
       id,
       name: both(name, `kit ${id}`),
+      world,
       roles: list(roles),
       cards: list(first),
       more: list(more),
@@ -507,7 +510,7 @@ for (const [id, en, frCell, sentence] of tables(block('### 10.1 '))[0].rows) {
 for (const [id, en, frCell] of tables(block('### 10.5 '))[0].rows) {
   skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: false });
 }
-// More tools for the tech kits: no group, so S3.4 never lists them outside a kit.
+// More tools for the role kits: no group, so S3.4 never lists them outside a kit.
 const [moreTools, otherNames] = tables(block('### 10.6 '));
 for (const [idCell, en, frCell] of moreTools.rows) {
   const id = idCell.replace('✱', '').trim();

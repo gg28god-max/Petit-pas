@@ -105,6 +105,7 @@ export type PickGroup = z.infer<typeof PickGroup>;
 export const Kit = z.object({
   id: z.string().regex(/^[a-z-]+$/),
   name: T,
+  world: DeckId, // where its own cards belong; its intro wording replaces this place's
   roles: z.array(z.string()).min(1),
   cards: z.array(CardId).length(5), // the first round
   more: z.array(CardId), // the start of the next round

@@ -5534,6 +5534,800 @@ export const rows: Record<string, ChipRow> = {
         "skills": []
       }
     ]
+  },
+  "SA1.who": {
+    "id": "SA1.who",
+    "question": {
+      "en": "Who?",
+      "fr": "Auprès de qui ?"
+    },
+    "chips": [
+      {
+        "id": "small",
+        "en": "small businesses",
+        "fr": "auprès de petites entreprises",
+        "skills": [],
+        "label": {
+          "en": "Small businesses",
+          "fr": "De petites entreprises"
+        }
+      },
+      {
+        "id": "large",
+        "en": "large companies",
+        "fr": "auprès de grandes entreprises",
+        "skills": [],
+        "label": {
+          "en": "Large companies",
+          "fr": "De grandes entreprises"
+        }
+      },
+      {
+        "id": "people",
+        "en": "individuals",
+        "fr": "auprès de particuliers",
+        "skills": [],
+        "label": {
+          "en": "People, not companies",
+          "fr": "Des particuliers"
+        }
+      },
+      {
+        "id": "public",
+        "en": "schools and public organizations",
+        "fr": "auprès d’écoles et d’organismes publics",
+        "skills": [],
+        "label": {
+          "en": "Schools and public organizations",
+          "fr": "Des écoles et des organismes publics"
+        }
+      }
+    ]
+  },
+  "SA1.how": {
+    "id": "SA1.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "phone",
+        "en": "by phone",
+        "fr": "par téléphone",
+        "skills": []
+      },
+      {
+        "id": "email",
+        "en": "by email",
+        "fr": {
+          "CA": "par courriel",
+          "FR": "par e-mail"
+        },
+        "skills": []
+      },
+      {
+        "id": "linkedin",
+        "en": "on LinkedIn",
+        "fr": "sur LinkedIn",
+        "skills": []
+      },
+      {
+        "id": "person",
+        "en": "in person",
+        "fr": "en personne",
+        "skills": []
+      },
+      {
+        "id": "events",
+        "en": "at trade shows",
+        "fr": "lors de salons professionnels",
+        "skills": []
+      }
+    ]
+  },
+  "SA1.size": {
+    "id": "SA1.size",
+    "question": {
+      "en": "How many a week?",
+      "fr": "Combien par semaine ?"
+    },
+    "chips": [
+      {
+        "id": "few",
+        "en": "fewer than 20 a week",
+        "fr": "moins de 20 par semaine",
+        "skills": []
+      },
+      {
+        "id": "mid",
+        "en": "20 to 50 a week",
+        "fr": "20 à 50 par semaine",
+        "skills": [],
+        "proof": "scale"
+      },
+      {
+        "id": "many",
+        "en": "more than 50 a week",
+        "fr": "plus de 50 par semaine",
+        "skills": [],
+        "proof": "scale"
+      }
+    ]
+  },
+  "SA2.how": {
+    "id": "SA2.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "phone",
+        "en": "by phone",
+        "fr": "par téléphone",
+        "skills": []
+      },
+      {
+        "id": "video",
+        "en": "by video call",
+        "fr": "par visioconférence",
+        "skills": []
+      },
+      {
+        "id": "person",
+        "en": "in person",
+        "fr": "en personne",
+        "skills": []
+      },
+      {
+        "id": "visits",
+        "en": "during site visits",
+        "fr": "lors de visites sur place",
+        "skills": [],
+        "label": {
+          "en": "At their place",
+          "fr": "Chez la clientèle"
+        }
+      }
+    ]
+  },
+  "SA2.what": {
+    "id": "SA2.what",
+    "question": {
+      "en": "To recommend what?",
+      "fr": "Pour recommander quoi ?"
+    },
+    "chips": [
+      {
+        "id": "product",
+        "en": "the right product",
+        "fr": "le bon produit",
+        "skills": []
+      },
+      {
+        "id": "service",
+        "en": "the right service",
+        "fr": "le bon service",
+        "skills": []
+      },
+      {
+        "id": "software",
+        "en": "the right software",
+        "fr": "le bon logiciel",
+        "skills": []
+      },
+      {
+        "id": "plan",
+        "en": "the right plan",
+        "fr": "le bon forfait",
+        "skills": [],
+        "label": {
+          "en": "A plan or subscription",
+          "fr": "Un forfait ou un abonnement"
+        }
+      }
+    ]
+  },
+  "SA3.what": {
+    "id": "SA3.what",
+    "question": {
+      "en": "What did you present?",
+      "fr": "Qu’est-ce que vous présentiez ?"
+    },
+    "chips": [
+      {
+        "id": "software",
+        "en": "software",
+        "fr": "de logiciels",
+        "skills": [],
+        "label": {
+          "en": "Software",
+          "fr": "Des logiciels"
+        }
+      },
+      {
+        "id": "equipment",
+        "en": "equipment and machines",
+        "fr": {
+          "CA": "d’équipement et de machines",
+          "FR": "de matériel et de machines"
+        },
+        "skills": [],
+        "label": {
+          "en": "Equipment and machines",
+          "fr": {
+            "CA": "De l’équipement et des machines",
+            "FR": "Du matériel et des machines"
+          }
+        }
+      },
+      {
+        "id": "business",
+        "en": "business services",
+        "fr": "de services aux entreprises",
+        "skills": [],
+        "label": {
+          "en": "Business services",
+          "fr": "Des services aux entreprises"
+        }
+      },
+      {
+        "id": "telecom",
+        "en": "phone and internet plans",
+        "fr": "de forfaits de téléphonie et d’Internet",
+        "skills": [],
+        "label": {
+          "en": "Phone and internet plans",
+          "fr": "Des forfaits de téléphonie et d’Internet"
+        }
+      },
+      {
+        "id": "finance",
+        "en": "insurance and financial products",
+        "fr": "d’assurances et de produits financiers",
+        "skills": [],
+        "label": {
+          "en": "Insurance and financial products",
+          "fr": "Des assurances et des produits financiers"
+        }
+      },
+      {
+        "id": "consumer",
+        "en": "consumer products",
+        "fr": "de produits de consommation",
+        "skills": [],
+        "label": {
+          "en": "Everyday products",
+          "fr": "Des produits de tous les jours"
+        }
+      }
+    ]
+  },
+  "SA3.who": {
+    "id": "SA3.who",
+    "question": {
+      "en": "To whom?",
+      "fr": "À qui ?"
+    },
+    "chips": [
+      {
+        "id": "clients",
+        "en": "clients",
+        "fr": "à la clientèle",
+        "skills": [],
+        "label": {
+          "en": "Clients",
+          "fr": "La clientèle"
+        }
+      },
+      {
+        "id": "managers",
+        "en": "company managers",
+        "fr": "à des responsables d’entreprise",
+        "skills": [],
+        "label": {
+          "en": "Company managers",
+          "fr": "Des responsables d’entreprise"
+        }
+      },
+      {
+        "id": "groups",
+        "en": "small groups",
+        "fr": "à de petits groupes",
+        "skills": [],
+        "label": {
+          "en": "Small groups",
+          "fr": "De petits groupes"
+        }
+      }
+    ]
+  },
+  "SA3.how": {
+    "id": "SA3.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "demo",
+        "en": "with live demos",
+        "fr": "avec des démonstrations en direct",
+        "skills": []
+      },
+      {
+        "id": "slides",
+        "en": "with slides",
+        "fr": "avec des diapositives",
+        "skills": [
+          "h.slides"
+        ]
+      },
+      {
+        "id": "samples",
+        "en": "with samples",
+        "fr": "avec des échantillons",
+        "skills": []
+      },
+      {
+        "id": "video",
+        "en": "by video call",
+        "fr": "par visioconférence",
+        "skills": []
+      }
+    ]
+  },
+  "SA4.what": {
+    "id": "SA4.what",
+    "question": {
+      "en": "What kind of sale?",
+      "fr": "Quel type de vente ?"
+    },
+    "chips": [
+      {
+        "id": "contracts",
+        "en": "new contracts",
+        "fr": "de nouveaux contrats",
+        "skills": [],
+        "label": {
+          "en": "New contracts",
+          "fr": "De nouveaux contrats"
+        }
+      },
+      {
+        "id": "renewals",
+        "en": "contract renewals",
+        "fr": "de renouvellements de contrats",
+        "skills": [],
+        "label": {
+          "en": "Contract renewals",
+          "fr": "Des renouvellements de contrats"
+        }
+      },
+      {
+        "id": "subscriptions",
+        "en": "subscription sales",
+        "fr": "d’abonnements",
+        "skills": [],
+        "label": {
+          "en": "Subscriptions",
+          "fr": "Des abonnements"
+        }
+      },
+      {
+        "id": "orders",
+        "en": "large orders",
+        "fr": "de grosses commandes",
+        "skills": [],
+        "label": {
+          "en": "Large orders",
+          "fr": "De grosses commandes"
+        }
+      }
+    ]
+  },
+  "SA4.who": {
+    "id": "SA4.who",
+    "question": {
+      "en": "With whom?",
+      "fr": "Avec qui ?"
+    },
+    "chips": [
+      {
+        "id": "small",
+        "en": "small businesses",
+        "fr": "avec de petites entreprises",
+        "skills": [],
+        "label": {
+          "en": "Small businesses",
+          "fr": "De petites entreprises"
+        }
+      },
+      {
+        "id": "large",
+        "en": "large companies",
+        "fr": "avec de grandes entreprises",
+        "skills": [],
+        "label": {
+          "en": "Large companies",
+          "fr": "De grandes entreprises"
+        }
+      },
+      {
+        "id": "people",
+        "en": "individuals",
+        "fr": "avec des particuliers",
+        "skills": [],
+        "label": {
+          "en": "People, not companies",
+          "fr": "Des particuliers"
+        }
+      },
+      {
+        "id": "public",
+        "en": "schools and public organizations",
+        "fr": "avec des écoles et des organismes publics",
+        "skills": [],
+        "label": {
+          "en": "Schools and public organizations",
+          "fr": "Des écoles et des organismes publics"
+        }
+      }
+    ]
+  },
+  "SA4.result": {
+    "id": "SA4.result",
+    "question": {
+      "en": "What did it give?",
+      "fr": "Qu’est-ce que ça a donné ?"
+    },
+    "chips": [
+      {
+        "id": "target",
+        "en": "meeting sales targets",
+        "fr": "ce qui a permis d’atteindre les objectifs de vente",
+        "skills": []
+      },
+      {
+        "id": "above",
+        "en": "going over sales targets",
+        "fr": "ce qui a permis de dépasser les objectifs de vente",
+        "skills": []
+      },
+      {
+        "id": "team",
+        "en": "helping the team reach its target",
+        "fr": "ce qui a aidé l’équipe à atteindre son objectif",
+        "skills": []
+      }
+    ]
+  },
+  "SA5.who": {
+    "id": "SA5.who",
+    "question": {
+      "en": "Which clients?",
+      "fr": "Quelle clientèle ?"
+    },
+    "chips": [
+      {
+        "id": "new",
+        "en": "new clients",
+        "fr": "auprès de la nouvelle clientèle",
+        "skills": [],
+        "label": {
+          "en": "New clients",
+          "fr": "La nouvelle clientèle"
+        }
+      },
+      {
+        "id": "regular",
+        "en": "regular clients",
+        "fr": "auprès de la clientèle régulière",
+        "skills": [],
+        "label": {
+          "en": "Regular clients",
+          "fr": "La clientèle régulière"
+        }
+      },
+      {
+        "id": "key",
+        "en": "key accounts",
+        "fr": {
+          "CA": "auprès des comptes importants",
+          "FR": "auprès des grands comptes"
+        },
+        "skills": [],
+        "label": {
+          "en": "The biggest clients",
+          "fr": {
+            "CA": "Les plus gros comptes",
+            "FR": "Les grands comptes"
+          }
+        }
+      }
+    ]
+  },
+  "SA5.size": {
+    "id": "SA5.size",
+    "question": {
+      "en": "About how many clients?",
+      "fr": "Environ combien de comptes ?"
+    },
+    "chips": [
+      {
+        "id": "few",
+        "en": "up to 20 clients",
+        "fr": "jusqu’à 20 comptes",
+        "skills": []
+      },
+      {
+        "id": "mid",
+        "en": "20 to 100 clients",
+        "fr": "20 à 100 comptes",
+        "skills": [],
+        "proof": "scale"
+      },
+      {
+        "id": "many",
+        "en": "more than 100 clients",
+        "fr": "plus de 100 comptes",
+        "skills": [],
+        "proof": "scale"
+      }
+    ]
+  },
+  "SA5.result": {
+    "id": "SA5.result",
+    "question": {
+      "en": "What did it give?",
+      "fr": "Qu’est-ce que ça a donné ?"
+    },
+    "chips": [
+      {
+        "id": "loyal",
+        "en": "building customer loyalty",
+        "fr": "ce qui a contribué à fidéliser la clientèle",
+        "skills": [],
+        "label": {
+          "en": "They stayed",
+          "fr": "La clientèle est restée"
+        }
+      },
+      {
+        "id": "more",
+        "en": "leading to repeat sales",
+        "fr": "ce qui a mené à de nouvelles ventes",
+        "skills": [],
+        "label": {
+          "en": "They bought again",
+          "fr": "De nouvelles ventes"
+        }
+      },
+      {
+        "id": "referrals",
+        "en": "leading to referrals",
+        "fr": "ce qui a mené à des recommandations",
+        "skills": [],
+        "label": {
+          "en": "They told others",
+          "fr": "Des recommandations"
+        }
+      }
+    ]
+  },
+  "SA6.tool": {
+    "id": "SA6.tool",
+    "question": {
+      "en": "Where?",
+      "fr": "Où ?"
+    },
+    "chips": [
+      {
+        "id": "salesforce",
+        "en": "in Salesforce",
+        "fr": "dans Salesforce",
+        "skills": [
+          "h.salesforce"
+        ]
+      },
+      {
+        "id": "hubspot",
+        "en": "in HubSpot",
+        "fr": "dans HubSpot",
+        "skills": [
+          "h.hubspot"
+        ]
+      },
+      {
+        "id": "crm",
+        "en": "in a customer database (CRM)",
+        "fr": "dans un logiciel de gestion de la clientèle (CRM)",
+        "skills": []
+      },
+      {
+        "id": "excel",
+        "en": "in Excel",
+        "fr": "dans Excel",
+        "skills": [
+          "h.ms-excel"
+        ]
+      }
+    ]
+  },
+  "SA7.what": {
+    "id": "SA7.what",
+    "question": {
+      "en": "What did you prepare?",
+      "fr": "Qu’est-ce que vous prépariez ?"
+    },
+    "chips": [
+      {
+        "id": "quotes",
+        "en": "quotes",
+        "fr": {
+          "CA": "de soumissions",
+          "FR": "de devis"
+        },
+        "skills": [],
+        "label": {
+          "en": "Quotes",
+          "fr": {
+            "CA": "Des soumissions",
+            "FR": "Des devis"
+          }
+        }
+      },
+      {
+        "id": "proposals",
+        "en": "sales proposals",
+        "fr": "de propositions commerciales",
+        "skills": [],
+        "label": {
+          "en": "Sales proposals",
+          "fr": "Des propositions commerciales"
+        }
+      },
+      {
+        "id": "contracts",
+        "en": "sales contracts",
+        "fr": "de contrats de vente",
+        "skills": [],
+        "label": {
+          "en": "Sales contracts",
+          "fr": "Des contrats de vente"
+        }
+      },
+      {
+        "id": "tenders",
+        "en": "responses to calls for tenders",
+        "fr": "de réponses à des appels d’offres",
+        "skills": [],
+        "label": {
+          "en": "Responses to calls for tenders",
+          "fr": "Des réponses à des appels d’offres"
+        }
+      }
+    ]
+  },
+  "SA7.tool": {
+    "id": "SA7.tool",
+    "question": {
+      "en": "Which tool?",
+      "fr": "Quel outil ?"
+    },
+    "chips": [
+      {
+        "id": "word",
+        "en": "in Word",
+        "fr": "dans Word",
+        "skills": [
+          "h.ms-word"
+        ]
+      },
+      {
+        "id": "excel",
+        "en": "in Excel",
+        "fr": "dans Excel",
+        "skills": [
+          "h.ms-excel"
+        ]
+      },
+      {
+        "id": "crm",
+        "en": "in a customer database (CRM)",
+        "fr": "dans un logiciel de gestion de la clientèle (CRM)",
+        "skills": [
+          "h.crm"
+        ]
+      }
+    ]
+  },
+  "SA8.what": {
+    "id": "SA8.what",
+    "question": {
+      "en": "What did you track?",
+      "fr": "Qu’est-ce que vous suiviez ?"
+    },
+    "chips": [
+      {
+        "id": "monthly",
+        "en": "monthly sales",
+        "fr": "des ventes mensuelles",
+        "skills": [],
+        "label": {
+          "en": "Monthly sales",
+          "fr": "Les ventes du mois"
+        }
+      },
+      {
+        "id": "calls",
+        "en": "calls and meetings",
+        "fr": {
+          "CA": "des appels et des rencontres",
+          "FR": "des appels et des rendez-vous"
+        },
+        "skills": [],
+        "label": {
+          "en": "Calls and meetings",
+          "fr": {
+            "CA": "Les appels et les rencontres",
+            "FR": "Les appels et les rendez-vous"
+          }
+        }
+      },
+      {
+        "id": "pipeline",
+        "en": "sales in progress",
+        "fr": "des ventes en cours",
+        "skills": [],
+        "label": {
+          "en": "Sales in progress",
+          "fr": "Les ventes en cours"
+        }
+      }
+    ]
+  },
+  "SA8.tool": {
+    "id": "SA8.tool",
+    "question": {
+      "en": "Which tool?",
+      "fr": "Quel outil ?"
+    },
+    "chips": [
+      {
+        "id": "excel",
+        "en": "in Excel",
+        "fr": "dans Excel",
+        "skills": [
+          "h.ms-excel"
+        ]
+      },
+      {
+        "id": "sheets",
+        "en": "in Google Sheets",
+        "fr": "dans Google Sheets",
+        "skills": [
+          "h.google-sheets"
+        ]
+      },
+      {
+        "id": "crm",
+        "en": "in a customer database (CRM)",
+        "fr": "dans un logiciel de gestion de la clientèle (CRM)",
+        "skills": [
+          "h.crm"
+        ]
+      },
+      {
+        "id": "powerbi",
+        "en": "in Power BI",
+        "fr": "dans Power BI",
+        "skills": [
+          "h.power-bi"
+        ]
+      }
+    ]
   }
 };
 
@@ -8094,6 +8888,202 @@ export const cards: Card[] = [
     "skills": [
       "s.communication",
       "s.leadership"
+    ]
+  },
+  {
+    "id": "SA1",
+    "deck": "office",
+    "front": {
+      "en": "You reached out to people or businesses who didn’t know you yet.",
+      "fr": "Vous approchiez des personnes ou des entreprises qui ne vous connaissaient pas encore."
+    },
+    "en": {
+      "past": "Contacted",
+      "present": "Contact",
+      "rest": "{SA1.who|potential clients}[ {SA1.how}][ ({SA1.size})]"
+    },
+    "fr": "Prospection {SA1.who|auprès d’une nouvelle clientèle}[ {SA1.how}][ ({SA1.size})]",
+    "rows": [
+      "SA1.who",
+      "SA1.how",
+      "SA1.size"
+    ],
+    "skills": [
+      "h.prospecting",
+      "s.initiative",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "SA2",
+    "deck": "office",
+    "front": {
+      "en": "You asked questions to find out what a client needed.",
+      "fr": "Vous posiez des questions pour comprendre les besoins de la clientèle."
+    },
+    "en": {
+      "past": "Identified",
+      "present": "Identify",
+      "rest": "client needs[ {SA2.how}] to recommend {SA2.what|the right solution}"
+    },
+    "fr": "Analyse des besoins de la clientèle[ {SA2.how}] pour recommander {SA2.what|la bonne solution}",
+    "rows": [
+      "SA2.how",
+      "SA2.what"
+    ],
+    "skills": [
+      "h.client-needs",
+      "s.active-listening",
+      "s.customer-service"
+    ]
+  },
+  {
+    "id": "SA3",
+    "deck": "office",
+    "front": {
+      "en": "You showed people a product or a service and answered their questions.",
+      "fr": "Vous présentiez un produit ou un service et répondiez aux questions."
+    },
+    "en": {
+      "past": "Presented",
+      "present": "Present",
+      "rest": "{SA3.what|products and services}[ to {SA3.who}][ {SA3.how}]"
+    },
+    "fr": "Présentation {SA3.what|de produits et de services}[ {SA3.who}][ {SA3.how}]",
+    "rows": [
+      "SA3.what",
+      "SA3.who",
+      "SA3.how"
+    ],
+    "skills": [
+      "h.sales-presentations",
+      "s.communication",
+      "s.adaptability"
+    ]
+  },
+  {
+    "id": "SA4",
+    "deck": "office",
+    "front": {
+      "en": "You talked about price, answered doubts and closed a sale.",
+      "fr": "Vous parliez de prix, répondiez aux hésitations et concluiez une vente."
+    },
+    "en": {
+      "past": "Negotiated and closed",
+      "present": "Negotiate and close",
+      "rest": "{SA4.what|sales}[ with {SA4.who}][, {SA4.result}]"
+    },
+    "fr": "Négociation et conclusion {SA4.what|de ventes}[ {SA4.who}][, {SA4.result}]",
+    "rows": [
+      "SA4.what",
+      "SA4.who",
+      "SA4.result"
+    ],
+    "skills": [
+      "h.negotiation",
+      "s.communication",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "SA5",
+    "deck": "office",
+    "front": {
+      "en": "You stayed in touch with clients after a sale.",
+      "fr": "Vous gardiez le contact avec la clientèle après une vente."
+    },
+    "en": {
+      "past": "Followed up",
+      "present": "Follow up",
+      "rest": "with {SA5.who|clients} after the sale[ ({SA5.size})][, {SA5.result}]"
+    },
+    "fr": "Suivi après-vente[ {SA5.who}][ ({SA5.size})][, {SA5.result}]",
+    "rows": [
+      "SA5.who",
+      "SA5.size",
+      "SA5.result"
+    ],
+    "skills": [
+      "h.account-management",
+      "s.customer-service",
+      "s.reliability",
+      "s.organization"
+    ]
+  },
+  {
+    "id": "SA6",
+    "deck": "office",
+    "front": {
+      "en": "You wrote down each client conversation and the next step.",
+      "fr": "Vous notiez chaque échange avec la clientèle et la prochaine étape."
+    },
+    "en": {
+      "past": "Kept",
+      "present": "Keep",
+      "rest": "client records up to date[ {SA6.tool}][ {often}]"
+    },
+    "fr": "Mise à jour des dossiers clients[ {SA6.tool}][, {often}]",
+    "rows": [
+      "SA6.tool",
+      "often"
+    ],
+    "skills": [
+      "h.crm",
+      "s.organization",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "SA7",
+    "deck": "office",
+    "front": {
+      "en": "You prepared quotes or proposals.",
+      "fr": {
+        "CA": "Vous prépariez des soumissions ou des propositions.",
+        "FR": "Vous prépariez des devis ou des propositions."
+      }
+    },
+    "en": {
+      "past": "Prepared",
+      "present": "Prepare",
+      "rest": "{SA7.what|quotes and proposals}[ {SA7.tool}][ {often}]"
+    },
+    "fr": {
+      "CA": "Préparation {SA7.what|de soumissions et de propositions}[ {SA7.tool}][, {often}]",
+      "FR": "Préparation {SA7.what|de devis et de propositions}[ {SA7.tool}][, {often}]"
+    },
+    "rows": [
+      "SA7.what",
+      "SA7.tool",
+      "often"
+    ],
+    "skills": [
+      "h.quotes",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "SA8",
+    "deck": "office",
+    "front": {
+      "en": "You compared your sales with a target.",
+      "fr": "Vous compariez vos ventes à un objectif."
+    },
+    "en": {
+      "past": "Tracked",
+      "present": "Track",
+      "rest": "{SA8.what|sales results} against targets[ {SA8.tool}][ {often}]"
+    },
+    "fr": "Suivi {SA8.what|des résultats de vente} par rapport aux objectifs[ {SA8.tool}][, {often}]",
+    "rows": [
+      "SA8.what",
+      "SA8.tool",
+      "often"
+    ],
+    "skills": [
+      "h.sales-tracking",
+      "s.planning",
+      "s.responsibility"
     ]
   }
 ];

@@ -72,7 +72,17 @@ export const GROUP_ICONS: Record<string, ClayIconName> = {
   Planning: 'calendar',
   'Ways of working': 'gear',
   'People and communication': 'chat',
-  // Every tech kit
+  // Sales
+  'Client databases (CRM)': 'people',
+  'Finding new clients': 'magnifier',
+  'Calls and meetings': 'phone',
+  'Presentations and demos': 'monitor',
+  'Quotes and contracts': 'clipboard',
+  'Selling methods': 'bulb',
+  'Keeping clients': 'heart',
+  'Targets and forecasts': 'chart',
+  'Rules and contracts': 'shield',
+  // Every kit
   'AI assistants': 'robot',
   // Groups by place, for roles without a kit
   'Money and tills': 'coin',
@@ -84,4 +94,5 @@ export const GROUP_ICONS: Record<string, ClayIconName> = {
   'Stock and upkeep': 'box',
   'Computers and IT': 'monitor',
   'Data and projects': 'chart',
+  Sales: 'coin',
 };

@@ -758,6 +758,16 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "en": "from planning to follow-up",
       "fr": "de la planification au suivi"
     }
+  },
+  "sales": {
+    "field": {
+      "en": "sales",
+      "fr": "en vente"
+    },
+    "where": {
+      "en": "with businesses and individuals",
+      "fr": "auprès d’entreprises et de particuliers"
+    }
   }
 };
 

@@ -88,7 +88,7 @@ describe('the search box', () => {
     ['C', 'h.c'], ['c++', 'h.cpp'], ['C#', 'h.csharp'], ['c sharp', 'h.csharp'], ['r', 'h.r'], ['.net', 'h.dotnet'], ['asp.net', 'h.dotnet'],
     ['js', 'h.javascript'], ['ts', 'h.typescript'], ['NodeJS', 'h.nodejs'], ['node.js', 'h.nodejs'], ['Go', 'h.go'], ['golang', 'h.go'],
     ['k8s', 'h.kubernetes'], ['postgres', 'h.postgresql'], ['VSCode', 'h.vs-code'], ['azure ad', 'h.entra-id'], ['Looker Studio', 'h.data-studio'],
-    ['  git  ', 'h.version-control'], ['javascirpt', 'h.javascript'], ['pyhton', 'h.python'], ['kubernets', 'h.kubernetes'], ['caisse enregistreuse', 'h.pos'], ['accessibilité', 'k.accessibility'],
+    ['  git  ', 'h.version-control'], ['salesforce', 'h.salesforce'], ['CRM', 'h.crm'], ['zoho', 'h.zoho-crm'], ['devis', 'h.quotes'], ['javascirpt', 'h.javascript'], ['pyhton', 'h.python'], ['kubernets', 'h.kubernetes'], ['caisse enregistreuse', 'h.pos'], ['accessibilité', 'k.accessibility'],
   ])('%s', (text, id) => expect(first(text)).toBe(id));
 
   it('knows when we already have the tool, and stays quiet on nonsense', () => {

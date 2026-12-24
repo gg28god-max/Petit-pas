@@ -582,8 +582,8 @@ export const skills: Skill[] = [
     },
     "proper": false,
     "also": [
-      "salesforce",
-      "hubspot"
+      "crm",
+      "customer relationship management"
     ]
   },
   {
@@ -1239,6 +1239,85 @@ export const skills: Skill[] = [
       "fr": "Notion"
     },
     "proper": true
+  },
+  {
+    "id": "h.prospecting",
+    "group": "g10",
+    "name": {
+      "en": "Finding new clients (prospecting)",
+      "fr": "Prospection"
+    },
+    "proper": false,
+    "also": [
+      "prospection",
+      "lead generation"
+    ]
+  },
+  {
+    "id": "h.client-needs",
+    "group": "g10",
+    "name": {
+      "en": "Client needs assessment",
+      "fr": "Évaluation des besoins de la clientèle"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.sales-presentations",
+    "group": "g10",
+    "name": {
+      "en": "Sales presentations and demos",
+      "fr": "Présentations et démonstrations de vente"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.negotiation",
+    "group": "g10",
+    "name": {
+      "en": "Negotiating and closing sales",
+      "fr": "Négociation et conclusion de ventes"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.account-management",
+    "group": "g10",
+    "name": {
+      "en": "Client account management",
+      "fr": {
+        "CA": "Gestion de comptes clients",
+        "FR": "Gestion de portefeuille clients"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "h.quotes",
+    "group": "g10",
+    "name": {
+      "en": "Quotes and proposals",
+      "fr": {
+        "CA": "Soumissions et propositions commerciales",
+        "FR": "Devis et propositions commerciales"
+      }
+    },
+    "proper": false,
+    "also": [
+      "quote",
+      "estimate",
+      "soumission",
+      "devis"
+    ]
+  },
+  {
+    "id": "h.sales-tracking",
+    "group": "g10",
+    "name": {
+      "en": "Sales tracking",
+      "fr": "Suivi des ventes"
+    },
+    "proper": false
   },
   {
     "id": "k.os",
@@ -2170,6 +2249,231 @@ export const skills: Skill[] = [
       "fr": "Fournisseurs et contrats"
     },
     "proper": false
+  },
+  {
+    "id": "k.prospecting-methods",
+    "name": {
+      "en": "Prospecting methods",
+      "fr": "Méthodes de prospection"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.cold-calls",
+    "name": {
+      "en": "Cold calling",
+      "fr": "Appels à froid"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.social-selling",
+    "name": {
+      "en": "Selling through social media",
+      "fr": {
+        "CA": "Vente par les médias sociaux",
+        "FR": "Vente par les réseaux sociaux"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.lead-qualification",
+    "name": {
+      "en": "Lead qualification",
+      "fr": "Qualification de prospects"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.segmentation",
+    "name": {
+      "en": "Customer segments",
+      "fr": "Segmentation de la clientèle"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.market-research",
+    "name": {
+      "en": "Market and competitor research",
+      "fr": "Étude du marché et de la concurrence"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.sales-cycle",
+    "name": {
+      "en": "Sales cycle (steps of a sale)",
+      "fr": "Cycle de vente (étapes d’une vente)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.product-knowledge",
+    "name": {
+      "en": "Product knowledge",
+      "fr": "Connaissance des produits"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.consultative",
+    "name": {
+      "en": "Consultative selling",
+      "fr": "Vente-conseil"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.spin",
+    "name": {
+      "en": "SPIN selling",
+      "fr": "Méthode de vente SPIN"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.value-selling",
+    "name": {
+      "en": "Value-based selling",
+      "fr": "Vente axée sur la valeur"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.objections",
+    "name": {
+      "en": "Handling objections",
+      "fr": "Traitement des objections"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.negotiation-methods",
+    "name": {
+      "en": "Negotiation methods",
+      "fr": "Méthodes de négociation"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.closing",
+    "name": {
+      "en": "Closing techniques",
+      "fr": "Techniques de conclusion de vente"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.retention",
+    "name": {
+      "en": "Customer retention",
+      "fr": "Fidélisation de la clientèle"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.key-accounts",
+    "name": {
+      "en": "Key account management",
+      "fr": {
+        "CA": "Gestion de comptes importants",
+        "FR": "Gestion de grands comptes"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.upselling",
+    "name": {
+      "en": "Upselling and cross-selling",
+      "fr": {
+        "CA": "Vente incitative et vente croisée",
+        "FR": "Montée en gamme et vente croisée"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.referrals",
+    "name": {
+      "en": "Client referrals",
+      "fr": "Recommandations de la clientèle"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.satisfaction",
+    "name": {
+      "en": "Customer satisfaction",
+      "fr": "Satisfaction de la clientèle"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.sales-targets",
+    "name": {
+      "en": "Sales targets and quotas",
+      "fr": "Objectifs et quotas de vente"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.pipeline",
+    "name": {
+      "en": "Sales pipeline",
+      "fr": {
+        "CA": "Suivi des occasions d’affaires",
+        "FR": "Suivi des opportunités commerciales"
+      }
+    },
+    "proper": false,
+    "also": [
+      "pipeline",
+      "funnel"
+    ]
+  },
+  {
+    "id": "k.pricing",
+    "name": {
+      "en": "Pricing and discounts",
+      "fr": "Prix et remises"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.sales-contracts",
+    "name": {
+      "en": "Sales contracts",
+      "fr": "Contrats de vente"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.consumer-rules",
+    "name": {
+      "en": "Consumer protection rules",
+      "fr": "Droit de la consommation"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.anti-spam",
+    "name": {
+      "en": "Email marketing rules (anti-spam)",
+      "fr": {
+        "CA": "Règles sur les courriels commerciaux (antipourriel)",
+        "FR": "Règles sur les e-mails commerciaux"
+      }
+    },
+    "proper": false,
+    "also": [
+      "casl",
+      "lcap",
+      "rgpd",
+      "gdpr"
+    ]
   },
   {
     "id": "h.typescript",
@@ -4132,6 +4436,288 @@ export const skills: Skill[] = [
       "drawio",
       "diagrams.net"
     ]
+  },
+  {
+    "id": "h.salesforce",
+    "name": {
+      "en": "Salesforce",
+      "fr": "Salesforce"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.hubspot",
+    "name": {
+      "en": "HubSpot",
+      "fr": "HubSpot"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.dynamics-sales",
+    "name": {
+      "en": "Microsoft Dynamics 365 Sales",
+      "fr": "Microsoft Dynamics 365 Sales"
+    },
+    "proper": true,
+    "also": [
+      "dynamics",
+      "dynamics 365",
+      "microsoft dynamics"
+    ]
+  },
+  {
+    "id": "h.zoho-crm",
+    "name": {
+      "en": "Zoho CRM",
+      "fr": "Zoho CRM"
+    },
+    "proper": true,
+    "also": [
+      "zoho"
+    ]
+  },
+  {
+    "id": "h.pipedrive",
+    "name": {
+      "en": "Pipedrive",
+      "fr": "Pipedrive"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.freshsales",
+    "name": {
+      "en": "Freshsales",
+      "fr": "Freshsales"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sugarcrm",
+    "name": {
+      "en": "SugarCRM",
+      "fr": "SugarCRM"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.odoo",
+    "name": {
+      "en": "Odoo",
+      "fr": "Odoo"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sap",
+    "name": {
+      "en": "SAP",
+      "fr": "SAP"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sales-navigator",
+    "name": {
+      "en": "LinkedIn Sales Navigator",
+      "fr": "LinkedIn Sales Navigator"
+    },
+    "proper": true,
+    "also": [
+      "linkedin",
+      "sales nav"
+    ]
+  },
+  {
+    "id": "h.zoominfo",
+    "name": {
+      "en": "ZoomInfo",
+      "fr": "ZoomInfo"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.apollo",
+    "name": {
+      "en": "Apollo.io",
+      "fr": "Apollo.io"
+    },
+    "proper": true,
+    "also": [
+      "apollo"
+    ]
+  },
+  {
+    "id": "h.lusha",
+    "name": {
+      "en": "Lusha",
+      "fr": "Lusha"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.hunter",
+    "name": {
+      "en": "Hunter",
+      "fr": "Hunter"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.lemlist",
+    "name": {
+      "en": "lemlist",
+      "fr": "lemlist"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.outreach",
+    "name": {
+      "en": "Outreach",
+      "fr": "Outreach"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.salesloft",
+    "name": {
+      "en": "Salesloft",
+      "fr": "Salesloft"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.mailchimp",
+    "name": {
+      "en": "Mailchimp",
+      "fr": "Mailchimp"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.brevo",
+    "name": {
+      "en": "Brevo",
+      "fr": "Brevo"
+    },
+    "proper": true,
+    "also": [
+      "sendinblue"
+    ]
+  },
+  {
+    "id": "h.calendly",
+    "name": {
+      "en": "Calendly",
+      "fr": "Calendly"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.aircall",
+    "name": {
+      "en": "Aircall",
+      "fr": "Aircall"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ringcentral",
+    "name": {
+      "en": "RingCentral",
+      "fr": "RingCentral"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.dialpad",
+    "name": {
+      "en": "Dialpad",
+      "fr": "Dialpad"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.gong",
+    "name": {
+      "en": "Gong",
+      "fr": "Gong"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.prezi",
+    "name": {
+      "en": "Prezi",
+      "fr": "Prezi"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.loom",
+    "name": {
+      "en": "Loom",
+      "fr": "Loom"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.docusign",
+    "name": {
+      "en": "Docusign",
+      "fr": "Docusign"
+    },
+    "proper": true,
+    "also": [
+      "e-signature",
+      "signature électronique"
+    ]
+  },
+  {
+    "id": "h.adobe-acrobat",
+    "name": {
+      "en": "Adobe Acrobat",
+      "fr": "Adobe Acrobat"
+    },
+    "proper": true,
+    "also": [
+      "acrobat",
+      "pdf"
+    ]
+  },
+  {
+    "id": "h.pandadoc",
+    "name": {
+      "en": "PandaDoc",
+      "fr": "PandaDoc"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.proposify",
+    "name": {
+      "en": "Proposify",
+      "fr": "Proposify"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.quickbooks",
+    "name": {
+      "en": "QuickBooks",
+      "fr": "QuickBooks"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sage",
+    "name": {
+      "en": "Sage",
+      "fr": "Sage"
+    },
+    "proper": true
   }
 ];
 
@@ -4197,6 +4783,13 @@ export const skillGroups: SkillGroup[] = [
     "name": {
       "en": "Data and projects",
       "fr": "Données et projets"
+    }
+  },
+  {
+    "id": "g10",
+    "name": {
+      "en": "Sales",
+      "fr": "Vente"
     }
   }
 ];
@@ -4902,6 +5495,88 @@ export const scenarios: Scenario[] = [
           "fr": "Prévenir les personnes qui attendent le résultat"
         },
         "skill": "s.responsibility"
+      }
+    ]
+  },
+  {
+    "id": "TS11",
+    "prompt": {
+      "en": "A client likes your offer but says the price is too high. What do you do first?",
+      "fr": "Une personne aime votre offre, mais trouve le prix trop élevé. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Ask what matters most to them",
+          "fr": "Lui demander ce qui compte le plus"
+        },
+        "skill": "s.active-listening"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Explain clearly what they get for the price",
+          "fr": "Expliquer clairement ce que le prix comprend"
+        },
+        "skill": "s.communication"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Look for an option that fits their budget",
+          "fr": "Chercher une option qui convient à son budget"
+        },
+        "skill": "s.problem-solving"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Leave them time to think",
+          "fr": "Lui laisser le temps d’y penser"
+        },
+        "skill": "s.patience"
+      }
+    ]
+  },
+  {
+    "id": "TS12",
+    "prompt": {
+      "en": "You’ve made calls all morning. Everyone said no. What do you do first?",
+      "fr": "Vous faites des appels depuis ce matin. Tout le monde a dit non. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Change how I start the conversation",
+          "fr": "Changer ma façon de commencer la conversation"
+        },
+        "skill": "s.adaptability"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Go on to the next call",
+          "fr": "Passer à l’appel suivant"
+        },
+        "skill": "s.initiative"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Take a short break, then start again",
+          "fr": "Prendre une petite pause, puis recommencer"
+        },
+        "skill": "s.calm-under-pressure"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Ask a teammate what works for them",
+          "fr": "Demander à une ou un collègue ce qui fonctionne"
+        },
+        "skill": "s.learning-agility"
       }
     ]
   }

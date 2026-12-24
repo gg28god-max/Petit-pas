@@ -40,7 +40,16 @@ export const SENTENCE_ICONS: Record<string, ClayIconName> = {
   PC3: 'mail',
   PC4: 'shield',
   PC5: 'people',
-  // Shared tech cards
+  // Sales
+  SA1: 'phone',
+  SA2: 'chat',
+  SA3: 'monitor',
+  SA4: 'coin',
+  SA5: 'heart',
+  SA6: 'clipboard',
+  SA7: 'mail',
+  SA8: 'chart',
+  // Cards several kits share
   T01: 'map',
   T02: 'people',
   T03: 'chat',

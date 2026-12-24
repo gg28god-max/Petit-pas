@@ -138,6 +138,27 @@ describe('role kits (R-76)', () => {
     expect(introText(s, 'fr', 'CA')).toBe(fr);
   });
 
+  it('gives a sales representative sales cards, tools, topics, situations and intro, wherever they worked', () => {
+    const own = ['SA1', 'SA2', 'SA3', 'SA4', 'SA5'];
+    for (const place of decks) {
+      const exp = { decks: [place.id], stuck: [], roleId: 'sales-rep' };
+      expect(nextRound({ ...exp, cards: [], rounds: 1 })).toEqual(own);
+      expect(nextRound({ ...exp, cards: own.map((cardId) => ({ cardId })), rounds: 2 }).slice(0, 4)).toEqual(['SA6', 'SA7', 'SA8', 'T02']);
+    }
+    const kit = kits.find((k) => k.id === 'sales')!;
+    const s = support(Object.fromEntries(own.map((id) => [id, 'did' as const])), 'sales-rep');
+    expect(knowledgeOptions(s)).toEqual(kit.topics.flatMap((g) => g.skills));
+    expect(kit.scenarios).toEqual(['TS11', 'TS12']);
+    // The kit's wording takes the place of "administrative support", but only for this job.
+    s.experiences[0]!.decks = ['office', 'shops'];
+    expect(introFieldOptions(s)).toEqual(['sales', 'shops']);
+    s.profile.fields = ['office'];
+    expect(introText(s, 'en', 'CA')).toBe('Sales experience with businesses and individuals.');
+    expect(introText(s, 'fr', 'CA')).toBe('Expérience en vente auprès d’entreprises et de particuliers.');
+    s.experiences.push({ ...blankExperience('b'), decks: ['office'], roleId: 'admin' });
+    expect(introText(s, 'en', 'CA')).toContain('Administrative support experience');
+  });
+
   it('keeps the second round close to the role too', () => {
     const byId = new Map(cards.map((c) => [c.id, c]));
     for (const kit of kits)

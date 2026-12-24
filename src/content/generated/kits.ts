@@ -11,6 +11,7 @@ export const kits: Kit[] = [
         "FR": "Support informatique"
       }
     },
+    "world": "digital",
     "roles": [
       "support"
     ],
@@ -358,6 +359,7 @@ export const kits: Kit[] = [
       "en": "UX and UI design",
       "fr": "Design UX et UI"
     },
+    "world": "digital",
     "roles": [
       "ux-designer"
     ],
@@ -726,6 +728,7 @@ export const kits: Kit[] = [
         "FR": "Développement web et logiciel"
       }
     },
+    "world": "digital",
     "roles": [
       "webdev",
       "software-dev"
@@ -1179,6 +1182,7 @@ export const kits: Kit[] = [
       "en": "Software testing",
       "fr": "Test de logiciels"
     },
+    "world": "digital",
     "roles": [
       "qa-tester"
     ],
@@ -1528,6 +1532,7 @@ export const kits: Kit[] = [
       "en": "Data analysis",
       "fr": "Analyse de données"
     },
+    "world": "digital",
     "roles": [
       "data-analyst"
     ],
@@ -1871,6 +1876,7 @@ export const kits: Kit[] = [
       "en": "Project coordination",
       "fr": "Coordination de projets"
     },
+    "world": "digital",
     "roles": [
       "project-coordinator"
     ],
@@ -2166,6 +2172,427 @@ export const kits: Kit[] = [
       "s.responsibility",
       "s.active-listening"
     ]
+  },
+  {
+    "id": "sales",
+    "name": {
+      "en": "Sales",
+      "fr": "Vente"
+    },
+    "world": "office",
+    "roles": [
+      "sales-rep"
+    ],
+    "cards": [
+      "SA1",
+      "SA2",
+      "SA3",
+      "SA4",
+      "SA5"
+    ],
+    "more": [
+      "SA6",
+      "SA7",
+      "SA8",
+      "T02"
+    ],
+    "tools": [
+      {
+        "name": {
+          "en": "Client databases (CRM)",
+          "fr": "Gestion de la clientèle (CRM)"
+        },
+        "skills": [
+          "h.crm",
+          "h.salesforce",
+          "h.hubspot",
+          "h.dynamics-sales",
+          "h.zoho-crm",
+          "h.pipedrive",
+          "h.monday",
+          "h.freshsales",
+          "h.sugarcrm",
+          "h.odoo",
+          "h.sap"
+        ]
+      },
+      {
+        "name": {
+          "en": "Finding new clients",
+          "fr": "Recherche de clientèle"
+        },
+        "skills": [
+          "h.sales-navigator",
+          "h.zoominfo",
+          "h.apollo",
+          "h.lusha",
+          "h.hunter",
+          "h.lemlist",
+          "h.outreach",
+          "h.salesloft",
+          "h.mailchimp",
+          "h.brevo"
+        ]
+      },
+      {
+        "name": {
+          "en": "Calls and meetings",
+          "fr": {
+            "CA": "Appels et rencontres",
+            "FR": "Appels et rendez-vous"
+          }
+        },
+        "skills": [
+          "h.ms-teams",
+          "h.zoom",
+          "h.google-meet",
+          "h.calendly",
+          "h.slack",
+          "h.aircall",
+          "h.ringcentral",
+          "h.dialpad",
+          "h.gong"
+        ]
+      },
+      {
+        "name": {
+          "en": "Presentations and demos",
+          "fr": "Présentations et démonstrations"
+        },
+        "skills": [
+          "h.slides",
+          "h.canva",
+          "h.prezi",
+          "h.loom"
+        ]
+      },
+      {
+        "name": {
+          "en": "Quotes and contracts",
+          "fr": {
+            "CA": "Soumissions et contrats",
+            "FR": "Devis et contrats"
+          }
+        },
+        "skills": [
+          "h.ms-word",
+          "h.docusign",
+          "h.adobe-acrobat",
+          "h.pandadoc",
+          "h.proposify",
+          "h.quickbooks",
+          "h.sage"
+        ]
+      },
+      {
+        "name": {
+          "en": "Numbers and reports",
+          "fr": "Chiffres et rapports"
+        },
+        "skills": [
+          "h.ms-excel",
+          "h.google-sheets",
+          "h.power-bi",
+          "h.tableau",
+          "h.data-studio"
+        ]
+      },
+      {
+        "name": {
+          "en": "Office and email",
+          "fr": {
+            "CA": "Bureautique et courriel",
+            "FR": "Bureautique et messagerie"
+          }
+        },
+        "skills": [
+          "h.ms-suite",
+          "h.ms-outlook",
+          "h.google-workspace",
+          "h.sharepoint",
+          "h.onedrive"
+        ]
+      },
+      {
+        "name": {
+          "en": "AI assistants",
+          "fr": "Assistants IA"
+        },
+        "skills": [
+          "h.chatgpt",
+          "h.claude",
+          "h.gemini",
+          "h.ms-copilot"
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "name": {
+          "en": "Finding new clients",
+          "fr": "Recherche de clientèle"
+        },
+        "skills": [
+          "k.prospecting-methods",
+          "k.cold-calls",
+          "k.social-selling",
+          "k.lead-qualification",
+          "k.segmentation",
+          "k.market-research"
+        ]
+      },
+      {
+        "name": {
+          "en": "Selling methods",
+          "fr": "Techniques de vente"
+        },
+        "skills": [
+          "k.sales-cycle",
+          "k.product-knowledge",
+          "k.consultative",
+          "k.spin",
+          "k.value-selling",
+          "k.objections",
+          "k.negotiation-methods",
+          "k.closing"
+        ]
+      },
+      {
+        "name": {
+          "en": "Keeping clients",
+          "fr": "Fidélisation"
+        },
+        "skills": [
+          "k.retention",
+          "k.key-accounts",
+          "k.upselling",
+          "k.referrals",
+          "k.satisfaction"
+        ]
+      },
+      {
+        "name": {
+          "en": "Targets and forecasts",
+          "fr": "Objectifs et prévisions"
+        },
+        "skills": [
+          "k.sales-targets",
+          "k.pipeline",
+          "k.forecasting",
+          "k.kpis",
+          "k.pricing"
+        ]
+      },
+      {
+        "name": {
+          "en": "Rules and contracts",
+          "fr": "Règles et contrats"
+        },
+        "skills": [
+          "k.sales-contracts",
+          "k.consumer-rules",
+          "k.anti-spam",
+          "k.privacy"
+        ]
+      }
+    ],
+    "knowledge": [
+      {
+        "skill": "k.prospecting-methods",
+        "usedIn": [
+          "SA1"
+        ]
+      },
+      {
+        "skill": "k.cold-calls",
+        "usedIn": [
+          "SA1"
+        ]
+      },
+      {
+        "skill": "k.social-selling",
+        "usedIn": [
+          "SA1"
+        ]
+      },
+      {
+        "skill": "k.lead-qualification",
+        "usedIn": [
+          "SA1",
+          "SA2"
+        ]
+      },
+      {
+        "skill": "k.segmentation",
+        "usedIn": [
+          "SA1",
+          "SA2"
+        ]
+      },
+      {
+        "skill": "k.market-research",
+        "usedIn": [
+          "SA1",
+          "SA3"
+        ]
+      },
+      {
+        "skill": "k.sales-cycle",
+        "usedIn": [
+          "SA1",
+          "SA2",
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.product-knowledge",
+        "usedIn": [
+          "SA2",
+          "SA3"
+        ]
+      },
+      {
+        "skill": "k.consultative",
+        "usedIn": [
+          "SA2",
+          "SA3"
+        ]
+      },
+      {
+        "skill": "k.spin",
+        "usedIn": [
+          "SA2"
+        ]
+      },
+      {
+        "skill": "k.value-selling",
+        "usedIn": [
+          "SA3",
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.objections",
+        "usedIn": [
+          "SA3",
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.negotiation-methods",
+        "usedIn": [
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.closing",
+        "usedIn": [
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.retention",
+        "usedIn": [
+          "SA5"
+        ]
+      },
+      {
+        "skill": "k.key-accounts",
+        "usedIn": [
+          "SA4",
+          "SA5"
+        ]
+      },
+      {
+        "skill": "k.upselling",
+        "usedIn": [
+          "SA4",
+          "SA5"
+        ]
+      },
+      {
+        "skill": "k.referrals",
+        "usedIn": [
+          "SA5"
+        ]
+      },
+      {
+        "skill": "k.satisfaction",
+        "usedIn": [
+          "SA5"
+        ]
+      },
+      {
+        "skill": "k.sales-targets",
+        "usedIn": [
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.pipeline",
+        "usedIn": [
+          "SA1",
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.forecasting",
+        "usedIn": [
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.kpis",
+        "usedIn": [
+          "SA1",
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.pricing",
+        "usedIn": [
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.sales-contracts",
+        "usedIn": [
+          "SA4",
+          "SA5"
+        ]
+      },
+      {
+        "skill": "k.consumer-rules",
+        "usedIn": [
+          "SA4"
+        ]
+      },
+      {
+        "skill": "k.anti-spam",
+        "usedIn": [
+          "SA1"
+        ]
+      },
+      {
+        "skill": "k.privacy",
+        "usedIn": [
+          "SA1",
+          "SA5"
+        ]
+      }
+    ],
+    "scenarios": [
+      "TS11",
+      "TS12"
+    ],
+    "strengths": [
+      "s.communication",
+      "s.active-listening",
+      "s.initiative",
+      "s.adaptability",
+      "s.customer-service",
+      "s.organization"
+    ]
   }
 ];
 
@@ -2431,5 +2858,72 @@ export const canDo: CanDo[] = [
       "fr": "Je sais expliquer un sujet technique en mots simples"
     },
     "skill": "s.communication"
+  },
+  {
+    "card": "SA1",
+    "text": {
+      "en": "I can start a conversation with a new client",
+      "fr": "Je sais aborder une nouvelle cliente ou un nouveau client"
+    },
+    "skill": "h.prospecting"
+  },
+  {
+    "card": "SA2",
+    "text": {
+      "en": "I can find out what a client needs",
+      "fr": "Je sais trouver ce dont la clientèle a besoin"
+    },
+    "skill": "h.client-needs"
+  },
+  {
+    "card": "SA3",
+    "text": {
+      "en": "I can present a product clearly",
+      "fr": "Je sais présenter un produit clairement"
+    },
+    "skill": "h.sales-presentations"
+  },
+  {
+    "card": "SA4",
+    "text": {
+      "en": "I can talk about price and close a sale",
+      "fr": "Je sais parler de prix et conclure une vente"
+    },
+    "skill": "h.negotiation"
+  },
+  {
+    "card": "SA5",
+    "text": {
+      "en": "I can keep clients happy after a sale",
+      "fr": "Je sais garder une clientèle satisfaite après une vente"
+    },
+    "skill": "h.account-management"
+  },
+  {
+    "card": "SA6",
+    "text": {
+      "en": "I can keep client notes up to date",
+      "fr": "Je sais tenir à jour les notes sur la clientèle"
+    },
+    "skill": "h.crm"
+  },
+  {
+    "card": "SA7",
+    "text": {
+      "en": "I can prepare a quote",
+      "fr": {
+        "CA": "Je sais préparer une soumission",
+        "FR": "Je sais préparer un devis"
+      }
+    },
+    "skill": "h.quotes"
+  },
+  {
+    "card": "SA8",
+    "text": {
+      "en": "I can compare my results with a target",
+      "fr": "Je sais comparer mes résultats à un objectif"
+    },
+    "skill": "h.sales-tracking"
   }
 ];

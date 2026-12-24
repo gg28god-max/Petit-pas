@@ -38,7 +38,7 @@ Each task card has a line pattern in each language. When the user taps chips, th
 
 ### 0.3 IDs
 
-Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U01`, `R01` (shops), `O01`, `D01`, `S01`, `C01`. Role kits (section 8.7): `it`, with cards `IT1`, and `T01` for cards several tech kits share. Soft skills start with `s.`, hard skills with `h.`, knowledge with `k.`. Steps are `S0.1` and so on (PRD section 5.2). Lessons are `L1` to `L8`.
+Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U01`, `R01` (shops), `O01`, `D01`, `S01`, `C01`. Role kits (section 8.7): `it`, with cards `IT1`, and `T01` for cards several kits share. Soft skills start with `s.`, hard skills with `h.`, knowledge with `k.`. Steps are `S0.1` and so on (PRD section 5.2). Lessons are `L1` to `L8`.
 
 ---
 
@@ -945,18 +945,19 @@ C07.need names a health condition, so it is shown as optional and the help text 
 
 ### 8.7 Role kits
 
-A kit is a small set of cards, tools, knowledge and situations written for one role (PRD R-76). It starts when the person picks a role listed below. Its first cards replace the usual first round at S2.5, and its other cards come at the start of the next round. Its tools and topics are asked before the cards (or in stage 3 when the role was named after them). In stage 3, its situations (section 9.1) replace the general ones.
+A kit is a small set of cards, tools, knowledge and situations written for one role (PRD R-76). It starts when the person picks a role listed below. Its first cards replace the usual first round at S2.5, and its other cards come at the start of the next round. Its tools and topics are asked before the cards (or in stage 3 when the role was named after them). In stage 3, its situations (section 9.1) replace the general ones. "World" is the place the kit's own cards belong to; its intro wording (section 14) replaces that place's wording.
 
 **Kits**
 
-| Kit | Name (En / Fr) | Roles | First cards | More cards | Situations |
-|---|---|---|---|---|---|
-| it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | TS1, TS2 |
-| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | T01, T02, T03 | TS6, TS7 |
-| dev | Web and software development / Développement Web et logiciel · *France:* Développement web et logiciel | webdev, software-dev | DV1, DV2, DV3, DV4, DV5 | T01, T02, T03 | TS3, SC6 |
-| qa | Software testing / Test de logiciels | qa-tester | QA1, QA2, QA3, QA4, QA5 | T01, T02, T03 | TS4, TS5 |
-| data | Data analysis / Analyse de données | data-analyst | DA1, DA2, DA3, DA4, DA5 | T01, T02, T03 | TS8, TS9 |
-| pm | Project coordination / Coordination de projets | project-coordinator | PC1, PC2, PC3, PC4, PC5 | T01, T02, T03 | TS10, TS2 |
+| Kit | Name (En / Fr) | Roles | First cards | More cards | Situations | World |
+|---|---|---|---|---|---|---|
+| it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | TS1, TS2 | digital |
+| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | T01, T02, T03 | TS6, TS7 | digital |
+| dev | Web and software development / Développement Web et logiciel · *France:* Développement web et logiciel | webdev, software-dev | DV1, DV2, DV3, DV4, DV5 | T01, T02, T03 | TS3, SC6 | digital |
+| qa | Software testing / Test de logiciels | qa-tester | QA1, QA2, QA3, QA4, QA5 | T01, T02, T03 | TS4, TS5 | digital |
+| data | Data analysis / Analyse de données | data-analyst | DA1, DA2, DA3, DA4, DA5 | T01, T02, T03 | TS8, TS9 | digital |
+| pm | Project coordination / Coordination de projets | project-coordinator | PC1, PC2, PC3, PC4, PC5 | T01, T02, T03 | TS10, TS2 | digital |
+| sales | Sales / Vente | sales-rep | SA1, SA2, SA3, SA4, SA5 | SA6, SA7, SA8, T02 | TS11, TS12 | office |
 
 **Kit cards** (`T` cards are written to fit any tech kit)
 
@@ -994,6 +995,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | PC3 | You organized meetings and sent a summary after. / Vous organisiez des réunions et envoyiez un résumé après. | En: **Organized / Organize** · `project meetings and follow-up notes[ for {PC3.size}][ {often}]`<br>Fr: `Organisation de réunions de projet et rédaction de comptes rendus[ {PC3.size}][, {often}]` | PC3.size, often | h.scheduling, h.minutes, s.organization |
 | PC4 | You saw a delay coming and told the team. / Vous voyiez venir un retard et préveniez l'équipe. | En: **Flagged / Flag** · `delays early[ to {PC4.who}][, {PC4.result}]`<br>Fr: `Signalement rapide des retards[ {PC4.who}][, {PC4.result}]` | PC4.who, PC4.result | h.project-tracking, s.responsibility |
 | PC5 | You helped two teams understand each other. / Vous aidiez deux équipes à se comprendre. | En: **Coordinated / Coordinate** · `work between {PC5.who\|teams}[ {PC5.how}]`<br>Fr: `Coordination du travail entre {PC5.who\|équipes}[ {PC5.how}]` | PC5.who, PC5.how | s.communication, s.leadership |
+| SA1 | You reached out to people or businesses who didn't know you yet. / Vous approchiez des personnes ou des entreprises qui ne vous connaissaient pas encore. | En: **Contacted / Contact** · `{SA1.who\|potential clients}[ {SA1.how}][ ({SA1.size})]`<br>Fr: `Prospection {SA1.who\|auprès d'une nouvelle clientèle}[ {SA1.how}][ ({SA1.size})]` | SA1.who, SA1.how, SA1.size | h.prospecting, s.initiative, s.communication |
+| SA2 | You asked questions to find out what a client needed. / Vous posiez des questions pour comprendre les besoins de la clientèle. | En: **Identified / Identify** · `client needs[ {SA2.how}] to recommend {SA2.what\|the right solution}`<br>Fr: `Analyse des besoins de la clientèle[ {SA2.how}] pour recommander {SA2.what\|la bonne solution}` | SA2.how, SA2.what | h.client-needs, s.active-listening, s.customer-service |
+| SA3 | You showed people a product or a service and answered their questions. / Vous présentiez un produit ou un service et répondiez aux questions. | En: **Presented / Present** · `{SA3.what\|products and services}[ to {SA3.who}][ {SA3.how}]`<br>Fr: `Présentation {SA3.what\|de produits et de services}[ {SA3.who}][ {SA3.how}]` | SA3.what, SA3.who, SA3.how | h.sales-presentations, s.communication, s.adaptability |
+| SA4 | You talked about price, answered doubts and closed a sale. / Vous parliez de prix, répondiez aux hésitations et concluiez une vente. | En: **Negotiated and closed / Negotiate and close** · `{SA4.what\|sales}[ with {SA4.who}][, {SA4.result}]`<br>Fr: `Négociation et conclusion {SA4.what\|de ventes}[ {SA4.who}][, {SA4.result}]` | SA4.what, SA4.who, SA4.result | h.negotiation, s.communication, s.problem-solving |
+| SA5 | You stayed in touch with clients after a sale. / Vous gardiez le contact avec la clientèle après une vente. | En: **Followed up / Follow up** · `with {SA5.who\|clients} after the sale[ ({SA5.size})][, {SA5.result}]`<br>Fr: `Suivi après-vente[ {SA5.who}][ ({SA5.size})][, {SA5.result}]` | SA5.who, SA5.size, SA5.result | h.account-management, s.customer-service, s.reliability, s.organization |
+| SA6 | You wrote down each client conversation and the next step. / Vous notiez chaque échange avec la clientèle et la prochaine étape. | En: **Kept / Keep** · `client records up to date[ {SA6.tool}][ {often}]`<br>Fr: `Mise à jour des dossiers clients[ {SA6.tool}][, {often}]` | SA6.tool, often | h.crm, s.organization, s.attention-to-detail |
+| SA7 | You prepared quotes or proposals. / Vous prépariez des soumissions ou des propositions. · *France:* Vous prépariez des devis ou des propositions. | En: **Prepared / Prepare** · `{SA7.what\|quotes and proposals}[ {SA7.tool}][ {often}]`<br>Fr: `Préparation {SA7.what\|de soumissions et de propositions}[ {SA7.tool}][, {often}]` · *France:* `Préparation {SA7.what\|de devis et de propositions}[ {SA7.tool}][, {often}]` | SA7.what, SA7.tool, often | h.quotes, s.attention-to-detail |
+| SA8 | You compared your sales with a target. / Vous compariez vos ventes à un objectif. | En: **Tracked / Track** · `{SA8.what\|sales results} against targets[ {SA8.tool}][ {often}]`<br>Fr: `Suivi {SA8.what\|des résultats de vente} par rapport aux objectifs[ {SA8.tool}][, {often}]` | SA8.what, SA8.tool, often | h.sales-tracking, s.planning, s.responsibility |
 
 **Kit rows**
 
@@ -1050,6 +1059,25 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | PC4.result | What did it give? / Qu'est-ce que ça a donné ? | plan: giving the team time to adjust the plan → ce qui a permis d'ajuster le plan à temps · deadline: helping the team meet its deadline → ce qui a aidé l'équipe à respecter l'échéance | |
 | PC5.who | Between whom? / Entre qui ? | design: design and development teams → les équipes de design et de développement · clients: clients and the technical team → la clientèle et l'équipe technique · remote: teams in different places → des équipes à distance | |
 | PC5.how | How? / Comment ? | checkins: in regular check-ins → lors de rencontres régulières · *France:* lors de points réguliers · writing: by chat and email → par clavardage et par courriel · *France:* par chat et par e-mail · video: by video call → par visioconférence | |
+| SA1.who | Who? / Auprès de qui ? | small: small businesses → auprès de petites entreprises (label: De petites entreprises) · large: large companies → auprès de grandes entreprises (label: De grandes entreprises) · people: individuals (label: People, not companies) → auprès de particuliers (label: Des particuliers) · public: schools and public organizations → auprès d'écoles et d'organismes publics (label: Des écoles et des organismes publics) | |
+| SA1.how | How? / Comment ? | phone: by phone → par téléphone · email: by email → par courriel · *France:* par e-mail · linkedin: on LinkedIn → sur LinkedIn · person: in person → en personne · events: at trade shows → lors de salons professionnels | |
+| SA1.size | How many a week? / Combien par semaine ? | few: fewer than 20 a week → moins de 20 par semaine · mid: 20 to 50 a week → 20 à 50 par semaine · many: more than 50 a week → plus de 50 par semaine | mid, many: proof (scale) |
+| SA2.how | How? / Comment ? | phone: by phone → par téléphone · video: by video call → par visioconférence · person: in person → en personne · visits: during site visits (label: At their place) → lors de visites sur place (label: Chez la clientèle) | |
+| SA2.what | To recommend what? / Pour recommander quoi ? | product: the right product → le bon produit · service: the right service → le bon service · software: the right software → le bon logiciel · plan: the right plan (label: A plan or subscription) → le bon forfait (label: Un forfait ou un abonnement) | |
+| SA3.what | What did you present? / Qu'est-ce que vous présentiez ? | software: software → de logiciels (label: Des logiciels) · equipment: equipment and machines → d'équipement et de machines (label: De l'équipement et des machines) · *France:* de matériel et de machines (label: Du matériel et des machines) · business: business services → de services aux entreprises (label: Des services aux entreprises) · telecom: phone and internet plans → de forfaits de téléphonie et d'Internet (label: Des forfaits de téléphonie et d'Internet) · finance: insurance and financial products → d'assurances et de produits financiers (label: Des assurances et des produits financiers) · consumer: consumer products (label: Everyday products) → de produits de consommation (label: Des produits de tous les jours) | |
+| SA3.who | To whom? / À qui ? | clients: clients → à la clientèle (label: La clientèle) · managers: company managers → à des responsables d'entreprise (label: Des responsables d'entreprise) · groups: small groups → à de petits groupes (label: De petits groupes) | |
+| SA3.how | How? / Comment ? | demo: with live demos → avec des démonstrations en direct · slides: with slides → avec des diapositives · samples: with samples → avec des échantillons · video: by video call → par visioconférence | Skills: slides h.slides |
+| SA4.what | What kind of sale? / Quel type de vente ? | contracts: new contracts → de nouveaux contrats (label: De nouveaux contrats) · renewals: contract renewals → de renouvellements de contrats (label: Des renouvellements de contrats) · subscriptions: subscription sales (label: Subscriptions) → d'abonnements (label: Des abonnements) · orders: large orders → de grosses commandes (label: De grosses commandes) | |
+| SA4.who | With whom? / Avec qui ? | small: small businesses → avec de petites entreprises (label: De petites entreprises) · large: large companies → avec de grandes entreprises (label: De grandes entreprises) · people: individuals (label: People, not companies) → avec des particuliers (label: Des particuliers) · public: schools and public organizations → avec des écoles et des organismes publics (label: Des écoles et des organismes publics) | |
+| SA4.result | What did it give? / Qu'est-ce que ça a donné ? | target: meeting sales targets → ce qui a permis d'atteindre les objectifs de vente · above: going over sales targets → ce qui a permis de dépasser les objectifs de vente · team: helping the team reach its target → ce qui a aidé l'équipe à atteindre son objectif | |
+| SA5.who | Which clients? / Quelle clientèle ? | new: new clients → auprès de la nouvelle clientèle (label: La nouvelle clientèle) · regular: regular clients → auprès de la clientèle régulière (label: La clientèle régulière) · key: key accounts (label: The biggest clients) → auprès des comptes importants (label: Les plus gros comptes) · *France:* auprès des grands comptes (label: Les grands comptes) | |
+| SA5.size | About how many clients? / Environ combien de comptes ? | few: up to 20 clients → jusqu'à 20 comptes · mid: 20 to 100 clients → 20 à 100 comptes · many: more than 100 clients → plus de 100 comptes | mid, many: proof (scale) |
+| SA5.result | What did it give? / Qu'est-ce que ça a donné ? | loyal: building customer loyalty (label: They stayed) → ce qui a contribué à fidéliser la clientèle (label: La clientèle est restée) · more: leading to repeat sales (label: They bought again) → ce qui a mené à de nouvelles ventes (label: De nouvelles ventes) · referrals: leading to referrals (label: They told others) → ce qui a mené à des recommandations (label: Des recommandations) | |
+| SA6.tool | Where? / Où ? | salesforce: in Salesforce → dans Salesforce · hubspot: in HubSpot → dans HubSpot · crm: in a customer database (CRM) → dans un logiciel de gestion de la clientèle (CRM) · excel: in Excel → dans Excel | Skills: salesforce h.salesforce · hubspot h.hubspot · excel h.ms-excel |
+| SA7.what | What did you prepare? / Qu'est-ce que vous prépariez ? | quotes: quotes → de soumissions (label: Des soumissions) · *France:* de devis (label: Des devis) · proposals: sales proposals → de propositions commerciales (label: Des propositions commerciales) · contracts: sales contracts → de contrats de vente (label: Des contrats de vente) · tenders: responses to calls for tenders → de réponses à des appels d'offres (label: Des réponses à des appels d'offres) | |
+| SA7.tool | Which tool? / Quel outil ? | word: in Word → dans Word · excel: in Excel → dans Excel · crm: in a customer database (CRM) → dans un logiciel de gestion de la clientèle (CRM) | Skills: word h.ms-word · excel h.ms-excel · crm h.crm |
+| SA8.what | What did you track? / Qu'est-ce que vous suiviez ? | monthly: monthly sales → des ventes mensuelles (label: Les ventes du mois) · calls: calls and meetings → des appels et des rencontres (label: Les appels et les rencontres) · *France:* des appels et des rendez-vous (label: Les appels et les rendez-vous) · pipeline: sales in progress → des ventes en cours (label: Les ventes en cours) | |
+| SA8.tool | Which tool? / Quel outil ? | excel: in Excel → dans Excel · sheets: in Google Sheets → dans Google Sheets · crm: in a customer database (CRM) → dans un logiciel de gestion de la clientèle (CRM) · powerbi: in Power BI → dans Power BI | Skills: excel h.ms-excel · sheets h.google-sheets · crm h.crm · powerbi h.power-bi |
 
 **Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. Every group starts closed. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
 
@@ -1101,6 +1129,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | pm | Meetings and messages / Réunions et messages | h.ms-teams, h.zoom, h.google-meet, h.slack, h.ms-outlook |
 | pm | Diagrams and workshops / Schémas et ateliers | h.miro, h.mural, h.figjam, h.lucidchart, h.visio, h.draw-io |
 | pm | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.ms-copilot |
+| sales | Client databases (CRM) / Gestion de la clientèle (CRM) | h.crm, h.salesforce, h.hubspot, h.dynamics-sales, h.zoho-crm, h.pipedrive, h.monday, h.freshsales, h.sugarcrm, h.odoo, h.sap |
+| sales | Finding new clients / Recherche de clientèle | h.sales-navigator, h.zoominfo, h.apollo, h.lusha, h.hunter, h.lemlist, h.outreach, h.salesloft, h.mailchimp, h.brevo |
+| sales | Calls and meetings / Appels et rencontres · *France:* Appels et rendez-vous | h.ms-teams, h.zoom, h.google-meet, h.calendly, h.slack, h.aircall, h.ringcentral, h.dialpad, h.gong |
+| sales | Presentations and demos / Présentations et démonstrations | h.slides, h.canva, h.prezi, h.loom |
+| sales | Quotes and contracts / Soumissions et contrats · *France:* Devis et contrats | h.ms-word, h.docusign, h.adobe-acrobat, h.pandadoc, h.proposify, h.quickbooks, h.sage |
+| sales | Numbers and reports / Chiffres et rapports | h.ms-excel, h.google-sheets, h.power-bi, h.tableau, h.data-studio |
+| sales | Office and email / Bureautique et courriel · *France:* Bureautique et messagerie | h.ms-suite, h.ms-outlook, h.google-workspace, h.sharepoint, h.onedrive |
+| sales | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.ms-copilot |
 
 **Topics** (S2.4e and S3.5b). What the person learned about. In brackets, the cards that use each topic.
 
@@ -1129,6 +1165,11 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | pm | Planning / Planification | k.risks (PC2 PC4), k.budget (PC1 PC4), k.schedules (PC1 PC4), k.resources (PC1), k.critical-path (PC1 PC4), k.quality (PC4), k.business-case (PC2) |
 | pm | Ways of working / Méthodes de travail | k.agile (PC1 PC3), k.scrum (PC1 PC3), k.kanban (PC1), k.waterfall (PC1), k.lifecycle (PC1 PC5), k.change (PC5) |
 | pm | People and communication / Personnes et communication | k.stakeholders (PC2 PC5), k.meetings (PC3), k.reporting (PC3 PC4), k.communication-plans (PC3 PC5), k.kpis (PC4), k.contracts (PC5), k.privacy (PC2 PC3) |
+| sales | Finding new clients / Recherche de clientèle | k.prospecting-methods (SA1), k.cold-calls (SA1), k.social-selling (SA1), k.lead-qualification (SA1 SA2), k.segmentation (SA1 SA2), k.market-research (SA1 SA3) |
+| sales | Selling methods / Techniques de vente | k.sales-cycle (SA1 SA2 SA4), k.product-knowledge (SA2 SA3), k.consultative (SA2 SA3), k.spin (SA2), k.value-selling (SA3 SA4), k.objections (SA3 SA4), k.negotiation-methods (SA4), k.closing (SA4) |
+| sales | Keeping clients / Fidélisation | k.retention (SA5), k.key-accounts (SA4 SA5), k.upselling (SA4 SA5), k.referrals (SA5), k.satisfaction (SA5) |
+| sales | Targets and forecasts / Objectifs et prévisions | k.sales-targets (SA4), k.pipeline (SA1 SA4), k.forecasting (SA4), k.kpis (SA1 SA4), k.pricing (SA4) |
+| sales | Rules and contracts / Règles et contrats | k.sales-contracts (SA4 SA5), k.consumer-rules (SA4), k.anti-spam (SA1), k.privacy (SA1 SA5) |
 **What you can do** (S2.4c). One plain sentence for each kit card. When someone taps it, the skill's name shows under it. The card that goes with it comes first at S2.5. A kit shows its 5 first cards' sentences and one from its other cards; "Show me more" opens the rest.
 
 | Card | Sentence (En / Fr) | Skill |
@@ -1165,6 +1206,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | T01 | I can write a simple guide for others / Je sais rédiger un guide simple pour les autres | h.documentation |
 | T02 | I can share my progress with a team / Je sais faire le point avec une équipe | s.teamwork |
 | T03 | I can explain something technical in simple words / Je sais expliquer un sujet technique en mots simples | s.communication |
+| SA1 | I can start a conversation with a new client / Je sais aborder une nouvelle cliente ou un nouveau client | h.prospecting |
+| SA2 | I can find out what a client needs / Je sais trouver ce dont la clientèle a besoin | h.client-needs |
+| SA3 | I can present a product clearly / Je sais présenter un produit clairement | h.sales-presentations |
+| SA4 | I can talk about price and close a sale / Je sais parler de prix et conclure une vente | h.negotiation |
+| SA5 | I can keep clients happy after a sale / Je sais garder une clientèle satisfaite après une vente | h.account-management |
+| SA6 | I can keep client notes up to date / Je sais tenir à jour les notes sur la clientèle | h.crm |
+| SA7 | I can prepare a quote / Je sais préparer une soumission · *France:* Je sais préparer un devis | h.quotes |
+| SA8 | I can compare my results with a target / Je sais comparer mes résultats à un objectif | h.sales-tracking |
 
 **What people count on you for** (S2.4d). The 6 people skills shown first for each kit. The sentences are in section 10.1. "Show me more" opens the others, 6 at a time.
 
@@ -1176,6 +1225,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | qa | s.attention-to-detail, s.communication, s.planning, s.reliability, s.initiative, s.empathy |
 | data | s.attention-to-detail, s.problem-solving, s.organization, s.communication, s.active-listening, s.teamwork |
 | pm | s.organization, s.communication, s.planning, s.leadership, s.responsibility, s.active-listening |
+| sales | s.communication, s.active-listening, s.initiative, s.adaptability, s.customer-service, s.organization |
 
 **Sample lines**
 
@@ -1201,6 +1251,15 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 - PC1 + software + jira → "Tracked tasks and deadlines for a software project in Jira" / « Suivi des tâches et des échéances d'un projet logiciel dans Jira »
 - PC2 with no chip → "Gathered and documented project needs" / « Collecte et documentation des besoins d'un projet »
 - PC5 + design → "Coordinated work between design and development teams" / « Coordination du travail entre les équipes de design et de développement »
+- SA1 with no chip → "Contacted potential clients" / « Prospection auprès d'une nouvelle clientèle »
+- SA1 + small + phone + mid → "Contacted small businesses by phone (20 to 50 a week)" / « Prospection auprès de petites entreprises par téléphone (20 à 50 par semaine) »
+- SA2 with no chip → "Identified client needs to recommend the right solution" / « Analyse des besoins de la clientèle pour recommander la bonne solution »
+- SA3 + software + managers + demo → "Presented software to company managers with live demos" / « Présentation de logiciels à des responsables d'entreprise avec des démonstrations en direct »
+- SA4 + contracts + small + target → "Negotiated and closed new contracts with small businesses, meeting sales targets" / « Négociation et conclusion de nouveaux contrats avec de petites entreprises, ce qui a permis d'atteindre les objectifs de vente »
+- SA5 + regular + mid + loyal → "Followed up with regular clients after the sale (20 to 100 clients), building customer loyalty" / « Suivi après-vente auprès de la clientèle régulière (20 à 100 comptes), ce qui a contribué à fidéliser la clientèle »
+- SA6 + salesforce + daily → "Kept client records up to date in Salesforce daily" / « Mise à jour des dossiers clients dans Salesforce, au quotidien »
+- SA7 with no chip → "Prepared quotes and proposals" / « Préparation de soumissions et de propositions » · *France:* « Préparation de devis et de propositions »
+- SA8 + monthly + excel → "Tracked monthly sales against targets in Excel" / « Suivi des ventes mensuelles par rapport aux objectifs dans Excel »
 
 ---
 
@@ -1228,6 +1287,8 @@ Each screen says: "There's no wrong answer." / « Il n'y a pas de mauvaise répo
 | TS8 | Your numbers don't match your colleague's. What do you do first? / Vos chiffres ne correspondent pas à ceux d'une ou d'un collègue. Que faites-vous d'abord ? | Compare them line by line / Les comparer ligne par ligne → s.attention-to-detail · Go through them together / Les revoir ensemble → s.teamwork · Look for where the gap starts / Chercher où commence l'écart → s.problem-solving · Wait to share them until I'm sure / Attendre d'en avoir le cœur net avant de les partager → s.responsibility |
 | TS9 | Someone has two minutes to understand your results. What do you do first? / Une personne a deux minutes pour comprendre vos résultats. Que faites-vous d'abord ? | Say the one thing that matters most / Dire la chose la plus importante → s.communication · Draw something simple / Dessiner quelque chose de simple → s.creativity · Ask what they need to decide / Lui demander ce qu'elle doit décider → s.active-listening · Prepare it in advance, in order / Préparer le tout d'avance, dans l'ordre → s.planning |
 | TS10 | The deadline is in two days. A key person is away. What do you do first? / L'échéance est dans deux jours. Une personne clé est absente. Que faites-vous d'abord ? | Redo the plan / Refaire le plan → s.planning · Take on part of the work myself / Prendre moi-même une partie du travail → s.initiative · Share out the tasks in the team / Répartir les tâches dans l'équipe → s.leadership · Warn whoever is waiting for the result / Prévenir les personnes qui attendent le résultat → s.responsibility |
+| TS11 | A client likes your offer but says the price is too high. What do you do first? / Une personne aime votre offre, mais trouve le prix trop élevé. Que faites-vous d'abord ? | Ask what matters most to them / Lui demander ce qui compte le plus → s.active-listening · Explain clearly what they get for the price / Expliquer clairement ce que le prix comprend → s.communication · Look for an option that fits their budget / Chercher une option qui convient à son budget → s.problem-solving · Leave them time to think / Lui laisser le temps d'y penser → s.patience |
+| TS12 | You've made calls all morning. Everyone said no. What do you do first? / Vous faites des appels depuis ce matin. Tout le monde a dit non. Que faites-vous d'abord ? | Change how I start the conversation / Changer ma façon de commencer la conversation → s.adaptability · Go on to the next call / Passer à l'appel suivant → s.initiative · Take a short break, then start again / Prendre une petite pause, puis recommencer → s.calm-under-pressure · Ask a teammate what works for them / Demander à une ou un collègue ce qui fonctionne → s.learning-agility |
 
 Every scenario also has "I'm not sure" / « Je ne sais pas trop », which adds no signal.
 
@@ -1302,7 +1363,7 @@ The last column is what people tap at S2.4d.
 | s.teamwork | Teamwork | Travail d'équipe | I work well with others / Je travaille bien avec les autres |
 | s.time-management | Time management | Gestion du temps | I finish things on time / Je termine les choses à temps |
 
-### 10.2 Hard skills (89), by group for the S3.4 grid
+### 10.2 Hard skills (96), by group for the S3.4 grid
 
 | Group (En / Fr) | ID | En | Fr |
 |---|---|---|---|
@@ -1395,6 +1456,13 @@ The last column is what people tap at S2.4d.
 | | h.trello ✱ | Trello | Trello |
 | | h.ms-project ✱ | Microsoft Project | Microsoft Project |
 | | h.notion ✱ | Notion | Notion |
+| Sales / Vente | h.prospecting | Finding new clients (prospecting) | Prospection |
+| | h.client-needs | Client needs assessment | Évaluation des besoins de la clientèle |
+| | h.sales-presentations | Sales presentations and demos | Présentations et démonstrations de vente |
+| | h.negotiation | Negotiating and closing sales | Négociation et conclusion de ventes |
+| | h.account-management | Client account management | Gestion de comptes clients · *France:* Gestion de portefeuille clients |
+| | h.quotes | Quotes and proposals | Soumissions et propositions commerciales · *France:* Devis et propositions commerciales |
+| | h.sales-tracking | Sales tracking | Suivi des ventes |
 
 **Groups shown at S3.4 for each world**, when the role has no kit. The search box finds the others.
 
@@ -1423,7 +1491,7 @@ The last column is what people tap at S2.4d.
 | Knowledge | Knowledge: | Connaissances : |
 | Soft skills | Personal strengths: | Qualités personnelles : |
 
-### 10.5 Knowledge (105)
+### 10.5 Knowledge (130)
 
 What someone knows, used by the role kits (section 8.7). It is suggested only when the person says they used it **and** said yes to a task that uses it.
 
@@ -1534,8 +1602,33 @@ What someone knows, used by the role kits (section 8.7). It is suggested only wh
 | k.meetings | Running meetings | Animation de réunions |
 | k.reporting | Progress reports | Rapports d'avancement |
 | k.contracts | Suppliers and contracts | Fournisseurs et contrats |
+| k.prospecting-methods | Prospecting methods | Méthodes de prospection |
+| k.cold-calls | Cold calling | Appels à froid |
+| k.social-selling | Selling through social media | Vente par les médias sociaux · *France:* Vente par les réseaux sociaux |
+| k.lead-qualification | Lead qualification | Qualification de prospects |
+| k.segmentation | Customer segments | Segmentation de la clientèle |
+| k.market-research | Market and competitor research | Étude du marché et de la concurrence |
+| k.sales-cycle | Sales cycle (steps of a sale) | Cycle de vente (étapes d'une vente) |
+| k.product-knowledge | Product knowledge | Connaissance des produits |
+| k.consultative | Consultative selling | Vente-conseil |
+| k.spin | SPIN selling | Méthode de vente SPIN |
+| k.value-selling | Value-based selling | Vente axée sur la valeur |
+| k.objections | Handling objections | Traitement des objections |
+| k.negotiation-methods | Negotiation methods | Méthodes de négociation |
+| k.closing | Closing techniques | Techniques de conclusion de vente |
+| k.retention | Customer retention | Fidélisation de la clientèle |
+| k.key-accounts | Key account management | Gestion de comptes importants · *France:* Gestion de grands comptes |
+| k.upselling | Upselling and cross-selling | Vente incitative et vente croisée · *France:* Montée en gamme et vente croisée |
+| k.referrals | Client referrals | Recommandations de la clientèle |
+| k.satisfaction | Customer satisfaction | Satisfaction de la clientèle |
+| k.sales-targets | Sales targets and quotas | Objectifs et quotas de vente |
+| k.pipeline | Sales pipeline | Suivi des occasions d'affaires · *France:* Suivi des opportunités commerciales |
+| k.pricing | Pricing and discounts | Prix et remises |
+| k.sales-contracts | Sales contracts | Contrats de vente |
+| k.consumer-rules | Consumer protection rules | Droit de la consommation |
+| k.anti-spam | Email marketing rules (anti-spam) | Règles sur les courriels commerciaux (antipourriel) · *France:* Règles sur les e-mails commerciaux |
 
-### 10.6 More tools for the tech kits (214)
+### 10.6 More tools for the role kits (246)
 
 Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 groups of section 10.2.
 
@@ -1755,6 +1848,38 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.lucidchart ✱ | Lucidchart | Lucidchart |
 | h.visio ✱ | Microsoft Visio | Microsoft Visio |
 | h.draw-io ✱ | draw.io | draw.io |
+| h.salesforce ✱ | Salesforce | Salesforce |
+| h.hubspot ✱ | HubSpot | HubSpot |
+| h.dynamics-sales ✱ | Microsoft Dynamics 365 Sales | Microsoft Dynamics 365 Sales |
+| h.zoho-crm ✱ | Zoho CRM | Zoho CRM |
+| h.pipedrive ✱ | Pipedrive | Pipedrive |
+| h.freshsales ✱ | Freshsales | Freshsales |
+| h.sugarcrm ✱ | SugarCRM | SugarCRM |
+| h.odoo ✱ | Odoo | Odoo |
+| h.sap ✱ | SAP | SAP |
+| h.sales-navigator ✱ | LinkedIn Sales Navigator | LinkedIn Sales Navigator |
+| h.zoominfo ✱ | ZoomInfo | ZoomInfo |
+| h.apollo ✱ | Apollo.io | Apollo.io |
+| h.lusha ✱ | Lusha | Lusha |
+| h.hunter ✱ | Hunter | Hunter |
+| h.lemlist ✱ | lemlist | lemlist |
+| h.outreach ✱ | Outreach | Outreach |
+| h.salesloft ✱ | Salesloft | Salesloft |
+| h.mailchimp ✱ | Mailchimp | Mailchimp |
+| h.brevo ✱ | Brevo | Brevo |
+| h.calendly ✱ | Calendly | Calendly |
+| h.aircall ✱ | Aircall | Aircall |
+| h.ringcentral ✱ | RingCentral | RingCentral |
+| h.dialpad ✱ | Dialpad | Dialpad |
+| h.gong ✱ | Gong | Gong |
+| h.prezi ✱ | Prezi | Prezi |
+| h.loom ✱ | Loom | Loom |
+| h.docusign ✱ | Docusign | Docusign |
+| h.adobe-acrobat ✱ | Adobe Acrobat | Adobe Acrobat |
+| h.pandadoc ✱ | PandaDoc | PandaDoc |
+| h.proposify ✱ | Proposify | Proposify |
+| h.quickbooks ✱ | QuickBooks | QuickBooks |
+| h.sage ✱ | Sage | Sage |
 
 **Other names people type** in the search box. Never shown.
 
@@ -1848,7 +1973,18 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.monday | monday |
 | h.pos | till, cash register, caisse enregistreuse |
 | h.website-cms | wordpress, shopify, wix, squarespace |
-| h.crm | salesforce, hubspot |
+| h.crm | crm, customer relationship management |
+| h.dynamics-sales | dynamics, dynamics 365, microsoft dynamics |
+| h.zoho-crm | zoho |
+| h.apollo | apollo |
+| h.sales-navigator | linkedin, sales nav |
+| h.brevo | sendinblue |
+| h.adobe-acrobat | acrobat, pdf |
+| h.docusign | e-signature, signature électronique |
+| h.prospecting | prospection, lead generation |
+| h.quotes | quote, estimate, soumission, devis |
+| k.pipeline | pipeline, funnel |
+| k.anti-spam | casl, lcap, rgpd, gdpr |
 | k.apis | api, apis, rest |
 | k.cicd | ci/cd, cicd |
 | k.agile | agile, scrum |
@@ -1958,6 +2094,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | qa (role kit) | software testing / for websites and apps | en test de logiciels / pour des sites et des applications |
 | data (role kit) | data analysis / with spreadsheets and charts | en analyse de données / avec des tableurs et des graphiques |
 | pm (role kit) | project coordination / from planning to follow-up | en coordination de projets / de la planification au suivi |
+| sales (role kit) | sales / with businesses and individuals | en vente / auprès d'entreprises et de particuliers |
 
 | Duration chip (label En / Fr) | En | Fr |
 |---|---|---|

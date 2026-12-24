@@ -187,6 +187,7 @@ test.describe('role kits (R-76)', () => {
     ['software-dev', 'DV1', 'Programming languages', ['HTML and CSS', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#']],
     ['qa-tester', 'QA1', 'Test cases and bugs', ['Jira', 'Microsoft Excel', 'Azure DevOps', 'TestRail']],
     ['data-analyst', 'DA1', 'Spreadsheets and lists', ['Microsoft Excel', 'Google Sheets', 'Power Query']],
+    ['sales-rep', 'SA1', 'Client databases (CRM)', ['Customer databases (CRM)', 'Salesforce', 'HubSpot']],
     ['project-coordinator', 'PC1', 'Planning and tracking', ['Jira', 'Trello', 'Microsoft Project', 'Asana']],
   ] as const)
     test(`${roleId}: own tools, then knowledge, then two situations`, async ({ page }) => {
@@ -194,7 +195,7 @@ test.describe('role kits (R-76)', () => {
         Object.assign(s.experiences[0]!, { decks: ['office'], worlds: ['office'], roleId, cards: [{ cardId: card, sort: 'lots', picks: {}, order: 0, hidden: false }] });
       }));
       await open(page, '/en/play');
-      await page.getByRole('button', { name: new RegExp(`^${name}`) }).click();
+      await page.getByRole('button', { name: new RegExp(`^${name.replace(/[()]/g, '\\$&')}`) }).click();
       const texts = await page.getByRole('group', { name }).getByRole('button').allTextContents();
       expect(texts.slice(0, tools.length)).toEqual([...tools]);
       await expect(page.getByText('Money and tills')).toHaveCount(0);
@@ -265,6 +266,31 @@ test.describe('role kits (R-76)', () => {
     // Back shows the picks again.
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(page.getByRole('button', { name: 'I listen well' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('a sales representative is found by a short name, and gets sales tools, topics and cards', async ({ page }) => {
+    await seed(page, at('S2.3', BARISTA, (s) => {
+      s.experiences = [{ ...s.experiences[0]!, decks: ['office'], worlds: ['office'], roleId: undefined, customTitle: undefined, nameLater: false, cards: [], sortDone: false, rounds: 1 }];
+      Object.assign(s, { toolPicks: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [] });
+    }));
+    await open(page, '/en/play');
+    await page.getByLabel('Find your role or type what you did').fill('sales rep');
+    await page.getByRole('button', { name: /Sales representative/ }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.4b$/);
+    await page.getByRole('button', { name: /^Client databases/ }).click();
+    await page.getByRole('button', { name: 'Salesforce', exact: true }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: /^Selling methods/ }).click();
+    await page.getByRole('button', { name: 'Handling objections' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'I can talk about price and close a sale' }).click();
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'I listen well' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.locator('[aria-roledescription="deck"]')).toContainText('You talked about price');
   });
 
   test('your skills: "not sure" is always fine, with the keyboard too', async ({ page }) => {

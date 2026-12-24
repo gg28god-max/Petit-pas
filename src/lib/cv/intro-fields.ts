@@ -6,10 +6,10 @@ import type { CvState, Experience } from '@/store/schema';
 
 type Input = Pick<CvState, 'experiences' | 'profile'>;
 
-/** What the intro can talk about (bible 14): the worlds worked in. A role kit speaks for its own job instead of "digital". */
+/** What the intro can talk about (bible 14): the worlds worked in. A role kit speaks for its own job instead of its world ("digital" for the tech kits, "office" for sales). */
 function fieldsOf(e: Experience): IntroFieldId[] {
   const kit = kitForRole(e.roleId);
-  const ids: IntroFieldId[] = kit ? [kit.id, ...e.decks.filter((d) => d !== 'digital')] : e.decks;
+  const ids: IntroFieldId[] = kit ? [kit.id, ...e.decks.filter((d) => d !== 'digital' && d !== kit.world)] : e.decks;
   return ids.filter((id) => introFields[id]);
 }
 
@@ -29,6 +29,8 @@ export function introField(state: Input): IntroFieldId | undefined {
   const saved = state.profile.fields[0];
   const ids = allFields(state);
   if (!saved || !ids.length || ids.includes(saved)) return saved;
+  const kit = state.experiences.map((e) => kitForRole(e.roleId)).find((k) => k?.world === saved);
+  if (kit) return kit.id;
   if (saved === 'digital') return kitOf(state)?.id ?? saved;
   return kits.some((k) => k.id === saved) ? ids[0] : saved;
 }
