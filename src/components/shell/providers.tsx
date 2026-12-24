@@ -37,9 +37,11 @@ function useStoreSetup() {
   const locale = useLocale();
   const hydrated = useStore((state) => state.hydrated);
 
+  // Not only on the first load: while developing, a code change can replace the store under an open page,
+  // and the new one is empty until it reads the saved data again.
   useEffect(() => {
-    void useStore.persist.rehydrate();
-  }, []);
+    if (!hydrated) void useStore.persist.rehydrate();
+  }, [hydrated]);
 
   useEffect(() => {
     if (!hydrated || !isAppLocale(locale)) return;
