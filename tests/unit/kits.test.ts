@@ -52,6 +52,23 @@ describe('role kits (R-76)', () => {
     }
   });
 
+  it('gives a UX / UI designer design cards, wherever they worked', () => {
+    for (const deck of ['office', 'digital', 'shops', 'universal'] as const) {
+      const exp = { decks: [deck], stuck: [], roleId: 'ux-designer' };
+      const first = nextRound({ ...exp, cards: [], rounds: 1 });
+      expect(first).toEqual(['UX1', 'UX2', 'UX3', 'UX4', 'UX5']);
+      const second = nextRound({ ...exp, cards: first.map((cardId) => ({ cardId })), rounds: 2 });
+      expect(second.slice(0, 3)).toEqual(['T01', 'T02', 'D02']);
+      expect(second.filter((id) => /^[ORSC]\d/.test(id))).toEqual([]);
+    }
+    const s = support({ UX1: 'did', UX3: 'did' }, 'ux-designer');
+    expect(knowledgeOptions(s)).toEqual(['k.usability', 'k.accessibility', 'k.visual', 'k.responsive', 'k.interviews']);
+    expect(steps(s, 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
+    s.profile.fields = ['ux'];
+    expect(introText(s, 'en', 'CA')).toBe('UX and UI design experience for websites and apps.');
+    expect(introText(s, 'fr', 'CA')).toBe('Expérience en design UX et UI pour des sites et des applications.');
+  });
+
   it('asks tools, then knowledge, then the two kit situations', () => {
     expect(steps(support({ IT1: 'did' }), 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
     expect(steps(support({}, 'barista'), 3)).toEqual(['S3.1', 'S3.2', 'S3.3', 'S3.4', 'S3.6']);

@@ -121,5 +121,47 @@ export const samples: Array<{ card: string; chips: string[]; en: string; frCA: s
     "en": "Took part in weekly team check-ins",
     "frCA": "Participation à des rencontres d’équipe hebdomadaires",
     "frFR": "Participation à des points d’équipe hebdomadaires"
+  },
+  {
+    "card": "UX1",
+    "chips": [],
+    "en": "Sketched screen layouts before development",
+    "frCA": "Esquisse d’écrans avant le développement"
+  },
+  {
+    "card": "UX2",
+    "chips": [
+      "app",
+      "figma"
+    ],
+    "en": "Built clickable prototypes of a mobile app in Figma to test ideas",
+    "frCA": "Création de prototypes cliquables d’une application mobile dans Figma pour tester des idées"
+  },
+  {
+    "card": "UX3",
+    "chips": [
+      "site",
+      "interviews",
+      "mid"
+    ],
+    "en": "Gathered feedback on how people use a website through interviews (5 to 10 people)",
+    "frCA": "Collecte de commentaires sur l’utilisation d’un site Web lors d’entrevues (5 à 10 personnes)",
+    "frFR": "Collecte de retours sur l’utilisation d’un site web lors d’entretiens (5 à 10 personnes)"
+  },
+  {
+    "card": "UX4",
+    "chips": [],
+    "en": "Kept a consistent visual style across screens",
+    "frCA": "Maintien d’un style visuel cohérent d’un écran à l’autre"
+  },
+  {
+    "card": "UX5",
+    "chips": [
+      "users",
+      "clear"
+    ],
+    "en": "Improved designs based on feedback from users, making screens easier to understand",
+    "frCA": "Amélioration de designs à partir de commentaires d’utilisatrices et d’utilisateurs, ce qui a rendu les écrans plus faciles à comprendre",
+    "frFR": "Amélioration de designs à partir de retours d’utilisatrices et d’utilisateurs, ce qui a rendu les écrans plus faciles à comprendre"
   }
 ];

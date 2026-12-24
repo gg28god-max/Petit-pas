@@ -127,4 +127,22 @@ describe('rounds of cards (R-20)', async () => {
     expect(fullQueue({ ...exp, roleId: 'not-a-role' })).toEqual(fullQueue(exp));
     expect(fullQueue({ ...exp, roleId: 'cashier', stuck: ['U03'] }).slice(0, 2)).toEqual(['U03', 'R02']);
   });
+
+  it('lets the role choose the first cards, whatever the place', async () => {
+    const { cards, decks } = await import('@/content/generated/decks');
+    const { roleCatalog } = await import('@/content/roles');
+    const { kitForRole } = await import('@/lib/kits');
+    const byId = new Map(cards.map((c) => [c.id, c]));
+    for (const role of roleCatalog)
+      for (const place of decks) {
+        const kit = kitForRole(role.id);
+        const first = nextRound({ decks: [place.id], stuck: [], cards: [], rounds: 1, roleId: role.id });
+        const unrelated = first.filter((id) => {
+          const card = byId.get(id)!;
+          const related = kit?.cards.includes(id) || card.deck === 'universal' || role.decks.includes(card.deck) || card.skills.some((x) => role.skills.includes(x));
+          return !related;
+        });
+        expect(unrelated, `${role.id} in ${place.id}`).toEqual([]);
+      }
+  });
 });

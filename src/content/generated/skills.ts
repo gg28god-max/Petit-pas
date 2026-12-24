@@ -654,6 +654,42 @@ export const skills: Skill[] = [
     "proper": false
   },
   {
+    "id": "h.prototyping",
+    "group": "g4",
+    "name": {
+      "en": "Wireframes and prototypes",
+      "fr": "Maquettes et prototypes"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.user-research",
+    "group": "g4",
+    "name": {
+      "en": "User research",
+      "fr": "Recherche utilisateur"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.illustrator",
+    "group": "g4",
+    "name": {
+      "en": "Adobe Illustrator",
+      "fr": "Adobe Illustrator"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.miro",
+    "group": "g4",
+    "name": {
+      "en": "Miro",
+      "fr": "Miro"
+    },
+    "proper": true
+  },
+  {
     "id": "h.childcare",
     "group": "g5",
     "name": {
@@ -893,6 +929,55 @@ export const skills: Skill[] = [
       "fr": {
         "CA": "Priorités et délais de réponse en soutien technique",
         "FR": "Priorités et délais de réponse en support technique"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.usability",
+    "name": {
+      "en": "Usability principles",
+      "fr": "Principes d’utilisabilité"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.accessibility",
+    "name": {
+      "en": "Web accessibility",
+      "fr": {
+        "CA": "Accessibilité Web",
+        "FR": "Accessibilité web"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.visual",
+    "name": {
+      "en": "Visual design principles",
+      "fr": "Principes de design visuel"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.responsive",
+    "name": {
+      "en": "Responsive design",
+      "fr": {
+        "CA": "Conception Web adaptative",
+        "FR": "Responsive design"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.interviews",
+    "name": {
+      "en": "User interview methods",
+      "fr": {
+        "CA": "Méthodes d’entrevue utilisateur",
+        "FR": "Méthodes d’entretien utilisateur"
       }
     },
     "proper": false
@@ -1285,6 +1370,88 @@ export const scenarios: Scenario[] = [
         "text": {
           "en": "Write them all in one list",
           "fr": "Tout noter dans une seule liste"
+        },
+        "skill": "s.organization"
+      }
+    ]
+  },
+  {
+    "id": "TS6",
+    "prompt": {
+      "en": "You love your design. People don’t understand it. What do you do first?",
+      "fr": "Vous aimez votre design. Les gens ne le comprennent pas. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Ask what confused them",
+          "fr": "Leur demander ce qui n’était pas clair"
+        },
+        "skill": "s.active-listening"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Imagine seeing it for the first time",
+          "fr": "Imaginer que je le vois pour la première fois"
+        },
+        "skill": "s.empathy"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Try a completely new version",
+          "fr": "Essayer une toute nouvelle version"
+        },
+        "skill": "s.creativity"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Let it go and change direction",
+          "fr": "Lâcher prise et changer de direction"
+        },
+        "skill": "s.adaptability"
+      }
+    ]
+  },
+  {
+    "id": "TS7",
+    "prompt": {
+      "en": "Three people give you opposite opinions on your work. What do you do first?",
+      "fr": "Trois personnes vous donnent des avis opposés sur votre travail. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Look for the need behind each one",
+          "fr": "Chercher le besoin derrière chaque avis"
+        },
+        "skill": "s.empathy"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Bring them together to talk",
+          "fr": "Les réunir pour en parler"
+        },
+        "skill": "s.conflict-resolution"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Test it with someone new",
+          "fr": "Faire un essai avec une nouvelle personne"
+        },
+        "skill": "s.initiative"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Write down and group the comments",
+          "fr": "Noter et regrouper les commentaires"
         },
         "skill": "s.organization"
       }

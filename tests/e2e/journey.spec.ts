@@ -165,6 +165,24 @@ test.describe('IT support kit (R-76)', () => {
     await expect(page.getByText('Diagnosed and fixed Wi-Fi and network problems for family and friends').first()).toBeVisible();
   });
 
+  test('a UX / UI designer in an office gets design cards', async ({ page }) => {
+    const ux = (stepId: string, itemId?: string, sorted = true) =>
+      itSupport(stepId, itemId, (s) => {
+        const cards = sorted ? (['UX1', 'UX2', 'UX3'] as const).map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false })) : [];
+        Object.assign(s.experiences[0]!, { decks: ['office'], worlds: ['office'], roleId: 'ux-designer', cards, sortDone: sorted });
+      });
+    await seed(page, ux('S2.5', BARISTA, false));
+    await open(page, '/en/play');
+    const deck = page.locator('[aria-roledescription="deck"]');
+    for (const text of ['You sketched screens', 'You made a clickable version', 'You asked people questions', 'You kept colours', 'You changed a design']) {
+      await expect(deck).toContainText(text);
+      await deck.focus();
+      await page.keyboard.press('ArrowRight');
+    }
+    await page.getByRole('button', { name: 'Show me more' }).click();
+    await expect(deck).toContainText('You wrote a guide or notes');
+  });
+
   test('writes an IT support intro', async ({ page }) => {
     await seed(page, itSupport('S6.1', undefined, (s) => { s.profile.fields = ['digital']; }));
     await open(page, '/en/play');

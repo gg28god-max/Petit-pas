@@ -1,7 +1,7 @@
 # Skill kits: office jobs in technology
 
-**Status:** IT support is built (23 December 2026), as the trial kit. The other five are still drafts.
-**IT support words:** the [content bible](03-content-bible.md), sections 8.7, 9.1 and 10, is now the only source for app text. It also has the "Level up" details and a "Knowledge" line for the CV, which this draft did not have.
+**Status:** IT support (23 December 2026) and UX and UI design (24 December 2026) are built. The other four are still drafts.
+**Words of the two built kits:** the [content bible](03-content-bible.md), sections 8.7, 9.1 and 10, is now the only source for app text. It also has the "Level up" details and a "Knowledge" line for the CV, which this draft did not have.
 
 ---
 
@@ -331,9 +331,9 @@ The words are ours. We used Canada's job profiles (OaSIS 2025, called SIPeC in F
 
 ---
 
-## 8. Still to do before building the other five
+## 8. Still to do before building the other four
 
-1. Your review of the IT support trial.
+1. Your review of the two built kits.
 2. A native French reader, for Québec and France wording.
 3. The detail chips for "Level up" on each new card (how often, for whom, with what result).
 4. An official source for data analysis and project coordination.

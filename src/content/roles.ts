@@ -782,7 +782,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['design produit', 'ergonome', 'interface', 'figma', 'maquettes', 'webdesigner', 'experience utilisateur'],
     },
     decks: ['digital'],
-    skills: ['h.figma', 'h.graphic-design', 'h.research', 's.creativity', 's.empathy', 's.problem-solving'],
+    skills: ['h.figma', 'h.prototyping', 'h.user-research', 'h.graphic-design', 'h.research', 's.creativity', 's.empathy', 's.problem-solving'],
     kindHint: 'paid',
   },
   {

@@ -138,7 +138,7 @@ This turns section 8 of the research report into rules.
 |---|---|
 | R-18 | Each experience runs the loop in this order: world, sort, level up, flip |
 | R-19 | Sorting uses three big buttons that are always visible. Swiping and keyboard keys are shortcuts, never the only way |
-| R-20 | The first round has 6 cards and later rounds 8 to 10. A deck has 12 to 16 cards. The most common cards come first. When the user has picked a role from the list, the cards that fit that role come before the others. After each round: "Show me more" or "That's enough for now" |
+| R-20 | The first round has 6 cards and later rounds 8 to 10. A deck has 12 to 16 cards. The most common cards come first. When the user has picked a role from the list, the role counts more than the place: cards from the role's own worlds come first, best fit first, then cards from the place. After each round: "Show me more" or "That's enough for now" |
 | R-21 | "Undo last card" is always available while sorting |
 | R-22 | Level up shows one row of chips at a time, at most 3 chips in total. "I don't know" is always a chip. The finished line is visible after every tap |
 | R-23 | At most 4 lines per experience. Cards marked "A lot" are offered first. In the CV view, the user can hide a line or move it up or down with buttons |
@@ -155,7 +155,7 @@ This turns section 8 of the research report into rules.
 
 | ID | Rule |
 |---|---|
-| R-76 | Some roles have a kit: 5 task cards for the first round (instead of 6 from the deck), 6 tools, 5 knowledge items and 2 situations written for that role. In stage 3 the order is tools, how well, knowledge, situations, skill list. The kit's tools come first and "Show me more" still opens all the others. Knowledge is suggested only when the person says they used it **and** said yes to a task that uses it; items with no such task are not shown. The intro (S6.1) names the role's own field. Roles without a kit keep the usual journey. First kit: IT support |
+| R-76 | Some roles have a kit: 5 task cards for the first round (instead of 6 from the deck), 6 tools, 5 knowledge items and 2 situations written for that role. In stage 3 the order is tools, how well, knowledge, situations, skill list. The kit's tools come first and "Show me more" still opens all the others. Knowledge is suggested only when the person says they used it **and** said yes to a task that uses it; items with no such task are not shown. The intro (S6.1) names the role's own field. Roles without a kit keep the usual journey. Kits so far: IT support, UX and UI design |
 
 ### 6.2 Where an experience goes on the CV
 
@@ -192,11 +192,11 @@ This turns section 8 of the research report into rules.
 |---|---|
 | Lessons | 8, with 3 items each |
 | Decks | 5 starter decks and 1 universal deck |
-| Task cards | 76 in decks, 7 in role kits |
+| Task cards | 76 in decks, 12 in role kits |
 | Roles | 34 (each with feminine and masculine French forms) |
-| Skills | 24 soft, 66 hard, 5 knowledge |
+| Skills | 24 soft, 70 hard, 10 knowledge |
 | Superpower scenarios | 6 (3 shown, chosen by world), plus 2 for each role kit |
-| Role kits | 1 (IT support) |
+| Role kits | 2 (IT support, UX and UI design) |
 | School levels, languages, certificates | lists for each market |
 
 ---

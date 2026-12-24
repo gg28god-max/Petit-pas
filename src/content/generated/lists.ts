@@ -705,6 +705,16 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "en": "with hardware and software",
       "fr": "pour le matériel et les logiciels"
     }
+  },
+  "ux": {
+    "field": {
+      "en": "UX and UI design",
+      "fr": "en design UX et UI"
+    },
+    "where": {
+      "en": "for websites and apps",
+      "fr": "pour des sites et des applications"
+    }
   }
 };
 

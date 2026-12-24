@@ -5,7 +5,7 @@ import { kitForRole } from '@/lib/kits';
 import type { Experience } from '@/store/schema';
 
 // Rounds of cards (R-20, SDD 9.2): 6 cards first, then 8, most common first, never a card twice.
-// From round 2, universal cards are mixed in. The chosen role brings its own cards forward.
+// From round 2, universal cards are mixed in. The chosen role comes before the place: cards from its own worlds first, best fit first.
 // A role with a kit (R-76) starts with the kit's own cards instead.
 // "I'm stuck" (R-27) moves a scene's cards to the front, before everything else.
 
@@ -34,14 +34,35 @@ function roleFirst(ids: string[], roleId: string | undefined): string[] {
 
 type QueueInput = Pick<Experience, 'decks' | 'stuck' | 'roleId'>;
 
+/**
+ * The worlds to take cards from, in groups: the role's own worlds first, then the other places the person chose.
+ * A designer in an office gets design cards before office cards. Without a role from the list: the places chosen.
+ */
+function worldGroups(exp: Pick<Experience, 'decks' | 'roleId'>): [own: DeckId[], others: DeckId[]] {
+  const chosen: DeckId[] = exp.decks.length ? exp.decks : ['universal'];
+  const role = catalogRoleById(exp.roleId)?.decks ?? [];
+  if (role.length === 0) return [chosen, []];
+  const both = chosen.filter((d) => role.includes(d));
+  const own = both.length ? both : role;
+  return [own, chosen.filter((d) => !own.includes(d))];
+}
+
+/** The same worlds as one list, for the hint and the "I'm stuck" scenes at S2.5. */
+export const worldsFor = (exp: Pick<Experience, 'decks' | 'roleId'>): DeckId[] => worldGroups(exp).flat();
+
+/** Two worlds take turns, so both show up early. */
+function takeTurns(ids: DeckId[]): string[] {
+  const lists = ids.map(deckCards);
+  const out: string[] = [];
+  for (let i = 0; i < Math.max(0, ...lists.map((l) => l.length)); i++) for (const l of lists) if (l[i]) out.push(l[i]!);
+  return out;
+}
+
 /** All cards for an experience in the order they will be shown. */
 export function fullQueue(exp: QueueInput): string[] {
-  const ids: DeckId[] = exp.decks.length ? exp.decks : ['universal'];
-  // Two worlds take turns, so both show up early.
-  const lists = ids.map(deckCards);
-  const main: string[] = [];
-  for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i++) for (const l of lists) if (l[i]) main.push(l[i]!);
-  const universal = ids.includes('universal') ? [] : deckCards('universal');
+  const [own, others] = worldGroups(exp);
+  const main = [...takeTurns(own), ...takeTurns(others)];
+  const universal = own.includes('universal') || others.includes('universal') ? [] : deckCards('universal');
   // After the first round, one universal card after every 4 cards of the world.
   const mixed = main.slice(0, FIRST_ROUND);
   let u = 0;

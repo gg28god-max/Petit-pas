@@ -928,6 +928,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | Kit | Name (En / Fr) | Roles | First cards | More cards | Tools | Situations |
 |---|---|---|---|---|---|---|
 | it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | h.windows, h.macos, h.ms-suite, h.zendesk, h.jira, h.teamviewer | TS1, TS2 |
+| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | T01, T02 | h.figma, h.miro, h.photoshop, h.illustrator, h.canva, h.html-css | TS6, TS7 |
 
 **Kit cards** (`T` cards are written to fit any tech kit)
 
@@ -940,6 +941,11 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | T03 | You explained something technical in simple words. / Vous expliquiez un sujet technique en mots simples. | En: **Explained / Explain** · `technical topics in plain language[ to {tech.for}][ {T03.how}][ {often}]`<br>Fr: `Vulgarisation de sujets techniques[ {T03.how}][ {tech.for}][, {often}]` | tech.for, T03.how, often | s.communication, s.patience |
 | T01 | You wrote a guide or notes to help others. / Vous rédigiez un guide ou des notes pour aider les autres. | En: **Wrote / Write** · `{T01.what\|guides and notes} for {tech.for\|others}[ {often}]`<br>Fr: `Rédaction {T01.what\|de guides et de notes d'aide}[ {tech.for}][, {often}]` | T01.what, tech.for, often | h.documentation, s.communication |
 | T02 | You were in a team that shared its progress often. / Vous étiez dans une équipe qui faisait souvent le point. | En: **Took part / Take part** · `in {T02.often\|regular} team check-ins`<br>Fr: `Participation à des rencontres d'équipe {T02.often\|régulières}` · *France:* `Participation à des points d'équipe {T02.often\|réguliers}` | T02.often | s.teamwork, s.communication |
+| UX1 | You sketched screens before anything was built. / Vous dessiniez des écrans avant leur création. | En: **Sketched / Sketch** · `{UX1.what\|screen layouts}[ {UX1.how}] before development`<br>Fr: `Esquisse {UX1.what\|d'écrans}[ {UX1.how}] avant le développement` | UX1.what, UX1.how | h.prototyping, s.planning |
+| UX2 | You made a clickable version of an idea to try it out. / Vous créiez une version cliquable d'une idée pour l'essayer. | En: **Built / Build** · `clickable prototypes[ of {ux.product}][ {UX2.how}] to test ideas`<br>Fr: `Création de prototypes cliquables[ {ux.product}][ {UX2.how}] pour tester des idées` | ux.product, UX2.how | h.prototyping, s.creativity |
+| UX3 | You asked people questions, or watched them use something. / Vous posiez des questions aux gens, ou les regardiez utiliser un produit. | En: **Gathered / Gather** · `feedback on how people use {ux.product\|a product}[ {UX3.how}][ ({UX3.size})]`<br>Fr: `Collecte de commentaires sur l'utilisation {ux.product\|d'un produit}[ {UX3.how}][ ({UX3.size})]` · *France:* `Collecte de retours sur l'utilisation {ux.product\|d'un produit}[ {UX3.how}][ ({UX3.size})]` | ux.product, UX3.how, UX3.size | h.user-research, s.active-listening, s.empathy |
+| UX4 | You kept colours, fonts and buttons the same from screen to screen. / Vous gardiez les mêmes couleurs, polices et boutons d'un écran à l'autre. | En: **Kept / Keep** · `a consistent visual style across {UX4.where\|screens}[ {UX4.how}]`<br>Fr: `Maintien d'un style visuel cohérent {UX4.where\|d'un écran à l'autre}[ {UX4.how}]` | UX4.where, UX4.how | h.graphic-design, s.attention-to-detail |
+| UX5 | You changed a design after hearing what people thought. / Vous modifiiez un design après avoir écouté l'avis des gens. | En: **Improved / Improve** · `designs based on feedback[ from {UX5.who}][, {UX5.result}]`<br>Fr: `Amélioration de designs à partir de commentaires[ {UX5.who}][, {UX5.result}]` · *France:* `Amélioration de designs à partir de retours[ {UX5.who}][, {UX5.result}]` | UX5.who, UX5.result | h.user-research, s.adaptability |
 
 **Kit rows**
 
@@ -955,6 +961,16 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | T03.how | How? / Comment ? | one: one on one → en individuel · group: in small groups → en petits groupes · writing: in writing → par écrit | |
 | T01.what | What did you write? / Qu'est-ce que vous rédigiez ? | steps: step-by-step guides → de guides étape par étape (label: Guides étape par étape) · faq: answers to common questions → de réponses aux questions fréquentes (label: Réponses aux questions fréquentes) · install: installation notes → de notes d'installation (label: Notes d'installation) | |
 | T02.often | How often? / À quelle fréquence ? | daily: daily (label: Every day) → quotidiennes (label: Tous les jours) · *France:* quotidiens (label: Tous les jours) · weekly: weekly (label: Every week) → hebdomadaires (label: Chaque semaine) · monthly: monthly (label: Every month) → mensuelles (label: Chaque mois) · *France:* mensuels (label: Chaque mois) | All: proof (repetition). |
+| ux.product | For what? / Pour quoi ? | app: a mobile app → d'une application mobile (label: Une application mobile) · site: a website → d'un site Web (label: Un site Web) · *France:* d'un site web (label: Un site web) · store: an online store → d'une boutique en ligne (label: Une boutique en ligne) · internal: an internal tool (label: A tool for a team) → d'un outil interne (label: Un outil pour une équipe) | |
+| UX1.what | What did you sketch? / Qu'est-ce que vous dessiniez ? | app: mobile app screens → d'écrans d'application mobile (label: Écrans d'application) · site: website pages → de pages Web (label: Pages Web) · *France:* de pages web (label: Pages web) · flow: user flows (label: The steps people follow) → de parcours utilisateurs (label: Les étapes que les gens suivent) | |
+| UX1.how | How? / Comment ? | paper: on paper → sur papier · figma: in Figma → dans Figma · miro: in Miro → dans Miro | Skills: figma h.figma · miro h.miro |
+| UX2.how | How? / Comment ? | figma: in Figma → dans Figma · code: with HTML and CSS → en HTML et CSS · slides: with linked slides → avec des diapositives liées | Skills: figma h.figma · code h.html-css · slides h.slides |
+| UX3.how | How? / Comment ? | interviews: through interviews → lors d'entrevues · *France:* lors d'entretiens · tests: through usability tests (label: By watching them use it) → lors de tests d'utilisabilité (label: En les regardant l'utiliser) · survey: through a survey → au moyen d'un sondage | |
+| UX3.size | About how many people? / Environ combien de personnes ? | few: fewer than 5 people → moins de 5 personnes · mid: 5 to 10 people → 5 à 10 personnes · many: more than 10 people → plus de 10 personnes | mid, many: proof (scale) |
+| UX4.where | Where? / Où ? | app: the screens of an app → sur les écrans d'une application · site: the pages of a website → sur les pages d'un site Web · *France:* sur les pages d'un site web · both: a website and an app → sur un site Web et une application · *France:* sur un site web et une application | |
+| UX4.how | With what? / Avec quoi ? | guide: with a style guide → avec un guide de style · library: with a component library (label: Reusable parts) → avec une bibliothèque de composants (label: Des éléments réutilisables) · brand: following brand guidelines (label: Brand rules) → selon les normes de la marque (label: Les normes d'une marque) | |
+| UX5.who | Whose opinion? / L'avis de qui ? | users: users → d'utilisatrices et d'utilisateurs (label: Les personnes qui l'utilisent) · team: teammates → de l'équipe (label: L'équipe) · clients: clients → de la clientèle (label: La clientèle) · teachers: teachers → du personnel enseignant (label: Le personnel enseignant) | |
+| UX5.result | What changed? / Qu'est-ce que ça a changé ? | clear: making screens easier to understand → ce qui a rendu les écrans plus faciles à comprendre · steps: reducing the number of steps → ce qui a réduit le nombre d'étapes | |
 
 **Kit knowledge** (names in section 10.5). A person only sees the items linked to a card they said yes to, so each one they tap can count.
 
@@ -965,6 +981,11 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | it | k.security | IT1, IT2 |
 | it | k.privacy | IT2, IT3, IT4 |
 | it | k.priorities | IT3, IT4 |
+| ux | k.usability | UX1, UX2, UX5 |
+| ux | k.accessibility | UX1, UX4 |
+| ux | k.visual | UX1, UX4 |
+| ux | k.responsive | UX1, UX2 |
+| ux | k.interviews | UX3 |
 
 **Sample lines**
 
@@ -975,6 +996,11 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 - IT4 + ticketing + daily → "Kept clear records of problems and solutions in a ticketing system daily" / « Suivi écrit des problèmes et des solutions dans un système de billetterie, au quotidien » · *France:* « Suivi écrit des problèmes et des solutions dans un outil de ticketing, au quotidien »
 - T03 with no chip → "Explained technical topics in plain language" / « Vulgarisation de sujets techniques »
 - T02 + weekly → "Took part in weekly team check-ins" / « Participation à des rencontres d'équipe hebdomadaires » · *France:* « Participation à des points d'équipe hebdomadaires »
+- UX1 with no chip → "Sketched screen layouts before development" / « Esquisse d'écrans avant le développement »
+- UX2 + app + figma → "Built clickable prototypes of a mobile app in Figma to test ideas" / « Création de prototypes cliquables d'une application mobile dans Figma pour tester des idées »
+- UX3 + site + interviews + mid → "Gathered feedback on how people use a website through interviews (5 to 10 people)" / « Collecte de commentaires sur l'utilisation d'un site Web lors d'entrevues (5 à 10 personnes) » · *France:* « Collecte de retours sur l'utilisation d'un site web lors d'entretiens (5 à 10 personnes) »
+- UX4 with no chip → "Kept a consistent visual style across screens" / « Maintien d'un style visuel cohérent d'un écran à l'autre »
+- UX5 + users + clear → "Improved designs based on feedback from users, making screens easier to understand" / « Amélioration de designs à partir de commentaires d'utilisatrices et d'utilisateurs, ce qui a rendu les écrans plus faciles à comprendre » · *France:* « Amélioration de designs à partir de retours d'utilisatrices et d'utilisateurs, ce qui a rendu les écrans plus faciles à comprendre »
 
 ---
 
@@ -994,6 +1020,8 @@ Each screen says: "There's no wrong answer." / « Il n'y a pas de mauvaise répo
 | SC6 | Someone asks you to do something you've never done. What do you do first? / On vous demande de faire quelque chose que vous n'avez jamais fait. Que faites-vous d'abord ? | Look it up and learn it fast / Chercher l'information et apprendre vite → s.learning-agility · Try my own idea / Essayer ma propre idée → s.creativity · Say so honestly and ask who knows / Le dire franchement et demander qui sait → s.communication · Break it into small steps / Découper la tâche en petites étapes → s.planning |
 | TS1 | Someone's computer stops working just before a big meeting. They're stressed. What do you do first? / L'ordinateur de quelqu'un tombe en panne juste avant une grosse réunion. La personne est stressée. Que faites-vous d'abord ? | Let them explain what happened / La laisser expliquer ce qui s'est passé → s.active-listening · Find another computer fast / Trouver vite un autre ordinateur → s.problem-solving · Tell them simply what I'm going to do / Lui dire simplement ce que je vais faire → s.communication · Stay calm and check the basics / Garder mon calme et vérifier l'essentiel → s.calm-under-pressure |
 | TS2 | Ten requests are waiting. Everyone says theirs is urgent. What do you do first? / Dix demandes attendent. Chaque personne dit que la sienne est urgente. Que faites-vous d'abord ? | Sort them by what blocks people most / Les trier selon ce qui bloque le plus → s.time-management · Tell everyone when to expect an answer / Dire à chaque personne quand elle aura une réponse → s.communication · Ask a teammate to share the load / Demander à une ou un collègue de partager la charge → s.teamwork · Write them all in one list / Tout noter dans une seule liste → s.organization |
+| TS6 | You love your design. People don't understand it. What do you do first? / Vous aimez votre design. Les gens ne le comprennent pas. Que faites-vous d'abord ? | Ask what confused them / Leur demander ce qui n'était pas clair → s.active-listening · Imagine seeing it for the first time / Imaginer que je le vois pour la première fois → s.empathy · Try a completely new version / Essayer une toute nouvelle version → s.creativity · Let it go and change direction / Lâcher prise et changer de direction → s.adaptability |
+| TS7 | Three people give you opposite opinions on your work. What do you do first? / Trois personnes vous donnent des avis opposés sur votre travail. Que faites-vous d'abord ? | Look for the need behind each one / Chercher le besoin derrière chaque avis → s.empathy · Bring them together to talk / Les réunir pour en parler → s.conflict-resolution · Test it with someone new / Faire un essai avec une nouvelle personne → s.initiative · Write down and group the comments / Noter et regrouper les commentaires → s.organization |
 
 Every scenario also has "I'm not sure" / « Je ne sais pas trop », which adds no signal.
 
@@ -1066,7 +1094,7 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 | s.teamwork | Teamwork | Travail d'équipe |
 | s.time-management | Time management | Gestion du temps |
 
-### 10.2 Hard skills (66), by group for the S3.4 grid
+### 10.2 Hard skills (70), by group for the S3.4 grid
 
 | Group (En / Fr) | ID | En | Fr |
 |---|---|---|---|
@@ -1115,6 +1143,10 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 | | h.software-testing | Software testing | Test de logiciels |
 | | h.tech-support | Technical support | Soutien technique · *France:* Support technique |
 | | h.computer-setup | Computer and phone setup | Installation d'ordinateurs et de téléphones |
+| | h.prototyping | Wireframes and prototypes | Maquettes et prototypes |
+| | h.user-research | User research | Recherche utilisateur |
+| | h.illustrator ✱ | Adobe Illustrator | Adobe Illustrator |
+| | h.miro ✱ | Miro | Miro |
 | Caring and community / Soins et communauté | h.childcare | Childcare | Garde d'enfants |
 | | h.homework-help | Homework help | Aide aux devoirs |
 | | h.meal-planning | Meal planning and preparation | Planification et préparation de repas |
@@ -1153,7 +1185,7 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 | Knowledge | Knowledge: | Connaissances : |
 | Soft skills | Personal strengths: | Qualités personnelles : |
 
-### 10.5 Knowledge (5)
+### 10.5 Knowledge (10)
 
 What someone knows, used by the role kits (section 8.7). It is suggested only when the person says they used it **and** said yes to a task that uses it.
 
@@ -1164,6 +1196,11 @@ What someone knows, used by the role kits (section 8.7). It is suggested only wh
 | k.security | Cybersecurity basics | Notions de cybersécurité |
 | k.privacy | Protecting personal information | Protection des renseignements personnels · *France:* Protection des données personnelles |
 | k.priorities | Support priorities and response times | Priorités et délais de réponse en soutien technique · *France:* Priorités et délais de réponse en support technique |
+| k.usability | Usability principles | Principes d'utilisabilité |
+| k.accessibility | Web accessibility | Accessibilité Web · *France:* Accessibilité web |
+| k.visual | Visual design principles | Principes de design visuel |
+| k.responsive | Responsive design | Conception Web adaptative · *France:* Responsive design |
+| k.interviews | User interview methods | Méthodes d'entrevue utilisateur · *France:* Méthodes d'entretien utilisateur |
 
 ---
 
@@ -1259,6 +1296,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | caring | caregiving / with children and older adults, at home and in the community *(changed at CP4: the old wording did not fit "{field} experience")* | auprès d'enfants et de personnes âgées / à la maison et dans la communauté |
 | universal | working with people / in busy environments | auprès du public / dans des environnements animés |
 | it (role kit) | IT support / with hardware and software | en soutien informatique · *France:* en support informatique / pour le matériel et les logiciels |
+| ux (role kit) | UX and UI design / for websites and apps | en design UX et UI / pour des sites et des applications |
 
 | Duration chip (label En / Fr) | En | Fr |
 |---|---|---|

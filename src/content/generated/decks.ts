@@ -4073,6 +4073,371 @@ export const rows: Record<string, ChipRow> = {
         "proof": "repetition"
       }
     ]
+  },
+  "ux.product": {
+    "id": "ux.product",
+    "question": {
+      "en": "For what?",
+      "fr": "Pour quoi ?"
+    },
+    "chips": [
+      {
+        "id": "app",
+        "en": "a mobile app",
+        "fr": "d’une application mobile",
+        "skills": [],
+        "label": {
+          "en": "A mobile app",
+          "fr": "Une application mobile"
+        }
+      },
+      {
+        "id": "site",
+        "en": "a website",
+        "fr": {
+          "CA": "d’un site Web",
+          "FR": "d’un site web"
+        },
+        "skills": [],
+        "label": {
+          "en": "A website",
+          "fr": {
+            "CA": "Un site Web",
+            "FR": "Un site web"
+          }
+        }
+      },
+      {
+        "id": "store",
+        "en": "an online store",
+        "fr": "d’une boutique en ligne",
+        "skills": [],
+        "label": {
+          "en": "An online store",
+          "fr": "Une boutique en ligne"
+        }
+      },
+      {
+        "id": "internal",
+        "en": "an internal tool",
+        "fr": "d’un outil interne",
+        "skills": [],
+        "label": {
+          "en": "A tool for a team",
+          "fr": "Un outil pour une équipe"
+        }
+      }
+    ]
+  },
+  "UX1.what": {
+    "id": "UX1.what",
+    "question": {
+      "en": "What did you sketch?",
+      "fr": "Qu’est-ce que vous dessiniez ?"
+    },
+    "chips": [
+      {
+        "id": "app",
+        "en": "mobile app screens",
+        "fr": "d’écrans d’application mobile",
+        "skills": [],
+        "label": {
+          "en": "Mobile app screens",
+          "fr": "Écrans d’application"
+        }
+      },
+      {
+        "id": "site",
+        "en": "website pages",
+        "fr": {
+          "CA": "de pages Web",
+          "FR": "de pages web"
+        },
+        "skills": [],
+        "label": {
+          "en": "Website pages",
+          "fr": {
+            "CA": "Pages Web",
+            "FR": "Pages web"
+          }
+        }
+      },
+      {
+        "id": "flow",
+        "en": "user flows",
+        "fr": "de parcours utilisateurs",
+        "skills": [],
+        "label": {
+          "en": "The steps people follow",
+          "fr": "Les étapes que les gens suivent"
+        }
+      }
+    ]
+  },
+  "UX1.how": {
+    "id": "UX1.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "paper",
+        "en": "on paper",
+        "fr": "sur papier",
+        "skills": []
+      },
+      {
+        "id": "figma",
+        "en": "in Figma",
+        "fr": "dans Figma",
+        "skills": [
+          "h.figma"
+        ]
+      },
+      {
+        "id": "miro",
+        "en": "in Miro",
+        "fr": "dans Miro",
+        "skills": [
+          "h.miro"
+        ]
+      }
+    ]
+  },
+  "UX2.how": {
+    "id": "UX2.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "figma",
+        "en": "in Figma",
+        "fr": "dans Figma",
+        "skills": [
+          "h.figma"
+        ]
+      },
+      {
+        "id": "code",
+        "en": "with HTML and CSS",
+        "fr": "en HTML et CSS",
+        "skills": [
+          "h.html-css"
+        ]
+      },
+      {
+        "id": "slides",
+        "en": "with linked slides",
+        "fr": "avec des diapositives liées",
+        "skills": [
+          "h.slides"
+        ]
+      }
+    ]
+  },
+  "UX3.how": {
+    "id": "UX3.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "interviews",
+        "en": "through interviews",
+        "fr": {
+          "CA": "lors d’entrevues",
+          "FR": "lors d’entretiens"
+        },
+        "skills": []
+      },
+      {
+        "id": "tests",
+        "en": "through usability tests",
+        "fr": "lors de tests d’utilisabilité",
+        "skills": [],
+        "label": {
+          "en": "By watching them use it",
+          "fr": "En les regardant l’utiliser"
+        }
+      },
+      {
+        "id": "survey",
+        "en": "through a survey",
+        "fr": "au moyen d’un sondage",
+        "skills": []
+      }
+    ]
+  },
+  "UX3.size": {
+    "id": "UX3.size",
+    "question": {
+      "en": "About how many people?",
+      "fr": "Environ combien de personnes ?"
+    },
+    "chips": [
+      {
+        "id": "few",
+        "en": "fewer than 5 people",
+        "fr": "moins de 5 personnes",
+        "skills": []
+      },
+      {
+        "id": "mid",
+        "en": "5 to 10 people",
+        "fr": "5 à 10 personnes",
+        "skills": [],
+        "proof": "scale"
+      },
+      {
+        "id": "many",
+        "en": "more than 10 people",
+        "fr": "plus de 10 personnes",
+        "skills": [],
+        "proof": "scale"
+      }
+    ]
+  },
+  "UX4.where": {
+    "id": "UX4.where",
+    "question": {
+      "en": "Where?",
+      "fr": "Où ?"
+    },
+    "chips": [
+      {
+        "id": "app",
+        "en": "the screens of an app",
+        "fr": "sur les écrans d’une application",
+        "skills": []
+      },
+      {
+        "id": "site",
+        "en": "the pages of a website",
+        "fr": {
+          "CA": "sur les pages d’un site Web",
+          "FR": "sur les pages d’un site web"
+        },
+        "skills": []
+      },
+      {
+        "id": "both",
+        "en": "a website and an app",
+        "fr": {
+          "CA": "sur un site Web et une application",
+          "FR": "sur un site web et une application"
+        },
+        "skills": []
+      }
+    ]
+  },
+  "UX4.how": {
+    "id": "UX4.how",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "guide",
+        "en": "with a style guide",
+        "fr": "avec un guide de style",
+        "skills": []
+      },
+      {
+        "id": "library",
+        "en": "with a component library",
+        "fr": "avec une bibliothèque de composants",
+        "skills": [],
+        "label": {
+          "en": "Reusable parts",
+          "fr": "Des éléments réutilisables"
+        }
+      },
+      {
+        "id": "brand",
+        "en": "following brand guidelines",
+        "fr": "selon les normes de la marque",
+        "skills": [],
+        "label": {
+          "en": "Brand rules",
+          "fr": "Les normes d’une marque"
+        }
+      }
+    ]
+  },
+  "UX5.who": {
+    "id": "UX5.who",
+    "question": {
+      "en": "Whose opinion?",
+      "fr": "L’avis de qui ?"
+    },
+    "chips": [
+      {
+        "id": "users",
+        "en": "users",
+        "fr": "d’utilisatrices et d’utilisateurs",
+        "skills": [],
+        "label": {
+          "en": "Users",
+          "fr": "Les personnes qui l’utilisent"
+        }
+      },
+      {
+        "id": "team",
+        "en": "teammates",
+        "fr": "de l’équipe",
+        "skills": [],
+        "label": {
+          "en": "Teammates",
+          "fr": "L’équipe"
+        }
+      },
+      {
+        "id": "clients",
+        "en": "clients",
+        "fr": "de la clientèle",
+        "skills": [],
+        "label": {
+          "en": "Clients",
+          "fr": "La clientèle"
+        }
+      },
+      {
+        "id": "teachers",
+        "en": "teachers",
+        "fr": "du personnel enseignant",
+        "skills": [],
+        "label": {
+          "en": "Teachers",
+          "fr": "Le personnel enseignant"
+        }
+      }
+    ]
+  },
+  "UX5.result": {
+    "id": "UX5.result",
+    "question": {
+      "en": "What changed?",
+      "fr": "Qu’est-ce que ça a changé ?"
+    },
+    "chips": [
+      {
+        "id": "clear",
+        "en": "making screens easier to understand",
+        "fr": "ce qui a rendu les écrans plus faciles à comprendre",
+        "skills": []
+      },
+      {
+        "id": "steps",
+        "en": "reducing the number of steps",
+        "fr": "ce qui a réduit le nombre d’étapes",
+        "skills": []
+      }
+    ]
   }
 };
 
@@ -6053,6 +6418,124 @@ export const cards: Card[] = [
     "skills": [
       "s.teamwork",
       "s.communication"
+    ]
+  },
+  {
+    "id": "UX1",
+    "deck": "digital",
+    "front": {
+      "en": "You sketched screens before anything was built.",
+      "fr": "Vous dessiniez des écrans avant leur création."
+    },
+    "en": {
+      "past": "Sketched",
+      "present": "Sketch",
+      "rest": "{UX1.what|screen layouts}[ {UX1.how}] before development"
+    },
+    "fr": "Esquisse {UX1.what|d’écrans}[ {UX1.how}] avant le développement",
+    "rows": [
+      "UX1.what",
+      "UX1.how"
+    ],
+    "skills": [
+      "h.prototyping",
+      "s.planning"
+    ]
+  },
+  {
+    "id": "UX2",
+    "deck": "digital",
+    "front": {
+      "en": "You made a clickable version of an idea to try it out.",
+      "fr": "Vous créiez une version cliquable d’une idée pour l’essayer."
+    },
+    "en": {
+      "past": "Built",
+      "present": "Build",
+      "rest": "clickable prototypes[ of {ux.product}][ {UX2.how}] to test ideas"
+    },
+    "fr": "Création de prototypes cliquables[ {ux.product}][ {UX2.how}] pour tester des idées",
+    "rows": [
+      "ux.product",
+      "UX2.how"
+    ],
+    "skills": [
+      "h.prototyping",
+      "s.creativity"
+    ]
+  },
+  {
+    "id": "UX3",
+    "deck": "digital",
+    "front": {
+      "en": "You asked people questions, or watched them use something.",
+      "fr": "Vous posiez des questions aux gens, ou les regardiez utiliser un produit."
+    },
+    "en": {
+      "past": "Gathered",
+      "present": "Gather",
+      "rest": "feedback on how people use {ux.product|a product}[ {UX3.how}][ ({UX3.size})]"
+    },
+    "fr": {
+      "CA": "Collecte de commentaires sur l’utilisation {ux.product|d’un produit}[ {UX3.how}][ ({UX3.size})]",
+      "FR": "Collecte de retours sur l’utilisation {ux.product|d’un produit}[ {UX3.how}][ ({UX3.size})]"
+    },
+    "rows": [
+      "ux.product",
+      "UX3.how",
+      "UX3.size"
+    ],
+    "skills": [
+      "h.user-research",
+      "s.active-listening",
+      "s.empathy"
+    ]
+  },
+  {
+    "id": "UX4",
+    "deck": "digital",
+    "front": {
+      "en": "You kept colours, fonts and buttons the same from screen to screen.",
+      "fr": "Vous gardiez les mêmes couleurs, polices et boutons d’un écran à l’autre."
+    },
+    "en": {
+      "past": "Kept",
+      "present": "Keep",
+      "rest": "a consistent visual style across {UX4.where|screens}[ {UX4.how}]"
+    },
+    "fr": "Maintien d’un style visuel cohérent {UX4.where|d’un écran à l’autre}[ {UX4.how}]",
+    "rows": [
+      "UX4.where",
+      "UX4.how"
+    ],
+    "skills": [
+      "h.graphic-design",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "UX5",
+    "deck": "digital",
+    "front": {
+      "en": "You changed a design after hearing what people thought.",
+      "fr": "Vous modifiiez un design après avoir écouté l’avis des gens."
+    },
+    "en": {
+      "past": "Improved",
+      "present": "Improve",
+      "rest": "designs based on feedback[ from {UX5.who}][, {UX5.result}]"
+    },
+    "fr": {
+      "CA": "Amélioration de designs à partir de commentaires[ {UX5.who}][, {UX5.result}]",
+      "FR": "Amélioration de designs à partir de retours[ {UX5.who}][, {UX5.result}]"
+    },
+    "rows": [
+      "UX5.who",
+      "UX5.result"
+    ],
+    "skills": [
+      "h.user-research",
+      "s.adaptability"
     ]
   }
 ];

@@ -13,7 +13,7 @@ import { useMarketT } from '@/i18n/use-market-t';
 import { cardLine } from '@/lib/cv/line';
 import { experienceLines } from '@/lib/journey/engine';
 import { experienceHere } from '@/lib/journey/actions';
-import { levelUpCards, MAX_CHIPS, nextRound, remaining } from '@/lib/journey/rounds';
+import { levelUpCards, MAX_CHIPS, nextRound, remaining, worldsFor } from '@/lib/journey/rounds';
 import { flipSuggestions, skillById } from '@/lib/skills/infer';
 import { kitForRole } from '@/lib/kits';
 import { useSound } from '@/lib/sound/use-sound';
@@ -45,7 +45,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const exp = expOf(state, entry.itemId);
-  const deckIds = exp?.decks.length ? exp.decks : (['universal'] as const);
+  const deckIds = worldsFor({ decks: exp?.decks ?? [], roleId: exp?.roleId });
   const kitCards = entry.def.id === 'S2.5c' ? kitForRole(exp?.roleId)?.cards : undefined;
   const [round, setRound] = useState<string[]>(() => kitCards ?? (exp ? nextRound(exp) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
   const [stuckOpen, setStuckOpen] = useState(false);

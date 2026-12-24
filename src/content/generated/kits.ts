@@ -75,5 +75,75 @@ export const kits: Kit[] = [
       "TS1",
       "TS2"
     ]
+  },
+  {
+    "id": "ux",
+    "name": {
+      "en": "UX and UI design",
+      "fr": "Design UX et UI"
+    },
+    "roles": [
+      "ux-designer"
+    ],
+    "cards": [
+      "UX1",
+      "UX2",
+      "UX3",
+      "UX4",
+      "UX5"
+    ],
+    "more": [
+      "T01",
+      "T02"
+    ],
+    "tools": [
+      "h.figma",
+      "h.miro",
+      "h.photoshop",
+      "h.illustrator",
+      "h.canva",
+      "h.html-css"
+    ],
+    "knowledge": [
+      {
+        "skill": "k.usability",
+        "usedIn": [
+          "UX1",
+          "UX2",
+          "UX5"
+        ]
+      },
+      {
+        "skill": "k.accessibility",
+        "usedIn": [
+          "UX1",
+          "UX4"
+        ]
+      },
+      {
+        "skill": "k.visual",
+        "usedIn": [
+          "UX1",
+          "UX4"
+        ]
+      },
+      {
+        "skill": "k.responsive",
+        "usedIn": [
+          "UX1",
+          "UX2"
+        ]
+      },
+      {
+        "skill": "k.interviews",
+        "usedIn": [
+          "UX3"
+        ]
+      }
+    ],
+    "scenarios": [
+      "TS6",
+      "TS7"
+    ]
   }
 ];
