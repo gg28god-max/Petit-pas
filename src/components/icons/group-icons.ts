@@ -1,0 +1,87 @@
+import type { ClayIconName } from './clay-icon';
+
+/**
+ * One icon for each tool and topic group, by its English name in the content bible (sections 8.7 and 10.2).
+ * A test checks that every group has one and that no icon is used twice on the same screen.
+ */
+export const GROUP_ICONS: Record<string, ClayIconName> = {
+  // IT support
+  Systems: 'monitor',
+  'Office and email': 'mail',
+  'Support tickets': 'clipboard',
+  'Helping from a distance': 'chat',
+  'Accounts and devices': 'badge',
+  'Networks and security': 'shield',
+  'Scripts, servers and cloud': 'cloud',
+  Computers: 'monitor',
+  'Networks and cloud': 'cloud',
+  'Security and privacy': 'shield',
+  'Helping people': 'heart',
+  // UX and UI design
+  'Design and prototypes': 'palette',
+  'Images and motion': 'picture',
+  'Research and testing': 'magnifier',
+  'Workshops and teamwork': 'people',
+  'Accessibility checks': 'heart',
+  'Building for the web': 'code',
+  'Design principles': 'palette',
+  'Understanding people': 'people',
+  'From idea to screen': 'bulb',
+  'Working with a team': 'puzzle',
+  // Web and software development
+  'Programming languages': 'code',
+  'Frameworks and libraries': 'puzzle',
+  Databases: 'database',
+  'Code and teamwork': 'people',
+  'Cloud and going live': 'cloud',
+  'Mobile apps and games': 'phone',
+  Testing: 'magnifier',
+  'Writing code': 'code',
+  'Web and apps': 'globe',
+  'Data and security': 'shield',
+  'How teams build': 'people',
+  'Bigger systems': 'layers',
+  // Software testing
+  'Test cases and bugs': 'bug',
+  'Automated tests': 'gear',
+  'API and speed tests': 'plane',
+  'Browsers and devices': 'phone',
+  'Languages and databases': 'database',
+  'Code and going live': 'cloud',
+  'Ways to test': 'magnifier',
+  Bugs: 'bug',
+  'What makes a good product': 'star',
+  // Data analysis
+  'Spreadsheets and lists': 'clipboard',
+  'Charts and dashboards': 'chart',
+  'Languages and libraries': 'code',
+  'Databases and warehouses': 'database',
+  'Moving and preparing data': 'box',
+  Statistics: 'calculator',
+  'Website figures': 'globe',
+  'Code and cloud': 'cloud',
+  'Good data': 'database',
+  'Numbers and statistics': 'calculator',
+  'Showing results': 'chart',
+  // Project coordination
+  'Planning and tracking': 'calendar',
+  Documents: 'clipboard',
+  'Numbers and reports': 'chart',
+  'Meetings and messages': 'chat',
+  'Diagrams and workshops': 'layers',
+  Planning: 'calendar',
+  'Ways of working': 'gear',
+  'People and communication': 'chat',
+  // Every tech kit
+  'AI assistants': 'robot',
+  // Groups by place, for roles without a kit
+  'Money and tills': 'coin',
+  Food: 'cup',
+  'Office and documents': 'briefcase',
+  'Digital and creative': 'palette',
+  'Caring and community': 'heart',
+  'Events and speaking': 'chat',
+  'Stock and upkeep': 'box',
+  'Computers and IT': 'monitor',
+  'Data and projects': 'chart',
+};

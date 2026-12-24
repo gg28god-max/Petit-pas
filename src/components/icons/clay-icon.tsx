@@ -313,6 +313,255 @@ const ICONS = {
       </>
     ),
   },
+  // For the tool and topic groups (S2.4b, S2.4e, S3.4).
+  monitor: {
+    tones: ['sky', 'cream', 'night'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M20 33 H28 V39 H33 Q35 39 35 41 Q35 43 33 43 H15 Q13 43 13 41 Q13 39 15 39 H20 Z" fill={p('cream')} />)}
+        {c(<rect x={4} y={6} width={40} height={29} rx={7} fill={p('sky')} />)}
+        <rect x={9} y={11} width={30} height={19} rx={3.6} fill={p('night')} />
+        <g fill="#ffffff">
+          <circle cx={19.5} cy={19} r={2} />
+          <circle cx={28.5} cy={19} r={2} />
+        </g>
+        <path d="M21 23.4 Q24 26.4 27 23.4" fill="none" stroke="#ffffff" strokeWidth={1.9} strokeLinecap="round" />
+      </>
+    ),
+  },
+  code: {
+    tones: ['lilac', 'night', 'sunny', 'mint'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={4} y={7} width={40} height={34} rx={8} fill={p('lilac')} />)}
+        <rect x={8.5} y={16} width={31} height={20.5} rx={4} fill={p('night')} />
+        <g fill="#ffffff" opacity={0.92}>
+          <circle cx={11.5} cy={11.8} r={1.7} />
+          <circle cx={17} cy={11.8} r={1.7} />
+        </g>
+        <g fill="none" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18.5 21.5 L13.8 26.3 L18.5 31 M29.5 21.5 L34.2 26.3 L29.5 31" stroke={p('mint')} />
+          <path d="M26 20.5 L22 32" stroke={p('sunny')} />
+        </g>
+      </>
+    ),
+  },
+  database: {
+    tones: ['mint', 'cream'],
+    draw: (p, c) => (
+      <>
+        {[31, 20, 9].map((y) => (
+          <g key={y}>
+            {c(<path d={`M7 ${y} Q7 ${y - 5} 24 ${y - 5} Q41 ${y - 5} 41 ${y} V${y + 6.5} Q41 ${y + 12.5} 24 ${y + 12.5} Q7 ${y + 12.5} 7 ${y + 6.5} Z`} fill={p('mint')} />)}
+            <circle cx={13.5} cy={y + 6.4} r={1.9} fill={p('cream')} />
+          </g>
+        ))}
+        <ellipse cx={24} cy={9} rx={14} ry={3.2} fill={p('cream')} opacity={0.75} />
+      </>
+    ),
+  },
+  cloud: {
+    tones: ['cream', 'sky'],
+    draw: (p, c) => (
+      <>
+        {c(<circle cx={34} cy={15} r={8} fill={p('sky')} />)}
+        {c(<path d="M14 39 Q4 39 4 30 Q4 22 12 21 Q14 10 24.5 10 Q34 10 36 20 Q44 20.6 44 29.6 Q44 39 34 39 Z" fill={p('cream')} />)}
+        {face(24, 27)}
+      </>
+    ),
+  },
+  shield: {
+    tones: ['sky', 'cream'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M24 4.5 Q31 9.5 40 10 Q42 10.2 42 12.4 V23 Q42 37 24 44 Q6 37 6 23 V12.4 Q6 10.2 8 10 Q17 9.5 24 4.5 Z" fill={p('sky')} />)}
+        <path d="M15.6 24.4 L21.6 30.4 L33 18.6" fill="none" stroke={p('cream')} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  phone: {
+    tones: ['coral', 'cream', 'sunny', 'mint', 'sky', 'lilac'],
+    draw: (p, c) => (
+      <g transform="rotate(7 24 24)">
+        {c(<rect x={11} y={3} width={26} height={42} rx={7} fill={p('coral')} />)}
+        <rect x={14.6} y={8.4} width={18.8} height={29} rx={3.4} fill={p('cream')} />
+        <circle cx={24} cy={41.2} r={1.9} fill="#ffffff" />
+        {c(<rect x={17} y={12} width={6} height={6} rx={2} fill={p('sunny')} />)}
+        {c(<rect x={25.2} y={12} width={6} height={6} rx={2} fill={p('mint')} />)}
+        {c(<rect x={17} y={20.4} width={6} height={6} rx={2} fill={p('sky')} />)}
+        {c(<rect x={25.2} y={20.4} width={6} height={6} rx={2} fill={p('lilac')} />)}
+      </g>
+    ),
+  },
+  chart: {
+    tones: ['cream', 'coral', 'sunny', 'mint'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={4} y={5} width={40} height={38} rx={8} fill={p('cream')} />)}
+        {c(<rect x={10} y={25} width={7.4} height={12.5} rx={2.8} fill={p('coral')} />)}
+        {c(<rect x={20.3} y={18} width={7.4} height={19.5} rx={2.8} fill={p('sunny')} />)}
+        {c(<rect x={30.6} y={11} width={7.4} height={26.5} rx={2.8} fill={p('mint')} />)}
+      </>
+    ),
+  },
+  magnifier: {
+    tones: ['sunny', 'sky', 'brown'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M31.5 31.5 L41 41" fill="none" stroke={p('brown')} strokeWidth={7.6} strokeLinecap="round" />)}
+        {c(<circle cx={20.5} cy={20.5} r={16.5} fill={p('sunny')} />)}
+        <circle cx={20.5} cy={20.5} r={11.4} fill={p('sky')} />
+        <path d="M13.6 18.4 Q15 14 19.4 13" fill="none" stroke="#ffffff" strokeWidth={2.8} strokeLinecap="round" opacity={0.9} />
+      </>
+    ),
+  },
+  bug: {
+    tones: ['coral', 'night'],
+    draw: (p, c) => (
+      <>
+        <g fill="none" stroke={p('night')} strokeWidth={3.2} strokeLinecap="round">
+          <path d="M18 10 Q17 5 13 4.6 M30 10 Q31 5 35 4.6" />
+          <path d="M10 22 L4.5 19 M9 30 H3.5 M11.5 37 L7 41 M38 22 L43.5 19 M39 30 H44.5 M36.5 37 L41 41" />
+        </g>
+        {c(<circle cx={24} cy={15} r={9.4} fill={p('night')} />)}
+        {c(<ellipse cx={24} cy={29} rx={15.4} ry={15} fill={p('coral')} />)}
+        <path d="M24 15.4 V43" stroke={p('night')} strokeWidth={2.4} strokeLinecap="round" />
+        <g fill={p('night')}>
+          <circle cx={16.4} cy={25} r={2.9} />
+          <circle cx={31.6} cy={25} r={2.9} />
+          <circle cx={17.4} cy={34.4} r={2.5} />
+          <circle cx={30.6} cy={34.4} r={2.5} />
+        </g>
+        <circle cx={20.4} cy={11.6} r={1.8} fill="#ffffff" />
+        <circle cx={27.6} cy={11.6} r={1.8} fill="#ffffff" />
+      </>
+    ),
+  },
+  gear: {
+    tones: ['lilac', 'cream'],
+    draw: (p, c) => (
+      <>
+        {c(
+          <g fill={p('lilac')}>
+            {[0, 45, 90, 135].map((a) => (
+              <rect key={a} x={19} y={3.5} width={10} height={41} rx={4} transform={`rotate(${a} 24 24)`} />
+            ))}
+            <circle cx={24} cy={24} r={15.6} />
+          </g>,
+        )}
+        {c(<circle cx={24} cy={24} r={9} fill={p('cream')} />)}
+        {face(24, 23.2)}
+      </>
+    ),
+  },
+  robot: {
+    tones: ['sky', 'cream', 'sunny', 'coral'],
+    draw: (p, c) => (
+      <>
+        <path d="M24 13 V7" stroke={p('sky')} strokeWidth={3.4} strokeLinecap="round" />
+        {c(<circle cx={24} cy={6} r={3.8} fill={p('sunny')} />)}
+        {c(<rect x={2.5} y={22} width={8} height={12} rx={4} fill={p('coral')} />)}
+        {c(<rect x={37.5} y={22} width={8} height={12} rx={4} fill={p('coral')} />)}
+        {c(<rect x={6.5} y={12} width={35} height={31} rx={11} fill={p('sky')} />)}
+        {c(<rect x={12} y={18.5} width={24} height={17.5} rx={8} fill={p('cream')} />)}
+        {face(24, 26)}
+      </>
+    ),
+  },
+  people: {
+    tones: ['sunny', 'mint', 'lilac', 'peach'],
+    draw: (p, c) => (
+      <>
+        {c(<path d="M2.5 40 Q2.5 26.5 13 26.5 Q23.5 26.5 23.5 40 Q23.5 42.5 21 42.5 H5 Q2.5 42.5 2.5 40 Z" fill={p('mint')} />)}
+        {c(<path d="M24.5 40 Q24.5 26.5 35 26.5 Q45.5 26.5 45.5 40 Q45.5 42.5 43 42.5 H27 Q24.5 42.5 24.5 40 Z" fill={p('lilac')} />)}
+        {c(<circle cx={13.4} cy={16.4} r={9.6} fill={p('sunny')} />)}
+        {c(<circle cx={34.6} cy={16.4} r={9.6} fill={p('peach')} />)}
+        {face(13.4, 15.6)}
+        {face(34.6, 15.6)}
+      </>
+    ),
+  },
+  bulb: {
+    tones: ['sunny', 'night'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={17} y={33} width={14} height={11.5} rx={4.4} fill={p('night')} />)}
+        {c(<path d="M24 3.5 C33.6 3.5 40 10.4 40 18.8 C40 25.6 35.6 28.4 33.4 32.2 Q32 35 29.4 35 H18.6 Q16 35 14.6 32.2 C12.4 28.4 8 25.6 8 18.8 C8 10.4 14.4 3.5 24 3.5 Z" fill={p('sunny')} />)}
+        {face(24, 18.6)}
+        <path d="M20.5 39.4 H27.5" stroke="#ffffff" opacity={0.7} strokeWidth={2.2} strokeLinecap="round" />
+      </>
+    ),
+  },
+  layers: {
+    tones: ['coral', 'sunny', 'sky'],
+    draw: (p, c) => (
+      <g strokeWidth={4} strokeLinejoin="round">
+        {c(<path d="M24 23 L41 32 L24 41 L7 32 Z" fill={p('sky')} stroke={p('sky')} />)}
+        {c(<path d="M24 15 L41 24 L24 33 L7 24 Z" fill={p('sunny')} stroke={p('sunny')} />)}
+        {c(<path d="M24 7 L41 16 L24 25 L7 16 Z" fill={p('coral')} stroke={p('coral')} />)}
+      </g>
+    ),
+  },
+  picture: {
+    tones: ['cream', 'sky', 'mint', 'sunny'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={4} y={7} width={40} height={34} rx={8} fill={p('cream')} />)}
+        <rect x={8.6} y={11.6} width={30.8} height={24.8} rx={4.4} fill={p('sky')} />
+        <circle cx={31.4} cy={18.6} r={3.8} fill={p('sunny')} />
+        <path d="M8.6 31 L17 21.4 Q18.6 19.8 20.2 21.4 L27 29 L30 26.2 Q31.4 25 32.8 26.2 L39.4 32 Q39.4 36.4 35 36.4 H13 Q8.6 36.4 8.6 32 Z" fill={p('mint')} />
+      </>
+    ),
+  },
+  calendar: {
+    tones: ['cream', 'coral', 'night', 'sky', 'mint'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={5} y={8} width={38} height={36} rx={8} fill={p('cream')} />)}
+        {c(<path d="M5 20 V16 Q5 8 13 8 H35 Q43 8 43 16 V20 Z" fill={p('coral')} />)}
+        {c(<rect x={13} y={3.5} width={5} height={10} rx={2.5} fill={p('night')} />)}
+        {c(<rect x={30} y={3.5} width={5} height={10} rx={2.5} fill={p('night')} />)}
+        <g fill={p('sky')}>
+          <rect x={11.5} y={24.5} width={6} height={5.4} rx={1.8} />
+          <rect x={21} y={24.5} width={6} height={5.4} rx={1.8} />
+          <rect x={30.5} y={24.5} width={6} height={5.4} rx={1.8} />
+          <rect x={11.5} y={33.4} width={6} height={5.4} rx={1.8} />
+        </g>
+        <path d="M22 35.6 L26 39 L34.4 32.6" fill="none" stroke={p('mint')} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  mail: {
+    tones: ['cream', 'sunny', 'coral'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={4} y={10} width={40} height={30} rx={8} fill={p('sunny')} />)}
+        {c(<path d="M6 14.4 Q8 10 13 10 H35 Q40 10 42 14.4 L27.4 26.4 Q24 29 20.6 26.4 Z" fill={p('cream')} />)}
+        {c(<circle cx={24} cy={26.4} r={4.4} fill={p('coral')} />)}
+      </>
+    ),
+  },
+  calculator: {
+    tones: ['mint', 'night', 'cream', 'sunny'],
+    draw: (p, c) => (
+      <>
+        {c(<rect x={8} y={3.5} width={32} height={41} rx={8} fill={p('mint')} />)}
+        <rect x={13} y={8.6} width={22} height={9.4} rx={3} fill={p('night')} />
+        <path d="M27 13.3 H31" stroke="#ffffff" strokeWidth={2.4} strokeLinecap="round" />
+        {[23, 32].map((y) => [13, 21, 29].map((x) => <g key={`${x}-${y}`}>{c(<rect x={x} y={y} width={6} height={6} rx={2.2} fill={p(x === 29 ? 'sunny' : 'cream')} />)}</g>))}
+      </>
+    ),
+  },
+  coin: {
+    tones: ['sunny', 'peach'],
+    draw: (p, c) => (
+      <>
+        {c(<circle cx={24} cy={24} r={19.5} fill={p('peach')} />)}
+        {c(<circle cx={24} cy={24} r={14.4} fill={p('sunny')} />)}
+        {face(24, 23)}
+      </>
+    ),
+  },
 } satisfies Record<string, { tones: Tone[]; draw: (paint: Parameters<Draw>[0], clay: (shape: ReactNode) => ReactNode) => ReactNode }>;
 
 export type ClayIconName = keyof typeof ICONS;

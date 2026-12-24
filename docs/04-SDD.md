@@ -473,7 +473,7 @@ A kit is written in bible section 8.7 and generated into `src/content/generated/
 | Cards after S2.4c | `kitFirst` in `rounds.ts`: cards for the picked sentences, then the kit's other first cards. A pick from the kit's extra cards joins round 1 |
 | S3.1 to S3.3 | Left out |
 | S3.4, S3.5b | Left out when S2.4b (`toolsAnswered`) and S2.4e (`topicsAnswered`) were answered. Skipped is not answered |
-| S2.4b, S2.4e, S3.4, S3.5b | One shared screen, `skill-picker.tsx`: groups of chips, one open at a time. Taking a pick back also takes it off the CV |
+| S2.4b, S2.4e, S3.4, S3.5b | One shared screen, `skill-picker.tsx`: groups of chips, one open at a time. Each group has a clay icon (`group-icons.ts`, by English name; a test checks none is missing or repeated on a screen), its name in the heading font, and two examples or the picks in small regular text. Taking a pick back also takes it off the CV |
 | Search box | `src/lib/skills/search.ts`: names in the app's language, then the other language, other names from bible 10.6, one typing slip. A typed tool is saved in `ownTools` with an ID like `h.own-a`; `skillOf(state, id)` finds the name of any skill, typed ones included |
 | S3.4 | `toolGroups` in `kits.ts`: the tool groups of every kit the person's jobs have, and for jobs without a kit the groups of the place (`worldGroups`, bible 10.2). Never the full list |
 | S3.5b | `KnowledgeStep`. Shows only knowledge linked to a card they said yes to, and is left out when there is none |

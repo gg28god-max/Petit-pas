@@ -3,6 +3,8 @@
 import { ChevronDown, Plus, Search, X } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { useId, useMemo, useState, type ReactNode } from 'react';
+import { ClayIcon } from '@/components/icons/clay-icon';
+import { GROUP_ICONS } from '@/components/icons/group-icons';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import type { Lang, PickGroup } from '@/content/types';
@@ -19,7 +21,7 @@ import type { StepProps } from './types';
 // One screen for picking tools or topics (R-76, R-77). Groups that fit the person's role, one open at a time, so the
 // screen stays short. Nothing from another line of work is offered; the search box finds it if they want it.
 
-const PREVIEW = 3;
+const PREVIEW = 2; // a taste of what is inside, not the list
 type OwnTools = CvState['ownTools'];
 
 /** Saves the picks. A tool or topic taken back here comes off the CV too. */
@@ -131,18 +133,19 @@ export function SkillPicker({
                     play('tap');
                     setOpen(isOpen ? -1 : i);
                   }}
-                  className="edge flex min-h-14 w-full items-center gap-3 rounded-control bg-card px-4 py-2.5 text-left hover:bg-accent"
+                  className="edge flex min-h-20 w-full items-center gap-4 rounded-control bg-card px-4 py-4 text-left hover:bg-accent sm:px-5"
                 >
+                  {GROUP_ICONS[g.name.en] ? <ClayIcon name={GROUP_ICONS[g.name.en]!} className="size-11" /> : null}
                   <span className="min-w-0 flex-1">
-                    <span className="block font-heading text-base font-semibold">{say(g.name)}</span>
+                    <span className="block font-heading text-lg leading-snug font-bold">{say(g.name)}</span>
                     {/* What is inside, or what was picked, so a closed group still says something. */}
-                    {isOpen ? null : <span className="block truncate text-sm text-muted-foreground">{(mine.length ? mine : g.skills.slice(0, PREVIEW)).map(name).join(', ')}</span>}
+                    {isOpen ? null : <span className="mt-1 block truncate font-sans text-sm font-normal tracking-normal text-muted-foreground">{(mine.length ? mine : g.skills.slice(0, PREVIEW)).map(name).join(', ')}</span>}
                   </span>
-                  {mine.length ? <span className="shrink-0 rounded-pill bg-primary px-2.5 py-1 text-sm font-semibold text-primary-foreground">{t('journey.pick_count', { n: mine.length })}</span> : null}
+                  {mine.length ? <span className="shrink-0 rounded-pill bg-primary px-2.5 py-1 font-sans text-sm font-semibold tracking-normal text-primary-foreground">{t('journey.pick_count', { n: mine.length })}</span> : null}
                   <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 transition-transform', isOpen && 'rotate-180')} />
                 </button>
               </h2>
-              <div id={panel} hidden={!isOpen} className="p-3">
+              <div id={panel} hidden={!isOpen} className="px-4 pt-4 pb-5 sm:px-5">
                 {isOpen ? <ChipGroup items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} full={full} onToggle={toggle} label={say(g.name)} /> : null}
               </div>
             </section>

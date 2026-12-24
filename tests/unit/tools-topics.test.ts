@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { kits } from '@/content/generated/kits';
-import { skillGroups, skills } from '@/content/generated/skills';
+import { skillGroups, skills, worldGroups } from '@/content/generated/skills';
+import { GROUP_ICONS } from '@/components/icons/group-icons';
 import { toCvView, toPlainText } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
 import { timeline } from '@/lib/journey/engine';
@@ -53,6 +54,18 @@ describe('tools and topics fit the role', () => {
     }
     const used = new Set(kits.flatMap((k) => [...k.tools, ...k.topics].flatMap((g) => g.skills)));
     for (const s of skills) if (!s.id.startsWith('s.') && !s.group) expect(used.has(s.id), s.id).toBe(true);
+  });
+
+  it('gives every group an icon, never the same one twice on a screen', () => {
+    const worlds = Object.values(worldGroups).map((ids) => ids.map((id) => skillGroups.find((g) => g.id === id)!));
+    const screens = [...kits.flatMap((k) => [k.tools, k.topics]), ...worlds];
+    for (const groups of screens) {
+      const icons = groups.map((g) => GROUP_ICONS[g.name.en]);
+      for (const g of groups) expect(GROUP_ICONS[g.name.en], g.name.en).toBeDefined();
+      expect(new Set(icons).size, groups.map((g) => g.name.en).join(', ')).toBe(icons.length);
+    }
+    const names = new Set([...screens.flat(), ...skillGroups].map((g) => g.name.en));
+    expect(Object.keys(GROUP_ICONS).filter((n) => !names.has(n))).toEqual([]);
   });
 
   it('without a kit, shows the groups of the place first asked about, and never the tech lists', () => {
