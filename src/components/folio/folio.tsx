@@ -1,8 +1,8 @@
 'use client';
 
-import { motion, useReducedMotionConfig } from 'motion/react';
+import { AnimatePresence, type MotionValue, motion, useMotionValue, useReducedMotionConfig, useSpring, useTransform } from 'motion/react';
 import dynamic from 'next/dynamic';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type PointerEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { FOLIO_POSE_INDEX, FOLIO_RIVE_SRC, FOLIO_RIVE_STATE_MACHINE } from '@/lib/rive/runtime';
 import { cn } from '@/lib/utils';
 
@@ -39,6 +39,8 @@ type FolioProps = {
   size?: FolioSize;
   /** Enable playful hover/click reaction (defaults to true). */
   interactive?: boolean;
+  /** Optional short greeting pill shown beside Folio's hand on hover (used on the home hero). */
+  greeting?: string;
   /** Optional .riv override (defaults to FOLIO_RIVE_SRC in src/lib/rive/runtime.ts). */
   riveSrc?: string | null;
   className?: string;
@@ -180,6 +182,90 @@ function BlinkOverlay({ eyes, id }: { eyes: [EyeSpec, EyeSpec]; id: string }) {
   );
 }
 
+/** Subtle cursor-tracking eye overlay clipped inside Folio's glossy dark eyes when hovered. */
+function EyeTrackOverlay({
+  eyes,
+  id,
+  active,
+  eyeX,
+  eyeY,
+}: {
+  eyes: [EyeSpec, EyeSpec];
+  id: string;
+  active: boolean;
+  eyeX: MotionValue<number>;
+  eyeY: MotionValue<number>;
+}) {
+  return (
+    <motion.svg
+      viewBox="0 0 512 512"
+      aria-hidden="true"
+      focusable="false"
+      initial={false}
+      animate={{ opacity: active ? 1 : 0 }}
+      transition={{ duration: 0.16, ease: 'easeOut' }}
+      className="pointer-events-none absolute inset-0 size-full"
+    >
+      <defs>
+        <radialGradient id={`${id}-eye-bg`} cx="55%" cy="62%" r="68%">
+          <stop offset="0%" stopColor="#3e3542" />
+          <stop offset="65%" stopColor="#2d2734" />
+          <stop offset="100%" stopColor="#201921" />
+        </radialGradient>
+        {eyes.map((e, i) => (
+          <clipPath key={i} id={`${id}-eye-clip-${i}`}>
+            <ellipse cx={e.cx} cy={e.cy} rx={e.rx * 0.88} ry={e.ry * 0.88} />
+          </clipPath>
+        ))}
+      </defs>
+      {eyes.map((e, i) => (
+        <g key={i} clipPath={`url(#${id}-eye-clip-${i})`}>
+          {/* Matches Folio's native glossy dark eye interior so the static highlight never doubles */}
+          <ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} fill={`url(#${id}-eye-bg)`} />
+          <motion.g style={{ x: eyeX, y: eyeY }}>
+            {/* Subtle deep pupil core */}
+            <ellipse cx={e.cx} cy={e.cy + 1} rx={e.rx * 0.56} ry={e.ry * 0.58} fill="#1b1521" opacity={0.55} />
+            {/* Crisp upper-left specular highlight */}
+            <ellipse cx={e.cx - e.rx * 0.28} cy={e.cy - e.ry * 0.3} rx={4.8} ry={5.4} fill="#ffffff" />
+            {/* Tiny lower-right ambient catchlight */}
+            <circle cx={e.cx + e.rx * 0.3} cy={e.cy + e.ry * 0.34} r={2} fill="#ffffff" opacity={0.45} />
+          </motion.g>
+        </g>
+      ))}
+    </motion.svg>
+  );
+}
+
+const SPARKLES = [
+  { x: -34, y: -26, delay: 0, size: 12, color: '#ffc93c', top: '16%', left: '16%' },
+  { x: 34, y: -24, delay: 0.04, size: 11, color: '#62c6ff', top: '14%', left: '78%' },
+  { x: -28, y: -34, delay: 0.07, size: 9, color: '#ff8a73', top: '28%', left: '10%' },
+  { x: 30, y: -14, delay: 0.05, size: 10, color: '#3ddc97', top: '30%', left: '84%' },
+] as const;
+
+/** Cheerful 4-star burst played briefly when clicking/tapping Folio. */
+function SparkleBurst({ burstId }: { burstId: number }) {
+  return (
+    <span key={burstId} className="pointer-events-none absolute inset-0 overflow-visible">
+      {SPARKLES.map((s, i) => (
+        <motion.svg
+          key={i}
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+          style={{ top: s.top, left: s.left, width: s.size, height: s.size }}
+          className="absolute"
+          initial={{ opacity: 0, scale: 0.3, x: 0, y: 0, rotate: -25 }}
+          animate={{ opacity: [0, 1, 1, 0], scale: [0.3, 1.15, 0.9, 0.2], x: s.x, y: s.y, rotate: 40 }}
+          transition={{ duration: 0.62, delay: s.delay, ease: 'easeOut' }}
+        >
+          <path d="M12 1.5 L14.8 9.2 L22.5 12 L14.8 14.8 L12 22.5 L9.2 14.8 L1.5 12 L9.2 9.2 Z" fill={s.color} />
+        </motion.svg>
+      ))}
+    </span>
+  );
+}
+
 const SIZE_CLASS: Record<FolioSize, string> = {
   64: 'size-16',
   96: 'size-24',
@@ -199,6 +285,7 @@ export function Folio({
   bird = false,
   size = 96,
   interactive = true,
+  greeting,
   riveSrc = FOLIO_RIVE_SRC,
   className,
 }: FolioProps) {
@@ -207,50 +294,62 @@ export function Folio({
   const basePose = resolveFolioPose(mood, bird);
 
   const [hovered, setHovered] = useState(false);
-  const [clickedPose, setClickedPose] = useState<FolioPose | null>(null);
-  const [reactCount, setReactCount] = useState(0);
-  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [boopCount, setBoopCount] = useState(0);
+  const [sparkleId, setSparkleId] = useState(0);
+  const sparkleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Spring-driven pointer tracking (zero React re-renders on mouse move)
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 240, damping: 20, mass: 0.6 });
+  const smoothY = useSpring(pointerY, { stiffness: 240, damping: 20, mass: 0.6 });
+  const tiltY = useTransform(smoothX, [-1, 1], [-10, 10]);
+  const tiltX = useTransform(smoothY, [-1, 1], [8, -8]);
+  const eyeX = useTransform(smoothX, [-1, 1], [-4.5, 4.5]);
+  const eyeY = useTransform(smoothY, [-1, 1], [-3.5, 3.5]);
 
   useEffect(() => {
     preloadPoses();
     return () => {
-      if (clickTimer.current) clearTimeout(clickTimer.current);
+      if (sparkleTimer.current) clearTimeout(sparkleTimer.current);
     };
   }, []);
 
-  const hoverPose: FolioPose | null =
-    interactive && animated && hovered
-      ? basePose === 'eager-ready'
-        ? 'cheerful-wave'
-        : basePose === 'victory-jump'
-          ? 'victory-jump'
-          : 'eager-ready'
-      : null;
-
-  const activePose: FolioPose = clickedPose ?? hoverPose ?? basePose;
+  const activePose: FolioPose = basePose;
   const eyes = POSE_EYES[activePose];
   const blink = useNaturalBlink(animated && Boolean(eyes));
   const id = `folio${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
+  const handlePointerMove = (event: PointerEvent<HTMLSpanElement>) => {
+    if (!interactive || !animated) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+    const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+    pointerX.set(nx);
+    pointerY.set(ny);
+  };
+
+  const handlePointerLeave = () => {
+    setHovered(false);
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   const triggerPlayfulClick = () => {
-    if (!interactive) return;
-    setReactCount((c) => c + 1);
-    const next: FolioPose =
-      basePose === 'cheerful-wave'
-        ? 'eager-ready'
-        : basePose === 'victory-jump'
-          ? 'thrilled'
-          : 'cheerful-wave';
-    setClickedPose(next);
-    if (clickTimer.current) clearTimeout(clickTimer.current);
-    clickTimer.current = setTimeout(() => setClickedPose(null), 1600);
+    if (!interactive || !animated) return;
+    const next = boopCount + 1;
+    setBoopCount(next);
+    setSparkleId(next);
+    if (sparkleTimer.current) clearTimeout(sparkleTimer.current);
+    sparkleTimer.current = setTimeout(() => setSparkleId(0), 700);
   };
 
   const riveInputs = useMemo(
     () => ({ pose: FOLIO_POSE_INDEX[basePose], isHovered: hovered }),
     [basePose, hovered],
   );
-  const riveTrigger = useMemo(() => ({ name: 'react', count: reactCount }), [reactCount]);
+  const riveTrigger = useMemo(() => ({ name: 'react', count: boopCount }), [boopCount]);
 
   const isAirborne = activePose === 'victory-jump';
   const isWaving = activePose === 'cheerful-wave';
@@ -265,78 +364,131 @@ export function Folio({
 
   const webpVisual = (
     <>
-      {/* Soft centered ground shadow */}
+      {/* Soft centered ground shadow — subtly softens as Folio lifts on hover */}
       <span
         className={cn(
-          'pointer-events-none absolute inset-x-0 bottom-[3%] mx-auto h-[8%] rounded-full bg-black/45 blur-[4px]',
+          'pointer-events-none absolute inset-x-0 bottom-[3%] mx-auto h-[8%] rounded-full bg-black/45 blur-[4px] transition-[transform,opacity] duration-200',
           isAirborne ? 'w-[42%] opacity-60' : 'w-[58%] opacity-85',
+          hovered && animated && 'scale-95 opacity-65',
           animated && !isWaving && (isAirborne ? 'folio-shadow-jump' : 'folio-shadow-idle'),
         )}
       />
 
       {/* Idle breathing / floating loop container (still on Cheerful Wave so only the arm waves) */}
       <span className={cn('relative block size-full', motionClass)}>
-        {/* Smooth spring transition when switching poses or reacting on hover/click */}
+        {/* Elastic 3D cursor tilt + gentle hover lift */}
         <motion.span
-          key={activePose}
           className="relative block size-full"
-          initial={animated ? { opacity: 0.55, scale: 0.93, y: 3 } : false}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={animated ? { type: 'spring', stiffness: 420, damping: 24, mass: 0.7 } : { duration: 0 }}
+          style={animated ? { rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' } : undefined}
+          animate={animated ? (hovered ? { y: -4, scale: 1.03 } : { y: 0, scale: 1 }) : undefined}
+          transition={{ type: 'spring', stiffness: 320, damping: 22 }}
         >
-          {isWaving ? (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/folio/cheerful-wave-arm.webp"
-                alt=""
-                width={1024}
-                height={1024}
-                draggable={false}
-                decoding="async"
-                loading="eager"
-                fetchPriority={size >= 128 ? 'high' : undefined}
-                style={{ transformOrigin: '22.95% 54.64%' }}
-                className={cn('pointer-events-none absolute inset-0 block size-full object-contain', animated && 'folio-arm-wave')}
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/folio/cheerful-wave-body.webp"
-                alt=""
-                width={1024}
-                height={1024}
-                draggable={false}
-                decoding="async"
-                loading="eager"
-                fetchPriority={size >= 128 ? 'high' : undefined}
-                className="relative block size-full object-contain"
-              />
-            </>
-          ) : (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={`/folio/${activePose}.webp`}
-              alt=""
-              width={1024}
-              height={1024}
-              draggable={false}
-              decoding="async"
-              loading="eager"
-              fetchPriority={size >= 128 ? 'high' : undefined}
-              className="block size-full object-contain"
-            />
-          )}
-          {blink && eyes ? <BlinkOverlay eyes={eyes} id={id} /> : null}
+          {/* Squishy cartoon "boop" hop on click/tap */}
+          <motion.span
+            key={`boop-${boopCount}`}
+            className="relative block size-full"
+            style={{ transformOrigin: '50% 92%' }}
+            animate={
+              animated && boopCount > 0
+                ? {
+                    scaleX: [1, 1.09, 0.94, 1.03, 1],
+                    scaleY: [1, 0.91, 1.08, 0.98, 1],
+                    y: [0, 3, -12, 0, 0],
+                  }
+                : undefined
+            }
+            transition={{ duration: 0.52, ease: 'easeOut' }}
+          >
+            {/* Smooth spring transition when base pose changes between journey steps */}
+            <motion.span
+              key={activePose}
+              className="relative block size-full"
+              initial={animated ? { opacity: 0.55, scale: 0.93, y: 3 } : false}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={animated ? { type: 'spring', stiffness: 420, damping: 24, mass: 0.7 } : { duration: 0 }}
+            >
+              {isWaving ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/folio/cheerful-wave-arm.webp"
+                    alt=""
+                    width={1024}
+                    height={1024}
+                    draggable={false}
+                    decoding="async"
+                    loading="eager"
+                    fetchPriority={size >= 128 ? 'high' : undefined}
+                    style={{ transformOrigin: '22.95% 54.64%' }}
+                    className={cn(
+                      'pointer-events-none absolute inset-0 block size-full object-contain',
+                      animated && (hovered ? 'folio-arm-wave-excited' : 'folio-arm-wave'),
+                    )}
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/folio/cheerful-wave-body.webp"
+                    alt=""
+                    width={1024}
+                    height={1024}
+                    draggable={false}
+                    decoding="async"
+                    loading="eager"
+                    fetchPriority={size >= 128 ? 'high' : undefined}
+                    className="relative block size-full object-contain"
+                  />
+                </>
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={`/folio/${activePose}.webp`}
+                  alt=""
+                  width={1024}
+                  height={1024}
+                  draggable={false}
+                  decoding="async"
+                  loading="eager"
+                  fetchPriority={size >= 128 ? 'high' : undefined}
+                  className="block size-full object-contain"
+                />
+              )}
+              {animated && eyes && !blink ? (
+                <EyeTrackOverlay eyes={eyes} id={id} active={hovered} eyeX={eyeX} eyeY={eyeY} />
+              ) : null}
+              {blink && eyes ? <BlinkOverlay eyes={eyes} id={id} /> : null}
+            </motion.span>
+          </motion.span>
         </motion.span>
       </span>
+
+      {/* Tiny floating greeting pill on hover (home hero) */}
+      <AnimatePresence>
+        {greeting && hovered && animated ? (
+          <motion.span
+            key="greeting"
+            initial={{ opacity: 0, y: 8, scale: 0.84 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.9 }}
+            transition={{ type: 'spring', stiffness: 460, damping: 24 }}
+            className="pointer-events-none absolute top-[10%] left-[2%] z-20 rounded-pill bg-card/95 px-3 py-1 text-xs font-bold whitespace-nowrap text-foreground shadow-raise ring-1 ring-white/15"
+          >
+            {greeting}
+          </motion.span>
+        ) : null}
+      </AnimatePresence>
+
+      {/* Click sparkle burst */}
+      {sparkleId > 0 && animated ? <SparkleBurst burstId={sparkleId} /> : null}
     </>
   );
 
   return (
     <span
       aria-hidden="true"
+      style={animated ? { perspective: 700 } : undefined}
       onPointerEnter={interactive ? () => setHovered(true) : undefined}
-      onPointerLeave={interactive ? () => setHovered(false) : undefined}
+      onPointerMove={interactive ? handlePointerMove : undefined}
+      onPointerLeave={interactive ? handlePointerLeave : undefined}
       onClick={interactive ? triggerPlayfulClick : undefined}
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center select-none',

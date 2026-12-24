@@ -40,7 +40,7 @@ export function Welcome() {
   return (
     <main id="main" className="flex min-h-[calc(100dvh-66px)] flex-col">
       <div className="mx-auto grid w-full max-w-5xl flex-1 content-center items-center gap-8 px-6 py-8 lg:grid-cols-2 lg:gap-16">
-        <HeroArt folds={folds} bird={flying} />
+        <HeroArt folds={folds} bird={flying} greeting={locale === 'fr' ? 'Coucou !' : 'Hi!'} />
         <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-8 text-center">
           <div className="flex flex-col gap-3">
             <h1 className="text-[1.75rem] leading-tight text-balance sm:text-4xl">{returning ? t('journey.back_title') : t('app.tagline')}</h1>
