@@ -3,7 +3,7 @@
 import { FileText } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { type ComponentType, useEffect } from 'react';
+import { type ComponentType, useEffect, useId, useState } from 'react';
 import { CvPreview } from '@/components/cv/cv-preview';
 import { loadPdf } from '@/components/cv/download-panel';
 import { ContactStep, CvLangStep, MarketStep } from '@/components/steps/about-you';
@@ -19,12 +19,13 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { back, current, remaining, stageDone, stagePart } from '@/lib/journey/engine';
-import type { StepKind } from '@/lib/journey/steps';
+import { visitStage } from '@/lib/journey/actions';
+import { back, current, remaining, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
+import { STAGES, type StepKind } from '@/lib/journey/steps';
 import { savedPart, useStore } from '@/store/store';
 import { useUi } from '@/store/ui-store';
 import { GameLayer } from './game-layer';
-import { StageBar } from './stage-bar';
+import { StageBar, StagePanel, StagePill } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
 
 // Loaded only if a lesson is shown (they are off for now: LESSONS_ON in steps.ts).
@@ -109,8 +110,13 @@ export function Journey() {
   const nav = useNav();
   const cvOpen = useUi((s) => s.cvOpen);
   const setCvOpen = useUi((s) => s.setCvOpen);
+  const [openForKey, setOpenForKey] = useState<string | null>(null);
+  const stagePanelId = useId();
   const entry = current(state);
   const { stage } = entry.def;
+  const stagesOpen = openForKey === entry.key;
+  const toggleStages = () => setOpenForKey((k) => (k === entry.key ? null : entry.key));
+  const closeStages = () => setOpenForKey(null);
 
   useAddressSync(entry.def.id, nav.back);
 
@@ -120,6 +126,9 @@ export function Journey() {
   }, [stage]);
 
   const folds = [1, 2, 3, 4, 5, 6].filter((s) => stageDone(state, s as 1)).length;
+  const doneCount = STAGES.filter((s) => stageDone(state, s)).length;
+  const reached = stageReached(state);
+  const part = stagePart(state);
   const canBack = back(state) !== null;
 
   const frame: FrameBase = {
@@ -129,8 +138,40 @@ export function Journey() {
     left: entry.def.kind === 'lesson' || stageDone(state, stage) ? undefined : remaining(state),
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
-    place: t(`journey.stage_${stage}`),
-    top: <StageBar here={stage} done={(s) => stageDone(state, s)} part={stagePart(state)} />,
+    place: (
+      <StagePill
+        here={stage}
+        doneCount={doneCount}
+        open={stagesOpen}
+        panelId={stagePanelId}
+        onToggle={toggleStages}
+      />
+    ),
+    top: (
+      <StageBar
+        here={stage}
+        done={(s) => stageDone(state, s)}
+        reached={reached}
+        part={part}
+        open={stagesOpen}
+        onToggle={toggleStages}
+      />
+    ),
+    panel: (
+      <StagePanel
+        id={stagePanelId}
+        open={stagesOpen}
+        onClose={closeStages}
+        here={stage}
+        done={(s) => stageDone(state, s)}
+        reached={reached}
+        part={part}
+        onSelect={(targetStage) => {
+          closeStages();
+          nav.apply((d) => visitStage(d, targetStage));
+        }}
+      />
+    ),
     corner: (
       // "Your CV" opens a sheet (PRD 5.1). The widest screens show the CV beside the question instead.
       <Button variant="outline" size="icon" className="xl:hidden" aria-label={t('common.your_cv')} title={t('common.your_cv')} onClick={() => setCvOpen(true)}>

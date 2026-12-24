@@ -6,7 +6,7 @@ import type { Entry } from '@/lib/journey/engine';
 import type { CvState } from '@/store/schema';
 
 /** Frame props every step passes on unchanged. */
-export type FrameBase = Pick<ComponentProps<typeof StepFrame>, 'stepKey' | 'top' | 'place' | 'corner' | 'left' | 'onBack' | 'onSkip' | 'folds' | 'bird'>;
+export type FrameBase = Pick<ComponentProps<typeof StepFrame>, 'stepKey' | 'top' | 'place' | 'panel' | 'corner' | 'left' | 'onBack' | 'onSkip' | 'folds' | 'bird'>;
 
 export type StepProps = {
   entry: Entry;

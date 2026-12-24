@@ -18,8 +18,10 @@ type StepFrameProps = {
   bird?: boolean;
   /** Above the step: the progress bar on the journey. */
   top?: ReactNode;
-  /** The stage's name, under the progress bar. */
-  place?: string;
+  /** The stage's name or interactive stage pill, under the progress bar. */
+  place?: ReactNode;
+  /** Optional expandable panel directly beneath the progress header (e.g. section checklist). */
+  panel?: ReactNode;
   /** At the end of the progress row: the "Your CV" button. */
   corner?: ReactNode;
   /** Steps left in this stage, shown as "2 quick taps left" (R-05). */
@@ -50,6 +52,7 @@ export function StepFrame({
   bird,
   top,
   place,
+  panel,
   corner,
   left,
   onBack,
@@ -89,11 +92,14 @@ export function StepFrame({
         {corner}
       </div>
       {place || left ? (
-        <div className="mt-1 flex items-center justify-between gap-4 text-sm font-semibold text-muted-foreground">
-          <p>{place}</p>
-          <p aria-live="polite">{left ? t('left_small', { n: left }) : null}</p>
+        <div className="mt-1 flex items-center justify-between gap-3 text-sm font-semibold text-muted-foreground">
+          <div className="min-w-0 flex-1">{typeof place === 'string' ? <p>{place}</p> : place}</div>
+          <p aria-live="polite" className="shrink-0">
+            {left ? t('left_small', { n: left }) : null}
+          </p>
         </div>
       ) : null}
+      {panel}
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
