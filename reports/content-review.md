@@ -3552,6 +3552,80 @@ For each task card: the line with no chip, with each single chip, and up to 20 s
 | s.teamwork | I work well with others | Je travaille bien avec les autres | Je travaille bien avec les autres |
 | s.time-management | I finish things on time | Je termine les choses à temps | Je termine les choses à temps |
 
+## Your skills: tool and topic groups (S2.4b, S2.4e)
+
+| Kit | English | Québec French | France French |
+|---|---|---|---|
+| it | Systems | Systèmes | Systèmes |
+| it | Office and email | Bureautique et courriel | Bureautique et messagerie |
+| it | Support tickets | Billets de soutien | Tickets de support |
+| it | Helping from a distance | Aide à distance | Aide à distance |
+| it | Accounts and devices | Comptes et appareils | Comptes et appareils |
+| it | Networks and security | Réseaux et sécurité | Réseaux et sécurité |
+| it | Scripts, servers and cloud | Scripts, serveurs et infonuagique | Scripts, serveurs et cloud |
+| it | AI assistants | Assistants IA | Assistants IA |
+| it | Computers | Ordinateurs | Ordinateurs |
+| it | Networks and cloud | Réseaux et infonuagique | Réseaux et cloud |
+| it | Security and privacy | Sécurité et vie privée | Sécurité et vie privée |
+| it | Helping people | Aide aux gens | Aide aux gens |
+| ux | Design and prototypes | Design et prototypes | Design et prototypes |
+| ux | Images and motion | Images et animation | Images et animation |
+| ux | Research and testing | Recherche et tests | Recherche et tests |
+| ux | Workshops and teamwork | Ateliers et travail d’équipe | Ateliers et travail d’équipe |
+| ux | Accessibility checks | Vérification de l’accessibilité | Vérification de l’accessibilité |
+| ux | Building for the web | Création Web | Création web |
+| ux | AI assistants | Assistants IA | Assistants IA |
+| ux | Design principles | Principes de design | Principes de design |
+| ux | Understanding people | Compréhension des gens | Compréhension des gens |
+| ux | From idea to screen | De l’idée à l’écran | De l’idée à l’écran |
+| ux | Working with a team | Travail en équipe | Travail en équipe |
+| dev | Programming languages | Langages de programmation | Langages de programmation |
+| dev | Frameworks and libraries | Cadriciels et bibliothèques | Frameworks et bibliothèques |
+| dev | Databases | Bases de données | Bases de données |
+| dev | Code and teamwork | Code et travail d’équipe | Code et travail d’équipe |
+| dev | Cloud and going live | Infonuagique et mise en ligne | Cloud et mise en ligne |
+| dev | Mobile apps and games | Applications mobiles et jeux | Applications mobiles et jeux |
+| dev | Testing | Tests | Tests |
+| dev | AI assistants | Assistants IA | Assistants IA |
+| dev | Writing code | Écriture de code | Écriture de code |
+| dev | Web and apps | Web et applications | Web et applications |
+| dev | Data and security | Données et sécurité | Données et sécurité |
+| dev | How teams build | Travail en équipe | Travail en équipe |
+| dev | Bigger systems | Grands systèmes | Grands systèmes |
+| qa | Test cases and bugs | Cas de test et bogues | Cas de test et bugs |
+| qa | Automated tests | Tests automatisés | Tests automatisés |
+| qa | API and speed tests | Tests d’API et de vitesse | Tests d’API et de vitesse |
+| qa | Browsers and devices | Navigateurs et appareils | Navigateurs et appareils |
+| qa | Languages and databases | Langages et bases de données | Langages et bases de données |
+| qa | Code and going live | Code et mise en ligne | Code et mise en ligne |
+| qa | Accessibility checks | Vérification de l’accessibilité | Vérification de l’accessibilité |
+| qa | AI assistants | Assistants IA | Assistants IA |
+| qa | Ways to test | Façons de tester | Façons de tester |
+| qa | Bugs | Bogues | Bugs |
+| qa | What makes a good product | Ce qui fait un bon produit | Ce qui fait un bon produit |
+| qa | How teams build | Travail en équipe | Travail en équipe |
+| data | Spreadsheets and lists | Tableurs et listes | Tableurs et listes |
+| data | Charts and dashboards | Graphiques et tableaux de bord | Graphiques et tableaux de bord |
+| data | Languages and libraries | Langages et bibliothèques | Langages et bibliothèques |
+| data | Databases and warehouses | Bases et entrepôts de données | Bases et entrepôts de données |
+| data | Moving and preparing data | Transfert et préparation de données | Transfert et préparation de données |
+| data | Statistics | Statistique | Statistique |
+| data | Website figures | Statistiques Web | Statistiques web |
+| data | Code and cloud | Code et infonuagique | Code et cloud |
+| data | AI assistants | Assistants IA | Assistants IA |
+| data | Good data | Données fiables | Données fiables |
+| data | Numbers and statistics | Chiffres et statistique | Chiffres et statistique |
+| data | Showing results | Présentation des résultats | Présentation des résultats |
+| pm | Planning and tracking | Planification et suivi | Planification et suivi |
+| pm | Documents | Documents | Documents |
+| pm | Numbers and reports | Chiffres et rapports | Chiffres et rapports |
+| pm | Meetings and messages | Réunions et messages | Réunions et messages |
+| pm | Diagrams and workshops | Schémas et ateliers | Schémas et ateliers |
+| pm | AI assistants | Assistants IA | Assistants IA |
+| pm | Planning | Planification | Planification |
+| pm | Ways of working | Méthodes de travail | Méthodes de travail |
+| pm | People and communication | Personnes et communication | Personnes et communication |
+
 ## Skill names
 
 | Id | English | Québec French | France French |
@@ -3688,3 +3762,303 @@ For each task card: the line with no chip, with each single chip, and up to 20 s
 | k.charts | Choosing the right chart | Choix du bon type de graphique | Choix du bon type de graphique |
 | k.risks | Project scope and risks | Portée et risques d’un projet | Périmètre et risques d’un projet |
 | k.budget | Project budget basics | Notions de budget de projet | Notions de budget de projet |
+| k.algorithms | Algorithms and data structures | Algorithmes et structures de données | Algorithmes et structures de données |
+| k.oop | Object-oriented programming | Programmation orientée objet | Programmation orientée objet |
+| k.clean-code | Writing clean code | Écriture de code clair | Écriture de code clair |
+| k.design-patterns | Software design patterns | Patrons de conception logicielle | Design patterns |
+| k.debugging | Debugging methods | Méthodes de débogage | Méthodes de débogage |
+| k.http | How the web works (HTTP) | Fonctionnement du Web (HTTP) | Fonctionnement du web (HTTP) |
+| k.apis | REST APIs | API REST | API REST |
+| k.graphql | GraphQL | GraphQL | GraphQL |
+| k.web-performance | Web performance | Performance Web | Performance web |
+| k.seo | Search engine optimization (SEO) | Référencement naturel (SEO) | Référencement naturel (SEO) |
+| k.data-modelling | Data modelling | Modélisation de données | Modélisation de données |
+| k.web-security | Web security (OWASP) | Sécurité Web (OWASP) | Sécurité web (OWASP) |
+| k.access | Accounts and access rights | Comptes et droits d’accès | Comptes et droits d’accès |
+| k.tdd | Test-driven development (TDD) | Développement piloté par les tests (TDD) | Développement piloté par les tests (TDD) |
+| k.code-review | Code review | Revue de code | Revue de code |
+| k.cicd | Continuous integration and delivery (CI/CD) | Intégration et déploiement continus (CI/CD) | Intégration et déploiement continus (CI/CD) |
+| k.architecture | Software architecture | Architecture logicielle | Architecture logicielle |
+| k.microservices | Microservices | Microservices | Microservices |
+| k.cloud | Cloud computing basics | Notions d’infonuagique | Notions de cloud |
+| k.heuristics | Usability heuristics (Nielsen) | Heuristiques d’utilisabilité (Nielsen) | Heuristiques d’utilisabilité (Nielsen) |
+| k.colour | Colour theory | Théorie des couleurs | Théorie des couleurs |
+| k.typography | Typography | Typographie | Typographie |
+| k.layout | Grids and layout | Grilles et mise en page | Grilles et mise en page |
+| k.usability-tests | Usability testing methods | Méthodes de test d’utilisabilité | Méthodes de test utilisateur |
+| k.surveys | Survey design | Conception de sondages | Conception de questionnaires |
+| k.personas | Personas | Personas | Personas |
+| k.journey-maps | Customer journey maps | Cartographie du parcours client | Cartographie du parcours client |
+| k.card-sorting | Card sorting | Tri par cartes | Tri par cartes |
+| k.ab-tests | A/B testing | Tests A/B | Tests A/B |
+| k.design-thinking | Design thinking | Pensée design | Design thinking |
+| k.info-architecture | Information architecture | Architecture de l’information | Architecture de l’information |
+| k.user-flows | User flows | Parcours utilisateur | Parcours utilisateur |
+| k.interaction | Interaction design | Design d’interaction | Design d’interaction |
+| k.design-systems | Design systems | Systèmes de design | Design systems |
+| k.ux-writing | UX writing | Rédaction UX | Rédaction UX |
+| k.mobile-guidelines | iOS and Android design guidelines | Règles de design iOS et Android | Règles de design iOS et Android |
+| k.handoff | Handing designs to developers | Transmission des maquettes au développement | Transmission des maquettes au développement |
+| k.hardware | Computer hardware | Matériel informatique | Matériel informatique |
+| k.troubleshooting | Troubleshooting methods | Méthodes de dépannage | Méthodes de dépannage |
+| k.printers | Printers and accessories | Imprimantes et périphériques | Imprimantes et périphériques |
+| k.backups | Backup and recovery | Sauvegarde et restauration | Sauvegarde et restauration |
+| k.virtualization | Virtual machines | Machines virtuelles | Machines virtuelles |
+| k.addressing | TCP/IP, DNS and DHCP | TCP/IP, DNS et DHCP | TCP/IP, DNS et DHCP |
+| k.vpn | VPN and remote access | VPN et accès à distance | VPN et accès à distance |
+| k.mfa | Multi-factor authentication (MFA) | Authentification multifacteur (MFA) | Authentification multifacteur (MFA) |
+| k.phishing | Spotting phishing emails | Détection de l’hameçonnage | Détection de l’hameçonnage |
+| k.itil | IT service management (ITIL) | Gestion des services informatiques (ITIL) | Gestion des services informatiques (ITIL) |
+| k.assets | IT asset management | Gestion du parc informatique | Gestion du parc informatique |
+| k.help-articles | Help articles | Articles d’aide | Articles d’aide |
+| k.test-design | Test design techniques | Techniques de conception de tests | Techniques de conception de tests |
+| k.exploratory | Exploratory testing | Tests exploratoires | Tests exploratoires |
+| k.regression-tests | Regression testing | Tests de régression | Tests de régression |
+| k.api-tests | API testing | Tests d’API | Tests d’API |
+| k.performance-tests | Performance testing | Tests de performance | Tests de performance |
+| k.mobile-tests | Mobile app testing | Tests d’applications mobiles | Tests d’applications mobiles |
+| k.test-automation | Test automation basics | Notions d’automatisation des tests | Notions d’automatisation des tests |
+| k.bug-priority | Bug severity and priority | Gravité et priorité des bogues | Gravité et priorité des bugs |
+| k.root-cause | Root cause analysis | Analyse des causes profondes | Analyse des causes profondes |
+| k.acceptance | Acceptance criteria | Critères d’acceptation | Critères d’acceptation |
+| k.bdd | Behaviour-driven development (BDD) | Développement piloté par le comportement (BDD) | Développement piloté par le comportement (BDD) |
+| k.data-cleaning | Data cleaning methods | Méthodes de nettoyage de données | Méthodes de nettoyage de données |
+| k.etl | Moving and preparing data (ETL) | Transfert et préparation de données (ETL) | Transfert et préparation de données (ETL) |
+| k.data-warehouse | Data warehouses | Entrepôts de données | Entrepôts de données |
+| k.data-governance | Data governance | Gouvernance des données | Gouvernance des données |
+| k.hypothesis | Hypothesis testing | Tests d’hypothèses | Tests d’hypothèses |
+| k.regression-analysis | Regression analysis | Analyse de régression | Analyse de régression |
+| k.forecasting | Forecasting | Prévisions | Prévisions |
+| k.sampling | Sampling methods | Méthodes d’échantillonnage | Méthodes d’échantillonnage |
+| k.machine-learning | Machine learning basics | Notions d’apprentissage automatique | Notions d’apprentissage automatique |
+| k.dashboards | Dashboard design | Conception de tableaux de bord | Conception de tableaux de bord |
+| k.kpis | Key performance indicators (KPIs) | Indicateurs clés de performance (KPI) | Indicateurs clés de performance (KPI) |
+| k.data-stories | Data storytelling | Mise en récit des données | Mise en récit des données |
+| k.schedules | Schedules and Gantt charts | Calendriers et diagrammes de Gantt | Plannings et diagrammes de Gantt |
+| k.critical-path | Critical path method | Méthode du chemin critique | Méthode du chemin critique |
+| k.resources | Resource planning | Planification des ressources | Planification des ressources |
+| k.business-case | Business cases | Analyse de rentabilité | Étude de rentabilité |
+| k.quality | Quality management | Gestion de la qualité | Gestion de la qualité |
+| k.scrum | Scrum | Scrum | Scrum |
+| k.kanban | Kanban | Kanban | Kanban |
+| k.waterfall | Waterfall method | Méthode en cascade | Méthode en cascade |
+| k.change | Change management | Gestion du changement | Conduite du changement |
+| k.stakeholders | Stakeholder management | Gestion des parties prenantes | Gestion des parties prenantes |
+| k.communication-plans | Communication plans | Plans de communication | Plans de communication |
+| k.meetings | Running meetings | Animation de réunions | Animation de réunions |
+| k.reporting | Progress reports | Rapports d’avancement | Rapports d’avancement |
+| k.contracts | Suppliers and contracts | Fournisseurs et contrats | Fournisseurs et contrats |
+| h.typescript | TypeScript | TypeScript | TypeScript |
+| h.java | Java | Java | Java |
+| h.csharp | C# | C# | C# |
+| h.cpp | C++ | C++ | C++ |
+| h.c | C | C | C |
+| h.php | PHP | PHP | PHP |
+| h.go | Go | Go | Go |
+| h.kotlin | Kotlin | Kotlin | Kotlin |
+| h.swift | Swift | Swift | Swift |
+| h.rust | Rust | Rust | Rust |
+| h.ruby | Ruby | Ruby | Ruby |
+| h.dart | Dart | Dart | Dart |
+| h.scala | Scala | Scala | Scala |
+| h.bash | Shell scripts (Bash) | Scripts shell (Bash) | Scripts shell (Bash) |
+| h.powershell | PowerShell | PowerShell | PowerShell |
+| h.nextjs | Next.js | Next.js | Next.js |
+| h.angular | Angular | Angular | Angular |
+| h.vue | Vue.js | Vue.js | Vue.js |
+| h.svelte | Svelte | Svelte | Svelte |
+| h.nodejs | Node.js | Node.js | Node.js |
+| h.express | Express | Express | Express |
+| h.nestjs | NestJS | NestJS | NestJS |
+| h.django | Django | Django | Django |
+| h.flask | Flask | Flask | Flask |
+| h.fastapi | FastAPI | FastAPI | FastAPI |
+| h.spring-boot | Spring Boot | Spring Boot | Spring Boot |
+| h.dotnet | .NET | .NET | .NET |
+| h.laravel | Laravel | Laravel | Laravel |
+| h.symfony | Symfony | Symfony | Symfony |
+| h.rails | Ruby on Rails | Ruby on Rails | Ruby on Rails |
+| h.tailwind | Tailwind CSS | Tailwind CSS | Tailwind CSS |
+| h.bootstrap | Bootstrap | Bootstrap | Bootstrap |
+| h.jquery | jQuery | jQuery | jQuery |
+| h.react-native | React Native | React Native | React Native |
+| h.flutter | Flutter | Flutter | Flutter |
+| h.android-studio | Android Studio | Android Studio | Android Studio |
+| h.xcode | Xcode | Xcode | Xcode |
+| h.unity | Unity | Unity | Unity |
+| h.unreal-engine | Unreal Engine | Unreal Engine | Unreal Engine |
+| h.godot | Godot | Godot | Godot |
+| h.postgresql | PostgreSQL | PostgreSQL | PostgreSQL |
+| h.mysql | MySQL | MySQL | MySQL |
+| h.sqlite | SQLite | SQLite | SQLite |
+| h.sql-server | Microsoft SQL Server | Microsoft SQL Server | Microsoft SQL Server |
+| h.oracle-database | Oracle Database | Oracle Database | Oracle Database |
+| h.mongodb | MongoDB | MongoDB | MongoDB |
+| h.redis | Redis | Redis | Redis |
+| h.firebase | Firebase | Firebase | Firebase |
+| h.supabase | Supabase | Supabase | Supabase |
+| h.elasticsearch | Elasticsearch | Elasticsearch | Elasticsearch |
+| h.github | GitHub | GitHub | GitHub |
+| h.gitlab | GitLab | GitLab | GitLab |
+| h.bitbucket | Bitbucket | Bitbucket | Bitbucket |
+| h.vs-code | Visual Studio Code | Visual Studio Code | Visual Studio Code |
+| h.visual-studio | Visual Studio | Visual Studio | Visual Studio |
+| h.intellij | IntelliJ IDEA | IntelliJ IDEA | IntelliJ IDEA |
+| h.confluence | Confluence | Confluence | Confluence |
+| h.storybook | Storybook | Storybook | Storybook |
+| h.aws | Amazon Web Services (AWS) | Amazon Web Services (AWS) | Amazon Web Services (AWS) |
+| h.azure | Microsoft Azure | Microsoft Azure | Microsoft Azure |
+| h.google-cloud | Google Cloud | Google Cloud | Google Cloud |
+| h.docker | Docker | Docker | Docker |
+| h.kubernetes | Kubernetes | Kubernetes | Kubernetes |
+| h.terraform | Terraform | Terraform | Terraform |
+| h.jenkins | Jenkins | Jenkins | Jenkins |
+| h.github-actions | GitHub Actions | GitHub Actions | GitHub Actions |
+| h.vercel | Vercel | Vercel | Vercel |
+| h.netlify | Netlify | Netlify | Netlify |
+| h.linux | Linux | Linux | Linux |
+| h.jest | Jest | Jest | Jest |
+| h.vitest | Vitest | Vitest | Vitest |
+| h.cypress | Cypress | Cypress | Cypress |
+| h.playwright | Playwright | Playwright | Playwright |
+| h.junit | JUnit | JUnit | JUnit |
+| h.pytest | pytest | pytest | pytest |
+| h.appium | Appium | Appium | Appium |
+| h.robot-framework | Robot Framework | Robot Framework | Robot Framework |
+| h.cucumber | Cucumber | Cucumber | Cucumber |
+| h.katalon | Katalon | Katalon | Katalon |
+| h.webdriverio | WebdriverIO | WebdriverIO | WebdriverIO |
+| h.chatgpt | ChatGPT | ChatGPT | ChatGPT |
+| h.claude | Claude | Claude | Claude |
+| h.claude-code | Claude Code | Claude Code | Claude Code |
+| h.github-copilot | GitHub Copilot | GitHub Copilot | GitHub Copilot |
+| h.cursor | Cursor | Cursor | Cursor |
+| h.gemini | Google Gemini | Google Gemini | Google Gemini |
+| h.ms-copilot | Microsoft Copilot | Microsoft Copilot | Microsoft Copilot |
+| h.midjourney | Midjourney | Midjourney | Midjourney |
+| h.adobe-firefly | Adobe Firefly | Adobe Firefly | Adobe Firefly |
+| h.figma-make | Figma Make | Figma Make | Figma Make |
+| h.figjam | FigJam | FigJam | FigJam |
+| h.sketch | Sketch | Sketch | Sketch |
+| h.adobe-xd | Adobe XD | Adobe XD | Adobe XD |
+| h.framer | Framer | Framer | Framer |
+| h.webflow | Webflow | Webflow | Webflow |
+| h.penpot | Penpot | Penpot | Penpot |
+| h.axure | Axure RP | Axure RP | Axure RP |
+| h.balsamiq | Balsamiq | Balsamiq | Balsamiq |
+| h.protopie | ProtoPie | ProtoPie | ProtoPie |
+| h.zeplin | Zeplin | Zeplin | Zeplin |
+| h.mural | Mural | Mural | Mural |
+| h.slack | Slack | Slack | Slack |
+| h.ms-teams | Microsoft Teams | Microsoft Teams | Microsoft Teams |
+| h.zoom | Zoom | Zoom | Zoom |
+| h.google-meet | Google Meet | Google Meet | Google Meet |
+| h.maze | Maze | Maze | Maze |
+| h.usertesting | UserTesting | UserTesting | UserTesting |
+| h.lookback | Lookback | Lookback | Lookback |
+| h.optimal-workshop | Optimal Workshop | Optimal Workshop | Optimal Workshop |
+| h.dovetail | Dovetail | Dovetail | Dovetail |
+| h.hotjar | Hotjar | Hotjar | Hotjar |
+| h.ms-clarity | Microsoft Clarity | Microsoft Clarity | Microsoft Clarity |
+| h.google-analytics | Google Analytics | Google Analytics | Google Analytics |
+| h.google-forms | Google Forms | Google Forms | Google Forms |
+| h.typeform | Typeform | Typeform | Typeform |
+| h.surveymonkey | SurveyMonkey | SurveyMonkey | SurveyMonkey |
+| h.indesign | Adobe InDesign | Adobe InDesign | Adobe InDesign |
+| h.after-effects | Adobe After Effects | Adobe After Effects | Adobe After Effects |
+| h.blender | Blender | Blender | Blender |
+| h.affinity | Affinity | Affinity | Affinity |
+| h.axe-devtools | axe DevTools | axe DevTools | axe DevTools |
+| h.wave | WAVE | WAVE | WAVE |
+| h.stark | Stark | Stark | Stark |
+| h.lighthouse | Lighthouse | Lighthouse | Lighthouse |
+| h.nvda | NVDA | NVDA | NVDA |
+| h.voiceover | VoiceOver | VoiceOver | VoiceOver |
+| h.windows-server | Windows Server | Windows Server | Windows Server |
+| h.chromeos | ChromeOS | ChromeOS | ChromeOS |
+| h.ios | iOS | iOS | iOS |
+| h.android | Android | Android | Android |
+| h.active-directory | Active Directory | Active Directory | Active Directory |
+| h.entra-id | Microsoft Entra ID | Microsoft Entra ID | Microsoft Entra ID |
+| h.intune | Microsoft Intune | Microsoft Intune | Microsoft Intune |
+| h.jamf | Jamf | Jamf | Jamf |
+| h.sccm | Microsoft Configuration Manager (SCCM) | Microsoft Configuration Manager (SCCM) | Microsoft Configuration Manager (SCCM) |
+| h.okta | Okta | Okta | Okta |
+| h.google-admin | Google Admin console | Console d’administration Google | Console d’administration Google |
+| h.sharepoint | SharePoint | SharePoint | SharePoint |
+| h.onedrive | OneDrive | OneDrive | OneDrive |
+| h.exchange | Microsoft Exchange | Microsoft Exchange | Microsoft Exchange |
+| h.servicenow | ServiceNow | ServiceNow | ServiceNow |
+| h.jira-service | Jira Service Management | Jira Service Management | Jira Service Management |
+| h.freshservice | Freshservice | Freshservice | Freshservice |
+| h.freshdesk | Freshdesk | Freshdesk | Freshdesk |
+| h.glpi | GLPI | GLPI | GLPI |
+| h.osticket | osTicket | osTicket | osTicket |
+| h.anydesk | AnyDesk | AnyDesk | AnyDesk |
+| h.quick-assist | Quick Assist (Windows) | Assistance rapide (Windows) | Assistance rapide (Windows) |
+| h.remote-desktop | Remote Desktop | Bureau à distance | Bureau à distance |
+| h.splashtop | Splashtop | Splashtop | Splashtop |
+| h.cisco | Cisco | Cisco | Cisco |
+| h.fortinet | Fortinet | Fortinet | Fortinet |
+| h.unifi | Ubiquiti UniFi | Ubiquiti UniFi | Ubiquiti UniFi |
+| h.wireshark | Wireshark | Wireshark | Wireshark |
+| h.bitlocker | BitLocker | BitLocker | BitLocker |
+| h.ms-defender | Microsoft Defender | Microsoft Defender | Microsoft Defender |
+| h.vmware | VMware | VMware | VMware |
+| h.hyper-v | Hyper-V | Hyper-V | Hyper-V |
+| h.virtualbox | VirtualBox | VirtualBox | VirtualBox |
+| h.azure-devops | Azure DevOps | Azure DevOps | Azure DevOps |
+| h.testrail | TestRail | TestRail | TestRail |
+| h.zephyr | Zephyr | Zephyr | Zephyr |
+| h.xray | Xray | Xray | Xray |
+| h.bugzilla | Bugzilla | Bugzilla | Bugzilla |
+| h.linear | Linear | Linear | Linear |
+| h.soapui | SoapUI | SoapUI | SoapUI |
+| h.swagger | Swagger (OpenAPI) | Swagger (OpenAPI) | Swagger (OpenAPI) |
+| h.jmeter | Apache JMeter | Apache JMeter | Apache JMeter |
+| h.grafana-k-six | Grafana k6 | Grafana k6 | Grafana k6 |
+| h.charles-proxy | Charles Proxy | Charles Proxy | Charles Proxy |
+| h.browserstack | BrowserStack | BrowserStack | BrowserStack |
+| h.sauce-labs | Sauce Labs | Sauce Labs | Sauce Labs |
+| h.power-query | Power Query | Power Query | Power Query |
+| h.excel-macros | Excel macros (VBA) | Macros Excel (VBA) | Macros Excel (VBA) |
+| h.airtable | Airtable | Airtable | Airtable |
+| h.ms-access | Microsoft Access | Microsoft Access | Microsoft Access |
+| h.data-studio | Data Studio (formerly Looker Studio) | Data Studio (anciennement Looker Studio) | Data Studio (anciennement Looker Studio) |
+| h.looker | Looker | Looker | Looker |
+| h.qlik | Qlik | Qlik | Qlik |
+| h.metabase | Metabase | Metabase | Metabase |
+| h.superset | Apache Superset | Apache Superset | Apache Superset |
+| h.r | R | R | R |
+| h.dax | DAX | DAX | DAX |
+| h.pandas | pandas | pandas | pandas |
+| h.numpy | NumPy | NumPy | NumPy |
+| h.matplotlib | Matplotlib | Matplotlib | Matplotlib |
+| h.scikit-learn | scikit-learn | scikit-learn | scikit-learn |
+| h.jupyter | Jupyter | Jupyter | Jupyter |
+| h.rstudio | RStudio | RStudio | RStudio |
+| h.bigquery | BigQuery | BigQuery | BigQuery |
+| h.snowflake | Snowflake | Snowflake | Snowflake |
+| h.databricks | Databricks | Databricks | Databricks |
+| h.spark | Apache Spark | Apache Spark | Apache Spark |
+| h.dbt | dbt | dbt | dbt |
+| h.airflow | Apache Airflow | Apache Airflow | Apache Airflow |
+| h.alteryx | Alteryx | Alteryx | Alteryx |
+| h.ms-fabric | Microsoft Fabric | Microsoft Fabric | Microsoft Fabric |
+| h.talend | Talend | Talend | Talend |
+| h.spss | SPSS | SPSS | SPSS |
+| h.sas | SAS | SAS | SAS |
+| h.stata | Stata | Stata | Stata |
+| h.matlab | MATLAB | MATLAB | MATLAB |
+| h.matomo | Matomo | Matomo | Matomo |
+| h.tag-manager | Google Tag Manager | Google Tag Manager | Google Tag Manager |
+| h.asana | Asana | Asana | Asana |
+| h.monday | monday.com | monday.com | monday.com |
+| h.clickup | ClickUp | ClickUp | ClickUp |
+| h.smartsheet | Smartsheet | Smartsheet | Smartsheet |
+| h.wrike | Wrike | Wrike | Wrike |
+| h.basecamp | Basecamp | Basecamp | Basecamp |
+| h.ms-planner | Microsoft Planner | Microsoft Planner | Microsoft Planner |
+| h.lucidchart | Lucidchart | Lucidchart | Lucidchart |
+| h.visio | Microsoft Visio | Microsoft Visio | Microsoft Visio |
+| h.draw-io | draw.io | draw.io | draw.io |

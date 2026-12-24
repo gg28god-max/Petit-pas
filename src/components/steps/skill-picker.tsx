@@ -1,0 +1,249 @@
+'use client';
+
+import { ChevronDown, Plus, Search, X } from 'lucide-react';
+import { useLocale } from 'next-intl';
+import { useId, useMemo, useState, type ReactNode } from 'react';
+import { StepFrame } from '@/components/shell/step-frame';
+import { Button } from '@/components/ui/button';
+import type { Lang, PickGroup } from '@/content/types';
+import { useMarketT } from '@/i18n/use-market-t';
+import { skillOf } from '@/lib/skills/infer';
+import { cleanOwn, nextOwnId, OWN_MAX, searchSkills } from '@/lib/skills/search';
+import { useSound } from '@/lib/sound/use-sound';
+import { cn } from '@/lib/utils';
+import type { CvState } from '@/store/schema';
+import { ChipGroup } from './parts';
+import { useSay } from './say';
+import type { StepProps } from './types';
+
+// One screen for picking tools or topics (R-76, R-77). Groups that fit the person's role, one open at a time, so the
+// screen stays short. Nothing from another line of work is offered; the search box finds it if they want it.
+
+const PREVIEW = 3;
+type OwnTools = CvState['ownTools'];
+
+/** Saves the picks. A tool or topic taken back here comes off the CV too. */
+function saveSkills(d: CvState, picked: string[], own: OwnTools) {
+  const gone = [...d.toolPicks, ...d.knowledge].filter((id) => !picked.includes(id));
+  d.toolPicks = picked.filter((id) => !id.startsWith('k.'));
+  d.knowledge = picked.filter((id) => id.startsWith('k.'));
+  d.tools = d.tools.filter((tool) => picked.includes(tool.skillId));
+  d.skills = d.skills.filter((s) => !gone.includes(s.skillId));
+  d.ownTools = own.filter((o) => picked.includes(o.id));
+}
+
+export function SkillPicker({
+  state,
+  nav,
+  frame,
+  groups,
+  elsewhere,
+  max,
+  prefix,
+  question,
+  hint,
+  none,
+}: Pick<StepProps, 'state' | 'nav' | 'frame'> & {
+  groups: PickGroup[];
+  /** Picks that belong to another job's screen: not shown here, and never touched. */
+  elsewhere?: string[];
+  max: number;
+  /** Tools ("h.") get the search box. Topics ("k.") are a short list. */
+  prefix: 'h.' | 'k.';
+  question: string;
+  hint?: string;
+  none: string;
+}) {
+  const t = useMarketT();
+  const say = useSay();
+  const play = useSound();
+  const baseId = useId();
+  const [picked, setPicked] = useState<string[]>([...state.toolPicks, ...state.knowledge]);
+  const [own, setOwn] = useState<OwnTools>(state.ownTools);
+  const listed = useMemo(() => groups.flatMap((g) => g.skills), [groups]);
+  // Picked, but in no group here: found with the search box, or typed. Kept on screen when tapped off, so it can be tapped back.
+  const [added, setAdded] = useState<string[]>(() => picked.filter((id) => id.startsWith(prefix) && !listed.includes(id) && !elsewhere?.includes(id)));
+  const [open, setOpen] = useState(() => Math.max(0, groups.findIndex((g) => g.skills.some((id) => picked.includes(id)))));
+
+  const name = (id: string) => {
+    const skill = skillOf({ ownTools: own }, id);
+    return skill ? say(skill.name) : '';
+  };
+  const visible = [...added, ...listed];
+  const count = visible.filter((id) => id.startsWith(prefix) && picked.includes(id)).length;
+  const full = count >= max;
+
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  /** From the search box: picks it, and shows where it went. */
+  const add = (id: string) => {
+    if (!picked.includes(id)) setPicked([...picked, id]);
+    const group = groups.findIndex((g) => g.skills.includes(id));
+    if (group !== -1) setOpen(group);
+    else if (!added.includes(id)) setAdded([...added, id]);
+  };
+  const addOwn = (text: string) => {
+    const id = nextOwnId([...own.map((o) => o.id), ...state.skills.map((s) => s.skillId)]);
+    setOwn([...own, { id, name: text }]);
+    add(id);
+  };
+  const save = (ids: string[]) => nav.finish((d) => saveSkills(d, ids, own));
+
+  return (
+    <StepFrame
+      {...frame}
+      question={question}
+      hint={hint}
+      ways={
+        // Only takes back what is on this screen: picks from another job stay.
+        <Button variant="ghost" size="sm" onClick={() => save(picked.filter((id) => !visible.includes(id)))}>
+          {none}
+        </Button>
+      }
+      onContinue={() => save(picked)}
+      continueDisabled={!visible.some((id) => picked.includes(id))}
+    >
+      {prefix === 'h.' ? <SkillSearch near={listed} own={own} picked={picked} full={full} name={name} onPick={add} onOwn={addOwn} /> : null}
+
+      <p role="status" className={full ? 'on-light rounded-card bg-amber px-4 py-3 font-semibold' : 'sr-only'}>
+        {full ? t('journey.pick_full', { n: count }) : ''}
+      </p>
+
+      {added.length ? (
+        <section className="flex flex-col gap-2">
+          <h2 className="font-heading text-base font-semibold">{t('journey.pick_added')}</h2>
+          <ChipGroup items={added.map((id) => ({ id, label: name(id) }))} selected={picked} full={full} onToggle={toggle} label={t('journey.pick_added')} />
+        </section>
+      ) : null}
+
+      <div className="flex flex-col gap-3">
+        {groups.map((g, i) => {
+          const mine = g.skills.filter((id) => picked.includes(id));
+          const isOpen = open === i;
+          const panel = `${baseId}-${i}`;
+          return (
+            <section key={g.name.en} className={cn('rounded-control', isOpen && 'bg-card/40')}>
+              <h2>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panel}
+                  onClick={() => {
+                    play('tap');
+                    setOpen(isOpen ? -1 : i);
+                  }}
+                  className="edge flex min-h-14 w-full items-center gap-3 rounded-control bg-card px-4 py-2.5 text-left hover:bg-accent"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-heading text-base font-semibold">{say(g.name)}</span>
+                    {/* What is inside, or what was picked, so a closed group still says something. */}
+                    {isOpen ? null : <span className="block truncate text-sm text-muted-foreground">{(mine.length ? mine : g.skills.slice(0, PREVIEW)).map(name).join(', ')}</span>}
+                  </span>
+                  {mine.length ? <span className="shrink-0 rounded-pill bg-primary px-2.5 py-1 text-sm font-semibold text-primary-foreground">{t('journey.pick_count', { n: mine.length })}</span> : null}
+                  <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 transition-transform', isOpen && 'rotate-180')} />
+                </button>
+              </h2>
+              <div id={panel} hidden={!isOpen} className="p-3">
+                {isOpen ? <ChipGroup items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} full={full} onToggle={toggle} label={say(g.name)} /> : null}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </StepFrame>
+  );
+}
+
+function SkillSearch({
+  near,
+  own,
+  picked,
+  full,
+  name,
+  onPick,
+  onOwn,
+}: {
+  near: string[];
+  own: OwnTools;
+  picked: string[];
+  full: boolean;
+  name: (id: string) => string;
+  onPick: (id: string) => void;
+  onOwn: (text: string) => void;
+}): ReactNode {
+  const t = useMarketT();
+  const lang = useLocale() as Lang;
+  const play = useSound();
+  const inputId = useId();
+  const [query, setQuery] = useState('');
+  const { ids, exact } = searchSkills(query, { lang, near, own });
+  const text = cleanOwn(query);
+  const canAdd = text.length >= 2 && !exact;
+
+  const choose = (action: () => void) => {
+    play('select');
+    action();
+    setQuery('');
+    document.getElementById(inputId)?.focus(); // the tapped result is gone: keep the keyboard where it was
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor={inputId} className="font-semibold">
+          {t('journey.pick_search_label')}
+        </label>
+        <div className="relative flex items-center">
+          <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 size-5 text-muted-foreground" />
+          <input
+            id={inputId}
+            type="text"
+            value={query}
+            maxLength={OWN_MAX}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="done"
+            placeholder={t('journey.pick_search_placeholder')}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.keyCode === 229) return;
+              e.preventDefault();
+              if (full) return;
+              // Enter takes the exact tool, or adds what was typed when nothing matches. In between, the person chooses.
+              if (exact) choose(() => onPick(ids[0]!));
+              else if (canAdd && ids.length === 0) choose(() => onOwn(text));
+            }}
+            className="field min-h-14 w-full rounded-control pr-12 pl-11 text-lg placeholder:text-muted-foreground"
+          />
+          {query ? (
+            <button
+              type="button"
+              aria-label={t('journey.role_clear_search')}
+              onClick={() => {
+                setQuery('');
+                document.getElementById(inputId)?.focus();
+              }}
+              className="absolute right-1 grid size-12 place-items-center rounded-control text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              <X aria-hidden="true" className="size-5" />
+            </button>
+          ) : null}
+        </div>
+      </div>
+      <p aria-live="polite" className="sr-only">
+        {text ? t('journey.pick_search_count', { n: ids.length }) : ''}
+      </p>
+      {ids.length || canAdd ? (
+        <div className="flex flex-wrap gap-2">
+          {ids.length ? <ChipGroup items={ids.map((id) => ({ id, label: name(id) }))} selected={picked} full={full} onToggle={(id) => choose(() => onPick(id))} label={t('journey.pick_search_label')} /> : null}
+          {canAdd ? (
+            <Button variant="outline" disabled={full} onClick={() => choose(() => onOwn(text))}>
+              <Plus aria-hidden="true" />
+              {t('journey.pick_own', { text })}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}

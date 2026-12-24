@@ -302,8 +302,14 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | no_skill_yet | No skills from this one yet. That's fine. | Pas de compétence pour celle-ci. Aucun souci. |
 | know_hint | Tap only what you really used. | Touchez seulement ce que vous avez vraiment utilisé. |
 | know_none | None of these | Rien de tout ça |
-| pick_tools | Tools | Outils |
-| pick_topics | Things you learned | Ce que vous avez appris |
+| pick_search_label | Find a tool | Chercher un outil |
+| pick_search_placeholder | e.g. Excel, Canva, Python | ex. Excel, Canva, Python |
+| pick_search_count | {n, plural, =0 {No match. You can add your own.} one {1 match.} other {# matches.}} | {n, plural, =0 {Aucun résultat. Vous pouvez ajouter le vôtre.} one {1 résultat.} other {# résultats.}} |
+| pick_own | Add "{text}" | Ajouter « {text} » |
+| pick_added | You added | Vous avez ajouté |
+| pick_count | {n, plural, one {1 picked} other {# picked}} | {n, plural, one {1 choix} other {# choix}} |
+| pick_full | That's {n}, plenty for a CV. Take one off to add another. | Vous en avez {n}, c'est bien assez pour un CV. Retirez-en un pour en ajouter un autre. |
+| pick_topics_hint | At school, at work or on your own. The basics count. | À l'école, au travail ou par vous-même. Les bases comptent. |
 | pick_used_hint | Once is enough. Work, school and home all count. | Même une seule fois, ça compte : au travail, à l'école ou à la maison. |
 | pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
 | pick_strong_hint | Pick up to 3. | Choisissez-en jusqu'à 3. |
@@ -436,7 +442,8 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.2 | Where did it happen? Pick one or two. / Où ça se passait ? Choisissez-en un ou deux. | The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.3 | What was your role? / Quel était votre rôle ? | Role chips from the deck (section 8). "Something else" opens a typed field. In a French CV, a small choice follows: "On your CV: {feminine} · {masculine}" / « Sur votre CV : {féminin} · {masculin} » |
 | S2.4 | Where and when? Both are optional. / Où et quand ? Les deux sont facultatifs. | Place (typed). Start and end: month and year buttons. "I still do this" / « J'y suis encore ». "I don't remember the month" / « Je ne me souviens plus du mois » |
-| S2.4b | What have you used or learned? / Qu'avez-vous déjà utilisé ou appris ? | Only with a role kit: 4 tools and 3 topics, then "Show me more" for the rest of the kit, then every tool in section 10.2 |
+| S2.4b | Which tools have you used? / Quels outils avez-vous déjà utilisés ? | Only with a role kit: the kit's tool groups (section 8.7), one open at a time, up to 12. The search box finds every tool in sections 10.2 and 10.6, and takes a tool we don't have |
+| S2.4e | What have you learned about? / Quels sujets connaissez-vous un peu ? | Only with a role kit: the kit's topic groups (section 8.7), up to 8. Comes right after S2.4b |
 | S2.4c | What can you do, even a little? / Que savez-vous faire, même un peu ? | Only with a role kit: the sentences in section 8.7, plus "I'm not sure" |
 | S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
 | S2.5 | Tap what's true for you. / Touchez ce qui est vrai pour vous. | Sort deck |
@@ -932,18 +939,18 @@ C07.need names a health condition, so it is shown as optional and the help text 
 
 ### 8.7 Role kits
 
-A kit is a small set of cards, tools, knowledge and situations written for one role (PRD R-76). It starts when the person picks a role listed below. Its first cards replace the usual first round at S2.5, and its other cards come at the start of the next round. In stage 3, its tools come first, then its knowledge, then its situations (section 9.1) in place of the general ones.
+A kit is a small set of cards, tools, knowledge and situations written for one role (PRD R-76). It starts when the person picks a role listed below. Its first cards replace the usual first round at S2.5, and its other cards come at the start of the next round. Its tools and topics are asked before the cards (or in stage 3 when the role was named after them). In stage 3, its situations (section 9.1) replace the general ones.
 
 **Kits**
 
-| Kit | Name (En / Fr) | Roles | First cards | More cards | Tools | Situations |
-|---|---|---|---|---|---|---|
-| it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | h.windows, h.macos, h.ms-suite, h.zendesk, h.jira, h.teamviewer | TS1, TS2 |
-| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | T01, T02, T03 | h.figma, h.miro, h.photoshop, h.illustrator, h.canva, h.html-css | TS6, TS7 |
-| dev | Web and software development / Développement Web et logiciel · *France:* Développement web et logiciel | webdev, software-dev | DV1, DV2, DV3, DV4, DV5 | T01, T02, T03 | h.html-css, h.javascript, h.python, h.version-control, h.sql, h.react | TS3, SC6 |
-| qa | Software testing / Test de logiciels | qa-tester | QA1, QA2, QA3, QA4, QA5 | T01, T02, T03 | h.jira, h.ms-excel, h.browser-tools, h.postman, h.selenium, h.sql | TS4, TS5 |
-| data | Data analysis / Analyse de données | data-analyst | DA1, DA2, DA3, DA4, DA5 | T01, T02, T03 | h.ms-excel, h.google-sheets, h.sql, h.python, h.power-bi, h.tableau | TS8, TS9 |
-| pm | Project coordination / Coordination de projets | project-coordinator | PC1, PC2, PC3, PC4, PC5 | T01, T02, T03 | h.jira, h.trello, h.ms-project, h.ms-excel, h.video-calls, h.notion | TS10, TS2 |
+| Kit | Name (En / Fr) | Roles | First cards | More cards | Situations |
+|---|---|---|---|---|---|
+| it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | TS1, TS2 |
+| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | T01, T02, T03 | TS6, TS7 |
+| dev | Web and software development / Développement Web et logiciel · *France:* Développement web et logiciel | webdev, software-dev | DV1, DV2, DV3, DV4, DV5 | T01, T02, T03 | TS3, SC6 |
+| qa | Software testing / Test de logiciels | qa-tester | QA1, QA2, QA3, QA4, QA5 | T01, T02, T03 | TS4, TS5 |
+| data | Data analysis / Analyse de données | data-analyst | DA1, DA2, DA3, DA4, DA5 | T01, T02, T03 | TS8, TS9 |
+| pm | Project coordination / Coordination de projets | project-coordinator | PC1, PC2, PC3, PC4, PC5 | T01, T02, T03 | TS10, TS2 |
 
 **Kit cards** (`T` cards are written to fit any tech kit)
 
@@ -1038,40 +1045,84 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | PC5.who | Between whom? / Entre qui ? | design: design and development teams → les équipes de design et de développement · clients: clients and the technical team → la clientèle et l'équipe technique · remote: teams in different places → des équipes à distance | |
 | PC5.how | How? / Comment ? | checkins: in regular check-ins → lors de rencontres régulières · *France:* lors de points réguliers · writing: by chat and email → par clavardage et par courriel · *France:* par chat et par e-mail · video: by video call → par visioconférence | |
 
-**Kit knowledge** (names in section 10.5). A person only sees the items linked to a card they said yes to, so each one they tap can count.
+**Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. The first group starts open. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
 
-| Kit | Knowledge | Used in |
+| Kit | Tool group (En / Fr) | Tools |
 |---|---|---|
-| it | k.os | IT1, IT2 |
-| it | k.networks | IT1, IT2 |
-| it | k.security | IT1, IT2 |
-| it | k.privacy | IT2, IT3, IT4 |
-| it | k.priorities | IT3, IT4 |
-| ux | k.usability | UX1, UX2, UX5 |
-| ux | k.accessibility | UX1, UX4 |
-| ux | k.visual | UX1, UX4 |
-| ux | k.responsive | UX1, UX2 |
-| ux | k.interviews | UX3 |
-| dev | k.responsive | DV1, DV5 |
-| dev | k.accessibility | DV1, DV5 |
-| dev | k.security | DV1, DV3 |
-| dev | k.databases | DV1, DV3 |
-| dev | k.lifecycle | DV1, DV2, DV4 |
-| qa | k.tests | QA1, QA2, QA4 |
-| qa | k.lifecycle | QA2, QA3, QA4 |
-| qa | k.accessibility | QA1, QA5 |
-| qa | k.usability | QA5 |
-| qa | k.agile | QA2, QA3 |
-| data | k.data-quality | DA1, DA4 |
-| data | k.statistics | DA2, DA5 |
-| data | k.databases | DA1, DA2 |
-| data | k.charts | DA3 |
-| data | k.privacy | DA1, DA2 |
-| pm | k.agile | PC1, PC3 |
-| pm | k.lifecycle | PC1, PC5 |
-| pm | k.risks | PC2, PC4 |
-| pm | k.budget | PC1, PC4 |
-| pm | k.privacy | PC2, PC3 |
+| it | Systems / Systèmes | h.windows, h.macos, h.linux, h.windows-server, h.ios, h.android, h.chromeos |
+| it | Office and email / Bureautique et courriel · *France:* Bureautique et messagerie | h.ms-suite, h.ms-outlook, h.ms-teams, h.google-workspace, h.sharepoint, h.onedrive, h.exchange, h.zoom |
+| it | Support tickets / Billets de soutien · *France:* Tickets de support | h.zendesk, h.jira, h.servicenow, h.jira-service, h.freshservice, h.freshdesk, h.glpi, h.osticket |
+| it | Helping from a distance / Aide à distance | h.teamviewer, h.anydesk, h.remote-desktop, h.quick-assist, h.splashtop |
+| it | Accounts and devices / Comptes et appareils | h.active-directory, h.entra-id, h.intune, h.sccm, h.jamf, h.okta, h.google-admin |
+| it | Networks and security / Réseaux et sécurité | h.cisco, h.fortinet, h.unifi, h.wireshark, h.bitlocker, h.ms-defender |
+| it | Scripts, servers and cloud / Scripts, serveurs et infonuagique · *France:* Scripts, serveurs et cloud | h.powershell, h.bash, h.python, h.vmware, h.hyper-v, h.virtualbox, h.azure, h.aws |
+| it | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.ms-copilot |
+| ux | Design and prototypes / Design et prototypes | h.figma, h.sketch, h.adobe-xd, h.framer, h.webflow, h.penpot, h.axure, h.balsamiq, h.protopie, h.zeplin |
+| ux | Images and motion / Images et animation | h.photoshop, h.illustrator, h.canva, h.indesign, h.after-effects, h.affinity, h.blender |
+| ux | Research and testing / Recherche et tests | h.maze, h.usertesting, h.optimal-workshop, h.lookback, h.dovetail, h.hotjar, h.ms-clarity, h.google-analytics, h.google-forms, h.typeform, h.surveymonkey |
+| ux | Workshops and teamwork / Ateliers et travail d'équipe | h.miro, h.figjam, h.mural, h.notion, h.jira, h.confluence, h.trello, h.slack |
+| ux | Accessibility checks / Vérification de l'accessibilité | h.stark, h.axe-devtools, h.wave, h.lighthouse, h.nvda, h.voiceover |
+| ux | Building for the web / Création Web · *France:* Création web | h.html-css, h.javascript, h.website-cms, h.storybook |
+| ux | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.figma-make, h.midjourney, h.adobe-firefly |
+| dev | Programming languages / Langages de programmation | h.html-css, h.javascript, h.typescript, h.python, h.java, h.csharp, h.cpp, h.c, h.php, h.go, h.kotlin, h.swift, h.rust, h.ruby, h.dart, h.scala, h.bash, h.powershell |
+| dev | Frameworks and libraries / Cadriciels et bibliothèques · *France:* Frameworks et bibliothèques | h.react, h.nextjs, h.angular, h.vue, h.svelte, h.nodejs, h.express, h.nestjs, h.django, h.flask, h.fastapi, h.spring-boot, h.dotnet, h.laravel, h.symfony, h.rails, h.tailwind, h.bootstrap, h.jquery |
+| dev | Databases / Bases de données | h.sql, h.postgresql, h.mysql, h.sqlite, h.sql-server, h.oracle-database, h.mongodb, h.redis, h.firebase, h.supabase, h.elasticsearch |
+| dev | Code and teamwork / Code et travail d'équipe | h.version-control, h.github, h.gitlab, h.bitbucket, h.vs-code, h.visual-studio, h.intellij, h.jira, h.confluence, h.postman, h.figma, h.storybook |
+| dev | Cloud and going live / Infonuagique et mise en ligne · *France:* Cloud et mise en ligne | h.docker, h.aws, h.azure, h.google-cloud, h.kubernetes, h.terraform, h.github-actions, h.jenkins, h.vercel, h.netlify, h.linux |
+| dev | Mobile apps and games / Applications mobiles et jeux | h.react-native, h.flutter, h.android-studio, h.xcode, h.unity, h.unreal-engine, h.godot |
+| dev | Testing / Tests | h.browser-tools, h.jest, h.vitest, h.cypress, h.playwright, h.selenium, h.junit, h.pytest |
+| dev | AI assistants / Assistants IA | h.github-copilot, h.claude-code, h.cursor, h.chatgpt, h.claude, h.gemini |
+| qa | Test cases and bugs / Cas de test et bogues · *France:* Cas de test et bugs | h.jira, h.ms-excel, h.azure-devops, h.testrail, h.zephyr, h.xray, h.confluence, h.bugzilla, h.linear, h.trello |
+| qa | Automated tests / Tests automatisés | h.selenium, h.cypress, h.playwright, h.appium, h.robot-framework, h.cucumber, h.katalon, h.webdriverio, h.junit, h.pytest |
+| qa | API and speed tests / Tests d'API et de vitesse | h.postman, h.soapui, h.swagger, h.jmeter, h.grafana-k-six, h.charles-proxy |
+| qa | Browsers and devices / Navigateurs et appareils | h.browser-tools, h.browserstack, h.sauce-labs, h.android-studio, h.xcode |
+| qa | Languages and databases / Langages et bases de données | h.sql, h.html-css, h.javascript, h.typescript, h.python, h.java, h.csharp |
+| qa | Code and going live / Code et mise en ligne | h.version-control, h.github, h.gitlab, h.github-actions, h.jenkins, h.docker |
+| qa | Accessibility checks / Vérification de l'accessibilité | h.axe-devtools, h.wave, h.lighthouse, h.nvda, h.voiceover |
+| qa | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.github-copilot |
+| data | Spreadsheets and lists / Tableurs et listes | h.ms-excel, h.google-sheets, h.power-query, h.excel-macros, h.airtable, h.ms-access |
+| data | Charts and dashboards / Graphiques et tableaux de bord | h.power-bi, h.tableau, h.data-studio, h.looker, h.qlik, h.metabase, h.superset |
+| data | Languages and libraries / Langages et bibliothèques | h.sql, h.python, h.r, h.dax, h.pandas, h.numpy, h.matplotlib, h.scikit-learn, h.jupyter, h.rstudio |
+| data | Databases and warehouses / Bases et entrepôts de données | h.postgresql, h.mysql, h.sql-server, h.oracle-database, h.sqlite, h.bigquery, h.snowflake, h.databricks |
+| data | Moving and preparing data / Transfert et préparation de données | h.dbt, h.alteryx, h.airflow, h.ms-fabric, h.spark, h.talend |
+| data | Statistics / Statistique | h.spss, h.sas, h.stata, h.matlab |
+| data | Website figures / Statistiques Web · *France:* Statistiques web | h.google-analytics, h.matomo, h.tag-manager |
+| data | Code and cloud / Code et infonuagique · *France:* Code et cloud | h.version-control, h.github, h.vs-code, h.aws, h.azure, h.google-cloud |
+| data | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.ms-copilot |
+| pm | Planning and tracking / Planification et suivi | h.jira, h.trello, h.ms-project, h.asana, h.monday, h.clickup, h.ms-planner, h.smartsheet, h.wrike, h.basecamp, h.linear, h.azure-devops |
+| pm | Documents / Documents | h.notion, h.ms-word, h.slides, h.google-workspace, h.confluence, h.sharepoint, h.onedrive |
+| pm | Numbers and reports / Chiffres et rapports | h.ms-excel, h.google-sheets, h.power-bi, h.tableau, h.airtable |
+| pm | Meetings and messages / Réunions et messages | h.ms-teams, h.zoom, h.google-meet, h.slack, h.ms-outlook |
+| pm | Diagrams and workshops / Schémas et ateliers | h.miro, h.mural, h.figjam, h.lucidchart, h.visio, h.draw-io |
+| pm | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.ms-copilot |
+
+**Topics** (S2.4e and S3.5b). What the person learned about. In brackets, the cards that use each topic.
+
+| Kit | Topic group (En / Fr) | Topics |
+|---|---|---|
+| it | Computers / Ordinateurs | k.os (IT1 IT2), k.hardware (IT1 IT2), k.troubleshooting (IT1 IT3), k.printers (IT1 IT2), k.backups (IT2), k.virtualization (IT2) |
+| it | Networks and cloud / Réseaux et infonuagique · *France:* Réseaux et cloud | k.networks (IT1 IT2), k.addressing (IT1), k.vpn (IT1 IT2), k.cloud (IT2) |
+| it | Security and privacy / Sécurité et vie privée | k.security (IT1 IT2), k.privacy (IT2 IT3 IT4), k.access (IT1 IT2), k.mfa (IT2 IT3), k.phishing (IT3) |
+| it | Helping people / Aide aux gens | k.priorities (IT3 IT4), k.help-articles (IT4), k.itil (IT3 IT4), k.assets (IT2 IT4) |
+| ux | Design principles / Principes de design | k.usability (UX1 UX2 UX5), k.visual (UX1 UX4), k.accessibility (UX1 UX4), k.responsive (UX1 UX2), k.colour (UX4), k.typography (UX4), k.layout (UX1 UX4), k.heuristics (UX3 UX5) |
+| ux | Understanding people / Compréhension des gens | k.interviews (UX3), k.usability-tests (UX3), k.surveys (UX3), k.personas (UX3), k.journey-maps (UX3), k.card-sorting (UX3), k.ab-tests (UX5) |
+| ux | From idea to screen / De l'idée à l'écran | k.user-flows (UX1 UX2), k.info-architecture (UX1), k.interaction (UX2), k.design-systems (UX4), k.ux-writing (UX1 UX5), k.mobile-guidelines (UX1 UX4) |
+| ux | Working with a team / Travail en équipe | k.design-thinking (UX1 UX2 UX3), k.handoff (UX2 UX4), k.agile (UX2 UX5) |
+| dev | Writing code / Écriture de code | k.algorithms (DV1 DV2), k.oop (DV1 DV3), k.clean-code (DV1 DV3), k.debugging (DV2), k.design-patterns (DV1 DV3) |
+| dev | Web and apps / Web et applications | k.responsive (DV1 DV5), k.accessibility (DV1 DV5), k.http (DV1 DV2), k.apis (DV1 DV3), k.graphql (DV1 DV3), k.web-performance (DV1 DV5), k.seo (DV1) |
+| dev | Data and security / Données et sécurité | k.databases (DV1 DV3), k.data-modelling (DV1), k.security (DV1 DV3), k.web-security (DV1 DV3), k.access (DV1), k.privacy (DV1) |
+| dev | How teams build / Travail en équipe | k.lifecycle (DV1 DV2 DV4), k.agile (DV1 DV4), k.code-review (DV3 DV4), k.tests (DV2 DV5), k.tdd (DV1 DV2) |
+| dev | Bigger systems / Grands systèmes | k.architecture (DV1 DV3), k.microservices (DV1 DV3), k.cloud (DV1), k.cicd (DV4) |
+| qa | Ways to test / Façons de tester | k.tests (QA1 QA2 QA4), k.test-design (QA2), k.exploratory (QA1), k.regression-tests (QA4), k.mobile-tests (QA1), k.api-tests (QA1), k.performance-tests (QA1), k.test-automation (QA1 QA4) |
+| qa | Bugs / Bogues · *France:* Bugs | k.bug-priority (QA3), k.root-cause (QA3), k.debugging (QA3) |
+| qa | What makes a good product / Ce qui fait un bon produit | k.accessibility (QA1 QA5), k.usability (QA5), k.responsive (QA1), k.acceptance (QA2) |
+| qa | How teams build / Travail en équipe | k.lifecycle (QA2 QA3 QA4), k.agile (QA2 QA3), k.bdd (QA2), k.cicd (QA4), k.databases (QA1), k.apis (QA1) |
+| data | Good data / Données fiables | k.data-quality (DA1 DA4), k.data-cleaning (DA1), k.databases (DA1 DA2), k.data-modelling (DA2), k.etl (DA1), k.data-warehouse (DA2), k.privacy (DA1 DA2), k.data-governance (DA4) |
+| data | Numbers and statistics / Chiffres et statistique | k.statistics (DA2 DA5), k.hypothesis (DA2), k.sampling (DA2), k.regression-analysis (DA2), k.ab-tests (DA2 DA5), k.forecasting (DA2 DA5), k.machine-learning (DA2) |
+| data | Showing results / Présentation des résultats | k.charts (DA3), k.dashboards (DA3), k.kpis (DA3 DA5), k.data-stories (DA5), k.agile (DA5) |
+| pm | Planning / Planification | k.risks (PC2 PC4), k.budget (PC1 PC4), k.schedules (PC1 PC4), k.resources (PC1), k.critical-path (PC1 PC4), k.quality (PC4), k.business-case (PC2) |
+| pm | Ways of working / Méthodes de travail | k.agile (PC1 PC3), k.scrum (PC1 PC3), k.kanban (PC1), k.waterfall (PC1), k.lifecycle (PC1 PC5), k.change (PC5) |
+| pm | People and communication / Personnes et communication | k.stakeholders (PC2 PC5), k.meetings (PC3), k.reporting (PC3 PC4), k.communication-plans (PC3 PC5), k.kpis (PC4), k.contracts (PC5), k.privacy (PC2 PC3) |
 **What you can do** (S2.4c). One plain sentence for each kit card. When someone taps it, the skill's name shows under it. The card that goes with it comes first at S2.5. A kit shows its 5 first cards' sentences and one from its other cards; "Show me more" opens the rest.
 
 | Card | Sentence (En / Fr) | Skill |
@@ -1191,9 +1242,9 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 
 | Step | Folio asks (En / Fr) | Answers |
 |---|---|---|
-| S3.4 | Tap anything you've used, even once. / Touchez tout ce que vous avez déjà utilisé, même une fois. | Hard skills grouped as in section 10.2, 6 at a time, then "Show me more" |
+| S3.4 | Tap anything you've used, even once. / Touchez tout ce que vous avez déjà utilisé, même une fois. | The tool groups of the person's roles (section 8.7) and worlds (section 10.2), one open at a time, with the search box |
 | S3.5 | How well do you know each one? / Jusqu'où connaissez-vous chacun ? | A deck, one tool at a time: I've tried it with help / J'ai essayé avec de l'aide · I can do it on my own / Je me débrouille sans aide · I've shown someone else how / J'ai montré à quelqu'un comment faire |
-| S3.5b | What did you need to know for this work? / Que fallait-il savoir pour faire ce travail ? | Only with a role kit: the kit's knowledge (section 8.7), plus "None of these" / « Rien de tout ça » |
+| S3.5b | What did you need to know for this work? / Que fallait-il savoir pour faire ce travail ? | Only with a role kit: the kit's topics (section 8.7) linked to a task they did, plus "None of these" / « Rien de tout ça » |
 | S3.6 | Here's your skill list. Pick the ones you want on your CV. / Voici votre liste de compétences. Choisissez celles que vous voulez sur votre CV. | Suggested skills to confirm (flip style), then up to 12 chosen, with Move up / Move down |
 | S4.1 | What's the highest level you've reached, or are working on? / Quel est le niveau le plus élevé que vous avez atteint, ou que vous visez en ce moment ? | Section 11, by market |
 | S4.2 | Which school, and which program? The program is optional. / Quel établissement, et quel programme ? Le programme est facultatif. | Two typed fields |
@@ -1339,6 +1390,17 @@ The last column is what people tap at S2.4d.
 | | h.ms-project ✱ | Microsoft Project | Microsoft Project |
 | | h.notion ✱ | Notion | Notion |
 
+**Groups shown at S3.4 for each world**, when the role has no kit. The search box finds the others.
+
+| World | Groups |
+|---|---|
+| universal | Office and documents, Digital and creative, Caring and community, Food, Events and speaking, Stock and upkeep, Money and tills |
+| shops | Money and tills, Food, Stock and upkeep, Office and documents |
+| office | Office and documents, Data and projects, Events and speaking |
+| digital | Digital and creative, Computers and IT, Data and projects, Office and documents |
+| school | Events and speaking, Digital and creative, Office and documents, Caring and community |
+| caring | Caring and community, Food, Stock and upkeep, Office and documents |
+
 ### 10.3 Behaviour ladder for tools (S3.5)
 
 | Choice (En / Fr) | On the CV |
@@ -1355,7 +1417,7 @@ The last column is what people tap at S2.4d.
 | Knowledge | Knowledge: | Connaissances : |
 | Soft skills | Personal strengths: | Qualités personnelles : |
 
-### 10.5 Knowledge (19)
+### 10.5 Knowledge (105)
 
 What someone knows, used by the role kits (section 8.7). It is suggested only when the person says they used it **and** said yes to a task that uses it.
 
@@ -1380,6 +1442,416 @@ What someone knows, used by the role kits (section 8.7). It is suggested only wh
 | k.charts | Choosing the right chart | Choix du bon type de graphique |
 | k.risks | Project scope and risks | Portée et risques d'un projet · *France:* Périmètre et risques d'un projet |
 | k.budget | Project budget basics | Notions de budget de projet |
+| k.algorithms | Algorithms and data structures | Algorithmes et structures de données |
+| k.oop | Object-oriented programming | Programmation orientée objet |
+| k.clean-code | Writing clean code | Écriture de code clair |
+| k.design-patterns | Software design patterns | Patrons de conception logicielle · *France:* Design patterns |
+| k.debugging | Debugging methods | Méthodes de débogage |
+| k.http | How the web works (HTTP) | Fonctionnement du Web (HTTP) · *France:* Fonctionnement du web (HTTP) |
+| k.apis | REST APIs | API REST |
+| k.graphql | GraphQL | GraphQL |
+| k.web-performance | Web performance | Performance Web · *France:* Performance web |
+| k.seo | Search engine optimization (SEO) | Référencement naturel (SEO) |
+| k.data-modelling | Data modelling | Modélisation de données |
+| k.web-security | Web security (OWASP) | Sécurité Web (OWASP) · *France:* Sécurité web (OWASP) |
+| k.access | Accounts and access rights | Comptes et droits d'accès |
+| k.tdd | Test-driven development (TDD) | Développement piloté par les tests (TDD) |
+| k.code-review | Code review | Revue de code |
+| k.cicd | Continuous integration and delivery (CI/CD) | Intégration et déploiement continus (CI/CD) |
+| k.architecture | Software architecture | Architecture logicielle |
+| k.microservices | Microservices | Microservices |
+| k.cloud | Cloud computing basics | Notions d'infonuagique · *France:* Notions de cloud |
+| k.heuristics | Usability heuristics (Nielsen) | Heuristiques d'utilisabilité (Nielsen) |
+| k.colour | Colour theory | Théorie des couleurs |
+| k.typography | Typography | Typographie |
+| k.layout | Grids and layout | Grilles et mise en page |
+| k.usability-tests | Usability testing methods | Méthodes de test d'utilisabilité · *France:* Méthodes de test utilisateur |
+| k.surveys | Survey design | Conception de sondages · *France:* Conception de questionnaires |
+| k.personas | Personas | Personas |
+| k.journey-maps | Customer journey maps | Cartographie du parcours client |
+| k.card-sorting | Card sorting | Tri par cartes |
+| k.ab-tests | A/B testing | Tests A/B |
+| k.design-thinking | Design thinking | Pensée design · *France:* Design thinking |
+| k.info-architecture | Information architecture | Architecture de l'information |
+| k.user-flows | User flows | Parcours utilisateur |
+| k.interaction | Interaction design | Design d'interaction |
+| k.design-systems | Design systems | Systèmes de design · *France:* Design systems |
+| k.ux-writing | UX writing | Rédaction UX |
+| k.mobile-guidelines | iOS and Android design guidelines | Règles de design iOS et Android |
+| k.handoff | Handing designs to developers | Transmission des maquettes au développement |
+| k.hardware | Computer hardware | Matériel informatique |
+| k.troubleshooting | Troubleshooting methods | Méthodes de dépannage |
+| k.printers | Printers and accessories | Imprimantes et périphériques |
+| k.backups | Backup and recovery | Sauvegarde et restauration |
+| k.virtualization | Virtual machines | Machines virtuelles |
+| k.addressing | TCP/IP, DNS and DHCP | TCP/IP, DNS et DHCP |
+| k.vpn | VPN and remote access | VPN et accès à distance |
+| k.mfa | Multi-factor authentication (MFA) | Authentification multifacteur (MFA) |
+| k.phishing | Spotting phishing emails | Détection de l'hameçonnage |
+| k.itil | IT service management (ITIL) | Gestion des services informatiques (ITIL) |
+| k.assets | IT asset management | Gestion du parc informatique |
+| k.help-articles | Help articles | Articles d'aide |
+| k.test-design | Test design techniques | Techniques de conception de tests |
+| k.exploratory | Exploratory testing | Tests exploratoires |
+| k.regression-tests | Regression testing | Tests de régression |
+| k.api-tests | API testing | Tests d'API |
+| k.performance-tests | Performance testing | Tests de performance |
+| k.mobile-tests | Mobile app testing | Tests d'applications mobiles |
+| k.test-automation | Test automation basics | Notions d'automatisation des tests |
+| k.bug-priority | Bug severity and priority | Gravité et priorité des bogues · *France:* Gravité et priorité des bugs |
+| k.root-cause | Root cause analysis | Analyse des causes profondes |
+| k.acceptance | Acceptance criteria | Critères d'acceptation |
+| k.bdd | Behaviour-driven development (BDD) | Développement piloté par le comportement (BDD) |
+| k.data-cleaning | Data cleaning methods | Méthodes de nettoyage de données |
+| k.etl | Moving and preparing data (ETL) | Transfert et préparation de données (ETL) |
+| k.data-warehouse | Data warehouses | Entrepôts de données |
+| k.data-governance | Data governance | Gouvernance des données |
+| k.hypothesis | Hypothesis testing | Tests d'hypothèses |
+| k.regression-analysis | Regression analysis | Analyse de régression |
+| k.forecasting | Forecasting | Prévisions |
+| k.sampling | Sampling methods | Méthodes d'échantillonnage |
+| k.machine-learning | Machine learning basics | Notions d'apprentissage automatique |
+| k.dashboards | Dashboard design | Conception de tableaux de bord |
+| k.kpis | Key performance indicators (KPIs) | Indicateurs clés de performance (KPI) |
+| k.data-stories | Data storytelling | Mise en récit des données |
+| k.schedules | Schedules and Gantt charts | Calendriers et diagrammes de Gantt · *France:* Plannings et diagrammes de Gantt |
+| k.critical-path | Critical path method | Méthode du chemin critique |
+| k.resources | Resource planning | Planification des ressources |
+| k.business-case | Business cases | Analyse de rentabilité · *France:* Étude de rentabilité |
+| k.quality | Quality management | Gestion de la qualité |
+| k.scrum | Scrum | Scrum |
+| k.kanban | Kanban | Kanban |
+| k.waterfall | Waterfall method | Méthode en cascade |
+| k.change | Change management | Gestion du changement · *France:* Conduite du changement |
+| k.stakeholders | Stakeholder management | Gestion des parties prenantes |
+| k.communication-plans | Communication plans | Plans de communication |
+| k.meetings | Running meetings | Animation de réunions |
+| k.reporting | Progress reports | Rapports d'avancement |
+| k.contracts | Suppliers and contracts | Fournisseurs et contrats |
+
+### 10.6 More tools for the tech kits (214)
+
+Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 groups of section 10.2.
+
+| ID | En | Fr |
+|---|---|---|
+| h.typescript ✱ | TypeScript | TypeScript |
+| h.java ✱ | Java | Java |
+| h.csharp ✱ | C# | C# |
+| h.cpp ✱ | C++ | C++ |
+| h.c ✱ | C | C |
+| h.php ✱ | PHP | PHP |
+| h.go ✱ | Go | Go |
+| h.kotlin ✱ | Kotlin | Kotlin |
+| h.swift ✱ | Swift | Swift |
+| h.rust ✱ | Rust | Rust |
+| h.ruby ✱ | Ruby | Ruby |
+| h.dart ✱ | Dart | Dart |
+| h.scala ✱ | Scala | Scala |
+| h.bash | Shell scripts (Bash) | Scripts shell (Bash) |
+| h.powershell ✱ | PowerShell | PowerShell |
+| h.nextjs ✱ | Next.js | Next.js |
+| h.angular ✱ | Angular | Angular |
+| h.vue ✱ | Vue.js | Vue.js |
+| h.svelte ✱ | Svelte | Svelte |
+| h.nodejs ✱ | Node.js | Node.js |
+| h.express ✱ | Express | Express |
+| h.nestjs ✱ | NestJS | NestJS |
+| h.django ✱ | Django | Django |
+| h.flask ✱ | Flask | Flask |
+| h.fastapi ✱ | FastAPI | FastAPI |
+| h.spring-boot ✱ | Spring Boot | Spring Boot |
+| h.dotnet ✱ | .NET | .NET |
+| h.laravel ✱ | Laravel | Laravel |
+| h.symfony ✱ | Symfony | Symfony |
+| h.rails ✱ | Ruby on Rails | Ruby on Rails |
+| h.tailwind ✱ | Tailwind CSS | Tailwind CSS |
+| h.bootstrap ✱ | Bootstrap | Bootstrap |
+| h.jquery ✱ | jQuery | jQuery |
+| h.react-native ✱ | React Native | React Native |
+| h.flutter ✱ | Flutter | Flutter |
+| h.android-studio ✱ | Android Studio | Android Studio |
+| h.xcode ✱ | Xcode | Xcode |
+| h.unity ✱ | Unity | Unity |
+| h.unreal-engine ✱ | Unreal Engine | Unreal Engine |
+| h.godot ✱ | Godot | Godot |
+| h.postgresql ✱ | PostgreSQL | PostgreSQL |
+| h.mysql ✱ | MySQL | MySQL |
+| h.sqlite ✱ | SQLite | SQLite |
+| h.sql-server ✱ | Microsoft SQL Server | Microsoft SQL Server |
+| h.oracle-database ✱ | Oracle Database | Oracle Database |
+| h.mongodb ✱ | MongoDB | MongoDB |
+| h.redis ✱ | Redis | Redis |
+| h.firebase ✱ | Firebase | Firebase |
+| h.supabase ✱ | Supabase | Supabase |
+| h.elasticsearch ✱ | Elasticsearch | Elasticsearch |
+| h.github ✱ | GitHub | GitHub |
+| h.gitlab ✱ | GitLab | GitLab |
+| h.bitbucket ✱ | Bitbucket | Bitbucket |
+| h.vs-code ✱ | Visual Studio Code | Visual Studio Code |
+| h.visual-studio ✱ | Visual Studio | Visual Studio |
+| h.intellij ✱ | IntelliJ IDEA | IntelliJ IDEA |
+| h.confluence ✱ | Confluence | Confluence |
+| h.storybook ✱ | Storybook | Storybook |
+| h.aws ✱ | Amazon Web Services (AWS) | Amazon Web Services (AWS) |
+| h.azure ✱ | Microsoft Azure | Microsoft Azure |
+| h.google-cloud ✱ | Google Cloud | Google Cloud |
+| h.docker ✱ | Docker | Docker |
+| h.kubernetes ✱ | Kubernetes | Kubernetes |
+| h.terraform ✱ | Terraform | Terraform |
+| h.jenkins ✱ | Jenkins | Jenkins |
+| h.github-actions ✱ | GitHub Actions | GitHub Actions |
+| h.vercel ✱ | Vercel | Vercel |
+| h.netlify ✱ | Netlify | Netlify |
+| h.linux ✱ | Linux | Linux |
+| h.jest ✱ | Jest | Jest |
+| h.vitest ✱ | Vitest | Vitest |
+| h.cypress ✱ | Cypress | Cypress |
+| h.playwright ✱ | Playwright | Playwright |
+| h.junit ✱ | JUnit | JUnit |
+| h.pytest ✱ | pytest | pytest |
+| h.appium ✱ | Appium | Appium |
+| h.robot-framework ✱ | Robot Framework | Robot Framework |
+| h.cucumber ✱ | Cucumber | Cucumber |
+| h.katalon ✱ | Katalon | Katalon |
+| h.webdriverio ✱ | WebdriverIO | WebdriverIO |
+| h.chatgpt ✱ | ChatGPT | ChatGPT |
+| h.claude ✱ | Claude | Claude |
+| h.claude-code ✱ | Claude Code | Claude Code |
+| h.github-copilot ✱ | GitHub Copilot | GitHub Copilot |
+| h.cursor ✱ | Cursor | Cursor |
+| h.gemini ✱ | Google Gemini | Google Gemini |
+| h.ms-copilot ✱ | Microsoft Copilot | Microsoft Copilot |
+| h.midjourney ✱ | Midjourney | Midjourney |
+| h.adobe-firefly ✱ | Adobe Firefly | Adobe Firefly |
+| h.figma-make ✱ | Figma Make | Figma Make |
+| h.figjam ✱ | FigJam | FigJam |
+| h.sketch ✱ | Sketch | Sketch |
+| h.adobe-xd ✱ | Adobe XD | Adobe XD |
+| h.framer ✱ | Framer | Framer |
+| h.webflow ✱ | Webflow | Webflow |
+| h.penpot ✱ | Penpot | Penpot |
+| h.axure ✱ | Axure RP | Axure RP |
+| h.balsamiq ✱ | Balsamiq | Balsamiq |
+| h.protopie ✱ | ProtoPie | ProtoPie |
+| h.zeplin ✱ | Zeplin | Zeplin |
+| h.mural ✱ | Mural | Mural |
+| h.slack ✱ | Slack | Slack |
+| h.ms-teams ✱ | Microsoft Teams | Microsoft Teams |
+| h.zoom ✱ | Zoom | Zoom |
+| h.google-meet ✱ | Google Meet | Google Meet |
+| h.maze ✱ | Maze | Maze |
+| h.usertesting ✱ | UserTesting | UserTesting |
+| h.lookback ✱ | Lookback | Lookback |
+| h.optimal-workshop ✱ | Optimal Workshop | Optimal Workshop |
+| h.dovetail ✱ | Dovetail | Dovetail |
+| h.hotjar ✱ | Hotjar | Hotjar |
+| h.ms-clarity ✱ | Microsoft Clarity | Microsoft Clarity |
+| h.google-analytics ✱ | Google Analytics | Google Analytics |
+| h.google-forms ✱ | Google Forms | Google Forms |
+| h.typeform ✱ | Typeform | Typeform |
+| h.surveymonkey ✱ | SurveyMonkey | SurveyMonkey |
+| h.indesign ✱ | Adobe InDesign | Adobe InDesign |
+| h.after-effects ✱ | Adobe After Effects | Adobe After Effects |
+| h.blender ✱ | Blender | Blender |
+| h.affinity ✱ | Affinity | Affinity |
+| h.axe-devtools ✱ | axe DevTools | axe DevTools |
+| h.wave ✱ | WAVE | WAVE |
+| h.stark ✱ | Stark | Stark |
+| h.lighthouse ✱ | Lighthouse | Lighthouse |
+| h.nvda ✱ | NVDA | NVDA |
+| h.voiceover ✱ | VoiceOver | VoiceOver |
+| h.windows-server ✱ | Windows Server | Windows Server |
+| h.chromeos ✱ | ChromeOS | ChromeOS |
+| h.ios ✱ | iOS | iOS |
+| h.android ✱ | Android | Android |
+| h.active-directory ✱ | Active Directory | Active Directory |
+| h.entra-id ✱ | Microsoft Entra ID | Microsoft Entra ID |
+| h.intune ✱ | Microsoft Intune | Microsoft Intune |
+| h.jamf ✱ | Jamf | Jamf |
+| h.sccm ✱ | Microsoft Configuration Manager (SCCM) | Microsoft Configuration Manager (SCCM) |
+| h.okta ✱ | Okta | Okta |
+| h.google-admin | Google Admin console | Console d'administration Google |
+| h.sharepoint ✱ | SharePoint | SharePoint |
+| h.onedrive ✱ | OneDrive | OneDrive |
+| h.exchange ✱ | Microsoft Exchange | Microsoft Exchange |
+| h.servicenow ✱ | ServiceNow | ServiceNow |
+| h.jira-service ✱ | Jira Service Management | Jira Service Management |
+| h.freshservice ✱ | Freshservice | Freshservice |
+| h.freshdesk ✱ | Freshdesk | Freshdesk |
+| h.glpi ✱ | GLPI | GLPI |
+| h.osticket ✱ | osTicket | osTicket |
+| h.anydesk ✱ | AnyDesk | AnyDesk |
+| h.quick-assist | Quick Assist (Windows) | Assistance rapide (Windows) |
+| h.remote-desktop | Remote Desktop | Bureau à distance |
+| h.splashtop ✱ | Splashtop | Splashtop |
+| h.cisco ✱ | Cisco | Cisco |
+| h.fortinet ✱ | Fortinet | Fortinet |
+| h.unifi ✱ | Ubiquiti UniFi | Ubiquiti UniFi |
+| h.wireshark ✱ | Wireshark | Wireshark |
+| h.bitlocker ✱ | BitLocker | BitLocker |
+| h.ms-defender ✱ | Microsoft Defender | Microsoft Defender |
+| h.vmware ✱ | VMware | VMware |
+| h.hyper-v ✱ | Hyper-V | Hyper-V |
+| h.virtualbox ✱ | VirtualBox | VirtualBox |
+| h.azure-devops ✱ | Azure DevOps | Azure DevOps |
+| h.testrail ✱ | TestRail | TestRail |
+| h.zephyr ✱ | Zephyr | Zephyr |
+| h.xray ✱ | Xray | Xray |
+| h.bugzilla ✱ | Bugzilla | Bugzilla |
+| h.linear ✱ | Linear | Linear |
+| h.soapui ✱ | SoapUI | SoapUI |
+| h.swagger ✱ | Swagger (OpenAPI) | Swagger (OpenAPI) |
+| h.jmeter ✱ | Apache JMeter | Apache JMeter |
+| h.grafana-k-six ✱ | Grafana k6 | Grafana k6 |
+| h.charles-proxy ✱ | Charles Proxy | Charles Proxy |
+| h.browserstack ✱ | BrowserStack | BrowserStack |
+| h.sauce-labs ✱ | Sauce Labs | Sauce Labs |
+| h.power-query ✱ | Power Query | Power Query |
+| h.excel-macros | Excel macros (VBA) | Macros Excel (VBA) |
+| h.airtable ✱ | Airtable | Airtable |
+| h.ms-access ✱ | Microsoft Access | Microsoft Access |
+| h.data-studio | Data Studio (formerly Looker Studio) | Data Studio (anciennement Looker Studio) |
+| h.looker ✱ | Looker | Looker |
+| h.qlik ✱ | Qlik | Qlik |
+| h.metabase ✱ | Metabase | Metabase |
+| h.superset ✱ | Apache Superset | Apache Superset |
+| h.r ✱ | R | R |
+| h.dax ✱ | DAX | DAX |
+| h.pandas ✱ | pandas | pandas |
+| h.numpy ✱ | NumPy | NumPy |
+| h.matplotlib ✱ | Matplotlib | Matplotlib |
+| h.scikit-learn ✱ | scikit-learn | scikit-learn |
+| h.jupyter ✱ | Jupyter | Jupyter |
+| h.rstudio ✱ | RStudio | RStudio |
+| h.bigquery ✱ | BigQuery | BigQuery |
+| h.snowflake ✱ | Snowflake | Snowflake |
+| h.databricks ✱ | Databricks | Databricks |
+| h.spark ✱ | Apache Spark | Apache Spark |
+| h.dbt ✱ | dbt | dbt |
+| h.airflow ✱ | Apache Airflow | Apache Airflow |
+| h.alteryx ✱ | Alteryx | Alteryx |
+| h.ms-fabric ✱ | Microsoft Fabric | Microsoft Fabric |
+| h.talend ✱ | Talend | Talend |
+| h.spss ✱ | SPSS | SPSS |
+| h.sas ✱ | SAS | SAS |
+| h.stata ✱ | Stata | Stata |
+| h.matlab ✱ | MATLAB | MATLAB |
+| h.matomo ✱ | Matomo | Matomo |
+| h.tag-manager ✱ | Google Tag Manager | Google Tag Manager |
+| h.asana ✱ | Asana | Asana |
+| h.monday ✱ | monday.com | monday.com |
+| h.clickup ✱ | ClickUp | ClickUp |
+| h.smartsheet ✱ | Smartsheet | Smartsheet |
+| h.wrike ✱ | Wrike | Wrike |
+| h.basecamp ✱ | Basecamp | Basecamp |
+| h.ms-planner ✱ | Microsoft Planner | Microsoft Planner |
+| h.lucidchart ✱ | Lucidchart | Lucidchart |
+| h.visio ✱ | Microsoft Visio | Microsoft Visio |
+| h.draw-io ✱ | draw.io | draw.io |
+
+**Other names people type** in the search box. Never shown.
+
+| ID | Also typed as |
+|---|---|
+| h.html-css | html, css, html5, css3 |
+| h.javascript | js, ecmascript |
+| h.python | py |
+| h.version-control | git |
+| h.sql | t-sql, pl/sql |
+| h.typescript | ts |
+| h.csharp | c sharp, csharp |
+| h.cpp | cpp, c plus plus |
+| h.go | golang |
+| h.bash | shell, zsh, sh |
+| h.powershell | ps1 |
+| h.nextjs | next |
+| h.vue | vue 3 |
+| h.nodejs | node |
+| h.express | expressjs |
+| h.spring-boot | spring, springboot |
+| h.dotnet | dot net, asp.net, asp.net core |
+| h.rails | ror |
+| h.tailwind | tailwindcss |
+| h.unreal-engine | ue5, unreal |
+| h.postgresql | postgres, psql |
+| h.sql-server | mssql |
+| h.oracle-database | oracle, oracle db |
+| h.mongodb | mongo |
+| h.vs-code | vscode, vs code |
+| h.intellij | intellij, jetbrains |
+| h.aws | aws, amazon web services, s3, ec2, lambda |
+| h.azure | azure |
+| h.google-cloud | gcp, google cloud platform |
+| h.kubernetes | k8s |
+| h.linux | ubuntu, debian, red hat, fedora |
+| h.chatgpt | openai, gpt |
+| h.claude | anthropic |
+| h.github-copilot | copilot |
+| h.ms-copilot | copilot |
+| h.gemini | bard |
+| h.adobe-xd | xd |
+| h.axure | axure |
+| h.ms-teams | teams |
+| h.google-analytics | ga4, ga |
+| h.google-forms | google form |
+| h.after-effects | ae |
+| h.axe-devtools | axe |
+| h.chromeos | chromebook |
+| h.ios | iphone, ipad |
+| h.active-directory | ad, active directory domain services |
+| h.entra-id | azure ad, azure active directory, entra |
+| h.intune | intune, endpoint manager |
+| h.sccm | sccm, mecm, configmgr |
+| h.google-admin | g suite admin, google workspace admin |
+| h.ms-suite | office 365, microsoft office, o365, office |
+| h.ms-excel | excel |
+| h.ms-word | word |
+| h.ms-outlook | outlook |
+| h.google-workspace | g suite, gmail, google docs, google drive |
+| h.slides | powerpoint, google slides, keynote |
+| h.photoshop | photoshop, ps |
+| h.illustrator | illustrator, ai |
+| h.exchange | exchange |
+| h.remote-desktop | rdp |
+| h.unifi | ubiquiti |
+| h.ms-defender | defender |
+| h.vmware | vsphere, esxi |
+| h.azure-devops | ado, tfs |
+| h.swagger | openapi, swagger |
+| h.jmeter | jmeter |
+| h.grafana-k-six | k6 |
+| h.browser-tools | devtools, chrome devtools, dev tools |
+| h.excel-macros | vba, macros |
+| h.ms-access | access |
+| h.data-studio | looker studio, google data studio |
+| h.qlik | qlikview, qlik sense |
+| h.superset | superset |
+| h.r | r language, langage r |
+| h.scikit-learn | sklearn |
+| h.jupyter | jupyter notebook, jupyterlab |
+| h.spark | pyspark, spark |
+| h.airflow | airflow |
+| h.spss | ibm spss |
+| h.tag-manager | gtm |
+| h.power-bi | powerbi |
+| h.ms-project | ms project |
+| h.ms-planner | planner |
+| h.visio | visio |
+| h.draw-io | drawio, diagrams.net |
+| h.monday | monday |
+| h.pos | till, cash register, caisse enregistreuse |
+| h.website-cms | wordpress, shopify, wix, squarespace |
+| h.crm | salesforce, hubspot |
+| k.apis | api, apis, rest |
+| k.cicd | ci/cd, cicd |
+| k.agile | agile, scrum |
+| k.accessibility | wcag, a11y |
+| k.lifecycle | sdlc |
+| k.oop | oop, poo |
+| k.tdd | tdd |
+| k.bdd | bdd |
+| k.machine-learning | ml, machine learning |
 
 ---
 

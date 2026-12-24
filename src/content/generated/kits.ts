@@ -26,12 +26,188 @@ export const kits: Kit[] = [
       "T02"
     ],
     "tools": [
-      "h.windows",
-      "h.macos",
-      "h.ms-suite",
-      "h.zendesk",
-      "h.jira",
-      "h.teamviewer"
+      {
+        "name": {
+          "en": "Systems",
+          "fr": "Systèmes"
+        },
+        "skills": [
+          "h.windows",
+          "h.macos",
+          "h.linux",
+          "h.windows-server",
+          "h.ios",
+          "h.android",
+          "h.chromeos"
+        ]
+      },
+      {
+        "name": {
+          "en": "Office and email",
+          "fr": {
+            "CA": "Bureautique et courriel",
+            "FR": "Bureautique et messagerie"
+          }
+        },
+        "skills": [
+          "h.ms-suite",
+          "h.ms-outlook",
+          "h.ms-teams",
+          "h.google-workspace",
+          "h.sharepoint",
+          "h.onedrive",
+          "h.exchange",
+          "h.zoom"
+        ]
+      },
+      {
+        "name": {
+          "en": "Support tickets",
+          "fr": {
+            "CA": "Billets de soutien",
+            "FR": "Tickets de support"
+          }
+        },
+        "skills": [
+          "h.zendesk",
+          "h.jira",
+          "h.servicenow",
+          "h.jira-service",
+          "h.freshservice",
+          "h.freshdesk",
+          "h.glpi",
+          "h.osticket"
+        ]
+      },
+      {
+        "name": {
+          "en": "Helping from a distance",
+          "fr": "Aide à distance"
+        },
+        "skills": [
+          "h.teamviewer",
+          "h.anydesk",
+          "h.remote-desktop",
+          "h.quick-assist",
+          "h.splashtop"
+        ]
+      },
+      {
+        "name": {
+          "en": "Accounts and devices",
+          "fr": "Comptes et appareils"
+        },
+        "skills": [
+          "h.active-directory",
+          "h.entra-id",
+          "h.intune",
+          "h.sccm",
+          "h.jamf",
+          "h.okta",
+          "h.google-admin"
+        ]
+      },
+      {
+        "name": {
+          "en": "Networks and security",
+          "fr": "Réseaux et sécurité"
+        },
+        "skills": [
+          "h.cisco",
+          "h.fortinet",
+          "h.unifi",
+          "h.wireshark",
+          "h.bitlocker",
+          "h.ms-defender"
+        ]
+      },
+      {
+        "name": {
+          "en": "Scripts, servers and cloud",
+          "fr": {
+            "CA": "Scripts, serveurs et infonuagique",
+            "FR": "Scripts, serveurs et cloud"
+          }
+        },
+        "skills": [
+          "h.powershell",
+          "h.bash",
+          "h.python",
+          "h.vmware",
+          "h.hyper-v",
+          "h.virtualbox",
+          "h.azure",
+          "h.aws"
+        ]
+      },
+      {
+        "name": {
+          "en": "AI assistants",
+          "fr": "Assistants IA"
+        },
+        "skills": [
+          "h.chatgpt",
+          "h.claude",
+          "h.gemini",
+          "h.ms-copilot"
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "name": {
+          "en": "Computers",
+          "fr": "Ordinateurs"
+        },
+        "skills": [
+          "k.os",
+          "k.hardware",
+          "k.troubleshooting",
+          "k.printers",
+          "k.backups",
+          "k.virtualization"
+        ]
+      },
+      {
+        "name": {
+          "en": "Networks and cloud",
+          "fr": {
+            "CA": "Réseaux et infonuagique",
+            "FR": "Réseaux et cloud"
+          }
+        },
+        "skills": [
+          "k.networks",
+          "k.addressing",
+          "k.vpn",
+          "k.cloud"
+        ]
+      },
+      {
+        "name": {
+          "en": "Security and privacy",
+          "fr": "Sécurité et vie privée"
+        },
+        "skills": [
+          "k.security",
+          "k.privacy",
+          "k.access",
+          "k.mfa",
+          "k.phishing"
+        ]
+      },
+      {
+        "name": {
+          "en": "Helping people",
+          "fr": "Aide aux gens"
+        },
+        "skills": [
+          "k.priorities",
+          "k.help-articles",
+          "k.itil",
+          "k.assets"
+        ]
+      }
     ],
     "knowledge": [
       {
@@ -42,9 +218,61 @@ export const kits: Kit[] = [
         ]
       },
       {
+        "skill": "k.hardware",
+        "usedIn": [
+          "IT1",
+          "IT2"
+        ]
+      },
+      {
+        "skill": "k.troubleshooting",
+        "usedIn": [
+          "IT1",
+          "IT3"
+        ]
+      },
+      {
+        "skill": "k.printers",
+        "usedIn": [
+          "IT1",
+          "IT2"
+        ]
+      },
+      {
+        "skill": "k.backups",
+        "usedIn": [
+          "IT2"
+        ]
+      },
+      {
+        "skill": "k.virtualization",
+        "usedIn": [
+          "IT2"
+        ]
+      },
+      {
         "skill": "k.networks",
         "usedIn": [
           "IT1",
+          "IT2"
+        ]
+      },
+      {
+        "skill": "k.addressing",
+        "usedIn": [
+          "IT1"
+        ]
+      },
+      {
+        "skill": "k.vpn",
+        "usedIn": [
+          "IT1",
+          "IT2"
+        ]
+      },
+      {
+        "skill": "k.cloud",
+        "usedIn": [
           "IT2"
         ]
       },
@@ -64,9 +292,49 @@ export const kits: Kit[] = [
         ]
       },
       {
+        "skill": "k.access",
+        "usedIn": [
+          "IT1",
+          "IT2"
+        ]
+      },
+      {
+        "skill": "k.mfa",
+        "usedIn": [
+          "IT2",
+          "IT3"
+        ]
+      },
+      {
+        "skill": "k.phishing",
+        "usedIn": [
+          "IT3"
+        ]
+      },
+      {
         "skill": "k.priorities",
         "usedIn": [
           "IT3",
+          "IT4"
+        ]
+      },
+      {
+        "skill": "k.help-articles",
+        "usedIn": [
+          "IT4"
+        ]
+      },
+      {
+        "skill": "k.itil",
+        "usedIn": [
+          "IT3",
+          "IT4"
+        ]
+      },
+      {
+        "skill": "k.assets",
+        "usedIn": [
+          "IT2",
           "IT4"
         ]
       }
@@ -106,12 +374,175 @@ export const kits: Kit[] = [
       "T03"
     ],
     "tools": [
-      "h.figma",
-      "h.miro",
-      "h.photoshop",
-      "h.illustrator",
-      "h.canva",
-      "h.html-css"
+      {
+        "name": {
+          "en": "Design and prototypes",
+          "fr": "Design et prototypes"
+        },
+        "skills": [
+          "h.figma",
+          "h.sketch",
+          "h.adobe-xd",
+          "h.framer",
+          "h.webflow",
+          "h.penpot",
+          "h.axure",
+          "h.balsamiq",
+          "h.protopie",
+          "h.zeplin"
+        ]
+      },
+      {
+        "name": {
+          "en": "Images and motion",
+          "fr": "Images et animation"
+        },
+        "skills": [
+          "h.photoshop",
+          "h.illustrator",
+          "h.canva",
+          "h.indesign",
+          "h.after-effects",
+          "h.affinity",
+          "h.blender"
+        ]
+      },
+      {
+        "name": {
+          "en": "Research and testing",
+          "fr": "Recherche et tests"
+        },
+        "skills": [
+          "h.maze",
+          "h.usertesting",
+          "h.optimal-workshop",
+          "h.lookback",
+          "h.dovetail",
+          "h.hotjar",
+          "h.ms-clarity",
+          "h.google-analytics",
+          "h.google-forms",
+          "h.typeform",
+          "h.surveymonkey"
+        ]
+      },
+      {
+        "name": {
+          "en": "Workshops and teamwork",
+          "fr": "Ateliers et travail d’équipe"
+        },
+        "skills": [
+          "h.miro",
+          "h.figjam",
+          "h.mural",
+          "h.notion",
+          "h.jira",
+          "h.confluence",
+          "h.trello",
+          "h.slack"
+        ]
+      },
+      {
+        "name": {
+          "en": "Accessibility checks",
+          "fr": "Vérification de l’accessibilité"
+        },
+        "skills": [
+          "h.stark",
+          "h.axe-devtools",
+          "h.wave",
+          "h.lighthouse",
+          "h.nvda",
+          "h.voiceover"
+        ]
+      },
+      {
+        "name": {
+          "en": "Building for the web",
+          "fr": {
+            "CA": "Création Web",
+            "FR": "Création web"
+          }
+        },
+        "skills": [
+          "h.html-css",
+          "h.javascript",
+          "h.website-cms",
+          "h.storybook"
+        ]
+      },
+      {
+        "name": {
+          "en": "AI assistants",
+          "fr": "Assistants IA"
+        },
+        "skills": [
+          "h.chatgpt",
+          "h.claude",
+          "h.gemini",
+          "h.figma-make",
+          "h.midjourney",
+          "h.adobe-firefly"
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "name": {
+          "en": "Design principles",
+          "fr": "Principes de design"
+        },
+        "skills": [
+          "k.usability",
+          "k.visual",
+          "k.accessibility",
+          "k.responsive",
+          "k.colour",
+          "k.typography",
+          "k.layout",
+          "k.heuristics"
+        ]
+      },
+      {
+        "name": {
+          "en": "Understanding people",
+          "fr": "Compréhension des gens"
+        },
+        "skills": [
+          "k.interviews",
+          "k.usability-tests",
+          "k.surveys",
+          "k.personas",
+          "k.journey-maps",
+          "k.card-sorting",
+          "k.ab-tests"
+        ]
+      },
+      {
+        "name": {
+          "en": "From idea to screen",
+          "fr": "De l’idée à l’écran"
+        },
+        "skills": [
+          "k.user-flows",
+          "k.info-architecture",
+          "k.interaction",
+          "k.design-systems",
+          "k.ux-writing",
+          "k.mobile-guidelines"
+        ]
+      },
+      {
+        "name": {
+          "en": "Working with a team",
+          "fr": "Travail en équipe"
+        },
+        "skills": [
+          "k.design-thinking",
+          "k.handoff",
+          "k.agile"
+        ]
+      }
     ],
     "knowledge": [
       {
@@ -123,14 +554,14 @@ export const kits: Kit[] = [
         ]
       },
       {
-        "skill": "k.accessibility",
+        "skill": "k.visual",
         "usedIn": [
           "UX1",
           "UX4"
         ]
       },
       {
-        "skill": "k.visual",
+        "skill": "k.accessibility",
         "usedIn": [
           "UX1",
           "UX4"
@@ -144,9 +575,132 @@ export const kits: Kit[] = [
         ]
       },
       {
+        "skill": "k.colour",
+        "usedIn": [
+          "UX4"
+        ]
+      },
+      {
+        "skill": "k.typography",
+        "usedIn": [
+          "UX4"
+        ]
+      },
+      {
+        "skill": "k.layout",
+        "usedIn": [
+          "UX1",
+          "UX4"
+        ]
+      },
+      {
+        "skill": "k.heuristics",
+        "usedIn": [
+          "UX3",
+          "UX5"
+        ]
+      },
+      {
         "skill": "k.interviews",
         "usedIn": [
           "UX3"
+        ]
+      },
+      {
+        "skill": "k.usability-tests",
+        "usedIn": [
+          "UX3"
+        ]
+      },
+      {
+        "skill": "k.surveys",
+        "usedIn": [
+          "UX3"
+        ]
+      },
+      {
+        "skill": "k.personas",
+        "usedIn": [
+          "UX3"
+        ]
+      },
+      {
+        "skill": "k.journey-maps",
+        "usedIn": [
+          "UX3"
+        ]
+      },
+      {
+        "skill": "k.card-sorting",
+        "usedIn": [
+          "UX3"
+        ]
+      },
+      {
+        "skill": "k.ab-tests",
+        "usedIn": [
+          "UX5"
+        ]
+      },
+      {
+        "skill": "k.user-flows",
+        "usedIn": [
+          "UX1",
+          "UX2"
+        ]
+      },
+      {
+        "skill": "k.info-architecture",
+        "usedIn": [
+          "UX1"
+        ]
+      },
+      {
+        "skill": "k.interaction",
+        "usedIn": [
+          "UX2"
+        ]
+      },
+      {
+        "skill": "k.design-systems",
+        "usedIn": [
+          "UX4"
+        ]
+      },
+      {
+        "skill": "k.ux-writing",
+        "usedIn": [
+          "UX1",
+          "UX5"
+        ]
+      },
+      {
+        "skill": "k.mobile-guidelines",
+        "usedIn": [
+          "UX1",
+          "UX4"
+        ]
+      },
+      {
+        "skill": "k.design-thinking",
+        "usedIn": [
+          "UX1",
+          "UX2",
+          "UX3"
+        ]
+      },
+      {
+        "skill": "k.handoff",
+        "usedIn": [
+          "UX2",
+          "UX4"
+        ]
+      },
+      {
+        "skill": "k.agile",
+        "usedIn": [
+          "UX2",
+          "UX5"
         ]
       }
     ],
@@ -189,14 +743,273 @@ export const kits: Kit[] = [
       "T03"
     ],
     "tools": [
-      "h.html-css",
-      "h.javascript",
-      "h.python",
-      "h.version-control",
-      "h.sql",
-      "h.react"
+      {
+        "name": {
+          "en": "Programming languages",
+          "fr": "Langages de programmation"
+        },
+        "skills": [
+          "h.html-css",
+          "h.javascript",
+          "h.typescript",
+          "h.python",
+          "h.java",
+          "h.csharp",
+          "h.cpp",
+          "h.c",
+          "h.php",
+          "h.go",
+          "h.kotlin",
+          "h.swift",
+          "h.rust",
+          "h.ruby",
+          "h.dart",
+          "h.scala",
+          "h.bash",
+          "h.powershell"
+        ]
+      },
+      {
+        "name": {
+          "en": "Frameworks and libraries",
+          "fr": {
+            "CA": "Cadriciels et bibliothèques",
+            "FR": "Frameworks et bibliothèques"
+          }
+        },
+        "skills": [
+          "h.react",
+          "h.nextjs",
+          "h.angular",
+          "h.vue",
+          "h.svelte",
+          "h.nodejs",
+          "h.express",
+          "h.nestjs",
+          "h.django",
+          "h.flask",
+          "h.fastapi",
+          "h.spring-boot",
+          "h.dotnet",
+          "h.laravel",
+          "h.symfony",
+          "h.rails",
+          "h.tailwind",
+          "h.bootstrap",
+          "h.jquery"
+        ]
+      },
+      {
+        "name": {
+          "en": "Databases",
+          "fr": "Bases de données"
+        },
+        "skills": [
+          "h.sql",
+          "h.postgresql",
+          "h.mysql",
+          "h.sqlite",
+          "h.sql-server",
+          "h.oracle-database",
+          "h.mongodb",
+          "h.redis",
+          "h.firebase",
+          "h.supabase",
+          "h.elasticsearch"
+        ]
+      },
+      {
+        "name": {
+          "en": "Code and teamwork",
+          "fr": "Code et travail d’équipe"
+        },
+        "skills": [
+          "h.version-control",
+          "h.github",
+          "h.gitlab",
+          "h.bitbucket",
+          "h.vs-code",
+          "h.visual-studio",
+          "h.intellij",
+          "h.jira",
+          "h.confluence",
+          "h.postman",
+          "h.figma",
+          "h.storybook"
+        ]
+      },
+      {
+        "name": {
+          "en": "Cloud and going live",
+          "fr": {
+            "CA": "Infonuagique et mise en ligne",
+            "FR": "Cloud et mise en ligne"
+          }
+        },
+        "skills": [
+          "h.docker",
+          "h.aws",
+          "h.azure",
+          "h.google-cloud",
+          "h.kubernetes",
+          "h.terraform",
+          "h.github-actions",
+          "h.jenkins",
+          "h.vercel",
+          "h.netlify",
+          "h.linux"
+        ]
+      },
+      {
+        "name": {
+          "en": "Mobile apps and games",
+          "fr": "Applications mobiles et jeux"
+        },
+        "skills": [
+          "h.react-native",
+          "h.flutter",
+          "h.android-studio",
+          "h.xcode",
+          "h.unity",
+          "h.unreal-engine",
+          "h.godot"
+        ]
+      },
+      {
+        "name": {
+          "en": "Testing",
+          "fr": "Tests"
+        },
+        "skills": [
+          "h.browser-tools",
+          "h.jest",
+          "h.vitest",
+          "h.cypress",
+          "h.playwright",
+          "h.selenium",
+          "h.junit",
+          "h.pytest"
+        ]
+      },
+      {
+        "name": {
+          "en": "AI assistants",
+          "fr": "Assistants IA"
+        },
+        "skills": [
+          "h.github-copilot",
+          "h.claude-code",
+          "h.cursor",
+          "h.chatgpt",
+          "h.claude",
+          "h.gemini"
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "name": {
+          "en": "Writing code",
+          "fr": "Écriture de code"
+        },
+        "skills": [
+          "k.algorithms",
+          "k.oop",
+          "k.clean-code",
+          "k.debugging",
+          "k.design-patterns"
+        ]
+      },
+      {
+        "name": {
+          "en": "Web and apps",
+          "fr": "Web et applications"
+        },
+        "skills": [
+          "k.responsive",
+          "k.accessibility",
+          "k.http",
+          "k.apis",
+          "k.graphql",
+          "k.web-performance",
+          "k.seo"
+        ]
+      },
+      {
+        "name": {
+          "en": "Data and security",
+          "fr": "Données et sécurité"
+        },
+        "skills": [
+          "k.databases",
+          "k.data-modelling",
+          "k.security",
+          "k.web-security",
+          "k.access",
+          "k.privacy"
+        ]
+      },
+      {
+        "name": {
+          "en": "How teams build",
+          "fr": "Travail en équipe"
+        },
+        "skills": [
+          "k.lifecycle",
+          "k.agile",
+          "k.code-review",
+          "k.tests",
+          "k.tdd"
+        ]
+      },
+      {
+        "name": {
+          "en": "Bigger systems",
+          "fr": "Grands systèmes"
+        },
+        "skills": [
+          "k.architecture",
+          "k.microservices",
+          "k.cloud",
+          "k.cicd"
+        ]
+      }
     ],
     "knowledge": [
+      {
+        "skill": "k.algorithms",
+        "usedIn": [
+          "DV1",
+          "DV2"
+        ]
+      },
+      {
+        "skill": "k.oop",
+        "usedIn": [
+          "DV1",
+          "DV3"
+        ]
+      },
+      {
+        "skill": "k.clean-code",
+        "usedIn": [
+          "DV1",
+          "DV3"
+        ]
+      },
+      {
+        "skill": "k.debugging",
+        "usedIn": [
+          "DV2"
+        ]
+      },
+      {
+        "skill": "k.design-patterns",
+        "usedIn": [
+          "DV1",
+          "DV3"
+        ]
+      },
       {
         "skill": "k.responsive",
         "usedIn": [
@@ -212,10 +1025,37 @@ export const kits: Kit[] = [
         ]
       },
       {
-        "skill": "k.security",
+        "skill": "k.http",
+        "usedIn": [
+          "DV1",
+          "DV2"
+        ]
+      },
+      {
+        "skill": "k.apis",
         "usedIn": [
           "DV1",
           "DV3"
+        ]
+      },
+      {
+        "skill": "k.graphql",
+        "usedIn": [
+          "DV1",
+          "DV3"
+        ]
+      },
+      {
+        "skill": "k.web-performance",
+        "usedIn": [
+          "DV1",
+          "DV5"
+        ]
+      },
+      {
+        "skill": "k.seo",
+        "usedIn": [
+          "DV1"
         ]
       },
       {
@@ -226,10 +1066,96 @@ export const kits: Kit[] = [
         ]
       },
       {
+        "skill": "k.data-modelling",
+        "usedIn": [
+          "DV1"
+        ]
+      },
+      {
+        "skill": "k.security",
+        "usedIn": [
+          "DV1",
+          "DV3"
+        ]
+      },
+      {
+        "skill": "k.web-security",
+        "usedIn": [
+          "DV1",
+          "DV3"
+        ]
+      },
+      {
+        "skill": "k.access",
+        "usedIn": [
+          "DV1"
+        ]
+      },
+      {
+        "skill": "k.privacy",
+        "usedIn": [
+          "DV1"
+        ]
+      },
+      {
         "skill": "k.lifecycle",
         "usedIn": [
           "DV1",
           "DV2",
+          "DV4"
+        ]
+      },
+      {
+        "skill": "k.agile",
+        "usedIn": [
+          "DV1",
+          "DV4"
+        ]
+      },
+      {
+        "skill": "k.code-review",
+        "usedIn": [
+          "DV3",
+          "DV4"
+        ]
+      },
+      {
+        "skill": "k.tests",
+        "usedIn": [
+          "DV2",
+          "DV5"
+        ]
+      },
+      {
+        "skill": "k.tdd",
+        "usedIn": [
+          "DV1",
+          "DV2"
+        ]
+      },
+      {
+        "skill": "k.architecture",
+        "usedIn": [
+          "DV1",
+          "DV3"
+        ]
+      },
+      {
+        "skill": "k.microservices",
+        "usedIn": [
+          "DV1",
+          "DV3"
+        ]
+      },
+      {
+        "skill": "k.cloud",
+        "usedIn": [
+          "DV1"
+        ]
+      },
+      {
+        "skill": "k.cicd",
+        "usedIn": [
           "DV4"
         ]
       }
@@ -269,12 +1195,184 @@ export const kits: Kit[] = [
       "T03"
     ],
     "tools": [
-      "h.jira",
-      "h.ms-excel",
-      "h.browser-tools",
-      "h.postman",
-      "h.selenium",
-      "h.sql"
+      {
+        "name": {
+          "en": "Test cases and bugs",
+          "fr": {
+            "CA": "Cas de test et bogues",
+            "FR": "Cas de test et bugs"
+          }
+        },
+        "skills": [
+          "h.jira",
+          "h.ms-excel",
+          "h.azure-devops",
+          "h.testrail",
+          "h.zephyr",
+          "h.xray",
+          "h.confluence",
+          "h.bugzilla",
+          "h.linear",
+          "h.trello"
+        ]
+      },
+      {
+        "name": {
+          "en": "Automated tests",
+          "fr": "Tests automatisés"
+        },
+        "skills": [
+          "h.selenium",
+          "h.cypress",
+          "h.playwright",
+          "h.appium",
+          "h.robot-framework",
+          "h.cucumber",
+          "h.katalon",
+          "h.webdriverio",
+          "h.junit",
+          "h.pytest"
+        ]
+      },
+      {
+        "name": {
+          "en": "API and speed tests",
+          "fr": "Tests d’API et de vitesse"
+        },
+        "skills": [
+          "h.postman",
+          "h.soapui",
+          "h.swagger",
+          "h.jmeter",
+          "h.grafana-k-six",
+          "h.charles-proxy"
+        ]
+      },
+      {
+        "name": {
+          "en": "Browsers and devices",
+          "fr": "Navigateurs et appareils"
+        },
+        "skills": [
+          "h.browser-tools",
+          "h.browserstack",
+          "h.sauce-labs",
+          "h.android-studio",
+          "h.xcode"
+        ]
+      },
+      {
+        "name": {
+          "en": "Languages and databases",
+          "fr": "Langages et bases de données"
+        },
+        "skills": [
+          "h.sql",
+          "h.html-css",
+          "h.javascript",
+          "h.typescript",
+          "h.python",
+          "h.java",
+          "h.csharp"
+        ]
+      },
+      {
+        "name": {
+          "en": "Code and going live",
+          "fr": "Code et mise en ligne"
+        },
+        "skills": [
+          "h.version-control",
+          "h.github",
+          "h.gitlab",
+          "h.github-actions",
+          "h.jenkins",
+          "h.docker"
+        ]
+      },
+      {
+        "name": {
+          "en": "Accessibility checks",
+          "fr": "Vérification de l’accessibilité"
+        },
+        "skills": [
+          "h.axe-devtools",
+          "h.wave",
+          "h.lighthouse",
+          "h.nvda",
+          "h.voiceover"
+        ]
+      },
+      {
+        "name": {
+          "en": "AI assistants",
+          "fr": "Assistants IA"
+        },
+        "skills": [
+          "h.chatgpt",
+          "h.claude",
+          "h.gemini",
+          "h.github-copilot"
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "name": {
+          "en": "Ways to test",
+          "fr": "Façons de tester"
+        },
+        "skills": [
+          "k.tests",
+          "k.test-design",
+          "k.exploratory",
+          "k.regression-tests",
+          "k.mobile-tests",
+          "k.api-tests",
+          "k.performance-tests",
+          "k.test-automation"
+        ]
+      },
+      {
+        "name": {
+          "en": "Bugs",
+          "fr": {
+            "CA": "Bogues",
+            "FR": "Bugs"
+          }
+        },
+        "skills": [
+          "k.bug-priority",
+          "k.root-cause",
+          "k.debugging"
+        ]
+      },
+      {
+        "name": {
+          "en": "What makes a good product",
+          "fr": "Ce qui fait un bon produit"
+        },
+        "skills": [
+          "k.accessibility",
+          "k.usability",
+          "k.responsive",
+          "k.acceptance"
+        ]
+      },
+      {
+        "name": {
+          "en": "How teams build",
+          "fr": "Travail en équipe"
+        },
+        "skills": [
+          "k.lifecycle",
+          "k.agile",
+          "k.bdd",
+          "k.cicd",
+          "k.databases",
+          "k.apis"
+        ]
+      }
     ],
     "knowledge": [
       {
@@ -286,11 +1384,64 @@ export const kits: Kit[] = [
         ]
       },
       {
-        "skill": "k.lifecycle",
+        "skill": "k.test-design",
         "usedIn": [
-          "QA2",
-          "QA3",
+          "QA2"
+        ]
+      },
+      {
+        "skill": "k.exploratory",
+        "usedIn": [
+          "QA1"
+        ]
+      },
+      {
+        "skill": "k.regression-tests",
+        "usedIn": [
           "QA4"
+        ]
+      },
+      {
+        "skill": "k.mobile-tests",
+        "usedIn": [
+          "QA1"
+        ]
+      },
+      {
+        "skill": "k.api-tests",
+        "usedIn": [
+          "QA1"
+        ]
+      },
+      {
+        "skill": "k.performance-tests",
+        "usedIn": [
+          "QA1"
+        ]
+      },
+      {
+        "skill": "k.test-automation",
+        "usedIn": [
+          "QA1",
+          "QA4"
+        ]
+      },
+      {
+        "skill": "k.bug-priority",
+        "usedIn": [
+          "QA3"
+        ]
+      },
+      {
+        "skill": "k.root-cause",
+        "usedIn": [
+          "QA3"
+        ]
+      },
+      {
+        "skill": "k.debugging",
+        "usedIn": [
+          "QA3"
         ]
       },
       {
@@ -307,10 +1458,54 @@ export const kits: Kit[] = [
         ]
       },
       {
+        "skill": "k.responsive",
+        "usedIn": [
+          "QA1"
+        ]
+      },
+      {
+        "skill": "k.acceptance",
+        "usedIn": [
+          "QA2"
+        ]
+      },
+      {
+        "skill": "k.lifecycle",
+        "usedIn": [
+          "QA2",
+          "QA3",
+          "QA4"
+        ]
+      },
+      {
         "skill": "k.agile",
         "usedIn": [
           "QA2",
           "QA3"
+        ]
+      },
+      {
+        "skill": "k.bdd",
+        "usedIn": [
+          "QA2"
+        ]
+      },
+      {
+        "skill": "k.cicd",
+        "usedIn": [
+          "QA4"
+        ]
+      },
+      {
+        "skill": "k.databases",
+        "usedIn": [
+          "QA1"
+        ]
+      },
+      {
+        "skill": "k.apis",
+        "usedIn": [
+          "QA1"
         ]
       }
     ],
@@ -349,18 +1544,234 @@ export const kits: Kit[] = [
       "T03"
     ],
     "tools": [
-      "h.ms-excel",
-      "h.google-sheets",
-      "h.sql",
-      "h.python",
-      "h.power-bi",
-      "h.tableau"
+      {
+        "name": {
+          "en": "Spreadsheets and lists",
+          "fr": "Tableurs et listes"
+        },
+        "skills": [
+          "h.ms-excel",
+          "h.google-sheets",
+          "h.power-query",
+          "h.excel-macros",
+          "h.airtable",
+          "h.ms-access"
+        ]
+      },
+      {
+        "name": {
+          "en": "Charts and dashboards",
+          "fr": "Graphiques et tableaux de bord"
+        },
+        "skills": [
+          "h.power-bi",
+          "h.tableau",
+          "h.data-studio",
+          "h.looker",
+          "h.qlik",
+          "h.metabase",
+          "h.superset"
+        ]
+      },
+      {
+        "name": {
+          "en": "Languages and libraries",
+          "fr": "Langages et bibliothèques"
+        },
+        "skills": [
+          "h.sql",
+          "h.python",
+          "h.r",
+          "h.dax",
+          "h.pandas",
+          "h.numpy",
+          "h.matplotlib",
+          "h.scikit-learn",
+          "h.jupyter",
+          "h.rstudio"
+        ]
+      },
+      {
+        "name": {
+          "en": "Databases and warehouses",
+          "fr": "Bases et entrepôts de données"
+        },
+        "skills": [
+          "h.postgresql",
+          "h.mysql",
+          "h.sql-server",
+          "h.oracle-database",
+          "h.sqlite",
+          "h.bigquery",
+          "h.snowflake",
+          "h.databricks"
+        ]
+      },
+      {
+        "name": {
+          "en": "Moving and preparing data",
+          "fr": "Transfert et préparation de données"
+        },
+        "skills": [
+          "h.dbt",
+          "h.alteryx",
+          "h.airflow",
+          "h.ms-fabric",
+          "h.spark",
+          "h.talend"
+        ]
+      },
+      {
+        "name": {
+          "en": "Statistics",
+          "fr": "Statistique"
+        },
+        "skills": [
+          "h.spss",
+          "h.sas",
+          "h.stata",
+          "h.matlab"
+        ]
+      },
+      {
+        "name": {
+          "en": "Website figures",
+          "fr": {
+            "CA": "Statistiques Web",
+            "FR": "Statistiques web"
+          }
+        },
+        "skills": [
+          "h.google-analytics",
+          "h.matomo",
+          "h.tag-manager"
+        ]
+      },
+      {
+        "name": {
+          "en": "Code and cloud",
+          "fr": {
+            "CA": "Code et infonuagique",
+            "FR": "Code et cloud"
+          }
+        },
+        "skills": [
+          "h.version-control",
+          "h.github",
+          "h.vs-code",
+          "h.aws",
+          "h.azure",
+          "h.google-cloud"
+        ]
+      },
+      {
+        "name": {
+          "en": "AI assistants",
+          "fr": "Assistants IA"
+        },
+        "skills": [
+          "h.chatgpt",
+          "h.claude",
+          "h.gemini",
+          "h.ms-copilot"
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "name": {
+          "en": "Good data",
+          "fr": "Données fiables"
+        },
+        "skills": [
+          "k.data-quality",
+          "k.data-cleaning",
+          "k.databases",
+          "k.data-modelling",
+          "k.etl",
+          "k.data-warehouse",
+          "k.privacy",
+          "k.data-governance"
+        ]
+      },
+      {
+        "name": {
+          "en": "Numbers and statistics",
+          "fr": "Chiffres et statistique"
+        },
+        "skills": [
+          "k.statistics",
+          "k.hypothesis",
+          "k.sampling",
+          "k.regression-analysis",
+          "k.ab-tests",
+          "k.forecasting",
+          "k.machine-learning"
+        ]
+      },
+      {
+        "name": {
+          "en": "Showing results",
+          "fr": "Présentation des résultats"
+        },
+        "skills": [
+          "k.charts",
+          "k.dashboards",
+          "k.kpis",
+          "k.data-stories",
+          "k.agile"
+        ]
+      }
     ],
     "knowledge": [
       {
         "skill": "k.data-quality",
         "usedIn": [
           "DA1",
+          "DA4"
+        ]
+      },
+      {
+        "skill": "k.data-cleaning",
+        "usedIn": [
+          "DA1"
+        ]
+      },
+      {
+        "skill": "k.databases",
+        "usedIn": [
+          "DA1",
+          "DA2"
+        ]
+      },
+      {
+        "skill": "k.data-modelling",
+        "usedIn": [
+          "DA2"
+        ]
+      },
+      {
+        "skill": "k.etl",
+        "usedIn": [
+          "DA1"
+        ]
+      },
+      {
+        "skill": "k.data-warehouse",
+        "usedIn": [
+          "DA2"
+        ]
+      },
+      {
+        "skill": "k.privacy",
+        "usedIn": [
+          "DA1",
+          "DA2"
+        ]
+      },
+      {
+        "skill": "k.data-governance",
+        "usedIn": [
           "DA4"
         ]
       },
@@ -372,9 +1783,40 @@ export const kits: Kit[] = [
         ]
       },
       {
-        "skill": "k.databases",
+        "skill": "k.hypothesis",
         "usedIn": [
-          "DA1",
+          "DA2"
+        ]
+      },
+      {
+        "skill": "k.sampling",
+        "usedIn": [
+          "DA2"
+        ]
+      },
+      {
+        "skill": "k.regression-analysis",
+        "usedIn": [
+          "DA2"
+        ]
+      },
+      {
+        "skill": "k.ab-tests",
+        "usedIn": [
+          "DA2",
+          "DA5"
+        ]
+      },
+      {
+        "skill": "k.forecasting",
+        "usedIn": [
+          "DA2",
+          "DA5"
+        ]
+      },
+      {
+        "skill": "k.machine-learning",
+        "usedIn": [
           "DA2"
         ]
       },
@@ -385,10 +1827,28 @@ export const kits: Kit[] = [
         ]
       },
       {
-        "skill": "k.privacy",
+        "skill": "k.dashboards",
         "usedIn": [
-          "DA1",
-          "DA2"
+          "DA3"
+        ]
+      },
+      {
+        "skill": "k.kpis",
+        "usedIn": [
+          "DA3",
+          "DA5"
+        ]
+      },
+      {
+        "skill": "k.data-stories",
+        "usedIn": [
+          "DA5"
+        ]
+      },
+      {
+        "skill": "k.agile",
+        "usedIn": [
+          "DA5"
         ]
       }
     ],
@@ -427,28 +1887,141 @@ export const kits: Kit[] = [
       "T03"
     ],
     "tools": [
-      "h.jira",
-      "h.trello",
-      "h.ms-project",
-      "h.ms-excel",
-      "h.video-calls",
-      "h.notion"
+      {
+        "name": {
+          "en": "Planning and tracking",
+          "fr": "Planification et suivi"
+        },
+        "skills": [
+          "h.jira",
+          "h.trello",
+          "h.ms-project",
+          "h.asana",
+          "h.monday",
+          "h.clickup",
+          "h.ms-planner",
+          "h.smartsheet",
+          "h.wrike",
+          "h.basecamp",
+          "h.linear",
+          "h.azure-devops"
+        ]
+      },
+      {
+        "name": {
+          "en": "Documents",
+          "fr": "Documents"
+        },
+        "skills": [
+          "h.notion",
+          "h.ms-word",
+          "h.slides",
+          "h.google-workspace",
+          "h.confluence",
+          "h.sharepoint",
+          "h.onedrive"
+        ]
+      },
+      {
+        "name": {
+          "en": "Numbers and reports",
+          "fr": "Chiffres et rapports"
+        },
+        "skills": [
+          "h.ms-excel",
+          "h.google-sheets",
+          "h.power-bi",
+          "h.tableau",
+          "h.airtable"
+        ]
+      },
+      {
+        "name": {
+          "en": "Meetings and messages",
+          "fr": "Réunions et messages"
+        },
+        "skills": [
+          "h.ms-teams",
+          "h.zoom",
+          "h.google-meet",
+          "h.slack",
+          "h.ms-outlook"
+        ]
+      },
+      {
+        "name": {
+          "en": "Diagrams and workshops",
+          "fr": "Schémas et ateliers"
+        },
+        "skills": [
+          "h.miro",
+          "h.mural",
+          "h.figjam",
+          "h.lucidchart",
+          "h.visio",
+          "h.draw-io"
+        ]
+      },
+      {
+        "name": {
+          "en": "AI assistants",
+          "fr": "Assistants IA"
+        },
+        "skills": [
+          "h.chatgpt",
+          "h.claude",
+          "h.gemini",
+          "h.ms-copilot"
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "name": {
+          "en": "Planning",
+          "fr": "Planification"
+        },
+        "skills": [
+          "k.risks",
+          "k.budget",
+          "k.schedules",
+          "k.resources",
+          "k.critical-path",
+          "k.quality",
+          "k.business-case"
+        ]
+      },
+      {
+        "name": {
+          "en": "Ways of working",
+          "fr": "Méthodes de travail"
+        },
+        "skills": [
+          "k.agile",
+          "k.scrum",
+          "k.kanban",
+          "k.waterfall",
+          "k.lifecycle",
+          "k.change"
+        ]
+      },
+      {
+        "name": {
+          "en": "People and communication",
+          "fr": "Personnes et communication"
+        },
+        "skills": [
+          "k.stakeholders",
+          "k.meetings",
+          "k.reporting",
+          "k.communication-plans",
+          "k.kpis",
+          "k.contracts",
+          "k.privacy"
+        ]
+      }
     ],
     "knowledge": [
-      {
-        "skill": "k.agile",
-        "usedIn": [
-          "PC1",
-          "PC3"
-        ]
-      },
-      {
-        "skill": "k.lifecycle",
-        "usedIn": [
-          "PC1",
-          "PC5"
-        ]
-      },
       {
         "skill": "k.risks",
         "usedIn": [
@@ -461,6 +2034,116 @@ export const kits: Kit[] = [
         "usedIn": [
           "PC1",
           "PC4"
+        ]
+      },
+      {
+        "skill": "k.schedules",
+        "usedIn": [
+          "PC1",
+          "PC4"
+        ]
+      },
+      {
+        "skill": "k.resources",
+        "usedIn": [
+          "PC1"
+        ]
+      },
+      {
+        "skill": "k.critical-path",
+        "usedIn": [
+          "PC1",
+          "PC4"
+        ]
+      },
+      {
+        "skill": "k.quality",
+        "usedIn": [
+          "PC4"
+        ]
+      },
+      {
+        "skill": "k.business-case",
+        "usedIn": [
+          "PC2"
+        ]
+      },
+      {
+        "skill": "k.agile",
+        "usedIn": [
+          "PC1",
+          "PC3"
+        ]
+      },
+      {
+        "skill": "k.scrum",
+        "usedIn": [
+          "PC1",
+          "PC3"
+        ]
+      },
+      {
+        "skill": "k.kanban",
+        "usedIn": [
+          "PC1"
+        ]
+      },
+      {
+        "skill": "k.waterfall",
+        "usedIn": [
+          "PC1"
+        ]
+      },
+      {
+        "skill": "k.lifecycle",
+        "usedIn": [
+          "PC1",
+          "PC5"
+        ]
+      },
+      {
+        "skill": "k.change",
+        "usedIn": [
+          "PC5"
+        ]
+      },
+      {
+        "skill": "k.stakeholders",
+        "usedIn": [
+          "PC2",
+          "PC5"
+        ]
+      },
+      {
+        "skill": "k.meetings",
+        "usedIn": [
+          "PC3"
+        ]
+      },
+      {
+        "skill": "k.reporting",
+        "usedIn": [
+          "PC3",
+          "PC4"
+        ]
+      },
+      {
+        "skill": "k.communication-plans",
+        "usedIn": [
+          "PC3",
+          "PC5"
+        ]
+      },
+      {
+        "skill": "k.kpis",
+        "usedIn": [
+          "PC4"
+        ]
+      },
+      {
+        "skill": "k.contracts",
+        "usedIn": [
+          "PC5"
         ]
       },
       {

@@ -14,7 +14,7 @@ import { cardLine } from '@/lib/cv/line';
 import { experienceLines } from '@/lib/journey/engine';
 import { experienceHere } from '@/lib/journey/actions';
 import { levelUpCards, MAX_CHIPS, nextRound, remaining, worldsFor } from '@/lib/journey/rounds';
-import { flipSuggestions, skillById } from '@/lib/skills/infer';
+import { flipSuggestions, skillOf } from '@/lib/skills/infer';
 import { kitForRole } from '@/lib/kits';
 import { useSound } from '@/lib/sound/use-sound';
 import { frScreen } from '@/lib/typography';
@@ -278,7 +278,7 @@ export function SkillDecision({ skillId, state, nav }: { skillId: string; state:
   const say = useSay();
   const play = useSound();
   const [unsure, setUnsure] = useState(false);
-  const skill = skillById.get(skillId);
+  const skill = skillOf(state, skillId);
   const status = state.skills.find((s) => s.skillId === skillId)?.status;
   if (!skill) return null;
   const set = (s: 'added' | 'notNow' | 'leftOut') => {
@@ -363,7 +363,7 @@ export function FlipStep({ entry, state, nav, frame, cv, market }: StepProps) {
           skills.length ? (
             <ul className="flex flex-wrap gap-2">
               {skills.map((id) => {
-                const s = skillById.get(id);
+                const s = skillOf(state, id);
                 return s ? (
                   <li key={id} className="rounded-pill bg-card px-3.5 py-1.5 text-base font-bold text-card-foreground shadow-raise">
                     {say(s.name)}

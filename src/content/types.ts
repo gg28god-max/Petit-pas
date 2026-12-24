@@ -85,6 +85,7 @@ export const Skill = z.object({
   group: z.string().optional(),
   name: T,
   proper: z.boolean().default(false), // ✱ in the bible: keeps its capital inside a French line
+  also: z.array(z.string()).optional(), // other names people type in the search box, never shown
   says: T.optional(), // people skills: the plain sentence tapped at S2.4d
 });
 export type Skill = z.input<typeof Skill>;
@@ -96,6 +97,10 @@ export const Scenario = z.object({
 });
 export type Scenario = z.input<typeof Scenario>;
 
+/** Tools or topics shown together under one heading. */
+export const PickGroup = z.object({ name: T, skills: z.array(SkillId).min(1) });
+export type PickGroup = z.infer<typeof PickGroup>;
+
 // A role kit (R-76): the cards, tools, knowledge and situations written for one role.
 export const Kit = z.object({
   id: z.string().regex(/^[a-z-]+$/),
@@ -103,8 +108,9 @@ export const Kit = z.object({
   roles: z.array(z.string()).min(1),
   cards: z.array(CardId).length(5), // the first round
   more: z.array(CardId), // the start of the next round
-  tools: z.array(SkillId).length(6),
-  knowledge: z.array(z.object({ skill: SkillId, usedIn: z.array(CardId).min(1) })).length(5),
+  tools: z.array(PickGroup).min(1), // S2.4b
+  topics: z.array(PickGroup).min(1), // S2.4e
+  knowledge: z.array(z.object({ skill: SkillId, usedIn: z.array(CardId).min(1) })), // every topic, and the cards that use it
   scenarios: z.array(z.string()).length(2),
   strengths: z.array(SkillId).length(6), // S2.4d: the people skills shown first
 });

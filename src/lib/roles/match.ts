@@ -34,7 +34,7 @@ function tokensOf(text: string): string[] {
 }
 
 /** Fast bounded Levenshtein distance (returns > 1 early when strings differ by more than 1 edit). */
-function withinOneEdit(a: string, b: string): boolean {
+export function withinOneEdit(a: string, b: string): boolean {
   if (a === b) return true;
   if (Math.abs(a.length - b.length) > 1) return false;
   let i = 0;

@@ -64,7 +64,8 @@ describe('role kits (R-76)', () => {
       expect(second.filter((id) => /^[ORSC]\d/.test(id))).toEqual([]);
     }
     const s = support({ UX1: 'did', UX3: 'did' }, 'ux-designer');
-    expect(knowledgeOptions(s)).toEqual(['k.usability', 'k.accessibility', 'k.visual', 'k.responsive', 'k.interviews']);
+    expect(knowledgeOptions(s)).toEqual(expect.arrayContaining(['k.usability', 'k.accessibility', 'k.visual', 'k.responsive', 'k.interviews']));
+    expect(knowledgeOptions(s)).not.toContain('k.typography'); // goes with UX4, not done
     expect(steps(s, 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
     s.profile.fields = ['ux'];
     expect(introText(s, 'en', 'CA')).toBe('UX and UI design experience for websites and apps.');
@@ -77,8 +78,12 @@ describe('role kits (R-76)', () => {
   });
 
   it('only asks about knowledge linked to a task they did', () => {
-    expect(knowledgeOptions(support({ IT1: 'did' }))).toEqual(['k.os', 'k.networks', 'k.security']);
-    expect(knowledgeOptions(support({ IT1: 'not', IT4: 'did' }))).toEqual(['k.privacy', 'k.priorities']);
+    for (const kit of kits)
+      for (const done of kit.cards) {
+        const options = knowledgeOptions(support({ [done]: 'did' }, kit.roles[0]));
+        expect(options, `${kit.id} ${done}`).toEqual(kit.knowledge.filter((k) => k.usedIn.includes(done)).map((k) => k.skill));
+      }
+    expect(knowledgeOptions(support({ IT1: 'not', IT4: 'did' }))).toEqual(['k.privacy', 'k.priorities', 'k.help-articles', 'k.itil', 'k.assets']);
     // No linked task: the screen is left out.
     expect(steps(support({ T03: 'did' }), 3)).not.toContain('S3.5b');
   });
@@ -124,7 +129,8 @@ describe('role kits (R-76)', () => {
       expect(nextRound({ ...exp, cards: own.map((cardId) => ({ cardId })), rounds: 2 }).slice(0, 3)).toEqual(['T01', 'T02', 'T03']);
     }
     const s = support(Object.fromEntries(own.map((id) => [id, 'did' as const])), roleId);
-    expect(knowledgeOptions(s)).toHaveLength(5);
+    // All five cards done: every topic of the kit can count.
+    expect(knowledgeOptions(s)).toEqual(kits.find((k) => k.roles.includes(roleId))!.topics.flatMap((g) => g.skills));
     expect(kits.find((k) => k.roles.includes(roleId))!.scenarios).toEqual(situations);
     expect(steps(s, 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
     s.profile.fields = ['digital'];

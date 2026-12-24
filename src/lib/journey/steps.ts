@@ -1,5 +1,5 @@
 import type { LessonId } from '@/content/types';
-import { asksKitSkills, asksStrengths, kitForRole, kitOf, knowledgeOptions, toolsAnswered } from '@/lib/kits';
+import { asksKitSkills, asksStrengths, kitForRole, kitOf, knowledgeOptions, toolsAnswered, topicsAnswered } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
 // The journey as data (SDD section 9.1). Order follows PRD section 5.2, lessons placed as in SDD 9.1.
@@ -20,7 +20,8 @@ export type StepKind =
   | 'role'
   | 'roleAfter'
   | 'placeDates'
-  | 'pickKnow'
+  | 'pickTools'
+  | 'pickTopics'
   | 'pickCan'
   | 'pickStrong'
   | 'sort'
@@ -86,7 +87,8 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S2.3', stage: 2, kind: 'role', per: 'experience' },
   { id: 'S2.4', stage: 2, kind: 'placeDates', per: 'experience' },
   // "Your skills" (R-77), with a role kit: know, can do, be. Then the cards follow what was picked.
-  { id: 'S2.4b', stage: 2, kind: 'pickKnow', per: 'experience', when: asksKitSkills },
+  { id: 'S2.4b', stage: 2, kind: 'pickTools', per: 'experience', when: asksKitSkills },
+  { id: 'S2.4e', stage: 2, kind: 'pickTopics', per: 'experience', when: asksKitSkills },
   { id: 'S2.4c', stage: 2, kind: 'pickCan', per: 'experience', when: asksKitSkills },
   { id: 'S2.4d', stage: 2, kind: 'pickStrong', per: 'experience', when: asksStrengths },
   { ...lesson('L4', 2, first), per: 'experience' },
@@ -105,8 +107,8 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S3.3', stage: 3, kind: 'scenario', scenario: 2, when: noKit },
   { id: 'S3.4', stage: 3, kind: 'toolGrid', when: (s) => !toolsAnswered(s) },
   { id: 'S3.5', stage: 3, kind: 'toolLadder', when: (s) => s.toolPicks.length > 0 },
-  // With a role kit (R-76): tools, then knowledge (unless both were picked at S2.4b), then the kit's two situations.
-  { id: 'S3.5b', stage: 3, kind: 'knowledge', when: (s) => !toolsAnswered(s) && knowledgeOptions(s).length > 0 },
+  // With a role kit (R-76): tools, then knowledge (unless they were picked at S2.4b and S2.4e), then the kit's two situations.
+  { id: 'S3.5b', stage: 3, kind: 'knowledge', when: (s) => !topicsAnswered(s) && knowledgeOptions(s).length > 0 },
   { id: 'S3.5c', stage: 3, kind: 'scenario', scenario: 0, when: hasKit },
   { id: 'S3.5d', stage: 3, kind: 'scenario', scenario: 1, when: hasKit },
   { id: 'S3.6', stage: 3, kind: 'skillList' },

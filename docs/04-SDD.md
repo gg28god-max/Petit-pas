@@ -469,11 +469,13 @@ A kit is written in bible section 8.7 and generated into `src/content/generated/
 |---|---|
 | `rounds.ts` | Queue: "I'm stuck" cards, the kit's 5 cards, its extra cards, cards that share a hands-on skill with the role, everyday cards, then the rest of the place's cards. Round 1 has 5 cards |
 | S2.5c | Same sort deck with the kit's cards, only when the role was named after sorting (S2.5b) |
-| S2.4b to S2.4d | "Your skills" (R-77), `src/components/steps/your-skills.tsx`. `asksKitSkills` and `asksStrengths` in `kits.ts` decide when. Saved as `toolPicks`, `knowledge`, `canDo` (the card ID each sentence leads to) and `countOn` (at most 3), all for the person, not the job |
+| S2.4b, S2.4e, S2.4c, S2.4d | "Your skills" (R-77), `src/components/steps/your-skills.tsx`, in that order. `asksKitSkills` and `asksStrengths` in `kits.ts` decide when. Saved as `toolPicks`, `knowledge`, `canDo` (the card ID each sentence leads to) and `countOn` (at most 3), all for the person, not the job |
 | Cards after S2.4c | `kitFirst` in `rounds.ts`: cards for the picked sentences, then the kit's other first cards. A pick from the kit's extra cards joins round 1 |
 | S3.1 to S3.3 | Left out |
-| S3.4, S3.5b | Left out when S2.4b was answered (`toolsAnswered`). Skipped is not answered |
-| S3.4 | The kit's tools first, then the full list under "Show me more" |
+| S3.4, S3.5b | Left out when S2.4b (`toolsAnswered`) and S2.4e (`topicsAnswered`) were answered. Skipped is not answered |
+| S2.4b, S2.4e, S3.4, S3.5b | One shared screen, `skill-picker.tsx`: groups of chips, one open at a time. Taking a pick back also takes it off the CV |
+| Search box | `src/lib/skills/search.ts`: names in the app's language, then the other language, other names from bible 10.6, one typing slip. A typed tool is saved in `ownTools` with an ID like `h.own-a`; `skillOf(state, id)` finds the name of any skill, typed ones included |
+| S3.4 | `toolGroups` in `kits.ts`: the tool groups of every kit the person's jobs have, and for jobs without a kit the groups of the place (`worldGroups`, bible 10.2). Never the full list |
 | S3.5b | `KnowledgeStep`. Shows only knowledge linked to a card they said yes to, and is left out when there is none |
 | S3.5c, S3.5d | `ScenarioStep` with the kit's two situations |
 | S3.6 | Suggestions grouped: what you can do, what you know, how you work |
@@ -963,4 +965,5 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9.5 Role kits | Same tools and situations for every role | Seven tech roles have their own cards, tools, knowledge and situations (six kits), and the CV can show a "Knowledge" line | The user's request on 23 Dec 2026. The five other tech kits added on 24 Dec 2026. Where they come from: `docs/06-tech-skill-kits.md` |
 | 9.2 Worlds and roles | The place decided which cards a person saw | The role's own worlds come first, then the place | Reported by the user on 24 Dec 2026: a UX / UI designer in an office saw "You answered phones" |
 | 9.5 Your skills | Skills were worked out only after the cards | With a kit, three picking screens come before the cards (R-77). The seven tech roles first | The user's request on 24 Dec 2026: help people see which skills they have before they sort cards |
+| 9.5 Tools and topics | One screen with 6 tools and 5 topics, then "Show me more" for every skill in the app | Two screens, 39 to 92 tools and 19 to 27 topics for each kit in named groups, a search box, and nothing from another line of work | Reported by the user on 24 Dec 2026: a software developer saw "Money and tills" |
 | 14 Sort deck | One card height | A shorter card on screens under 820 px high | The three answer buttons were hidden under the bottom bar on short laptops |

@@ -184,17 +184,19 @@ test.describe('role kits (R-76)', () => {
   });
 
   for (const [roleId, card, name, tools] of [
-    ['software-dev', 'DV1', 'Web and software development', ['HTML and CSS', 'JavaScript', 'Python', 'Version control (Git)', 'SQL', 'React']],
-    ['qa-tester', 'QA1', 'Software testing', ['Jira', 'Microsoft Excel', 'Browser developer tools', 'Postman', 'Selenium', 'SQL']],
-    ['data-analyst', 'DA1', 'Data analysis', ['Microsoft Excel', 'Google Sheets', 'SQL', 'Python', 'Power BI', 'Tableau']],
-    ['project-coordinator', 'PC1', 'Project coordination', ['Jira', 'Trello', 'Microsoft Project', 'Microsoft Excel', 'Video meeting tools (Teams, Zoom)', 'Notion']],
+    ['software-dev', 'DV1', 'Programming languages', ['HTML and CSS', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#']],
+    ['qa-tester', 'QA1', 'Test cases and bugs', ['Jira', 'Microsoft Excel', 'Azure DevOps', 'TestRail']],
+    ['data-analyst', 'DA1', 'Spreadsheets and lists', ['Microsoft Excel', 'Google Sheets', 'Power Query']],
+    ['project-coordinator', 'PC1', 'Planning and tracking', ['Jira', 'Trello', 'Microsoft Project', 'Asana']],
   ] as const)
     test(`${roleId}: own tools, then knowledge, then two situations`, async ({ page }) => {
       await seed(page, itSupport('S3.4', undefined, (s) => {
         Object.assign(s.experiences[0]!, { decks: ['office'], worlds: ['office'], roleId, cards: [{ cardId: card, sort: 'lots', picks: {}, order: 0, hidden: false }] });
       }));
       await open(page, '/en/play');
-      await expect(page.getByRole('group', { name }).getByRole('button')).toHaveText([...tools]);
+      const texts = await page.getByRole('group', { name }).getByRole('button').allTextContents();
+      expect(texts.slice(0, tools.length)).toEqual([...tools]);
+      await expect(page.getByText('Money and tills')).toHaveCount(0);
       await page.getByRole('button', { name: 'None of these for now' }).click();
       await expect(page).toHaveURL(/#S3\.5b$/);
       await page.getByRole('button', { name: 'None of these' }).click();
@@ -209,17 +211,25 @@ test.describe('role kits (R-76)', () => {
       Object.assign(s, { toolPicks: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [] });
     });
 
-  test('your skills: three screens, then the cards follow the picks (R-77)', async ({ page }) => {
+  test('your skills: four screens, then the cards follow the picks (R-77)', async ({ page }) => {
     await seed(page, skillsStep('S2.4b', 'ux-designer'));
     await open(page, '/en/play');
     const h1 = page.getByRole('heading', { level: 1 });
-    await expect(h1).toHaveText('What have you used or learned?');
-    await expect(page.getByRole('group', { name: 'Tools' }).getByRole('button')).toHaveText(['Figma', 'Miro', 'Adobe Photoshop', 'Adobe Illustrator']);
-    await expect(page.getByRole('group', { name: 'Things you learned' }).getByRole('button')).toHaveCount(3);
+    await expect(h1).toHaveText('Which tools have you used?');
     await expectNoAxeViolations(page);
-    await page.getByRole('button', { name: 'Figma' }).click();
-    await page.getByRole('button', { name: 'Show me more' }).click();
-    await page.getByRole('button', { name: 'Canva' }).click();
+    await page.getByRole('button', { name: 'Figma', exact: true }).click();
+    // One group open at a time. The closed one says what was picked in it.
+    await page.getByRole('button', { name: /^Images and motion/ }).click();
+    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toContainText('Figma1 picked');
+    await page.getByRole('button', { name: 'Canva', exact: true }).click();
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Continue' }).click();
+
+    await expect(h1).toHaveText('What have you learned about?');
+    await expect(page.getByRole('button', { name: /^Design principles/ })).toHaveAttribute('aria-expanded', 'true');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Typography' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(h1).toHaveText('What can you do, even a little?');
@@ -245,7 +255,7 @@ test.describe('role kits (R-76)', () => {
     const bar = (await page.getByRole('button', { name: 'I’m stuck' }).boundingBox())!;
     expect(button.y + button.height).toBeLessThanOrEqual(bar.y);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state);
-    expect(saved).toMatchObject({ toolPicks: ['h.figma', 'h.canva'], canDo: ['UX3'], countOn: ['s.attention-to-detail', 's.active-listening', 's.creativity'] });
+    expect(saved).toMatchObject({ toolPicks: ['h.figma', 'h.canva'], knowledge: ['k.typography'], canDo: ['UX3'], countOn: ['s.attention-to-detail', 's.active-listening', 's.creativity'] });
 
     // Back shows the picks again.
     await page.getByRole('button', { name: 'Back', exact: true }).click();
@@ -255,12 +265,85 @@ test.describe('role kits (R-76)', () => {
   test('your skills: "not sure" is always fine, with the keyboard too', async ({ page }) => {
     await seed(page, skillsStep('S2.4b', 'data-analyst'));
     await open(page, '/en/play');
-    for (const [name, url] of [['None of these', /#S2\.4c$/], ['I’m not sure', /#S2\.4d$/], ['I’m not sure', /#S2\.5$/]] as const) {
+    for (const [name, url] of [['None of these', /#S2\.4e$/], ['None of these', /#S2\.4c$/], ['I’m not sure', /#S2\.4d$/], ['I’m not sure', /#S2\.5$/]] as const) {
       await page.getByRole('button', { name }).focus();
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL(url);
     }
     await expect(page.locator('[aria-roledescription="deck"]')).toContainText('You cleaned up messy data or lists.');
+  });
+
+  test('tools: a software developer sees only their tools, and can add one we do not have (R-77)', async ({ page }) => {
+    await seed(page, skillsStep('S2.4b', 'software-dev'));
+    await open(page, '/en/play');
+    const groups = page.locator('main h2 button[aria-expanded]');
+    await expect(groups).toHaveCount(8);
+    for (let i = 0; i < 8; i++) {
+      if ((await groups.nth(i).getAttribute('aria-expanded')) === 'false') await groups.nth(i).click();
+      await expect(page.locator('main')).not.toContainText(/Cash|Point-of-sale|Payment|Inventory|Merchandising|Childcare|Food/);
+    }
+    const box = page.getByRole('textbox', { name: 'Find a tool' });
+    // A tool from the list: picked where it belongs.
+    await box.fill('k8s');
+    await box.press('Enter');
+    await expect(page.getByRole('button', { name: /^Cloud and going live/ })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('button', { name: 'Kubernetes' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(box).toHaveValue('');
+    await expect(box).toBeFocused();
+    // One we don't have, typed. And one from another line of work, only because they looked for it.
+    await box.fill('  Perl ');
+    await page.getByRole('button', { name: 'Add “Perl”' }).click();
+    await box.fill('till');
+    await page.getByRole('button', { name: 'Point-of-sale (POS) systems' }).click();
+    const added = page.getByRole('group', { name: 'You added' });
+    await expect(added.getByRole('button')).toHaveText(['Perl', 'Point-of-sale (POS) systems']);
+    await expectNoAxeViolations(page);
+    // Typed again: found, not added twice.
+    await box.fill('perl');
+    await expect(page.getByRole('button', { name: /^Add “/ })).toHaveCount(0);
+    await box.fill('');
+    await added.getByRole('button', { name: /Point-of-sale/ }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state);
+    expect(await read()).toMatchObject({ toolPicks: ['h.kubernetes', 'h.own-a'], ownTools: [{ id: 'h.own-a', name: 'Perl' }] });
+    // Still there after coming back, and gone for good with "None of these".
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(page.getByRole('group', { name: 'You added' }).getByRole('button')).toHaveText(['Perl']);
+    await page.getByRole('button', { name: 'None of these' }).click();
+    await expect(page).toHaveURL(/#S2\.4e$/);
+    expect(await read()).toMatchObject({ toolPicks: [], ownTools: [] });
+  });
+
+  test('tools: 12 at most, with a way out', async ({ page }) => {
+    const twelve = ['html-css', 'javascript', 'typescript', 'python', 'java', 'csharp', 'cpp', 'c', 'php', 'go', 'kotlin', 'swift'].map((x) => `h.${x}`);
+    const s = skillsStep('S2.4b', 'software-dev');
+    s.toolPicks = twelve;
+    await seed(page, s);
+    await open(page, '/en/play');
+    await expect(page.getByText('That’s 12, plenty for a CV.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Rust' })).toBeDisabled();
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'PHP' }).click();
+    await expect(page.getByText('plenty for a CV')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Rust' }).click();
+    await expect(page.getByText('That’s 12, plenty for a CV.')).toBeVisible();
+  });
+
+  test('tools: a second job has its own list and its own room, and never touches the first job’s tools', async ({ page }) => {
+    const first = ['h.python', 'h.react', 'h.own-a'];
+    const s = skillsStep('S2.4b', 'software-dev');
+    s.toolPicks = first;
+    s.ownTools = [{ id: 'h.own-a', name: 'Perl' }];
+    s.experiences.push({ ...s.experiences[0]!, id: 'second01', roleId: 'ux-designer' });
+    s.progress.cursor = { stepId: 'S2.4b', itemId: 'second01' };
+    await seed(page, s);
+    await open(page, '/en/play');
+    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toBeVisible();
+    await expect(page.getByRole('group', { name: 'You added' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Figma', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: 'None of these' }).click();
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state);
+    expect(saved).toMatchObject({ toolPicks: first, ownTools: [{ name: 'Perl' }] });
   });
 
   test('your skills: a pick with no example comes back in the skill list, never on the CV by itself', async ({ page }) => {
@@ -298,13 +381,14 @@ test.describe('role kits (R-76)', () => {
   test('stage 3 goes from tools to knowledge to two situations, then groups the skills', async ({ page }) => {
     await seed(page, itSupport('S3.4'));
     await open(page, '/en/play');
-    const tools = page.getByRole('group', { name: 'IT support' });
-    await expect(tools.getByRole('button')).toHaveText(['Windows', 'macOS', 'Microsoft 365', 'Zendesk', 'Jira', 'TeamViewer']);
-    await tools.getByRole('button', { name: 'Windows' }).click();
+    const tools = page.getByRole('group', { name: 'Systems' });
+    await expect(tools.getByRole('button')).toHaveText(['Windows', 'macOS', 'Linux', 'Windows Server', 'iOS', 'Android', 'ChromeOS']);
+    await tools.getByRole('button', { name: 'Windows', exact: true }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'I can do it on my own' }).click();
     await expect(page).toHaveURL(/#S3\.5b$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('What did you need to know for this work?');
+    await page.getByRole('button', { name: /^Networks and cloud/ }).click();
     await page.getByRole('button', { name: 'Network and Wi-Fi basics' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'Stay calm and check the basics' }).click();

@@ -315,7 +315,12 @@ export const skills: Skill[] = [
         "FR": "Logiciels de caisse"
       }
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "till",
+      "cash register",
+      "caisse enregistreuse"
+    ]
   },
   {
     "id": "h.payment-processing",
@@ -429,7 +434,10 @@ export const skills: Skill[] = [
       "en": "Microsoft Word",
       "fr": "Microsoft Word"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "word"
+    ]
   },
   {
     "id": "h.ms-excel",
@@ -438,7 +446,10 @@ export const skills: Skill[] = [
       "en": "Microsoft Excel",
       "fr": "Microsoft Excel"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "excel"
+    ]
   },
   {
     "id": "h.ms-outlook",
@@ -447,7 +458,10 @@ export const skills: Skill[] = [
       "en": "Microsoft Outlook",
       "fr": "Microsoft Outlook"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "outlook"
+    ]
   },
   {
     "id": "h.google-workspace",
@@ -456,7 +470,13 @@ export const skills: Skill[] = [
       "en": "Google Workspace",
       "fr": "Google Workspace"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "g suite",
+      "gmail",
+      "google docs",
+      "google drive"
+    ]
   },
   {
     "id": "h.slides",
@@ -465,7 +485,12 @@ export const skills: Skill[] = [
       "en": "Presentation software (PowerPoint, Google Slides)",
       "fr": "Logiciels de présentation (PowerPoint, Google Slides)"
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "powerpoint",
+      "google slides",
+      "keynote"
+    ]
   },
   {
     "id": "h.data-entry",
@@ -555,7 +580,11 @@ export const skills: Skill[] = [
       "en": "Customer databases (CRM)",
       "fr": "Logiciels de gestion de la clientèle (CRM)"
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "salesforce",
+      "hubspot"
+    ]
   },
   {
     "id": "h.canva",
@@ -573,7 +602,11 @@ export const skills: Skill[] = [
       "en": "Adobe Photoshop",
       "fr": "Adobe Photoshop"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "photoshop",
+      "ps"
+    ]
   },
   {
     "id": "h.figma",
@@ -690,7 +723,13 @@ export const skills: Skill[] = [
         "FR": "Gestion de sites web (WordPress, Shopify)"
       }
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "wordpress",
+      "shopify",
+      "wix",
+      "squarespace"
+    ]
   },
   {
     "id": "h.html-css",
@@ -699,7 +738,13 @@ export const skills: Skill[] = [
       "en": "HTML and CSS",
       "fr": "HTML et CSS"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "html",
+      "css",
+      "html5",
+      "css3"
+    ]
   },
   {
     "id": "h.javascript",
@@ -708,7 +753,11 @@ export const skills: Skill[] = [
       "en": "JavaScript",
       "fr": "JavaScript"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "js",
+      "ecmascript"
+    ]
   },
   {
     "id": "h.python",
@@ -717,7 +766,10 @@ export const skills: Skill[] = [
       "en": "Python",
       "fr": "Python"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "py"
+    ]
   },
   {
     "id": "h.software-testing",
@@ -774,7 +826,11 @@ export const skills: Skill[] = [
       "en": "Adobe Illustrator",
       "fr": "Adobe Illustrator"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "illustrator",
+      "ai"
+    ]
   },
   {
     "id": "h.miro",
@@ -954,7 +1010,13 @@ export const skills: Skill[] = [
       "en": "Microsoft 365",
       "fr": "Microsoft 365"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "office 365",
+      "microsoft office",
+      "o365",
+      "office"
+    ]
   },
   {
     "id": "h.zendesk",
@@ -999,7 +1061,10 @@ export const skills: Skill[] = [
       "en": "Version control (Git)",
       "fr": "Gestion de versions (Git)"
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "git"
+    ]
   },
   {
     "id": "h.react",
@@ -1038,7 +1103,12 @@ export const skills: Skill[] = [
       "en": "Browser developer tools",
       "fr": "Outils de développement du navigateur"
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "devtools",
+      "chrome devtools",
+      "dev tools"
+    ]
   },
   {
     "id": "h.postman",
@@ -1092,7 +1162,11 @@ export const skills: Skill[] = [
       "en": "SQL",
       "fr": "SQL"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "t-sql",
+      "pl/sql"
+    ]
   },
   {
     "id": "h.power-bi",
@@ -1101,7 +1175,10 @@ export const skills: Skill[] = [
       "en": "Power BI",
       "fr": "Power BI"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "powerbi"
+    ]
   },
   {
     "id": "h.tableau",
@@ -1149,7 +1226,10 @@ export const skills: Skill[] = [
       "en": "Microsoft Project",
       "fr": "Microsoft Project"
     },
-    "proper": true
+    "proper": true,
+    "also": [
+      "ms project"
+    ]
   },
   {
     "id": "h.notion",
@@ -1223,7 +1303,11 @@ export const skills: Skill[] = [
         "FR": "Accessibilité web"
       }
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "wcag",
+      "a11y"
+    ]
   },
   {
     "id": "k.visual",
@@ -1269,7 +1353,10 @@ export const skills: Skill[] = [
       "en": "Software development life cycle",
       "fr": "Cycle de développement logiciel"
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "sdlc"
+    ]
   },
   {
     "id": "k.tests",
@@ -1285,7 +1372,11 @@ export const skills: Skill[] = [
       "en": "Agile methods",
       "fr": "Méthodes agiles"
     },
-    "proper": false
+    "proper": false,
+    "also": [
+      "agile",
+      "scrum"
+    ]
   },
   {
     "id": "k.data-quality",
@@ -1329,6 +1420,2718 @@ export const skills: Skill[] = [
       "fr": "Notions de budget de projet"
     },
     "proper": false
+  },
+  {
+    "id": "k.algorithms",
+    "name": {
+      "en": "Algorithms and data structures",
+      "fr": "Algorithmes et structures de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.oop",
+    "name": {
+      "en": "Object-oriented programming",
+      "fr": "Programmation orientée objet"
+    },
+    "proper": false,
+    "also": [
+      "oop",
+      "poo"
+    ]
+  },
+  {
+    "id": "k.clean-code",
+    "name": {
+      "en": "Writing clean code",
+      "fr": "Écriture de code clair"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.design-patterns",
+    "name": {
+      "en": "Software design patterns",
+      "fr": {
+        "CA": "Patrons de conception logicielle",
+        "FR": "Design patterns"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.debugging",
+    "name": {
+      "en": "Debugging methods",
+      "fr": "Méthodes de débogage"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.http",
+    "name": {
+      "en": "How the web works (HTTP)",
+      "fr": {
+        "CA": "Fonctionnement du Web (HTTP)",
+        "FR": "Fonctionnement du web (HTTP)"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.apis",
+    "name": {
+      "en": "REST APIs",
+      "fr": "API REST"
+    },
+    "proper": false,
+    "also": [
+      "api",
+      "apis",
+      "rest"
+    ]
+  },
+  {
+    "id": "k.graphql",
+    "name": {
+      "en": "GraphQL",
+      "fr": "GraphQL"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.web-performance",
+    "name": {
+      "en": "Web performance",
+      "fr": {
+        "CA": "Performance Web",
+        "FR": "Performance web"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.seo",
+    "name": {
+      "en": "Search engine optimization (SEO)",
+      "fr": "Référencement naturel (SEO)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.data-modelling",
+    "name": {
+      "en": "Data modelling",
+      "fr": "Modélisation de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.web-security",
+    "name": {
+      "en": "Web security (OWASP)",
+      "fr": {
+        "CA": "Sécurité Web (OWASP)",
+        "FR": "Sécurité web (OWASP)"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.access",
+    "name": {
+      "en": "Accounts and access rights",
+      "fr": "Comptes et droits d’accès"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.tdd",
+    "name": {
+      "en": "Test-driven development (TDD)",
+      "fr": "Développement piloté par les tests (TDD)"
+    },
+    "proper": false,
+    "also": [
+      "tdd"
+    ]
+  },
+  {
+    "id": "k.code-review",
+    "name": {
+      "en": "Code review",
+      "fr": "Revue de code"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.cicd",
+    "name": {
+      "en": "Continuous integration and delivery (CI/CD)",
+      "fr": "Intégration et déploiement continus (CI/CD)"
+    },
+    "proper": false,
+    "also": [
+      "ci/cd",
+      "cicd"
+    ]
+  },
+  {
+    "id": "k.architecture",
+    "name": {
+      "en": "Software architecture",
+      "fr": "Architecture logicielle"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.microservices",
+    "name": {
+      "en": "Microservices",
+      "fr": "Microservices"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.cloud",
+    "name": {
+      "en": "Cloud computing basics",
+      "fr": {
+        "CA": "Notions d’infonuagique",
+        "FR": "Notions de cloud"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.heuristics",
+    "name": {
+      "en": "Usability heuristics (Nielsen)",
+      "fr": "Heuristiques d’utilisabilité (Nielsen)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.colour",
+    "name": {
+      "en": "Colour theory",
+      "fr": "Théorie des couleurs"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.typography",
+    "name": {
+      "en": "Typography",
+      "fr": "Typographie"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.layout",
+    "name": {
+      "en": "Grids and layout",
+      "fr": "Grilles et mise en page"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.usability-tests",
+    "name": {
+      "en": "Usability testing methods",
+      "fr": {
+        "CA": "Méthodes de test d’utilisabilité",
+        "FR": "Méthodes de test utilisateur"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.surveys",
+    "name": {
+      "en": "Survey design",
+      "fr": {
+        "CA": "Conception de sondages",
+        "FR": "Conception de questionnaires"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.personas",
+    "name": {
+      "en": "Personas",
+      "fr": "Personas"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.journey-maps",
+    "name": {
+      "en": "Customer journey maps",
+      "fr": "Cartographie du parcours client"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.card-sorting",
+    "name": {
+      "en": "Card sorting",
+      "fr": "Tri par cartes"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.ab-tests",
+    "name": {
+      "en": "A/B testing",
+      "fr": "Tests A/B"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.design-thinking",
+    "name": {
+      "en": "Design thinking",
+      "fr": {
+        "CA": "Pensée design",
+        "FR": "Design thinking"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.info-architecture",
+    "name": {
+      "en": "Information architecture",
+      "fr": "Architecture de l’information"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.user-flows",
+    "name": {
+      "en": "User flows",
+      "fr": "Parcours utilisateur"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.interaction",
+    "name": {
+      "en": "Interaction design",
+      "fr": "Design d’interaction"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.design-systems",
+    "name": {
+      "en": "Design systems",
+      "fr": {
+        "CA": "Systèmes de design",
+        "FR": "Design systems"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.ux-writing",
+    "name": {
+      "en": "UX writing",
+      "fr": "Rédaction UX"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.mobile-guidelines",
+    "name": {
+      "en": "iOS and Android design guidelines",
+      "fr": "Règles de design iOS et Android"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.handoff",
+    "name": {
+      "en": "Handing designs to developers",
+      "fr": "Transmission des maquettes au développement"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.hardware",
+    "name": {
+      "en": "Computer hardware",
+      "fr": "Matériel informatique"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.troubleshooting",
+    "name": {
+      "en": "Troubleshooting methods",
+      "fr": "Méthodes de dépannage"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.printers",
+    "name": {
+      "en": "Printers and accessories",
+      "fr": "Imprimantes et périphériques"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.backups",
+    "name": {
+      "en": "Backup and recovery",
+      "fr": "Sauvegarde et restauration"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.virtualization",
+    "name": {
+      "en": "Virtual machines",
+      "fr": "Machines virtuelles"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.addressing",
+    "name": {
+      "en": "TCP/IP, DNS and DHCP",
+      "fr": "TCP/IP, DNS et DHCP"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.vpn",
+    "name": {
+      "en": "VPN and remote access",
+      "fr": "VPN et accès à distance"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.mfa",
+    "name": {
+      "en": "Multi-factor authentication (MFA)",
+      "fr": "Authentification multifacteur (MFA)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.phishing",
+    "name": {
+      "en": "Spotting phishing emails",
+      "fr": "Détection de l’hameçonnage"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.itil",
+    "name": {
+      "en": "IT service management (ITIL)",
+      "fr": "Gestion des services informatiques (ITIL)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.assets",
+    "name": {
+      "en": "IT asset management",
+      "fr": "Gestion du parc informatique"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.help-articles",
+    "name": {
+      "en": "Help articles",
+      "fr": "Articles d’aide"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.test-design",
+    "name": {
+      "en": "Test design techniques",
+      "fr": "Techniques de conception de tests"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.exploratory",
+    "name": {
+      "en": "Exploratory testing",
+      "fr": "Tests exploratoires"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.regression-tests",
+    "name": {
+      "en": "Regression testing",
+      "fr": "Tests de régression"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.api-tests",
+    "name": {
+      "en": "API testing",
+      "fr": "Tests d’API"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.performance-tests",
+    "name": {
+      "en": "Performance testing",
+      "fr": "Tests de performance"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.mobile-tests",
+    "name": {
+      "en": "Mobile app testing",
+      "fr": "Tests d’applications mobiles"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.test-automation",
+    "name": {
+      "en": "Test automation basics",
+      "fr": "Notions d’automatisation des tests"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.bug-priority",
+    "name": {
+      "en": "Bug severity and priority",
+      "fr": {
+        "CA": "Gravité et priorité des bogues",
+        "FR": "Gravité et priorité des bugs"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.root-cause",
+    "name": {
+      "en": "Root cause analysis",
+      "fr": "Analyse des causes profondes"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.acceptance",
+    "name": {
+      "en": "Acceptance criteria",
+      "fr": "Critères d’acceptation"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.bdd",
+    "name": {
+      "en": "Behaviour-driven development (BDD)",
+      "fr": "Développement piloté par le comportement (BDD)"
+    },
+    "proper": false,
+    "also": [
+      "bdd"
+    ]
+  },
+  {
+    "id": "k.data-cleaning",
+    "name": {
+      "en": "Data cleaning methods",
+      "fr": "Méthodes de nettoyage de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.etl",
+    "name": {
+      "en": "Moving and preparing data (ETL)",
+      "fr": "Transfert et préparation de données (ETL)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.data-warehouse",
+    "name": {
+      "en": "Data warehouses",
+      "fr": "Entrepôts de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.data-governance",
+    "name": {
+      "en": "Data governance",
+      "fr": "Gouvernance des données"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.hypothesis",
+    "name": {
+      "en": "Hypothesis testing",
+      "fr": "Tests d’hypothèses"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.regression-analysis",
+    "name": {
+      "en": "Regression analysis",
+      "fr": "Analyse de régression"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.forecasting",
+    "name": {
+      "en": "Forecasting",
+      "fr": "Prévisions"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.sampling",
+    "name": {
+      "en": "Sampling methods",
+      "fr": "Méthodes d’échantillonnage"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.machine-learning",
+    "name": {
+      "en": "Machine learning basics",
+      "fr": "Notions d’apprentissage automatique"
+    },
+    "proper": false,
+    "also": [
+      "ml",
+      "machine learning"
+    ]
+  },
+  {
+    "id": "k.dashboards",
+    "name": {
+      "en": "Dashboard design",
+      "fr": "Conception de tableaux de bord"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.kpis",
+    "name": {
+      "en": "Key performance indicators (KPIs)",
+      "fr": "Indicateurs clés de performance (KPI)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.data-stories",
+    "name": {
+      "en": "Data storytelling",
+      "fr": "Mise en récit des données"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.schedules",
+    "name": {
+      "en": "Schedules and Gantt charts",
+      "fr": {
+        "CA": "Calendriers et diagrammes de Gantt",
+        "FR": "Plannings et diagrammes de Gantt"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.critical-path",
+    "name": {
+      "en": "Critical path method",
+      "fr": "Méthode du chemin critique"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.resources",
+    "name": {
+      "en": "Resource planning",
+      "fr": "Planification des ressources"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.business-case",
+    "name": {
+      "en": "Business cases",
+      "fr": {
+        "CA": "Analyse de rentabilité",
+        "FR": "Étude de rentabilité"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.quality",
+    "name": {
+      "en": "Quality management",
+      "fr": "Gestion de la qualité"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.scrum",
+    "name": {
+      "en": "Scrum",
+      "fr": "Scrum"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.kanban",
+    "name": {
+      "en": "Kanban",
+      "fr": "Kanban"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.waterfall",
+    "name": {
+      "en": "Waterfall method",
+      "fr": "Méthode en cascade"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.change",
+    "name": {
+      "en": "Change management",
+      "fr": {
+        "CA": "Gestion du changement",
+        "FR": "Conduite du changement"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.stakeholders",
+    "name": {
+      "en": "Stakeholder management",
+      "fr": "Gestion des parties prenantes"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.communication-plans",
+    "name": {
+      "en": "Communication plans",
+      "fr": "Plans de communication"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.meetings",
+    "name": {
+      "en": "Running meetings",
+      "fr": "Animation de réunions"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.reporting",
+    "name": {
+      "en": "Progress reports",
+      "fr": "Rapports d’avancement"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.contracts",
+    "name": {
+      "en": "Suppliers and contracts",
+      "fr": "Fournisseurs et contrats"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.typescript",
+    "name": {
+      "en": "TypeScript",
+      "fr": "TypeScript"
+    },
+    "proper": true,
+    "also": [
+      "ts"
+    ]
+  },
+  {
+    "id": "h.java",
+    "name": {
+      "en": "Java",
+      "fr": "Java"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.csharp",
+    "name": {
+      "en": "C#",
+      "fr": "C#"
+    },
+    "proper": true,
+    "also": [
+      "c sharp",
+      "csharp"
+    ]
+  },
+  {
+    "id": "h.cpp",
+    "name": {
+      "en": "C++",
+      "fr": "C++"
+    },
+    "proper": true,
+    "also": [
+      "cpp",
+      "c plus plus"
+    ]
+  },
+  {
+    "id": "h.c",
+    "name": {
+      "en": "C",
+      "fr": "C"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.php",
+    "name": {
+      "en": "PHP",
+      "fr": "PHP"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.go",
+    "name": {
+      "en": "Go",
+      "fr": "Go"
+    },
+    "proper": true,
+    "also": [
+      "golang"
+    ]
+  },
+  {
+    "id": "h.kotlin",
+    "name": {
+      "en": "Kotlin",
+      "fr": "Kotlin"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.swift",
+    "name": {
+      "en": "Swift",
+      "fr": "Swift"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.rust",
+    "name": {
+      "en": "Rust",
+      "fr": "Rust"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ruby",
+    "name": {
+      "en": "Ruby",
+      "fr": "Ruby"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.dart",
+    "name": {
+      "en": "Dart",
+      "fr": "Dart"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.scala",
+    "name": {
+      "en": "Scala",
+      "fr": "Scala"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.bash",
+    "name": {
+      "en": "Shell scripts (Bash)",
+      "fr": "Scripts shell (Bash)"
+    },
+    "proper": false,
+    "also": [
+      "shell",
+      "zsh",
+      "sh"
+    ]
+  },
+  {
+    "id": "h.powershell",
+    "name": {
+      "en": "PowerShell",
+      "fr": "PowerShell"
+    },
+    "proper": true,
+    "also": [
+      "ps1"
+    ]
+  },
+  {
+    "id": "h.nextjs",
+    "name": {
+      "en": "Next.js",
+      "fr": "Next.js"
+    },
+    "proper": true,
+    "also": [
+      "next"
+    ]
+  },
+  {
+    "id": "h.angular",
+    "name": {
+      "en": "Angular",
+      "fr": "Angular"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.vue",
+    "name": {
+      "en": "Vue.js",
+      "fr": "Vue.js"
+    },
+    "proper": true,
+    "also": [
+      "vue 3"
+    ]
+  },
+  {
+    "id": "h.svelte",
+    "name": {
+      "en": "Svelte",
+      "fr": "Svelte"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.nodejs",
+    "name": {
+      "en": "Node.js",
+      "fr": "Node.js"
+    },
+    "proper": true,
+    "also": [
+      "node"
+    ]
+  },
+  {
+    "id": "h.express",
+    "name": {
+      "en": "Express",
+      "fr": "Express"
+    },
+    "proper": true,
+    "also": [
+      "expressjs"
+    ]
+  },
+  {
+    "id": "h.nestjs",
+    "name": {
+      "en": "NestJS",
+      "fr": "NestJS"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.django",
+    "name": {
+      "en": "Django",
+      "fr": "Django"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.flask",
+    "name": {
+      "en": "Flask",
+      "fr": "Flask"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.fastapi",
+    "name": {
+      "en": "FastAPI",
+      "fr": "FastAPI"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.spring-boot",
+    "name": {
+      "en": "Spring Boot",
+      "fr": "Spring Boot"
+    },
+    "proper": true,
+    "also": [
+      "spring",
+      "springboot"
+    ]
+  },
+  {
+    "id": "h.dotnet",
+    "name": {
+      "en": ".NET",
+      "fr": ".NET"
+    },
+    "proper": true,
+    "also": [
+      "dot net",
+      "asp.net",
+      "asp.net core"
+    ]
+  },
+  {
+    "id": "h.laravel",
+    "name": {
+      "en": "Laravel",
+      "fr": "Laravel"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.symfony",
+    "name": {
+      "en": "Symfony",
+      "fr": "Symfony"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.rails",
+    "name": {
+      "en": "Ruby on Rails",
+      "fr": "Ruby on Rails"
+    },
+    "proper": true,
+    "also": [
+      "ror"
+    ]
+  },
+  {
+    "id": "h.tailwind",
+    "name": {
+      "en": "Tailwind CSS",
+      "fr": "Tailwind CSS"
+    },
+    "proper": true,
+    "also": [
+      "tailwindcss"
+    ]
+  },
+  {
+    "id": "h.bootstrap",
+    "name": {
+      "en": "Bootstrap",
+      "fr": "Bootstrap"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.jquery",
+    "name": {
+      "en": "jQuery",
+      "fr": "jQuery"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.react-native",
+    "name": {
+      "en": "React Native",
+      "fr": "React Native"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.flutter",
+    "name": {
+      "en": "Flutter",
+      "fr": "Flutter"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.android-studio",
+    "name": {
+      "en": "Android Studio",
+      "fr": "Android Studio"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.xcode",
+    "name": {
+      "en": "Xcode",
+      "fr": "Xcode"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.unity",
+    "name": {
+      "en": "Unity",
+      "fr": "Unity"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.unreal-engine",
+    "name": {
+      "en": "Unreal Engine",
+      "fr": "Unreal Engine"
+    },
+    "proper": true,
+    "also": [
+      "ue5",
+      "unreal"
+    ]
+  },
+  {
+    "id": "h.godot",
+    "name": {
+      "en": "Godot",
+      "fr": "Godot"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.postgresql",
+    "name": {
+      "en": "PostgreSQL",
+      "fr": "PostgreSQL"
+    },
+    "proper": true,
+    "also": [
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "id": "h.mysql",
+    "name": {
+      "en": "MySQL",
+      "fr": "MySQL"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sqlite",
+    "name": {
+      "en": "SQLite",
+      "fr": "SQLite"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sql-server",
+    "name": {
+      "en": "Microsoft SQL Server",
+      "fr": "Microsoft SQL Server"
+    },
+    "proper": true,
+    "also": [
+      "mssql"
+    ]
+  },
+  {
+    "id": "h.oracle-database",
+    "name": {
+      "en": "Oracle Database",
+      "fr": "Oracle Database"
+    },
+    "proper": true,
+    "also": [
+      "oracle",
+      "oracle db"
+    ]
+  },
+  {
+    "id": "h.mongodb",
+    "name": {
+      "en": "MongoDB",
+      "fr": "MongoDB"
+    },
+    "proper": true,
+    "also": [
+      "mongo"
+    ]
+  },
+  {
+    "id": "h.redis",
+    "name": {
+      "en": "Redis",
+      "fr": "Redis"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.firebase",
+    "name": {
+      "en": "Firebase",
+      "fr": "Firebase"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.supabase",
+    "name": {
+      "en": "Supabase",
+      "fr": "Supabase"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.elasticsearch",
+    "name": {
+      "en": "Elasticsearch",
+      "fr": "Elasticsearch"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.github",
+    "name": {
+      "en": "GitHub",
+      "fr": "GitHub"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.gitlab",
+    "name": {
+      "en": "GitLab",
+      "fr": "GitLab"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.bitbucket",
+    "name": {
+      "en": "Bitbucket",
+      "fr": "Bitbucket"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.vs-code",
+    "name": {
+      "en": "Visual Studio Code",
+      "fr": "Visual Studio Code"
+    },
+    "proper": true,
+    "also": [
+      "vscode",
+      "vs code"
+    ]
+  },
+  {
+    "id": "h.visual-studio",
+    "name": {
+      "en": "Visual Studio",
+      "fr": "Visual Studio"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.intellij",
+    "name": {
+      "en": "IntelliJ IDEA",
+      "fr": "IntelliJ IDEA"
+    },
+    "proper": true,
+    "also": [
+      "intellij",
+      "jetbrains"
+    ]
+  },
+  {
+    "id": "h.confluence",
+    "name": {
+      "en": "Confluence",
+      "fr": "Confluence"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.storybook",
+    "name": {
+      "en": "Storybook",
+      "fr": "Storybook"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.aws",
+    "name": {
+      "en": "Amazon Web Services (AWS)",
+      "fr": "Amazon Web Services (AWS)"
+    },
+    "proper": true,
+    "also": [
+      "aws",
+      "amazon web services",
+      "s3",
+      "ec2",
+      "lambda"
+    ]
+  },
+  {
+    "id": "h.azure",
+    "name": {
+      "en": "Microsoft Azure",
+      "fr": "Microsoft Azure"
+    },
+    "proper": true,
+    "also": [
+      "azure"
+    ]
+  },
+  {
+    "id": "h.google-cloud",
+    "name": {
+      "en": "Google Cloud",
+      "fr": "Google Cloud"
+    },
+    "proper": true,
+    "also": [
+      "gcp",
+      "google cloud platform"
+    ]
+  },
+  {
+    "id": "h.docker",
+    "name": {
+      "en": "Docker",
+      "fr": "Docker"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.kubernetes",
+    "name": {
+      "en": "Kubernetes",
+      "fr": "Kubernetes"
+    },
+    "proper": true,
+    "also": [
+      "k8s"
+    ]
+  },
+  {
+    "id": "h.terraform",
+    "name": {
+      "en": "Terraform",
+      "fr": "Terraform"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.jenkins",
+    "name": {
+      "en": "Jenkins",
+      "fr": "Jenkins"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.github-actions",
+    "name": {
+      "en": "GitHub Actions",
+      "fr": "GitHub Actions"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.vercel",
+    "name": {
+      "en": "Vercel",
+      "fr": "Vercel"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.netlify",
+    "name": {
+      "en": "Netlify",
+      "fr": "Netlify"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.linux",
+    "name": {
+      "en": "Linux",
+      "fr": "Linux"
+    },
+    "proper": true,
+    "also": [
+      "ubuntu",
+      "debian",
+      "red hat",
+      "fedora"
+    ]
+  },
+  {
+    "id": "h.jest",
+    "name": {
+      "en": "Jest",
+      "fr": "Jest"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.vitest",
+    "name": {
+      "en": "Vitest",
+      "fr": "Vitest"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.cypress",
+    "name": {
+      "en": "Cypress",
+      "fr": "Cypress"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.playwright",
+    "name": {
+      "en": "Playwright",
+      "fr": "Playwright"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.junit",
+    "name": {
+      "en": "JUnit",
+      "fr": "JUnit"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.pytest",
+    "name": {
+      "en": "pytest",
+      "fr": "pytest"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.appium",
+    "name": {
+      "en": "Appium",
+      "fr": "Appium"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.robot-framework",
+    "name": {
+      "en": "Robot Framework",
+      "fr": "Robot Framework"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.cucumber",
+    "name": {
+      "en": "Cucumber",
+      "fr": "Cucumber"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.katalon",
+    "name": {
+      "en": "Katalon",
+      "fr": "Katalon"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.webdriverio",
+    "name": {
+      "en": "WebdriverIO",
+      "fr": "WebdriverIO"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.chatgpt",
+    "name": {
+      "en": "ChatGPT",
+      "fr": "ChatGPT"
+    },
+    "proper": true,
+    "also": [
+      "openai",
+      "gpt"
+    ]
+  },
+  {
+    "id": "h.claude",
+    "name": {
+      "en": "Claude",
+      "fr": "Claude"
+    },
+    "proper": true,
+    "also": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "h.claude-code",
+    "name": {
+      "en": "Claude Code",
+      "fr": "Claude Code"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.github-copilot",
+    "name": {
+      "en": "GitHub Copilot",
+      "fr": "GitHub Copilot"
+    },
+    "proper": true,
+    "also": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "h.cursor",
+    "name": {
+      "en": "Cursor",
+      "fr": "Cursor"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.gemini",
+    "name": {
+      "en": "Google Gemini",
+      "fr": "Google Gemini"
+    },
+    "proper": true,
+    "also": [
+      "bard"
+    ]
+  },
+  {
+    "id": "h.ms-copilot",
+    "name": {
+      "en": "Microsoft Copilot",
+      "fr": "Microsoft Copilot"
+    },
+    "proper": true,
+    "also": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "h.midjourney",
+    "name": {
+      "en": "Midjourney",
+      "fr": "Midjourney"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.adobe-firefly",
+    "name": {
+      "en": "Adobe Firefly",
+      "fr": "Adobe Firefly"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.figma-make",
+    "name": {
+      "en": "Figma Make",
+      "fr": "Figma Make"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.figjam",
+    "name": {
+      "en": "FigJam",
+      "fr": "FigJam"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sketch",
+    "name": {
+      "en": "Sketch",
+      "fr": "Sketch"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.adobe-xd",
+    "name": {
+      "en": "Adobe XD",
+      "fr": "Adobe XD"
+    },
+    "proper": true,
+    "also": [
+      "xd"
+    ]
+  },
+  {
+    "id": "h.framer",
+    "name": {
+      "en": "Framer",
+      "fr": "Framer"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.webflow",
+    "name": {
+      "en": "Webflow",
+      "fr": "Webflow"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.penpot",
+    "name": {
+      "en": "Penpot",
+      "fr": "Penpot"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.axure",
+    "name": {
+      "en": "Axure RP",
+      "fr": "Axure RP"
+    },
+    "proper": true,
+    "also": [
+      "axure"
+    ]
+  },
+  {
+    "id": "h.balsamiq",
+    "name": {
+      "en": "Balsamiq",
+      "fr": "Balsamiq"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.protopie",
+    "name": {
+      "en": "ProtoPie",
+      "fr": "ProtoPie"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.zeplin",
+    "name": {
+      "en": "Zeplin",
+      "fr": "Zeplin"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.mural",
+    "name": {
+      "en": "Mural",
+      "fr": "Mural"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.slack",
+    "name": {
+      "en": "Slack",
+      "fr": "Slack"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-teams",
+    "name": {
+      "en": "Microsoft Teams",
+      "fr": "Microsoft Teams"
+    },
+    "proper": true,
+    "also": [
+      "teams"
+    ]
+  },
+  {
+    "id": "h.zoom",
+    "name": {
+      "en": "Zoom",
+      "fr": "Zoom"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.google-meet",
+    "name": {
+      "en": "Google Meet",
+      "fr": "Google Meet"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.maze",
+    "name": {
+      "en": "Maze",
+      "fr": "Maze"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.usertesting",
+    "name": {
+      "en": "UserTesting",
+      "fr": "UserTesting"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.lookback",
+    "name": {
+      "en": "Lookback",
+      "fr": "Lookback"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.optimal-workshop",
+    "name": {
+      "en": "Optimal Workshop",
+      "fr": "Optimal Workshop"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.dovetail",
+    "name": {
+      "en": "Dovetail",
+      "fr": "Dovetail"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.hotjar",
+    "name": {
+      "en": "Hotjar",
+      "fr": "Hotjar"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-clarity",
+    "name": {
+      "en": "Microsoft Clarity",
+      "fr": "Microsoft Clarity"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.google-analytics",
+    "name": {
+      "en": "Google Analytics",
+      "fr": "Google Analytics"
+    },
+    "proper": true,
+    "also": [
+      "ga4",
+      "ga"
+    ]
+  },
+  {
+    "id": "h.google-forms",
+    "name": {
+      "en": "Google Forms",
+      "fr": "Google Forms"
+    },
+    "proper": true,
+    "also": [
+      "google form"
+    ]
+  },
+  {
+    "id": "h.typeform",
+    "name": {
+      "en": "Typeform",
+      "fr": "Typeform"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.surveymonkey",
+    "name": {
+      "en": "SurveyMonkey",
+      "fr": "SurveyMonkey"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.indesign",
+    "name": {
+      "en": "Adobe InDesign",
+      "fr": "Adobe InDesign"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.after-effects",
+    "name": {
+      "en": "Adobe After Effects",
+      "fr": "Adobe After Effects"
+    },
+    "proper": true,
+    "also": [
+      "ae"
+    ]
+  },
+  {
+    "id": "h.blender",
+    "name": {
+      "en": "Blender",
+      "fr": "Blender"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.affinity",
+    "name": {
+      "en": "Affinity",
+      "fr": "Affinity"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.axe-devtools",
+    "name": {
+      "en": "axe DevTools",
+      "fr": "axe DevTools"
+    },
+    "proper": true,
+    "also": [
+      "axe"
+    ]
+  },
+  {
+    "id": "h.wave",
+    "name": {
+      "en": "WAVE",
+      "fr": "WAVE"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.stark",
+    "name": {
+      "en": "Stark",
+      "fr": "Stark"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.lighthouse",
+    "name": {
+      "en": "Lighthouse",
+      "fr": "Lighthouse"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.nvda",
+    "name": {
+      "en": "NVDA",
+      "fr": "NVDA"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.voiceover",
+    "name": {
+      "en": "VoiceOver",
+      "fr": "VoiceOver"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.windows-server",
+    "name": {
+      "en": "Windows Server",
+      "fr": "Windows Server"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.chromeos",
+    "name": {
+      "en": "ChromeOS",
+      "fr": "ChromeOS"
+    },
+    "proper": true,
+    "also": [
+      "chromebook"
+    ]
+  },
+  {
+    "id": "h.ios",
+    "name": {
+      "en": "iOS",
+      "fr": "iOS"
+    },
+    "proper": true,
+    "also": [
+      "iphone",
+      "ipad"
+    ]
+  },
+  {
+    "id": "h.android",
+    "name": {
+      "en": "Android",
+      "fr": "Android"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.active-directory",
+    "name": {
+      "en": "Active Directory",
+      "fr": "Active Directory"
+    },
+    "proper": true,
+    "also": [
+      "ad",
+      "active directory domain services"
+    ]
+  },
+  {
+    "id": "h.entra-id",
+    "name": {
+      "en": "Microsoft Entra ID",
+      "fr": "Microsoft Entra ID"
+    },
+    "proper": true,
+    "also": [
+      "azure ad",
+      "azure active directory",
+      "entra"
+    ]
+  },
+  {
+    "id": "h.intune",
+    "name": {
+      "en": "Microsoft Intune",
+      "fr": "Microsoft Intune"
+    },
+    "proper": true,
+    "also": [
+      "intune",
+      "endpoint manager"
+    ]
+  },
+  {
+    "id": "h.jamf",
+    "name": {
+      "en": "Jamf",
+      "fr": "Jamf"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sccm",
+    "name": {
+      "en": "Microsoft Configuration Manager (SCCM)",
+      "fr": "Microsoft Configuration Manager (SCCM)"
+    },
+    "proper": true,
+    "also": [
+      "sccm",
+      "mecm",
+      "configmgr"
+    ]
+  },
+  {
+    "id": "h.okta",
+    "name": {
+      "en": "Okta",
+      "fr": "Okta"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.google-admin",
+    "name": {
+      "en": "Google Admin console",
+      "fr": "Console d’administration Google"
+    },
+    "proper": false,
+    "also": [
+      "g suite admin",
+      "google workspace admin"
+    ]
+  },
+  {
+    "id": "h.sharepoint",
+    "name": {
+      "en": "SharePoint",
+      "fr": "SharePoint"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.onedrive",
+    "name": {
+      "en": "OneDrive",
+      "fr": "OneDrive"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.exchange",
+    "name": {
+      "en": "Microsoft Exchange",
+      "fr": "Microsoft Exchange"
+    },
+    "proper": true,
+    "also": [
+      "exchange"
+    ]
+  },
+  {
+    "id": "h.servicenow",
+    "name": {
+      "en": "ServiceNow",
+      "fr": "ServiceNow"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.jira-service",
+    "name": {
+      "en": "Jira Service Management",
+      "fr": "Jira Service Management"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.freshservice",
+    "name": {
+      "en": "Freshservice",
+      "fr": "Freshservice"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.freshdesk",
+    "name": {
+      "en": "Freshdesk",
+      "fr": "Freshdesk"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.glpi",
+    "name": {
+      "en": "GLPI",
+      "fr": "GLPI"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.osticket",
+    "name": {
+      "en": "osTicket",
+      "fr": "osTicket"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.anydesk",
+    "name": {
+      "en": "AnyDesk",
+      "fr": "AnyDesk"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.quick-assist",
+    "name": {
+      "en": "Quick Assist (Windows)",
+      "fr": "Assistance rapide (Windows)"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.remote-desktop",
+    "name": {
+      "en": "Remote Desktop",
+      "fr": "Bureau à distance"
+    },
+    "proper": false,
+    "also": [
+      "rdp"
+    ]
+  },
+  {
+    "id": "h.splashtop",
+    "name": {
+      "en": "Splashtop",
+      "fr": "Splashtop"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.cisco",
+    "name": {
+      "en": "Cisco",
+      "fr": "Cisco"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.fortinet",
+    "name": {
+      "en": "Fortinet",
+      "fr": "Fortinet"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.unifi",
+    "name": {
+      "en": "Ubiquiti UniFi",
+      "fr": "Ubiquiti UniFi"
+    },
+    "proper": true,
+    "also": [
+      "ubiquiti"
+    ]
+  },
+  {
+    "id": "h.wireshark",
+    "name": {
+      "en": "Wireshark",
+      "fr": "Wireshark"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.bitlocker",
+    "name": {
+      "en": "BitLocker",
+      "fr": "BitLocker"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-defender",
+    "name": {
+      "en": "Microsoft Defender",
+      "fr": "Microsoft Defender"
+    },
+    "proper": true,
+    "also": [
+      "defender"
+    ]
+  },
+  {
+    "id": "h.vmware",
+    "name": {
+      "en": "VMware",
+      "fr": "VMware"
+    },
+    "proper": true,
+    "also": [
+      "vsphere",
+      "esxi"
+    ]
+  },
+  {
+    "id": "h.hyper-v",
+    "name": {
+      "en": "Hyper-V",
+      "fr": "Hyper-V"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.virtualbox",
+    "name": {
+      "en": "VirtualBox",
+      "fr": "VirtualBox"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.azure-devops",
+    "name": {
+      "en": "Azure DevOps",
+      "fr": "Azure DevOps"
+    },
+    "proper": true,
+    "also": [
+      "ado",
+      "tfs"
+    ]
+  },
+  {
+    "id": "h.testrail",
+    "name": {
+      "en": "TestRail",
+      "fr": "TestRail"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.zephyr",
+    "name": {
+      "en": "Zephyr",
+      "fr": "Zephyr"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.xray",
+    "name": {
+      "en": "Xray",
+      "fr": "Xray"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.bugzilla",
+    "name": {
+      "en": "Bugzilla",
+      "fr": "Bugzilla"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.linear",
+    "name": {
+      "en": "Linear",
+      "fr": "Linear"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.soapui",
+    "name": {
+      "en": "SoapUI",
+      "fr": "SoapUI"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.swagger",
+    "name": {
+      "en": "Swagger (OpenAPI)",
+      "fr": "Swagger (OpenAPI)"
+    },
+    "proper": true,
+    "also": [
+      "openapi",
+      "swagger"
+    ]
+  },
+  {
+    "id": "h.jmeter",
+    "name": {
+      "en": "Apache JMeter",
+      "fr": "Apache JMeter"
+    },
+    "proper": true,
+    "also": [
+      "jmeter"
+    ]
+  },
+  {
+    "id": "h.grafana-k-six",
+    "name": {
+      "en": "Grafana k6",
+      "fr": "Grafana k6"
+    },
+    "proper": true,
+    "also": [
+      "k6"
+    ]
+  },
+  {
+    "id": "h.charles-proxy",
+    "name": {
+      "en": "Charles Proxy",
+      "fr": "Charles Proxy"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.browserstack",
+    "name": {
+      "en": "BrowserStack",
+      "fr": "BrowserStack"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sauce-labs",
+    "name": {
+      "en": "Sauce Labs",
+      "fr": "Sauce Labs"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.power-query",
+    "name": {
+      "en": "Power Query",
+      "fr": "Power Query"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.excel-macros",
+    "name": {
+      "en": "Excel macros (VBA)",
+      "fr": "Macros Excel (VBA)"
+    },
+    "proper": false,
+    "also": [
+      "vba",
+      "macros"
+    ]
+  },
+  {
+    "id": "h.airtable",
+    "name": {
+      "en": "Airtable",
+      "fr": "Airtable"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-access",
+    "name": {
+      "en": "Microsoft Access",
+      "fr": "Microsoft Access"
+    },
+    "proper": true,
+    "also": [
+      "access"
+    ]
+  },
+  {
+    "id": "h.data-studio",
+    "name": {
+      "en": "Data Studio (formerly Looker Studio)",
+      "fr": "Data Studio (anciennement Looker Studio)"
+    },
+    "proper": false,
+    "also": [
+      "looker studio",
+      "google data studio"
+    ]
+  },
+  {
+    "id": "h.looker",
+    "name": {
+      "en": "Looker",
+      "fr": "Looker"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.qlik",
+    "name": {
+      "en": "Qlik",
+      "fr": "Qlik"
+    },
+    "proper": true,
+    "also": [
+      "qlikview",
+      "qlik sense"
+    ]
+  },
+  {
+    "id": "h.metabase",
+    "name": {
+      "en": "Metabase",
+      "fr": "Metabase"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.superset",
+    "name": {
+      "en": "Apache Superset",
+      "fr": "Apache Superset"
+    },
+    "proper": true,
+    "also": [
+      "superset"
+    ]
+  },
+  {
+    "id": "h.r",
+    "name": {
+      "en": "R",
+      "fr": "R"
+    },
+    "proper": true,
+    "also": [
+      "r language",
+      "langage r"
+    ]
+  },
+  {
+    "id": "h.dax",
+    "name": {
+      "en": "DAX",
+      "fr": "DAX"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.pandas",
+    "name": {
+      "en": "pandas",
+      "fr": "pandas"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.numpy",
+    "name": {
+      "en": "NumPy",
+      "fr": "NumPy"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.matplotlib",
+    "name": {
+      "en": "Matplotlib",
+      "fr": "Matplotlib"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.scikit-learn",
+    "name": {
+      "en": "scikit-learn",
+      "fr": "scikit-learn"
+    },
+    "proper": true,
+    "also": [
+      "sklearn"
+    ]
+  },
+  {
+    "id": "h.jupyter",
+    "name": {
+      "en": "Jupyter",
+      "fr": "Jupyter"
+    },
+    "proper": true,
+    "also": [
+      "jupyter notebook",
+      "jupyterlab"
+    ]
+  },
+  {
+    "id": "h.rstudio",
+    "name": {
+      "en": "RStudio",
+      "fr": "RStudio"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.bigquery",
+    "name": {
+      "en": "BigQuery",
+      "fr": "BigQuery"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.snowflake",
+    "name": {
+      "en": "Snowflake",
+      "fr": "Snowflake"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.databricks",
+    "name": {
+      "en": "Databricks",
+      "fr": "Databricks"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.spark",
+    "name": {
+      "en": "Apache Spark",
+      "fr": "Apache Spark"
+    },
+    "proper": true,
+    "also": [
+      "pyspark",
+      "spark"
+    ]
+  },
+  {
+    "id": "h.dbt",
+    "name": {
+      "en": "dbt",
+      "fr": "dbt"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.airflow",
+    "name": {
+      "en": "Apache Airflow",
+      "fr": "Apache Airflow"
+    },
+    "proper": true,
+    "also": [
+      "airflow"
+    ]
+  },
+  {
+    "id": "h.alteryx",
+    "name": {
+      "en": "Alteryx",
+      "fr": "Alteryx"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-fabric",
+    "name": {
+      "en": "Microsoft Fabric",
+      "fr": "Microsoft Fabric"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.talend",
+    "name": {
+      "en": "Talend",
+      "fr": "Talend"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.spss",
+    "name": {
+      "en": "SPSS",
+      "fr": "SPSS"
+    },
+    "proper": true,
+    "also": [
+      "ibm spss"
+    ]
+  },
+  {
+    "id": "h.sas",
+    "name": {
+      "en": "SAS",
+      "fr": "SAS"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.stata",
+    "name": {
+      "en": "Stata",
+      "fr": "Stata"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.matlab",
+    "name": {
+      "en": "MATLAB",
+      "fr": "MATLAB"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.matomo",
+    "name": {
+      "en": "Matomo",
+      "fr": "Matomo"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.tag-manager",
+    "name": {
+      "en": "Google Tag Manager",
+      "fr": "Google Tag Manager"
+    },
+    "proper": true,
+    "also": [
+      "gtm"
+    ]
+  },
+  {
+    "id": "h.asana",
+    "name": {
+      "en": "Asana",
+      "fr": "Asana"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.monday",
+    "name": {
+      "en": "monday.com",
+      "fr": "monday.com"
+    },
+    "proper": true,
+    "also": [
+      "monday"
+    ]
+  },
+  {
+    "id": "h.clickup",
+    "name": {
+      "en": "ClickUp",
+      "fr": "ClickUp"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.smartsheet",
+    "name": {
+      "en": "Smartsheet",
+      "fr": "Smartsheet"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.wrike",
+    "name": {
+      "en": "Wrike",
+      "fr": "Wrike"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.basecamp",
+    "name": {
+      "en": "Basecamp",
+      "fr": "Basecamp"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-planner",
+    "name": {
+      "en": "Microsoft Planner",
+      "fr": "Microsoft Planner"
+    },
+    "proper": true,
+    "also": [
+      "planner"
+    ]
+  },
+  {
+    "id": "h.lucidchart",
+    "name": {
+      "en": "Lucidchart",
+      "fr": "Lucidchart"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.visio",
+    "name": {
+      "en": "Microsoft Visio",
+      "fr": "Microsoft Visio"
+    },
+    "proper": true,
+    "also": [
+      "visio"
+    ]
+  },
+  {
+    "id": "h.draw-io",
+    "name": {
+      "en": "draw.io",
+      "fr": "draw.io"
+    },
+    "proper": true,
+    "also": [
+      "drawio",
+      "diagrams.net"
+    ]
   }
 ];
 
@@ -1397,6 +4200,47 @@ export const skillGroups: SkillGroup[] = [
     }
   }
 ];
+
+export const worldGroups: Record<string, string[]> = {
+  "universal": [
+    "g3",
+    "g4",
+    "g5",
+    "g2",
+    "g6",
+    "g7",
+    "g1"
+  ],
+  "shops": [
+    "g1",
+    "g2",
+    "g7",
+    "g3"
+  ],
+  "office": [
+    "g3",
+    "g9",
+    "g6"
+  ],
+  "digital": [
+    "g4",
+    "g8",
+    "g9",
+    "g3"
+  ],
+  "school": [
+    "g6",
+    "g4",
+    "g3",
+    "g5"
+  ],
+  "caring": [
+    "g5",
+    "g2",
+    "g7",
+    "g3"
+  ]
+};
 
 export const scenarios: Scenario[] = [
   {

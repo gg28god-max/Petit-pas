@@ -440,23 +440,31 @@ const canDo = [];
   // Kit cards belong to the digital world, so naming a role after sorting still works (match.ts).
   readCards(ts.find((t) => t.header[0] === 'ID').rows, 'digital');
   readRows(ts);
-  const knowledgeRows = ts.find((t) => t.header[1] === 'Knowledge').rows;
+  // "k.apis (DV1 DV3)": a topic, and the cards that use it.
+  const topic = (cell, where) => {
+    const m = cell.match(/^(k\.[a-z-]+) \(([A-Z0-9 ]+)\)$/);
+    if (!m) fail(where, `can't read topic "${cell}"`);
+    return { skill: m?.[1] ?? '', usedIn: (m?.[2] ?? '').split(' ') };
+  };
+  const toolRows = ts.find((t) => t.header[1].startsWith('Tool group')).rows;
+  const topicRows = ts.find((t) => t.header[1].startsWith('Topic group')).rows;
   for (const [card, sentence, skill] of ts.find((t) => t.header[0] === 'Card').rows) canDo.push({ card, text: both(sentence, `what you can do, ${card}`), skill });
   const strengthRows = ts.find((t) => t.header[1] === 'Shown first').rows;
-  for (const [id, name, roles, first, more, tools, situations] of ts.find((t) => t.header[1].startsWith('Name')).rows) {
+  for (const [id, name, roles, first, more, situations] of ts.find((t) => t.header[1].startsWith('Name')).rows) {
     kits.push({
       id,
       name: both(name, `kit ${id}`),
       roles: list(roles),
       cards: list(first),
       more: list(more),
-      tools: list(tools),
-      knowledge: knowledgeRows.filter((r) => r[0] === id).map(([, skill, usedIn]) => ({ skill, usedIn: list(usedIn) })),
+      tools: toolRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} tools`), skills: list(ids) })),
+      topics: topicRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} topics`), skills: list(ids).map((c) => topic(c, `kit ${id}`).skill) })),
+      knowledge: topicRows.filter((r) => r[0] === id).flatMap(([, , ids]) => list(ids).map((c) => topic(c, `kit ${id}`))),
       scenarios: list(situations),
       strengths: list(strengthRows.find((r) => r[0] === id)?.[1] ?? ''),
     });
   }
-  for (const [kitId] of knowledgeRows) if (!kits.some((k) => k.id === kitId)) fail('kit knowledge', `unknown kit ${kitId}`);
+  for (const [kitId] of [...toolRows, ...topicRows]) if (!kits.some((k) => k.id === kitId)) fail('kit tools and topics', `unknown kit ${kitId}`);
   readSamples(lines, 'kits');
 }
 
@@ -499,6 +507,27 @@ for (const [id, en, frCell, sentence] of tables(block('### 10.1 '))[0].rows) {
 for (const [id, en, frCell] of tables(block('### 10.5 '))[0].rows) {
   skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: false });
 }
+// More tools for the tech kits: no group, so S3.4 never lists them outside a kit.
+const [moreTools, otherNames] = tables(block('### 10.6 '));
+for (const [idCell, en, frCell] of moreTools.rows) {
+  const id = idCell.replace('✱', '').trim();
+  skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: idCell.includes('✱') });
+}
+for (const [id, names] of otherNames.rows) {
+  const skill = skills.find((s) => s.id === id);
+  if (skill) skill.also = names.split(', ');
+  else fail('other names', `unknown skill ${id}`);
+}
+const worldGroups = Object.fromEntries(
+  tables(block('### 10.2 '))[1].rows.map(([world, names]) => [
+    world,
+    names.split(', ').map((name) => {
+      const group = skillGroups.find((g) => g.name.en === name);
+      if (!group) fail('groups for each world', `unknown group ${name}`);
+      return group?.id;
+    }),
+  ]),
+);
 const ladderTools = tables(block('### 10.3 '))[0].rows.map(([choice, onCv]) => ({ choice: both(choice, 'ladder'), onCv }));
 const skillLabels = Object.fromEntries(
   tables(block('### 10.4 '))[0].rows.map(([group, en, frText]) => [{ 'Hard skills': 'hard', Knowledge: 'knowledge', 'Soft skills': 'soft' }[group], { en: polish(en), fr: polish(frText) }]),
@@ -592,6 +621,8 @@ const cvWords = Object.fromEntries(tables(block('## 17. '))[0].rows.map(([key, e
 
 const cardIds = new Set(cards.map((c) => c.id));
 const skillIds = new Set(skills.map((s) => s.id));
+if (skillIds.size !== skills.length) fail('skills', 'the same ID is used twice');
+for (const d of decks) if (!worldGroups[d.id]) fail('groups for each world', `no groups for ${d.id}`);
 for (const c of cards) {
   for (const r of c.rows) if (!rows[r]) fail(c.id, `unknown row ${r}`);
   for (const s of c.skills) if (!skillIds.has(s)) fail(c.id, `unknown skill ${s}`);
@@ -602,7 +633,7 @@ for (const sc of scenarios) for (const o of sc.options) if (!skillIds.has(o.skil
 for (const k of kits) {
   if (!introFields[k.id]) fail(`kit ${k.id}`, 'no intro wording in section 14');
   for (const id of [...k.cards, ...k.more, ...k.knowledge.flatMap((x) => x.usedIn)]) if (!cardIds.has(id)) fail(`kit ${k.id}`, `unknown card ${id}`);
-  for (const id of [...k.tools, ...k.knowledge.map((x) => x.skill)]) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
+  for (const id of [...k.tools.flatMap((g) => g.skills), ...k.knowledge.map((x) => x.skill)]) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
   for (const id of k.strengths) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
   for (const id of [...k.cards, ...k.more]) if (!canDo.some((c) => c.card === id)) fail(`kit ${k.id}`, `no "I can" sentence for ${id}`);
   for (const id of k.scenarios) if (!scenarios.some((s) => s.id === id)) fail(`kit ${k.id}`, `unknown situation ${id}`);
@@ -639,6 +670,7 @@ write(
   `import type { Scenario, Skill, SkillGroup, T } from '../types';\n\n` +
     `export const skills: Skill[] = ${json(skills)};\n\n` +
     `export const skillGroups: SkillGroup[] = ${json(skillGroups)};\n\n` +
+    `export const worldGroups: Record<string, string[]> = ${json(worldGroups)};\n\n` +
     `export const scenarios: Scenario[] = ${json(scenarios)};\n\n` +
     `export const scenariosByDeck: Record<string, string[]> = ${json(scenariosByDeck)};\n\n` +
     `export const toolLadder: Array<{ choice: T; onCv: string }> = ${json(ladderTools)};\n\n` +

@@ -1,5 +1,6 @@
 import { kits } from '@/content/generated/kits';
-import type { Kit } from '@/content/types';
+import { skillGroups, skills, worldGroups } from '@/content/generated/skills';
+import type { Kit, PickGroup } from '@/content/types';
 import type { CvState } from '@/store/schema';
 
 // Role kits (R-76, SDD 9.5): cards, tools, knowledge and situations written for one role.
@@ -33,9 +34,38 @@ export const asksKitSkills = (state: Jobs, index: number): boolean =>
 /** What people count on them for: about the person, so once. */
 export const asksStrengths = (state: Jobs, index: number): boolean => asksSkills(state, index) && earlier(state, index).length === 0;
 
-/** Tools and knowledge were answered before the cards, so stage 3 doesn't ask again. Skipped is not answered. */
-export const toolsAnswered = (state: Pick<CvState, 'experiences' | 'progress'>): boolean =>
-  state.experiences.some((e, i) => asksKitSkills(state, i) && state.progress.completed.includes(`S2.4b#${e.id}`));
+/** Answered before the cards, so stage 3 doesn't ask again. Skipped is not answered. */
+const answered = (state: Pick<CvState, 'experiences' | 'progress'>, stepId: string): boolean =>
+  state.experiences.some((e, i) => asksKitSkills(state, i) && state.progress.completed.includes(`${stepId}#${e.id}`));
+export const toolsAnswered = (state: Pick<CvState, 'experiences' | 'progress'>): boolean => answered(state, 'S2.4b');
+/** Topics used to be picked on the tools screen: a CV saved then has them, but no S2.4e. */
+export const topicsAnswered = (state: Pick<CvState, 'experiences' | 'progress' | 'knowledge'>): boolean =>
+  answered(state, 'S2.4e') || (answered(state, 'S2.4b') && state.knowledge.length > 0);
+
+/** Groups with no skill shown twice, and none left empty. Two groups with the same name become one. */
+function mergeGroups(groups: PickGroup[]): PickGroup[] {
+  const seen = new Set<string>();
+  const out: PickGroup[] = [];
+  for (const g of groups) {
+    const fresh = g.skills.filter((id) => !seen.has(id));
+    fresh.forEach((id) => seen.add(id));
+    const same = out.find((o) => o.name.en === g.name.en);
+    if (same) same.skills.push(...fresh);
+    else if (fresh.length) out.push({ name: g.name, skills: fresh });
+  }
+  return out;
+}
+
+/** S3.4: only the tools that go with this person's jobs. A role's kit, or the groups of the place when it has none. */
+export function toolGroups(state: Jobs): PickGroup[] {
+  const jobs = state.experiences.length ? state.experiences : [undefined];
+  const ofWorld = (deck: string): PickGroup[] =>
+    (worldGroups[deck] ?? worldGroups.universal ?? []).map((id) => ({
+      name: skillGroups.find((g) => g.id === id)!.name,
+      skills: skills.filter((s) => s.group === id).map((s) => s.id),
+    }));
+  return mergeGroups(jobs.flatMap((e) => kitForRole(e?.roleId)?.tools ?? (e?.decks.length ? e.decks : ['universal']).flatMap(ofWorld)));
+}
 
 /** True when the person said yes to a task that uses this knowledge. */
 export function knowledgeBacked(state: Pick<CvState, 'experiences'>, skillId: string): boolean {

@@ -78,6 +78,12 @@ it('writes the content review file', () => {
     out.push(`| ${id} | ${cell(pick(text, 'en', 'CA'))} | ${cell(pick(text, 'fr', 'CA'))} | ${cell(pick(text, 'fr', 'FR'))} |`);
   out.push('');
 
+  // Headings of the tool and topic groups (S2.4b, S2.4e).
+  out.push('## Your skills: tool and topic groups (S2.4b, S2.4e)', '', '| Kit | English | Québec French | France French |', '|---|---|---|---|');
+  for (const kit of kits)
+    for (const g of [...kit.tools, ...kit.topics]) out.push(`| ${kit.id} | ${cell(pick(g.name, 'en', 'CA'))} | ${cell(pick(g.name, 'fr', 'CA'))} | ${cell(pick(g.name, 'fr', 'FR'))} |`);
+  out.push('');
+
   // Skill names (what recruiters would call it).
   out.push('## Skill names', '', '| Id | English | Québec French | France French |', '|---|---|---|---|');
   for (const skill of skills) out.push(`| ${skill.id} | ${cell(pick(skill.name, 'en', 'CA'))} | ${cell(pick(skill.name, 'fr', 'CA'))} | ${cell(pick(skill.name, 'fr', 'FR'))} |`);

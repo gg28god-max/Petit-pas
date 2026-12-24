@@ -95,8 +95,9 @@ export const CvState = z.object({
   canDo: z.array(CardId).default([]), // S2.4c: "I can…" sentences tapped, saved as the card each one leads to (R-77)
   countOn: z.array(SkillId).max(3).default([]), // S2.4d: people skills tapped (R-77)
   toolPicks: z.array(SkillId).default([]), // S2.4b or S3.4: tools tapped, before the ladder
+  ownTools: z.array(z.object({ id: SkillId, name: z.string() })).default([]), // tools typed because we don't have them (h.own-a, h.own-b…)
   tools: z.array(z.object({ skillId: SkillId, ladder: z.enum(['help', 'own', 'taught']) })).default([]), // R-30
-  knowledge: z.array(SkillId).default([]), // S2.4b or S3.5b: knowledge used, from a role kit (R-76)
+  knowledge: z.array(SkillId).default([]), // S2.4e or S3.5b: knowledge used, from a role kit (R-76)
   skills: z
     .array(z.object({ skillId: SkillId, status: z.enum(['added', 'notNow', 'leftOut']), order: z.number().int() }))
     .default([]),

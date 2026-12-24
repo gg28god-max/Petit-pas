@@ -9,7 +9,7 @@ import { pendingSuggestions, pickedWithoutExample, signals } from '@/lib/skills/
 import { CvState, defaultState, type Experience } from '@/store/schema';
 import { savedPart } from '@/store/store';
 
-// "Your skills" (PRD R-77): S2.4b know, S2.4c can do, S2.4d be, before the cards.
+// "Your skills" (PRD R-77): S2.4b tools, S2.4e topics, S2.4c can do, S2.4d be, before the cards.
 
 const job = (id: string, roleId?: string, more: Partial<Experience> = {}): Experience => ({ ...blankExperience(id), decks: ['digital'], roleId, ...more });
 function person(...experiences: Experience[]): CvState {
@@ -19,7 +19,7 @@ function person(...experiences: Experience[]): CvState {
 }
 const did = (cardId: string, sort: 'did' | 'not' = 'did') => ({ cardId, sort, picks: {}, order: 0, hidden: false });
 const keys = (s: CvState) => timeline(s).map((e) => e.key);
-const picks = (s: CvState) => keys(s).filter((k) => /^S2\.4[bcd]/.test(k));
+const picks = (s: CvState) => keys(s).filter((k) => /^S2\.4[bcde]/.test(k));
 
 describe('your skills (R-77)', () => {
   it('comes right before the cards for the seven tech roles, and for nobody else yet', () => {
@@ -28,7 +28,7 @@ describe('your skills (R-77)', () => {
     for (const role of roles) {
       const all = keys(person(job('a', role)));
       const i = all.indexOf('S2.4#a');
-      expect(all.slice(i, i + 5)).toEqual(['S2.4#a', 'S2.4b#a', 'S2.4c#a', 'S2.4d#a', 'S2.5#a']);
+      expect(all.slice(i, i + 6)).toEqual(['S2.4#a', 'S2.4b#a', 'S2.4e#a', 'S2.4c#a', 'S2.4d#a', 'S2.5#a']);
     }
     for (const role of [undefined, 'barista', 'copywriter']) expect(picks(person(job('a', role)))).toEqual([]);
     // Role named after the cards: stage 3 asks for tools and knowledge, as before.
@@ -36,8 +36,8 @@ describe('your skills (R-77)', () => {
   });
 
   it('never asks the same thing twice', () => {
-    expect(picks(person(job('a', 'webdev'), job('b', 'software-dev')))).toEqual(['S2.4b#a', 'S2.4c#a', 'S2.4d#a']);
-    expect(picks(person(job('a', 'webdev'), job('b', 'qa-tester')))).toEqual(['S2.4b#a', 'S2.4c#a', 'S2.4d#a', 'S2.4b#b', 'S2.4c#b']);
+    expect(picks(person(job('a', 'webdev'), job('b', 'software-dev')))).toEqual(['S2.4b#a', 'S2.4e#a', 'S2.4c#a', 'S2.4d#a']);
+    expect(picks(person(job('a', 'webdev'), job('b', 'qa-tester')))).toEqual(['S2.4b#a', 'S2.4e#a', 'S2.4c#a', 'S2.4d#a', 'S2.4b#b', 'S2.4e#b', 'S2.4c#b']);
 
     const s = person(job('a', 'support', { cards: [did('IT1')] }));
     const stage3 = () => timeline(s).filter((e) => e.def.stage === 3).map((e) => e.def.id);
@@ -45,11 +45,12 @@ describe('your skills (R-77)', () => {
     s.progress.cursor = { stepId: 'S2.4b', itemId: 'a' };
     const skipped = structuredClone(s);
     skip(skipped);
-    expect(skipped.progress.cursor.stepId).toBe('S2.4c');
+    expect(skipped.progress.cursor.stepId).toBe('S2.4e');
     expect(timeline(skipped).some((e) => e.def.id === 'S3.4')).toBe(true); // skipped is not answered
     s.toolPicks = ['h.windows'];
     finish(s);
-    expect(s.progress.cursor).toEqual({ stepId: 'S2.4c', itemId: 'a' });
+    expect(s.progress.cursor).toEqual({ stepId: 'S2.4e', itemId: 'a' });
+    finish(s);
     expect(stage3()).toEqual(['S3.5', 'S3.5c', 'S3.5d', 'S3.6']);
   });
 

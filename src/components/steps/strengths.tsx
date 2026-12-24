@@ -4,14 +4,14 @@ import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { useState } from 'react';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
-import { scenarios, scenariosByDeck, skillGroups, skills as allSkills, toolLadder } from '@/content/generated/skills';
+import { scenarios, scenariosByDeck, toolLadder } from '@/content/generated/skills';
 import { useMarketT } from '@/i18n/use-market-t';
-import { kitOf, knowledgeOptions } from '@/lib/kits';
-import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillById } from '@/lib/skills/infer';
+import { kitOf } from '@/lib/kits';
+import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillOf } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
 import { SkillDecision, decide } from './discover';
-import { ChipGroup, ChoiceButton, ChoiceList } from './parts';
+import { ChoiceButton, ChoiceList } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
 
@@ -72,60 +72,6 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
   );
 }
 
-export const everyHardSkill = skillGroups.flatMap((g) => allSkills.filter((s) => s.group === g.id).map((s) => ({ ...s, groupName: g.name })));
-const PAGE = 6;
-
-/** S3.4: tools used, even once. Grouped, 6 at a time, then "Show me more". A role kit's own tools come first (R-76). */
-export function ToolGridStep({ state, nav, frame }: StepProps) {
-  const t = useMarketT();
-  const say = useSay();
-  const [picked, setPicked] = useState<string[]>(state.toolPicks);
-  const kit = kitOf(state);
-  const hardSkills = kit
-    ? [
-        ...kit.tools.map((id) => ({ ...skillById.get(id)!, group: 'kit', groupName: kit.name })),
-        ...everyHardSkill.filter((s) => !kit.tools.includes(s.id)),
-      ]
-    : everyHardSkill;
-  const [shown, setShown] = useState(Math.max(PAGE, Math.ceil((hardSkills.findLastIndex((s) => state.toolPicks.includes(s.id)) + 1) / PAGE) * PAGE));
-  const visible = hardSkills.slice(0, shown);
-  const groups = [...new Set(visible.map((s) => s.group))];
-  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-  const save = (ids: string[]) =>
-    nav.finish((d) => {
-      d.toolPicks = ids;
-      d.tools = d.tools.filter((tool) => ids.includes(tool.skillId));
-    });
-  return (
-    <StepFrame
-      {...frame}
-      question={t('questions.S3_4')}
-      ways={
-        <Button variant="ghost" size="sm" onClick={() => save([])}>
-          {t('journey.tools_none')}
-        </Button>
-      }
-      onContinue={() => save(picked)}
-      continueDisabled={picked.length === 0}
-    >
-      {groups.map((g) => {
-        const items = visible.filter((s) => s.group === g);
-        return (
-          <section key={g} className="flex flex-col gap-2">
-            <h2 className="font-heading text-base font-semibold">{say(items[0]!.groupName)}</h2>
-            <ChipGroup items={items.map((s) => ({ id: s.id, label: say(s.name) }))} selected={picked} onToggle={toggle} label={say(items[0]!.groupName)} />
-          </section>
-        );
-      })}
-      {shown < hardSkills.length ? (
-        <Button variant="outline" className="self-start" onClick={() => setShown(shown + PAGE)}>
-          {t('common.show_more')}
-        </Button>
-      ) : null}
-    </StepFrame>
-  );
-}
-
 const LADDER = ['help', 'own', 'taught'] as const;
 
 /** S3.5: how well, one tool at a time (R-30). "On my own" and "shown someone" go on the list as the person's own choice. */
@@ -136,7 +82,7 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
   const [index, setIndex] = useState(0);
   const tools = state.toolPicks;
   const id = tools[index];
-  const skill = id ? skillById.get(id) : undefined;
+  const skill = id ? skillOf(state, id) : undefined;
   const current = state.tools.find((x) => x.skillId === id)?.ladder;
 
   const choose = (ladder: (typeof LADDER)[number]) => {
@@ -174,37 +120,6 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
           </ChoiceButton>
         ))}
       </ChoiceList>
-    </StepFrame>
-  );
-}
-
-/** S3.5b: what they needed to know, from the role kit (R-76). Only items linked to a task they did. */
-export function KnowledgeStep({ state, nav, frame }: StepProps) {
-  const t = useMarketT();
-  const say = useSay();
-  const [options] = useState(() => knowledgeOptions(state));
-  const [picked, setPicked] = useState<string[]>(state.knowledge.filter((id) => options.includes(id)));
-  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-  const save = (ids: string[]) =>
-    nav.finish((d) => {
-      d.knowledge = ids;
-      // Taken back here means taken off the CV too.
-      d.skills = d.skills.filter((s) => !s.skillId.startsWith('k.') || ids.includes(s.skillId));
-    });
-  return (
-    <StepFrame
-      {...frame}
-      question={t('questions.S3_5b')}
-      hint={t('journey.know_hint')}
-      ways={
-        <Button variant="ghost" size="sm" onClick={() => save([])}>
-          {t('journey.know_none')}
-        </Button>
-      }
-      onContinue={() => save(picked)}
-      continueDisabled={picked.length === 0}
-    >
-      <ChipGroup items={options.map((id) => ({ id, label: say(skillById.get(id)!.name) }))} selected={picked} onToggle={toggle} label={t('questions.S3_5b')} />
     </StepFrame>
   );
 }
@@ -278,7 +193,7 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
           <p className="text-sm text-muted-foreground">{t('journey.skills_count', { n: Math.min(12, chosen.length) })}</p>
           <ol className="flex flex-col gap-2">
             {added.map((s, i) => {
-              const name = skillById.get(s.skillId);
+              const name = skillOf(state, s.skillId);
               return (
                 <li key={s.skillId} className="flex items-center gap-2 rounded-control bg-card py-1 pr-1 pl-3 shadow-raise">
                   <span className={`min-w-0 flex-1 font-semibold break-words ${i >= 12 ? 'text-muted-foreground' : ''}`}>{name ? say(name.name) : s.skillId}</span>

@@ -1,6 +1,7 @@
 import { cards, rows } from '@/content/generated/decks';
 import { canDo as canDoLines } from '@/content/generated/kits';
 import { scenarios, skills as allSkills } from '@/content/generated/skills';
+import type { Skill } from '@/content/types';
 import { knowledgeBacked } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
@@ -10,7 +11,13 @@ export type Signals = { total: number; actions: number };
 type Tally = Map<string, Signals>;
 
 const cardById = new Map(cards.map((c) => [c.id, c]));
-export const skillById = new Map(allSkills.map((s) => [s.id, s]));
+export const skillById: ReadonlyMap<string, Skill> = new Map(allSkills.map((s) => [s.id, s]));
+
+/** A skill by ID, including the tools this person typed. Those keep the same name in both languages, like a product name. */
+export function skillOf(state: Pick<CvState, 'ownTools'>, id: string): Skill | undefined {
+  const own = state.ownTools.find((o) => o.id === id);
+  return own ? { id, name: { en: own.name, fr: own.name }, proper: true } : skillById.get(id);
+}
 
 function add(tally: Tally, skill: string, kind: 'action' | 'proof' | 'tile') {
   const s = tally.get(skill) ?? { total: 0, actions: 0 };
@@ -84,7 +91,7 @@ export function flipSuggestions(state: CvState, experienceId: string): string[] 
   const all = signals(state);
   const done = decided(state);
   return [...own.keys()]
-    .filter((id) => passes(all.get(id)) && !done.has(id) && skillById.has(id))
+    .filter((id) => passes(all.get(id)) && !done.has(id) && skillOf(state, id))
     .sort((a, b) => (all.get(b)?.total ?? 0) - (all.get(a)?.total ?? 0))
     .slice(0, 6);
 }
@@ -94,7 +101,7 @@ export function pendingSuggestions(state: CvState): string[] {
   const all = signals(state);
   const done = decided(state);
   return [...all.entries()]
-    .filter(([id, s]) => passes(s) && !done.has(id) && skillById.has(id))
+    .filter(([id, s]) => passes(s) && !done.has(id) && skillOf(state, id))
     .sort((a, b) => b[1].total - a[1].total)
     .map(([id]) => id);
 }
@@ -103,7 +110,7 @@ export function pendingSuggestions(state: CvState): string[] {
 export function pickedWithoutExample(state: CvState): string[] {
   const all = signals(state);
   const done = decided(state);
-  return [...new Set([...canDoSkills(state), ...state.countOn, ...state.knowledge])].filter((id) => !passes(all.get(id)) && !done.has(id) && skillById.has(id));
+  return [...new Set([...canDoSkills(state), ...state.countOn, ...state.knowledge])].filter((id) => !passes(all.get(id)) && !done.has(id) && skillOf(state, id));
 }
 
 /** The skills shown on the CV, in the user's order (R-30: tools taught first, then on my own). */

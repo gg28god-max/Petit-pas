@@ -66,14 +66,17 @@ export function ChipGroup<T extends string>({
   onToggle,
   label,
   max,
+  full: isFull,
 }: {
   items: Array<{ id: T; label: string }>;
   selected: readonly T[];
   onToggle: (id: T) => void;
   label?: string;
   max?: number;
+  /** No more can be picked, when the limit is counted across several groups. */
+  full?: boolean;
 }) {
-  const full = max !== undefined && selected.length >= max;
+  const full = isFull || (max !== undefined && selected.length >= max);
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {items.map((item) => {

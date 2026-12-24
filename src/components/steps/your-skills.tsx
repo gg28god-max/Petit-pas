@@ -7,92 +7,66 @@ import { canDo } from '@/content/generated/kits';
 import { skills as allSkills } from '@/content/generated/skills';
 import type { T } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { kitForRole } from '@/lib/kits';
+import { asksStrengths, kitForRole, kitOf, knowledgeOptions, toolGroups } from '@/lib/kits';
 import { skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
 import { expOf } from './experience';
-import { ChipGroup, ChoiceButton } from './parts';
+import { ChoiceButton } from './parts';
 import { useSay } from './say';
-import { everyHardSkill } from './strengths';
+import { SkillPicker } from './skill-picker';
 import type { StepProps } from './types';
 
-// "Your skills" (PRD R-77): three short screens before the cards, for roles with a kit.
-// What you know, what you can do, how you are. Everything is picked from a list, nothing is typed.
+// "Your skills" (PRD R-77): short screens before the cards, for roles with a kit.
+// Tools, topics, what you can do, how you are. Everything is picked; typing is only for a tool we do not have.
 
 const PAGE = 6;
-const FIRST_TOOLS = 4;
-const FIRST_TOPICS = 3;
 const MAX_STRENGTHS = 3;
 
 const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
 const kitHere = ({ state, entry }: Pick<StepProps, 'state' | 'entry'>) => kitForRole(expOf(state, entry.itemId)?.roleId);
 
-/** S2.4b: tools and topics. The kit's best known first; "Show me more" opens the rest of the kit, then every other tool. */
-export function PickKnowStep({ entry, state, nav, frame }: StepProps) {
+const MAX_TOOLS = 12; // what the CV's skills line can hold (R-30)
+const MAX_TOPICS = 8;
+
+/** Picks from another job. On the first job asked, what its other kits list; on a later one, everything this kit doesn't list. */
+function elsewhere({ state, entry }: Pick<StepProps, 'state' | 'entry'>, kind: 'tools' | 'topics'): string[] {
+  const here = kitHere({ state, entry });
+  const index = state.experiences.findIndex((e) => e.id === entry.itemId);
+  if (!asksStrengths(state, index)) return [...state.toolPicks, ...state.knowledge];
+  return state.experiences.flatMap((e) => kitForRole(e.roleId) ?? []).filter((k) => k !== here).flatMap((k) => k[kind].flatMap((g) => g.skills));
+}
+
+/** S2.4b: the tools of this role, in groups. */
+export function PickToolsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
-  const say = useSay();
   const kit = kitHere({ state, entry });
-  const kitTools = kit?.tools ?? [];
-  const kitTopics = kit?.knowledge.map((k) => k.skill) ?? [];
-  const others = everyHardSkill.filter((s) => !kitTools.includes(s.id));
-  const [picked, setPicked] = useState<string[]>([...state.toolPicks, ...state.knowledge]);
-  // 0: a short list. 1: the whole kit. 2 and up: other tools, 6 more each time. Opens far enough to show earlier picks.
-  const [open, setOpen] = useState(() => {
-    const last = others.findLastIndex((s) => state.toolPicks.includes(s.id));
-    if (last !== -1) return 1 + Math.ceil((last + 1) / PAGE);
-    return [...kitTools.slice(FIRST_TOOLS), ...kitTopics.slice(FIRST_TOPICS)].some((id) => picked.includes(id)) ? 1 : 0;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} elsewhere={elsewhere({ state, entry }, 'tools')} max={MAX_TOOLS} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
+}
+
+/** S2.4e: the topics of this role, in groups. */
+export function PickTopicsStep({ entry, state, nav, frame }: StepProps) {
+  const t = useMarketT();
+  const kit = kitHere({ state, entry });
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.topics ?? []} elsewhere={elsewhere({ state, entry }, 'topics')} max={MAX_TOPICS} prefix="k." question={t('questions.S2_4e')} hint={t('journey.pick_topics_hint')} none={t('journey.know_none')} />;
+}
+
+/** S3.4: tools used, even once, when they were not asked before the cards. Only the groups that go with the person's jobs. */
+export function ToolGridStep({ state, nav, frame }: StepProps) {
+  const t = useMarketT();
+  const [groups] = useState(() => toolGroups(state));
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} max={MAX_TOOLS} prefix="h." question={t('questions.S3_4')} none={t('journey.tools_none')} />;
+}
+
+/** S3.5b: what they needed to know (R-76), when it was not asked before the cards. Only topics linked to a task they did. */
+export function KnowledgeStep({ state, nav, frame }: StepProps) {
+  const t = useMarketT();
+  const [groups] = useState(() => {
+    const options = knowledgeOptions(state);
+    return (kitOf(state)?.topics ?? []).map((g) => ({ ...g, skills: g.skills.filter((id) => options.includes(id)) })).filter((g) => g.skills.length > 0);
   });
-  const tools = open === 0 ? kitTools.slice(0, FIRST_TOOLS) : kitTools;
-  const topics = open === 0 ? kitTopics.slice(0, FIRST_TOPICS) : kitTopics;
-  const more = others.slice(0, Math.max(0, open - 1) * PAGE);
-  const groups = [
-    { id: 'tools', label: t('journey.pick_tools'), ids: tools },
-    { id: 'topics', label: t('journey.pick_topics'), ids: topics },
-    ...[...new Set(more.map((s) => s.group))].map((group) => {
-      const items = more.filter((s) => s.group === group);
-      return { id: group!, label: say(items[0]!.groupName), ids: items.map((s) => s.id) };
-    }),
-  ];
-  const visible = groups.flatMap((g) => g.ids);
-
-  const save = (ids: string[]) =>
-    nav.finish((d) => {
-      d.toolPicks = ids.filter((id) => !id.startsWith('k.'));
-      d.tools = d.tools.filter((tool) => ids.includes(tool.skillId));
-      d.knowledge = ids.filter((id) => id.startsWith('k.'));
-      // Taken back here means taken off the CV too.
-      d.skills = d.skills.filter((s) => !s.skillId.startsWith('k.') || ids.includes(s.skillId));
-    });
-
-  return (
-    <StepFrame
-      {...frame}
-      question={t('questions.S2_4b')}
-      hint={t('journey.pick_used_hint')}
-      ways={
-        // Only takes back what is on this screen: picks from another job stay.
-        <Button variant="ghost" size="sm" onClick={() => save(picked.filter((id) => !visible.includes(id)))}>
-          {t('journey.know_none')}
-        </Button>
-      }
-      onContinue={() => save(picked)}
-      continueDisabled={!visible.some((id) => picked.includes(id))}
-    >
-      {groups.map((g) => (
-        <section key={g.id} className="flex flex-col gap-2">
-          <h2 className="font-heading text-base font-semibold">{g.label}</h2>
-          <ChipGroup items={g.ids.map((id) => ({ id, label: say(skillById.get(id)!.name) }))} selected={picked} onToggle={(id) => setPicked((p) => toggled(p, id))} label={g.label} />
-        </section>
-      ))}
-      {more.length < others.length ? (
-        <Button variant="outline" className="self-start" onClick={() => setOpen(open + 1)}>
-          {t('common.show_more')}
-        </Button>
-      ) : null}
-    </StepFrame>
-  );
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} max={MAX_TOPICS} prefix="k." question={t('questions.S3_5b')} hint={t('journey.know_hint')} none={t('journey.know_none')} />;
 }
 
 type Line = { id: string; text: T; skill: string };

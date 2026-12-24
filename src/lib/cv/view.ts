@@ -9,7 +9,7 @@ import type { Lang, Market } from '@/content/types';
 import { formatRange } from '@/lib/dates';
 import { visibleCards } from '@/lib/journey/engine';
 import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
-import { chosenSkills, skillById } from '@/lib/skills/infer';
+import { chosenSkills, skillById, skillOf } from '@/lib/skills/infer';
 import { frTypography } from '@/lib/typography';
 import type { CvState, Experience } from '@/store/schema';
 import { introField } from './intro-fields';
@@ -133,7 +133,7 @@ function skillsLines(state: CvState, lang: Lang, market: Market): CvLine[] {
   const chosen = chosenSkills(state);
   const basics = new Set(state.tools.filter((t) => t.ladder === 'help').map((t) => t.skillId));
   const name = (id: string, first: boolean) => {
-    const s = skillById.get(id);
+    const s = skillOf(state, id);
     if (!s) return '';
     let n = pick(s.name, lang, market);
     if (lang === 'fr' && !s.proper && !first) n = n.charAt(0).toLocaleLowerCase('fr') + n.slice(1);
