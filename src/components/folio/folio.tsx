@@ -2,10 +2,10 @@
 
 import { AnimatePresence, motion, useMotionValue, useReducedMotionConfig, useSpring, useTransform } from 'motion/react';
 import dynamic from 'next/dynamic';
-import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FOLIO_POSE_INDEX, FOLIO_RIVE_SRC, FOLIO_RIVE_STATE_MACHINE } from '@/lib/rive/runtime';
 import { cn } from '@/lib/utils';
-import { FolioSticker } from './folio-sticker';
+import { FolioPencil } from './folio-pencil';
 
 // Lazy-loaded only when a .riv file is active, keeping the initial bundle lightweight.
 const RiveGraphic = dynamic(() => import('@/components/motion/rive-graphic').then((m) => m.RiveGraphic), { ssr: false });
@@ -35,12 +35,12 @@ type FolioProps = {
   mood?: FolioMood;
   /** Finished stages, 0 to 6 (kept for API compatibility and data-folds attribute). */
   folds?: number;
-  /** Stage 7 / completion: triggers the Victory Jump celebration pose with confetti. */
+  /** Stage 7 / completion: triggers the Victory Jump celebration pose. */
   bird?: boolean;
   size?: FolioSize;
   /** Enable playful hover/click reaction (defaults to true). */
   interactive?: boolean;
-  /** Optional short greeting pill shown beside Folio's hand on hover (used on the home hero). */
+  /** Optional short greeting shown in a subtle sketched pencil speech bubble (home hero). */
   greeting?: string;
   /** Optional .riv override (defaults to FOLIO_RIVE_SRC in src/lib/rive/runtime.ts). */
   riveSrc?: string | null;
@@ -61,69 +61,18 @@ export function resolveFolioPose(mood: FolioMood, bird?: boolean): FolioPose {
   return MOOD_TO_POSE[mood as LegacyFolioMood] ?? 'proud-smile';
 }
 
-/**
- * Natural periodic blinking every 3–5 seconds with organic variation (and occasional quick double-blink).
- * Disabled automatically when reduced motion is active or on closed-eye poses.
- */
-function useNaturalBlink(enabled: boolean) {
-  const [closed, setClosed] = useState(false);
-  useEffect(() => {
-    if (!enabled) return;
-    let alive = true;
-    let t1: ReturnType<typeof setTimeout>;
-    let t2: ReturnType<typeof setTimeout>;
-    let t3: ReturnType<typeof setTimeout>;
-    let t4: ReturnType<typeof setTimeout>;
-
-    const schedule = () => {
-      const wait = 3000 + Math.random() * 2000;
-      t1 = setTimeout(() => {
-        if (!alive) return;
-        setClosed(true);
-        t2 = setTimeout(() => {
-          if (!alive) return;
-          setClosed(false);
-          if (Math.random() < 0.16) {
-            t3 = setTimeout(() => {
-              if (!alive) return;
-              setClosed(true);
-              t4 = setTimeout(() => {
-                if (!alive) return;
-                setClosed(false);
-                schedule();
-              }, 110);
-            }, 130);
-          } else {
-            schedule();
-          }
-        }, 125);
-      }, wait);
-    };
-
-    schedule();
-    return () => {
-      alive = false;
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
-    };
-  }, [enabled]);
-  return closed && enabled;
-}
-
-const SPARKLES = [
-  { x: -34, y: -26, delay: 0, size: 12, color: '#ffc93c', top: '16%', left: '16%' },
-  { x: 34, y: -24, delay: 0.04, size: 11, color: '#62c6ff', top: '14%', left: '78%' },
-  { x: -28, y: -34, delay: 0.07, size: 9, color: '#ff8a73', top: '28%', left: '10%' },
-  { x: 30, y: -14, delay: 0.05, size: 10, color: '#3ddc97', top: '30%', left: '84%' },
+const PENCIL_SPARKLES = [
+  { x: -30, y: -24, delay: 0, size: 13, color: '#fff8ea', top: '16%', left: '16%' },
+  { x: 32, y: -22, delay: 0.04, size: 12, color: '#e8dcff', top: '12%', left: '78%' },
+  { x: -24, y: -32, delay: 0.07, size: 10, color: '#ffd5c8', top: '28%', left: '10%' },
+  { x: 28, y: -14, delay: 0.05, size: 11, color: '#fff8ea', top: '28%', left: '84%' },
 ] as const;
 
-/** Cheerful 4-star burst played briefly when clicking/tapping Folio. */
+/** Hand-sketched graphite/cream pencil star burst played briefly when clicking/tapping Folio. */
 function SparkleBurst({ burstId }: { burstId: number }) {
   return (
     <span key={burstId} className="pointer-events-none absolute inset-0 overflow-visible">
-      {SPARKLES.map((s, i) => (
+      {PENCIL_SPARKLES.map((s, i) => (
         <motion.svg
           key={i}
           viewBox="0 0 24 24"
@@ -131,14 +80,90 @@ function SparkleBurst({ burstId }: { burstId: number }) {
           focusable="false"
           style={{ top: s.top, left: s.left, width: s.size, height: s.size }}
           className="absolute"
-          initial={{ opacity: 0, scale: 0.3, x: 0, y: 0, rotate: -25 }}
-          animate={{ opacity: [0, 1, 1, 0], scale: [0.3, 1.15, 0.9, 0.2], x: s.x, y: s.y, rotate: 40 }}
-          transition={{ duration: 0.62, delay: s.delay, ease: 'easeOut' }}
+          initial={{ opacity: 0, scale: 0.35, x: 0, y: 0, rotate: -18 }}
+          animate={{ opacity: [0, 0.9, 0.85, 0], scale: [0.35, 1.12, 0.92, 0.25], x: s.x, y: s.y, rotate: 28 }}
+          transition={{ duration: 0.58, delay: s.delay, ease: 'easeOut' }}
         >
-          <path d="M12 1.5 L14.8 9.2 L22.5 12 L14.8 14.8 L12 22.5 L9.2 14.8 L1.5 12 L9.2 9.2 Z" fill={s.color} />
+          <path
+            d="M12 2.2 C12.4 7.8 14.2 10.6 21.6 12 C14.6 13.1 12.6 15.2 12 21.8 C11.2 15.6 9.3 13.2 2.4 12 C9.2 10.8 11.4 8.2 12 2.2 Z"
+            fill="none"
+            stroke={s.color}
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </motion.svg>
       ))}
     </span>
+  );
+}
+
+/**
+ * Subtle hand-sketched pencil speech bubble floating softly near Folio's waving hand.
+ * Drawn with delicate double-stroke organic pencil lines and low-contrast tint so it blends
+ * naturally with the 2B graphite rough-animation character.
+ */
+function SketchGreetingBubble({ text }: { text: string }) {
+  const isLong = text.length > 4;
+  return (
+    <motion.span
+      key="sketch-greeting"
+      initial={{ opacity: 0, y: 5, scale: 0.88, rotate: -4 }}
+      animate={{ opacity: 0.92, y: 0, scale: 1, rotate: -2 }}
+      exit={{ opacity: 0, y: 3, scale: 0.92, rotate: -4 }}
+      transition={{ duration: 0.26, ease: 'easeOut' }}
+      className={cn(
+        'pointer-events-none absolute top-[1%] right-[1%] z-20 inline-flex items-center justify-center',
+        isLong ? 'h-10 w-[5.25rem]' : 'h-9 w-16',
+      )}
+    >
+      <svg
+        viewBox={isLong ? '0 0 112 52' : '0 0 84 48'}
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+        className="absolute inset-0 size-full overflow-visible"
+      >
+        {/* Subtle translucent fill so text stays legible without looking like a heavy UI pill */}
+        <path
+          d={
+            isLong
+              ? 'M22 8 C46 5 84 6 98 14 C107 19 107 32 95 37 C76 43 44 41 28 38 C21 41 15 44 10 47 C13 42 15 38 15 34 C7 29 7 14 22 8 Z'
+              : 'M18 8 C36 5 60 6 72 13 C80 18 79 30 69 35 C55 40 35 39 24 36 C18 39 13 42 8 44 C11 39 12 36 12 32 C6 27 6 14 18 8 Z'
+          }
+          fill="rgba(14, 16, 50, 0.42)"
+        />
+        {/* Primary organic graphite/cream pencil stroke */}
+        <path
+          d={
+            isLong
+              ? 'M22 8 C46 5 84 6 98 14 C107 19 107 32 95 37 C76 43 44 41 28 38 C21 41 15 44 10 47 C13 42 15 38 15 34 C7 29 7 14 22 8 Z'
+              : 'M18 8 C36 5 60 6 72 13 C80 18 79 30 69 35 C55 40 35 39 24 36 C18 39 13 42 8 44 C11 39 12 36 12 32 C6 27 6 14 18 8 Z'
+          }
+          stroke="rgba(255, 250, 238, 0.72)"
+          strokeWidth="1.65"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Delicate secondary sketchy over-stroke for authentic pencil character */}
+        <path
+          d={
+            isLong
+              ? 'M25 6.5 C50 4.5 85 7.5 99 15.5 C106 21 103 33.5 91 38.5 C72 42 42 40 27 36.5'
+              : 'M20 6.5 C38 4.8 61 7.2 73 14.2 C79 19.5 76 31.5 66 36 C52 39 34 38 23 35'
+          }
+          stroke="rgba(255, 250, 238, 0.30)"
+          strokeWidth="1.15"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span
+        className="relative -mt-1.5 ml-1 text-[12px] font-semibold tracking-wide italic whitespace-nowrap"
+        style={{ color: 'rgba(255, 250, 238, 0.88)' }}
+      >
+        {text}
+      </span>
+    </motion.span>
   );
 }
 
@@ -149,11 +174,10 @@ const SIZE_CLASS: Record<FolioSize, string> = {
 };
 
 /**
- * Folio, Petit Pas's Cream Paper & Royal-Ink die-cut vinyl sticker mascot:
- * Renders pure-vector 60fps animated sticker poses matching the app's icon style, with
- * elastic 3D cursor tilt, cursor-tracking eyes, excited wave boost, bilingual greeting pill,
- * squishy click boop + sparkle burst, and full prefers-reduced-motion / Calm Mode support.
- * Uses the same 6-pose API so a Rive (.riv) state machine can drop in cleanly later.
+ * Folio, Petit Pas's hand-drawn 2B graphite Disney rough pencil-test mascot:
+ * Plays Retina frame-by-frame squash-and-stretch sprite animations across all 6 poses,
+ * paired with a subtle hand-sketched speech bubble, gentle sketchbook cursor tilt,
+ * click replay + pencil star burst, and full prefers-reduced-motion / Calm Mode support.
  */
 export function Folio({
   mood = 'proud-smile',
@@ -172,17 +196,17 @@ export function Folio({
   const [hovered, setHovered] = useState(false);
   const [boopCount, setBoopCount] = useState(0);
   const [sparkleId, setSparkleId] = useState(0);
+  const [shadowScale, setShadowScale] = useState(1);
+  const [waveGreetingPeak, setWaveGreetingPeak] = useState(false);
   const sparkleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Spring-driven pointer tracking (zero React re-renders on mouse move)
+  // Subtle sketchbook-page tilt on pointer move (zero React re-renders)
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 240, damping: 20, mass: 0.6 });
-  const smoothY = useSpring(pointerY, { stiffness: 240, damping: 20, mass: 0.6 });
-  const tiltY = useTransform(smoothX, [-1, 1], [-10, 10]);
-  const tiltX = useTransform(smoothY, [-1, 1], [8, -8]);
-  const eyeX = useTransform(smoothX, [-1, 1], [-3.2, 3.2]);
-  const eyeY = useTransform(smoothY, [-1, 1], [-2.4, 2.4]);
+  const smoothX = useSpring(pointerX, { stiffness: 220, damping: 22, mass: 0.65 });
+  const smoothY = useSpring(pointerY, { stiffness: 220, damping: 22, mass: 0.65 });
+  const tiltY = useTransform(smoothX, [-1, 1], [-5.5, 5.5]);
+  const tiltX = useTransform(smoothY, [-1, 1], [4.5, -4.5]);
 
   useEffect(() => {
     return () => {
@@ -190,9 +214,13 @@ export function Folio({
     };
   }, []);
 
-  const activePose: FolioPose = basePose;
-  const hasOpenEyes = activePose !== 'blissful' && activePose !== 'victory-jump';
-  const blink = useNaturalBlink(animated && hasOpenEyes);
+  const handleStepChange = useCallback(
+    ({ shadow, greetingVisible }: { shadow: number; greetingVisible: boolean }) => {
+      setShadowScale(shadow);
+      setWaveGreetingPeak(greetingVisible);
+    },
+    [],
+  );
 
   const handlePointerMove = (event: PointerEvent<HTMLSpanElement>) => {
     if (!interactive || !animated) return;
@@ -216,7 +244,7 @@ export function Folio({
     setBoopCount(next);
     setSparkleId(next);
     if (sparkleTimer.current) clearTimeout(sparkleTimer.current);
-    sparkleTimer.current = setTimeout(() => setSparkleId(0), 700);
+    sparkleTimer.current = setTimeout(() => setSparkleId(0), 650);
   };
 
   const riveInputs = useMemo(
@@ -225,93 +253,48 @@ export function Folio({
   );
   const riveTrigger = useMemo(() => ({ name: 'react', count: boopCount }), [boopCount]);
 
-  const isAirborne = activePose === 'victory-jump';
-  const isWaving = activePose === 'cheerful-wave';
-  // Keep Cheerful Wave's body completely still so only the waving baby hand & briefcase move cleanly.
-  const motionClass =
-    !animated || isWaving
-      ? undefined
-      : activePose === 'victory-jump'
-        ? 'folio-jump'
-        : activePose === 'thrilled'
-          ? 'folio-thrilled'
-          : 'folio-idle';
+  const showSketchGreeting = Boolean(greeting) && animated && (hovered || waveGreetingPeak);
 
-  const stickerVisual = (
+  const pencilVisual = (
     <>
-      {/* Soft centered ground shadow — subtly softens as Folio lifts on hover */}
+      {/* Soft grounded shadow under Folio's feet, scaling gently with squash & stretch */}
       <span
-        className={cn(
-          'pointer-events-none absolute inset-x-0 bottom-[3%] mx-auto h-[8%] rounded-full bg-black/45 blur-[4px] transition-[transform,opacity] duration-200',
-          isAirborne ? 'w-[42%] opacity-60' : 'w-[58%] opacity-85',
-          hovered && animated && 'scale-95 opacity-65',
-          animated && !isWaving && (isAirborne ? 'folio-shadow-jump' : 'folio-shadow-idle'),
-        )}
+        className="pointer-events-none absolute inset-x-0 bottom-[2.5%] mx-auto h-[6.5%] w-[52%] rounded-full bg-black/50 blur-[4px] transition-transform duration-100"
+        style={{ transform: `scaleX(${animated ? shadowScale : 1})` }}
       />
 
-      {/* Idle breathing / floating loop container (still on Cheerful Wave so only the arm waves) */}
-      <span className={cn('relative block size-full', motionClass)}>
-        {/* Elastic 3D cursor tilt + gentle hover lift */}
+      {/* Subtle sketchbook cursor tilt + soft hover lift */}
+      <motion.span
+        className="relative block size-full"
+        style={animated ? { rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' } : undefined}
+        animate={animated ? (hovered ? { y: -3, scale: 1.02 } : { y: 0, scale: 1 }) : undefined}
+        transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+      >
+        {/* Smooth pose transition between journey steps */}
         <motion.span
+          key={basePose}
           className="relative block size-full"
-          style={animated ? { rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' } : undefined}
-          animate={animated ? (hovered ? { y: -4, scale: 1.03 } : { y: 0, scale: 1 }) : undefined}
-          transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+          initial={animated ? { opacity: 0.65, scale: 0.96 } : false}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={animated ? { duration: 0.22, ease: 'easeOut' } : { duration: 0 }}
         >
-          {/* Squishy cartoon "boop" hop on click/tap */}
-          <motion.span
-            key={`boop-${boopCount}`}
-            className="relative block size-full"
-            style={{ transformOrigin: '50% 92%' }}
-            animate={
-              animated && boopCount > 0
-                ? {
-                    scaleX: [1, 1.09, 0.94, 1.03, 1],
-                    scaleY: [1, 0.91, 1.08, 0.98, 1],
-                    y: [0, 3, -12, 0, 0],
-                  }
-                : undefined
-            }
-            transition={{ duration: 0.52, ease: 'easeOut' }}
-          >
-            {/* Smooth spring transition when base pose changes between journey steps */}
-            <motion.span
-              key={activePose}
-              className="relative block size-full"
-              initial={animated ? { opacity: 0.55, scale: 0.93, y: 3 } : false}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={animated ? { type: 'spring', stiffness: 420, damping: 24, mass: 0.7 } : { duration: 0 }}
-            >
-              <FolioSticker
-                pose={activePose}
-                animated={animated}
-                hovered={hovered}
-                blink={blink}
-                eyeX={eyeX}
-                eyeY={eyeY}
-              />
-            </motion.span>
-          </motion.span>
+          <FolioPencil
+            pose={basePose}
+            animated={animated}
+            hovered={hovered}
+            reactCount={boopCount}
+            priority={size === 128}
+            onStepChange={handleStepChange}
+          />
         </motion.span>
-      </span>
+      </motion.span>
 
-      {/* Tiny floating greeting pill on hover (home hero) */}
+      {/* Subtle hand-sketched speech bubble synced softly with Folio's wave or hover */}
       <AnimatePresence>
-        {greeting && hovered && animated ? (
-          <motion.span
-            key="greeting"
-            initial={{ opacity: 0, y: 8, scale: 0.84 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.9 }}
-            transition={{ type: 'spring', stiffness: 460, damping: 24 }}
-            className="pointer-events-none absolute top-[10%] left-[2%] z-20 rounded-pill bg-card/95 px-3 py-1 text-xs font-bold whitespace-nowrap text-foreground shadow-raise ring-1 ring-white/15"
-          >
-            {greeting}
-          </motion.span>
-        ) : null}
+        {showSketchGreeting && greeting ? <SketchGreetingBubble text={greeting} /> : null}
       </AnimatePresence>
 
-      {/* Click sparkle burst */}
+      {/* Hand-drawn pencil star burst on click/tap */}
       {sparkleId > 0 && animated ? <SparkleBurst burstId={sparkleId} /> : null}
     </>
   );
@@ -319,7 +302,7 @@ export function Folio({
   return (
     <span
       aria-hidden="true"
-      style={animated ? { perspective: 700 } : undefined}
+      style={animated ? { perspective: 760 } : undefined}
       onPointerEnter={interactive ? () => setHovered(true) : undefined}
       onPointerMove={interactive ? handlePointerMove : undefined}
       onPointerLeave={interactive ? handlePointerLeave : undefined}
@@ -331,7 +314,7 @@ export function Folio({
         className,
       )}
       data-mood={mood}
-      data-pose={activePose}
+      data-pose={basePose}
       data-folds={folds}
       data-animated={animated ? 'true' : 'false'}
     >
@@ -341,10 +324,10 @@ export function Folio({
           stateMachine={FOLIO_RIVE_STATE_MACHINE}
           inputs={riveInputs}
           trigger={riveTrigger}
-          fallback={stickerVisual}
+          fallback={pencilVisual}
         />
       ) : (
-        stickerVisual
+        pencilVisual
       )}
     </span>
   );
