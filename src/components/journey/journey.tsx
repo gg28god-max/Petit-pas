@@ -21,7 +21,7 @@ import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { visitStage } from '@/lib/journey/actions';
 import { back, current, remaining, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
-import { STAGES, type StepKind } from '@/lib/journey/steps';
+import type { StepKind } from '@/lib/journey/steps';
 import { savedPart, useStore } from '@/store/store';
 import { useUi } from '@/store/ui-store';
 import { GameLayer } from './game-layer';
@@ -126,7 +126,6 @@ export function Journey() {
   }, [stage]);
 
   const folds = [1, 2, 3, 4, 5, 6].filter((s) => stageDone(state, s as 1)).length;
-  const doneCount = STAGES.filter((s) => stageDone(state, s)).length;
   const reached = stageReached(state);
   const part = stagePart(state);
   const canBack = back(state) !== null;
@@ -141,7 +140,6 @@ export function Journey() {
     place: (
       <StagePill
         here={stage}
-        doneCount={doneCount}
         open={stagesOpen}
         panelId={stagePanelId}
         onToggle={toggleStages}

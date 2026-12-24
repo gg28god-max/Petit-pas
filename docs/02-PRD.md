@@ -71,7 +71,7 @@ We track nothing about real users (R-62), so these checks happen in tests and us
 | R-02 | Each step is designed to take under 60 seconds |
 | R-03 | Every question has ways out. Always "Back" and "Skip for now". Choice questions also have "None of these" or "I'm not sure" |
 | R-04 | No timers, countdowns or time limits anywhere |
-| R-05 | Remaining work is shown in small numbers ("2 quick taps left"), never as a total step count |
+| R-05 | The current part of the progress bar fills as the person goes. Screen readers hear what is left in small numbers ("2 quick taps left"), never a total step count |
 | R-06 | Typing only for names, places, contact details and an optional custom job title. Never "describe…" questions. Dates use pickers |
 | R-07 | The CV preview is never blank. Soft example lines show where content will go |
 | R-08 | Tone is warm, light and adult. No baby talk, fear or guilt. We say "small step" and « petit pas » |

@@ -155,7 +155,7 @@ petit-pas/
    ├─ Notices (role="status"): storage problems, "updated from your other tab"
    └─ page
       ├─ play → Journey
-      │   ├─ StageBar: back arrow, one slim bar in eight parts, stage name, taps left (R-05). Stages are reopened from /path (R-13)
+      │   ├─ StageBar: back arrow, one slim bar in eight parts, stage icon and name that open a checklist of the eight stages; taps left for screen readers only (R-05). Stages are reopened from /path (R-13)
       │   ├─ StepFrame: Folio beside a speech bubble holding the question heading (gets focus) · step body
       │   │   · WaysOut: Skip for now · None of these / I'm not sure (R-03)
       │   │   └─ step body, by kind:
@@ -967,3 +967,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9.5 Your skills | Skills were worked out only after the cards | With a kit, three picking screens come before the cards (R-77). The seven tech roles first | The user's request on 24 Dec 2026: help people see which skills they have before they sort cards |
 | 9.5 Tools and topics | One screen with 6 tools and 5 topics, then "Show me more" for every skill in the app | Two screens, 39 to 92 tools and 19 to 27 topics for each kit in named groups, a search box, and nothing from another line of work | Reported by the user on 24 Dec 2026: a software developer saw "Money and tills" |
 | 14 Sort deck | One card height | A shorter card on screens under 820 px high | The three answer buttons were hidden under the bottom bar on short laptops |
+| 5 Progress line | Stage name, step number, stages done and taps left | Stage icon and name only | The user's request on 24 Dec 2026: too many words. The bar already shows it |

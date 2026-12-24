@@ -24,7 +24,7 @@ type StepFrameProps = {
   panel?: ReactNode;
   /** At the end of the progress row: the "Your CV" button. */
   corner?: ReactNode;
-  /** Steps left in this stage, shown as "2 quick taps left" (R-05). */
+  /** Steps left in this stage: "2 quick taps left", read out by screen readers (R-05). */
   left?: number;
   onBack?: () => void;
   /** "Skip for now" (R-03). */
@@ -91,14 +91,11 @@ export function StepFrame({
         {top}
         {corner}
       </div>
-      {place || left ? (
-        <div className="mt-1 flex items-center justify-between gap-3 text-sm font-semibold text-muted-foreground">
-          <div className="min-w-0 flex-1">{typeof place === 'string' ? <p>{place}</p> : place}</div>
-          <p aria-live="polite" className="shrink-0">
-            {left ? t('left_small', { n: left }) : null}
-          </p>
-        </div>
-      ) : null}
+      {place ? <div className="mt-1 min-w-0 text-sm font-semibold text-muted-foreground">{typeof place === 'string' ? <p>{place}</p> : place}</div> : null}
+      {/* The bar shows this to the eye; the words are for screen readers only. */}
+      <p aria-live="polite" className="sr-only">
+        {left ? t('left_small', { n: left }) : null}
+      </p>
       {panel}
 
       <AnimatePresence mode="wait" initial={false}>

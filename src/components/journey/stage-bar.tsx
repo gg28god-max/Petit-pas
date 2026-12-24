@@ -153,17 +153,16 @@ export function StageBar({ here, done, reached, part, open, onToggle }: StageBar
 
 type StagePillProps = {
   here: Stage;
-  doneCount: number;
   open: boolean;
   panelId: string;
   onToggle: () => void;
 };
 
 /**
- * Interactive section pill right below the progress bar:
- * shows the current section's icon, name, step count, completed badge, and expands the 8-section checklist.
+ * The section's icon and name right below the progress bar; a press opens the 8-section checklist.
+ * No numbers here: the bar shows how far along you are, and the checklist has the counts.
  */
-export function StagePill({ here, doneCount, open, panelId, onToggle }: StagePillProps) {
+export function StagePill({ here, open, panelId, onToggle }: StagePillProps) {
   const t = useTranslations('journey');
   return (
     <button
@@ -179,18 +178,6 @@ export function StagePill({ here, doneCount, open, panelId, onToggle }: StagePil
     >
       <ClayIcon name={STAGE_ICONS[here]} className="size-5 shrink-0" />
       <span className="truncate font-bold text-foreground">{t(`stage_${here}`)}</span>
-      <span className="hidden shrink-0 text-xs font-semibold text-muted-foreground sm:inline">
-        · {t('path_count', { n: String(here + 1) })}
-      </span>
-      {doneCount > 0 ? (
-        <span
-          aria-hidden="true"
-          className="hidden shrink-0 items-center gap-0.5 rounded-pill bg-mint/15 px-2 py-0.5 text-xs font-bold text-mint sm:inline-flex"
-        >
-          <Check className="size-3" strokeWidth={3.5} />
-          {doneCount}/8
-        </span>
-      ) : null}
       <ChevronDown
         aria-hidden="true"
         className={cn('size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:text-foreground', open && 'rotate-180')}
