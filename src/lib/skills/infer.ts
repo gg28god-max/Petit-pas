@@ -3,6 +3,7 @@ import { canDo as canDoLines } from '@/content/generated/kits';
 import { scenarios, skills as allSkills } from '@/content/generated/skills';
 import type { Skill } from '@/content/types';
 import { knowledgeBacked } from '@/lib/kits';
+import { bestOf } from '@/lib/skills/best';
 import type { CvState } from '@/store/schema';
 
 // Skill inference (SDD section 10). Signals are worked out each time from saved answers, never stored.
@@ -65,7 +66,7 @@ export function signals(state: CvState): Tally {
   // Picked before the cards (R-77): a tile. A yes to a card that shows the same skill is the action.
   for (const id of new Set([...canDoSkills(state), ...state.countOn])) add(tally, id, 'tile');
   // Knowledge counts when they say they used it (tile) and said yes to a task that uses it (action).
-  for (const id of state.knowledge) {
+  for (const id of bestOf(state, 'topics')) {
     add(tally, id, 'tile');
     if (knowledgeBacked(state, id)) add(tally, id, 'action');
   }
@@ -110,7 +111,7 @@ export function pendingSuggestions(state: CvState): string[] {
 export function pickedWithoutExample(state: CvState): string[] {
   const all = signals(state);
   const done = decided(state);
-  return [...new Set([...canDoSkills(state), ...state.countOn, ...state.knowledge])].filter((id) => !passes(all.get(id)) && !done.has(id) && skillOf(state, id));
+  return [...new Set([...canDoSkills(state), ...state.countOn, ...bestOf(state, 'topics')])].filter((id) => !passes(all.get(id)) && !done.has(id) && skillOf(state, id));
 }
 
 /** The skills shown on the CV, in the user's order (R-30: tools taught first, then on my own). */

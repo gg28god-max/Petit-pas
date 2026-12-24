@@ -473,11 +473,12 @@ A kit is written in bible section 8.7 and generated into `src/content/generated/
 | Cards after S2.4c | `kitFirst` in `rounds.ts`: cards for the picked sentences, then the kit's other first cards. A pick from the kit's extra cards joins round 1 |
 | S3.1 to S3.3 | Left out |
 | S3.4, S3.5b | Left out when S2.4b (`toolsAnswered`) and S2.4e (`topicsAnswered`) were answered. Skipped is not answered |
-| S2.4b, S2.4e, S3.4, S3.5b | One shared screen, `skill-picker.tsx`: groups of chips, one open at a time. Each group has a clay icon (`group-icons.ts`, by English name; a test checks none is missing or repeated on a screen), its name in the heading font, and two examples or the picks in small regular text. Taking a pick back also takes it off the CV |
+| S2.4b, S2.4e, S3.4, S3.5b | One shared screen, `skill-picker.tsx`: groups of chips, all closed at first, one open at a time; an opened group scrolls clear of the Continue bar. Each group has a clay icon (`group-icons.ts`, by English name; a test checks none is missing or repeated on a screen), its name in the heading font, and two examples or the picks in small regular text. Taking a pick back also takes it off the CV |
 | Search box | `src/lib/skills/search.ts`: names in the app's language, then the other language, other names from bible 10.6, one typing slip. A typed tool is saved in `ownTools` with an ID like `h.own-a`; `skillOf(state, id)` finds the name of any skill, typed ones included |
 | S3.4 | `toolGroups` in `kits.ts`: the tool groups of every kit the person's jobs have, and for jobs without a kit the groups of the place (`worldGroups`, bible 10.2). Never the full list |
 | S3.5b | `KnowledgeStep`. Shows only knowledge linked to a card they said yes to, and is left out when there is none |
 | S3.5c, S3.5d | `ScenarioStep` with the kit's two situations |
+| S2.4f, S2.4g, S3.4b, S3.5e | "Pick your best" (R-78), `pick-best.tsx` and `src/lib/skills/best.ts`. Saved as `best`. `bestOf` gives the picks the tool ladder, the signals and S3.6 work with: all of them when they fit, or else the best ones |
 | S3.6 | Suggestions grouped: what you can do, what you know, how you work |
 | S6.1 | `src/lib/cv/intro-fields.ts`: the kit's own intro wording (bible 14) in place of "digital" for that job. A saved choice follows the role, so older CVs and changed roles never keep the wrong field. For everyone, `introDuration` counts only the jobs in the chosen field, and months worked in two jobs at once count once |
 
@@ -968,3 +969,5 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9.5 Tools and topics | One screen with 6 tools and 5 topics, then "Show me more" for every skill in the app | Two screens, 39 to 92 tools and 19 to 27 topics for each kit in named groups, a search box, and nothing from another line of work | Reported by the user on 24 Dec 2026: a software developer saw "Money and tills" |
 | 14 Sort deck | One card height | A shorter card on screens under 820 px high | The three answer buttons were hidden under the bottom bar on short laptops |
 | 5 Progress line | Stage name, step number, stages done and taps left | Stage icon and name only | The user's request on 24 Dec 2026: too many words. The bar already shows it |
+| 9.5 Tools and topics | The first group starts open | Every group starts closed | Reported by the user on 24 Dec 2026: with a group open, a person did not see that more groups were below |
+| 9.5 Tools and topics | At most 12 tools and 8 topics | No limit, then "Pick your best" (R-78): 6 tools and 3 topics for the CV | A user test on 24 Dec 2026: people want to pick everything they know, then choose |

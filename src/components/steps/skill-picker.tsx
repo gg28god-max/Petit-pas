@@ -1,8 +1,10 @@
 'use client';
 
 import { ChevronDown, Plus, Search, X } from 'lucide-react';
+import { useReducedMotionConfig } from 'motion/react';
 import { useLocale } from 'next-intl';
 import { useId, useMemo, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { ClayIcon } from '@/components/icons/clay-icon';
 import { GROUP_ICONS } from '@/components/icons/group-icons';
 import { StepFrame } from '@/components/shell/step-frame';
@@ -19,7 +21,7 @@ import { useSay } from './say';
 import type { StepProps } from './types';
 
 // One screen for picking tools or topics (R-76, R-77). Groups that fit the person's role, one open at a time, so the
-// screen stays short. Nothing from another line of work is offered; the search box finds it if they want it.
+// screen stays short. No limit: the best ones for the CV are chosen on the next screen (R-78). Nothing from another line of work is offered; the search box finds it if they want it.
 
 const PREVIEW = 2; // a taste of what is inside, not the list
 type OwnTools = CvState['ownTools'];
@@ -31,6 +33,7 @@ function saveSkills(d: CvState, picked: string[], own: OwnTools) {
   d.knowledge = picked.filter((id) => id.startsWith('k.'));
   d.tools = d.tools.filter((tool) => picked.includes(tool.skillId));
   d.skills = d.skills.filter((s) => !gone.includes(s.skillId));
+  d.best = d.best.filter((id) => picked.includes(id));
   d.ownTools = own.filter((o) => picked.includes(o.id));
 }
 
@@ -40,7 +43,6 @@ export function SkillPicker({
   frame,
   groups,
   elsewhere,
-  max,
   prefix,
   question,
   hint,
@@ -49,7 +51,6 @@ export function SkillPicker({
   groups: PickGroup[];
   /** Picks that belong to another job's screen: not shown here, and never touched. */
   elsewhere?: string[];
-  max: number;
   /** Tools ("h.") get the search box. Topics ("k.") are a short list. */
   prefix: 'h.' | 'k.';
   question: string;
@@ -65,15 +66,15 @@ export function SkillPicker({
   const listed = useMemo(() => groups.flatMap((g) => g.skills), [groups]);
   // Picked, but in no group here: found with the search box, or typed. Kept on screen when tapped off, so it can be tapped back.
   const [added, setAdded] = useState<string[]>(() => picked.filter((id) => id.startsWith(prefix) && !listed.includes(id) && !elsewhere?.includes(id)));
-  const [open, setOpen] = useState(() => Math.max(0, groups.findIndex((g) => g.skills.some((id) => picked.includes(id)))));
+  // Every group starts closed: an open one filled the screen, and people missed the groups under it.
+  const [open, setOpen] = useState(-1);
+  const reduce = useReducedMotionConfig();
 
   const name = (id: string) => {
     const skill = skillOf({ ownTools: own }, id);
     return skill ? say(skill.name) : '';
   };
   const visible = [...added, ...listed];
-  const count = visible.filter((id) => id.startsWith(prefix) && picked.includes(id)).length;
-  const full = count >= max;
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   /** From the search box: picks it, and shows where it went. */
@@ -104,16 +105,12 @@ export function SkillPicker({
       onContinue={() => save(picked)}
       continueDisabled={!visible.some((id) => picked.includes(id))}
     >
-      {prefix === 'h.' ? <SkillSearch near={listed} own={own} picked={picked} full={full} name={name} onPick={add} onOwn={addOwn} /> : null}
-
-      <p role="status" className={full ? 'on-light rounded-card bg-amber px-4 py-3 font-semibold' : 'sr-only'}>
-        {full ? t('journey.pick_full', { n: count }) : ''}
-      </p>
+      {prefix === 'h.' ? <SkillSearch near={listed} own={own} picked={picked} name={name} onPick={add} onOwn={addOwn} /> : null}
 
       {added.length ? (
         <section className="flex flex-col gap-2">
           <h2 className="font-heading text-base font-semibold">{t('journey.pick_added')}</h2>
-          <ChipGroup items={added.map((id) => ({ id, label: name(id) }))} selected={picked} full={full} onToggle={toggle} label={t('journey.pick_added')} />
+          <ChipGroup items={added.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_added')} />
         </section>
       ) : null}
 
@@ -129,9 +126,12 @@ export function SkillPicker({
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={panel}
-                  onClick={() => {
+                  onClick={(e) => {
                     play('tap');
-                    setOpen(isOpen ? -1 : i);
+                    const section = e.currentTarget.closest('section');
+                    flushSync(() => setOpen(isOpen ? -1 : i));
+                    // Its choices must not open behind the Continue bar.
+                    if (!isOpen) section?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
                   }}
                   className="edge flex min-h-20 w-full items-center gap-4 rounded-control bg-card px-4 py-4 text-left hover:bg-accent sm:px-5"
                 >
@@ -146,7 +146,7 @@ export function SkillPicker({
                 </button>
               </h2>
               <div id={panel} hidden={!isOpen} className="px-4 pt-4 pb-5 sm:px-5">
-                {isOpen ? <ChipGroup items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} full={full} onToggle={toggle} label={say(g.name)} /> : null}
+                {isOpen ? <ChipGroup items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={say(g.name)} /> : null}
               </div>
             </section>
           );
@@ -160,7 +160,6 @@ function SkillSearch({
   near,
   own,
   picked,
-  full,
   name,
   onPick,
   onOwn,
@@ -168,7 +167,6 @@ function SkillSearch({
   near: string[];
   own: OwnTools;
   picked: string[];
-  full: boolean;
   name: (id: string) => string;
   onPick: (id: string) => void;
   onOwn: (text: string) => void;
@@ -211,7 +209,6 @@ function SkillSearch({
             onKeyDown={(e) => {
               if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.keyCode === 229) return;
               e.preventDefault();
-              if (full) return;
               // Enter takes the exact tool, or adds what was typed when nothing matches. In between, the person chooses.
               if (exact) choose(() => onPick(ids[0]!));
               else if (canAdd && ids.length === 0) choose(() => onOwn(text));
@@ -238,9 +235,9 @@ function SkillSearch({
       </p>
       {ids.length || canAdd ? (
         <div className="flex flex-wrap gap-2">
-          {ids.length ? <ChipGroup items={ids.map((id) => ({ id, label: name(id) }))} selected={picked} full={full} onToggle={(id) => choose(() => onPick(id))} label={t('journey.pick_search_label')} /> : null}
+          {ids.length ? <ChipGroup items={ids.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={(id) => choose(() => onPick(id))} label={t('journey.pick_search_label')} /> : null}
           {canAdd ? (
-            <Button variant="outline" disabled={full} onClick={() => choose(() => onOwn(text))}>
+            <Button variant="outline" onClick={() => choose(() => onOwn(text))}>
               <Plus aria-hidden="true" />
               {t('journey.pick_own', { text })}
             </Button>

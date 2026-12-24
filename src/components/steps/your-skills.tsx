@@ -29,9 +29,6 @@ const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter
 
 const kitHere = ({ state, entry }: Pick<StepProps, 'state' | 'entry'>) => kitForRole(expOf(state, entry.itemId)?.roleId);
 
-const MAX_TOOLS = 12; // what the CV's skills line can hold (R-30)
-const MAX_TOPICS = 8;
-
 /** Picks from another job. On the first job asked, what its other kits list; on a later one, everything this kit doesn't list. */
 function elsewhere({ state, entry }: Pick<StepProps, 'state' | 'entry'>, kind: 'tools' | 'topics'): string[] {
   const here = kitHere({ state, entry });
@@ -44,21 +41,21 @@ function elsewhere({ state, entry }: Pick<StepProps, 'state' | 'entry'>, kind: '
 export function PickToolsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const kit = kitHere({ state, entry });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} elsewhere={elsewhere({ state, entry }, 'tools')} max={MAX_TOOLS} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} elsewhere={elsewhere({ state, entry }, 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
 }
 
 /** S2.4e: the topics of this role, in groups. */
 export function PickTopicsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const kit = kitHere({ state, entry });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.topics ?? []} elsewhere={elsewhere({ state, entry }, 'topics')} max={MAX_TOPICS} prefix="k." question={t('questions.S2_4e')} hint={t('journey.pick_topics_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.topics ?? []} elsewhere={elsewhere({ state, entry }, 'topics')} prefix="k." question={t('questions.S2_4e')} hint={t('journey.pick_topics_hint')} none={t('journey.know_none')} />;
 }
 
 /** S3.4: tools used, even once, when they were not asked before the cards. Only the groups that go with the person's jobs. */
 export function ToolGridStep({ state, nav, frame }: StepProps) {
   const t = useMarketT();
   const [groups] = useState(() => toolGroups(state));
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} max={MAX_TOOLS} prefix="h." question={t('questions.S3_4')} none={t('journey.tools_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} prefix="h." question={t('questions.S3_4')} none={t('journey.tools_none')} />;
 }
 
 /** S3.5b: what they needed to know (R-76), when it was not asked before the cards. Only topics linked to a task they did. */
@@ -68,7 +65,7 @@ export function KnowledgeStep({ state, nav, frame }: StepProps) {
     const options = knowledgeOptions(state);
     return (kitOf(state)?.topics ?? []).map((g) => ({ ...g, skills: g.skills.filter((id) => options.includes(id)) })).filter((g) => g.skills.length > 0);
   });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} max={MAX_TOPICS} prefix="k." question={t('questions.S3_5b')} hint={t('journey.know_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} prefix="k." question={t('questions.S3_5b')} hint={t('journey.know_hint')} none={t('journey.know_none')} />;
 }
 
 type Line = { id: string; text: T; skill: string };

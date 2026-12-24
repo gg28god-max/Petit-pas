@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { scenarios, scenariosByDeck, toolLadder } from '@/content/generated/skills';
 import { useMarketT } from '@/i18n/use-market-t';
 import { kitOf } from '@/lib/kits';
+import { bestOf } from '@/lib/skills/best';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillOf } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
@@ -92,7 +93,7 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
   const say = useSay();
   const play = useSound();
   const [index, setIndex] = useState(0);
-  const tools = state.toolPicks;
+  const [tools] = useState(() => bestOf(state, 'tools')); // the best ones only (R-78)
   const id = tools[index];
   const skill = id ? skillOf(state, id) : undefined;
   const current = state.tools.find((x) => x.skillId === id)?.ladder;
@@ -105,10 +106,10 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
       d.tools = [...d.tools.filter((x) => x.skillId !== id), { skillId: id, ladder }];
       if (ladder === 'help') {
         d.skills = d.skills.filter((s) => s.skillId !== id || s.status !== 'added');
-      } else if (!d.skills.some((s) => s.skillId === id && s.status === 'added')) {
-        decide(d, id, 'added');
+      } else {
+        if (!d.skills.some((s) => s.skillId === id && s.status === 'added')) decide(d, id, 'added');
         // "Shown someone" goes first (bible 10.3).
-        if (ladder === 'taught') {
+        if (ladder === 'taught' && current !== 'taught') {
           const me = d.skills.find((s) => s.skillId === id)!;
           me.order = Math.min(0, ...d.skills.map((s) => s.order)) - 1;
         }

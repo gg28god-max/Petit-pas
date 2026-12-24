@@ -308,9 +308,13 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | pick_own | Add "{text}" | Ajouter « {text} » |
 | pick_added | You added | Vous avez ajouté |
 | pick_count | {n, plural, one {1 picked} other {# picked}} | {n, plural, one {1 choix} other {# choix}} |
-| pick_full | That's {n}, plenty for a CV. Take one off to add another. | Vous en avez {n}, c'est bien assez pour un CV. Retirez-en un pour en ajouter un autre. |
-| pick_topics_hint | At school, at work or on your own. The basics count. | À l'école, au travail ou par vous-même. Les bases comptent. |
-| pick_used_hint | Once is enough. Work, school and home all count. | Même une seule fois, ça compte : au travail, à l'école ou à la maison. |
+| best_hint | Choose up to {n} for your CV: the ones you could talk about in an interview. | Choisissez-en jusqu'à {n} pour votre CV : ceux dont vous pourriez parler en entrevue. · *France:* Choisissez-en jusqu'à {n} pour votre CV : ceux dont vous pourriez parler en entretien. |
+| best_count | {n} of {max} chosen | {n} sur {max} choisis |
+| best_suggest | Suggest for me | Aidez-moi |
+| best_suggested | A mix from each group. Change anything you like. | Un mélange de chaque groupe. Changez ce que vous voulez. |
+| best_full | All set. To swap, take one off first. The others stay saved. | C'est complet. Pour changer, retirez-en un d'abord. Les autres restent enregistrés. |
+| pick_topics_hint | Pick as many as you like. The basics count. | Choisissez-en autant que vous voulez. Les bases comptent. |
+| pick_used_hint | Pick as many as you like. Once is enough. | Choisissez-en autant que vous voulez. Même une seule fois, ça compte. |
 | pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
 | pick_strong_hint | Pick up to 3. | Choisissez-en jusqu'à 3. |
 | pick_real_hint | Did you do this here? | L'avez-vous fait ici ? |
@@ -442,8 +446,10 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.2 | Where did it happen? Pick one or two. / Où ça se passait ? Choisissez-en un ou deux. | The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.3 | What was your role? / Quel était votre rôle ? | Role chips from the deck (section 8). "Something else" opens a typed field. In a French CV, a small choice follows: "On your CV: {feminine} · {masculine}" / « Sur votre CV : {féminin} · {masculin} » |
 | S2.4 | Where and when? Both are optional. / Où et quand ? Les deux sont facultatifs. | Place (typed). Start and end: month and year buttons. "I still do this" / « J'y suis encore ». "I don't remember the month" / « Je ne me souviens plus du mois » |
-| S2.4b | Which tools have you used? / Quels outils avez-vous déjà utilisés ? | Only with a role kit: the kit's tool groups (section 8.7), one open at a time, up to 12. The search box finds every tool in sections 10.2 and 10.6, and takes a tool we don't have |
-| S2.4e | What have you learned about? / Quels sujets connaissez-vous un peu ? | Only with a role kit: the kit's topic groups (section 8.7), up to 8. Comes right after S2.4b |
+| S2.4b | Which tools have you used? / Quels outils avez-vous déjà utilisés ? | Only with a role kit: the kit's tool groups (section 8.7), one open at a time, as many as they like. The search box finds every tool in sections 10.2 and 10.6, and takes a tool we don't have |
+| S2.4e | What have you learned about? / Quels sujets connaissez-vous un peu ? | Only with a role kit: the kit's topic groups (section 8.7), as many as they like. Comes right after S2.4b |
+| S2.4f | Which tools are your best? / Quels sont vos meilleurs outils ? | Only with more than 6 tools picked: those tools, up to 6 for the CV, and "Suggest for me". Also asked at S3.4b |
+| S2.4g | Which topics do you know best? / Quels sujets connaissez-vous le mieux ? | Only with more than 3 topics picked: those topics, up to 3 for the CV, and "Suggest for me". Also asked at S3.5e |
 | S2.4c | What can you do, even a little? / Que savez-vous faire, même un peu ? | Only with a role kit: the sentences in section 8.7, plus "I'm not sure" |
 | S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
 | S2.5 | Tap what's true for you. / Touchez ce qui est vrai pour vous. | Sort deck |
@@ -1045,7 +1051,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | PC5.who | Between whom? / Entre qui ? | design: design and development teams → les équipes de design et de développement · clients: clients and the technical team → la clientèle et l'équipe technique · remote: teams in different places → des équipes à distance | |
 | PC5.how | How? / Comment ? | checkins: in regular check-ins → lors de rencontres régulières · *France:* lors de points réguliers · writing: by chat and email → par clavardage et par courriel · *France:* par chat et par e-mail · video: by video call → par visioconférence | |
 
-**Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. The first group starts open. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
+**Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. Every group starts closed. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
 
 | Kit | Tool group (En / Fr) | Tools |
 |---|---|---|

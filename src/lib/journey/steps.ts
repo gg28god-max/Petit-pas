@@ -1,5 +1,6 @@
 import type { LessonId } from '@/content/types';
 import { asksKitSkills, asksStrengths, kitForRole, kitOf, knowledgeOptions, toolsAnswered, topicsAnswered } from '@/lib/kits';
+import { asksBest, asksBestLater, bestOf } from '@/lib/skills/best';
 import type { CvState } from '@/store/schema';
 
 // The journey as data (SDD section 9.1). Order follows PRD section 5.2, lessons placed as in SDD 9.1.
@@ -22,6 +23,8 @@ export type StepKind =
   | 'placeDates'
   | 'pickTools'
   | 'pickTopics'
+  | 'bestTools'
+  | 'bestTopics'
   | 'pickCan'
   | 'pickStrong'
   | 'sort'
@@ -89,6 +92,9 @@ export const ALL_STEPS: StepDef[] = [
   // "Your skills" (R-77), with a role kit: know, can do, be. Then the cards follow what was picked.
   { id: 'S2.4b', stage: 2, kind: 'pickTools', per: 'experience', when: asksKitSkills },
   { id: 'S2.4e', stage: 2, kind: 'pickTopics', per: 'experience', when: asksKitSkills },
+  // Everything picked, then the best ones for the CV (R-78), only when there are more than the CV holds.
+  { id: 'S2.4f', stage: 2, kind: 'bestTools', per: 'experience', when: (s, i) => asksBest(s, i, 'tools') },
+  { id: 'S2.4g', stage: 2, kind: 'bestTopics', per: 'experience', when: (s, i) => asksBest(s, i, 'topics') },
   { id: 'S2.4c', stage: 2, kind: 'pickCan', per: 'experience', when: asksKitSkills },
   { id: 'S2.4d', stage: 2, kind: 'pickStrong', per: 'experience', when: asksStrengths },
   { ...lesson('L4', 2, first), per: 'experience' },
@@ -106,9 +112,11 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S3.2', stage: 3, kind: 'scenario', scenario: 1, when: noKit },
   { id: 'S3.3', stage: 3, kind: 'scenario', scenario: 2, when: noKit },
   { id: 'S3.4', stage: 3, kind: 'toolGrid', when: (s) => !toolsAnswered(s) },
-  { id: 'S3.5', stage: 3, kind: 'toolLadder', when: (s) => s.toolPicks.length > 0 },
+  { id: 'S3.4b', stage: 3, kind: 'bestTools', when: (s) => asksBestLater(s, 'tools') },
+  { id: 'S3.5', stage: 3, kind: 'toolLadder', when: (s) => bestOf(s, 'tools').length > 0 },
   // With a role kit (R-76): tools, then knowledge (unless they were picked at S2.4b and S2.4e), then the kit's two situations.
   { id: 'S3.5b', stage: 3, kind: 'knowledge', when: (s) => !topicsAnswered(s) && knowledgeOptions(s).length > 0 },
+  { id: 'S3.5e', stage: 3, kind: 'bestTopics', when: (s) => asksBestLater(s, 'topics') },
   { id: 'S3.5c', stage: 3, kind: 'scenario', scenario: 0, when: hasKit },
   { id: 'S3.5d', stage: 3, kind: 'scenario', scenario: 1, when: hasKit },
   { id: 'S3.6', stage: 3, kind: 'skillList' },

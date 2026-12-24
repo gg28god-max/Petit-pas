@@ -15,6 +15,7 @@ import { CertificatesStep, EduAnotherStep, EduLevelStep, EduSchoolStep, EduStatu
 import { KnowledgeStep, PickCanStep, PickStrongStep, PickToolsStep, PickTopicsStep, ToolGridStep } from '@/components/steps/your-skills';
 import { ScenarioStep, SkillListStep, ToolLadderStep } from '@/components/steps/strengths';
 import type { FrameBase, StepProps } from '@/components/steps/types';
+import { BestToolsStep, BestTopicsStep } from '@/components/steps/pick-best';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import type { Lang } from '@/content/types';
@@ -46,6 +47,8 @@ const BODY: Record<StepKind, ComponentType<StepProps>> = {
   placeDates: PlaceDatesStep,
   pickTools: PickToolsStep,
   pickTopics: PickTopicsStep,
+  bestTools: BestToolsStep,
+  bestTopics: BestTopicsStep,
   pickCan: PickCanStep,
   pickStrong: PickStrongStep,
   sort: SortStep,

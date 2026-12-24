@@ -35,12 +35,12 @@ export const asksKitSkills = (state: Jobs, index: number): boolean =>
 export const asksStrengths = (state: Jobs, index: number): boolean => asksSkills(state, index) && earlier(state, index).length === 0;
 
 /** Answered before the cards, so stage 3 doesn't ask again. Skipped is not answered. */
-const answered = (state: Pick<CvState, 'experiences' | 'progress'>, stepId: string): boolean =>
+export const stepAnswered = (state: Pick<CvState, 'experiences' | 'progress'>, stepId: string): boolean =>
   state.experiences.some((e, i) => asksKitSkills(state, i) && state.progress.completed.includes(`${stepId}#${e.id}`));
-export const toolsAnswered = (state: Pick<CvState, 'experiences' | 'progress'>): boolean => answered(state, 'S2.4b');
+export const toolsAnswered = (state: Pick<CvState, 'experiences' | 'progress'>): boolean => stepAnswered(state, 'S2.4b');
 /** Topics used to be picked on the tools screen: a CV saved then has them, but no S2.4e. */
 export const topicsAnswered = (state: Pick<CvState, 'experiences' | 'progress' | 'knowledge'>): boolean =>
-  answered(state, 'S2.4e') || (answered(state, 'S2.4b') && state.knowledge.length > 0);
+  stepAnswered(state, 'S2.4e') || (stepAnswered(state, 'S2.4b') && state.knowledge.length > 0);
 
 /** Groups with no skill shown twice, and none left empty. Two groups with the same name become one. */
 function mergeGroups(groups: PickGroup[]): PickGroup[] {
@@ -66,6 +66,9 @@ export function toolGroups(state: Jobs): PickGroup[] {
     }));
   return mergeGroups(jobs.flatMap((e) => kitForRole(e?.roleId)?.tools ?? (e?.decks.length ? e.decks : ['universal']).flatMap(ofWorld)));
 }
+
+/** Every topic group of this person's roles. */
+export const topicGroups = (state: Jobs): PickGroup[] => mergeGroups(state.experiences.flatMap((e) => kitForRole(e.roleId)?.topics ?? []));
 
 /** True when the person said yes to a task that uses this knowledge. */
 export function knowledgeBacked(state: Pick<CvState, 'experiences'>, skillId: string): boolean {

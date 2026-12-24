@@ -194,6 +194,7 @@ test.describe('role kits (R-76)', () => {
         Object.assign(s.experiences[0]!, { decks: ['office'], worlds: ['office'], roleId, cards: [{ cardId: card, sort: 'lots', picks: {}, order: 0, hidden: false }] });
       }));
       await open(page, '/en/play');
+      await page.getByRole('button', { name: new RegExp(`^${name}`) }).click();
       const texts = await page.getByRole('group', { name }).getByRole('button').allTextContents();
       expect(texts.slice(0, tools.length)).toEqual([...tools]);
       await expect(page.getByText('Money and tills')).toHaveCount(0);
@@ -217,6 +218,9 @@ test.describe('role kits (R-76)', () => {
     const h1 = page.getByRole('heading', { level: 1 });
     await expect(h1).toHaveText('Which tools have you used?');
     await expectNoAxeViolations(page);
+    // Every group starts closed, so the whole list shows.
+    await expect(page.locator('main h2 button[aria-expanded="true"]')).toHaveCount(0);
+    await page.getByRole('button', { name: /^Design and prototypes/ }).click();
     await page.getByRole('button', { name: 'Figma', exact: true }).click();
     // One group open at a time. The closed one says what was picked in it.
     await page.getByRole('button', { name: /^Images and motion/ }).click();
@@ -227,7 +231,8 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(h1).toHaveText('What have you learned about?');
-    await expect(page.getByRole('button', { name: /^Design principles/ })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('main h2 button[aria-expanded="true"]')).toHaveCount(0);
+    await page.getByRole('button', { name: /^Design principles/ }).click();
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Typography' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
@@ -273,6 +278,20 @@ test.describe('role kits (R-76)', () => {
     await expect(page.locator('[aria-roledescription="deck"]')).toContainText('You cleaned up messy data or lists.');
   });
 
+  test('tools: a group opened low on the screen moves clear of the Continue bar', async ({ page }) => {
+    await seed(page, skillsStep('S2.4b', 'software-dev'));
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: /^Databases/ }).click();
+    const chips = page.getByRole('group', { name: 'Databases' });
+    const next = page.getByRole('button', { name: 'Continue' });
+    await expect
+      .poll(async () => {
+        const [c, n] = [(await chips.boundingBox())!, (await next.boundingBox())!];
+        return c.y + c.height <= n.y;
+      })
+      .toBe(true);
+  });
+
   test('tools: a software developer sees only their tools, and can add one we do not have (R-77)', async ({ page }) => {
     await seed(page, skillsStep('S2.4b', 'software-dev'));
     await open(page, '/en/play');
@@ -314,19 +333,41 @@ test.describe('role kits (R-76)', () => {
     expect(await read()).toMatchObject({ toolPicks: [], ownTools: [] });
   });
 
-  test('tools: 12 at most, with a way out', async ({ page }) => {
-    const twelve = ['html-css', 'javascript', 'typescript', 'python', 'java', 'csharp', 'cpp', 'c', 'php', 'go', 'kotlin', 'swift'].map((x) => `h.${x}`);
-    const s = skillsStep('S2.4b', 'software-dev');
-    s.toolPicks = twelve;
-    await seed(page, s);
+  test('tools: pick as many as you like, then the best ones for the CV (R-78)', async ({ page }) => {
+    await seed(page, skillsStep('S2.4b', 'software-dev'));
     await open(page, '/en/play');
-    await expect(page.getByText('That’s 12, plenty for a CV.')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Rust' })).toBeDisabled();
+    const names = ['HTML and CSS', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'C++', 'C', 'PHP', 'Go', 'Kotlin', 'Swift', 'Rust', 'Ruby'];
+    await page.getByRole('button', { name: /^Programming languages/ }).click();
+    const list = page.getByRole('group', { name: 'Programming languages' });
+    for (const name of names) await list.getByRole('button', { name, exact: true }).click();
+    await expect(page.getByRole('button', { name: /^Programming languages/ })).toContainText('14 picked');
+    await expect(list.getByRole('button', { name: 'Dart' })).toBeEnabled();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'None of these' }).click();
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Which tools are your best?');
+    const best = page.getByRole('group', { name: 'Which tools are your best?' });
+    await expect(best.getByRole('button')).toHaveText(names); // only what they picked
+    await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
     await expectNoAxeViolations(page);
-    await page.getByRole('button', { name: 'PHP' }).click();
-    await expect(page.getByText('plenty for a CV')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Rust' }).click();
-    await expect(page.getByText('That’s 12, plenty for a CV.')).toBeVisible();
+    await best.getByRole('button', { name: 'Rust' }).click();
+    await expect(page.getByText('1 of 6 chosen')).toBeVisible();
+    await page.getByRole('button', { name: 'Suggest for me' }).click();
+    await expect(page.getByText('6 of 6 chosen')).toBeVisible();
+    await expect(best.getByRole('button', { name: 'Rust' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(best.getByRole('button', { name: 'Ruby' })).toBeDisabled();
+    await expectNoAxeViolations(page);
+    // A swap.
+    await best.getByRole('button', { name: 'Java', exact: true }).click();
+    await best.getByRole('button', { name: 'Ruby' }).click();
+    await expect(page.getByText('To swap, take one off first.')).toBeVisible();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.4c$/);
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state);
+    expect(saved.toolPicks).toHaveLength(14);
+    expect(saved.best).toEqual(['h.rust', 'h.html-css', 'h.javascript', 'h.typescript', 'h.python', 'h.ruby']);
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(page.getByText('6 of 6 chosen')).toBeVisible();
   });
 
   test('tools: a second job has its own list and its own room, and never touches the first job’s tools', async ({ page }) => {
@@ -338,7 +379,7 @@ test.describe('role kits (R-76)', () => {
     s.progress.cursor = { stepId: 'S2.4b', itemId: 'second01' };
     await seed(page, s);
     await open(page, '/en/play');
-    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toBeVisible();
+    await page.getByRole('button', { name: /^Design and prototypes/ }).click();
     await expect(page.getByRole('group', { name: 'You added' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Figma', exact: true })).toBeEnabled();
     await page.getByRole('button', { name: 'None of these' }).click();
@@ -381,6 +422,7 @@ test.describe('role kits (R-76)', () => {
   test('stage 3 goes from tools to knowledge to two situations, then groups the skills', async ({ page }) => {
     await seed(page, itSupport('S3.4'));
     await open(page, '/en/play');
+    await page.getByRole('button', { name: /^Systems/ }).click();
     const tools = page.getByRole('group', { name: 'Systems' });
     await expect(tools.getByRole('button')).toHaveText(['Windows', 'macOS', 'Linux', 'Windows Server', 'iOS', 'Android', 'ChromeOS']);
     await tools.getByRole('button', { name: 'Windows', exact: true }).click();

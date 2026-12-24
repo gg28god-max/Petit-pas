@@ -98,6 +98,7 @@ export const CvState = z.object({
   ownTools: z.array(z.object({ id: SkillId, name: z.string() })).default([]), // tools typed because we don't have them (h.own-a, h.own-b…)
   tools: z.array(z.object({ skillId: SkillId, ladder: z.enum(['help', 'own', 'taught']) })).default([]), // R-30
   knowledge: z.array(SkillId).default([]), // S2.4e or S3.5b: knowledge used, from a role kit (R-76)
+  best: z.array(SkillId).default([]), // S2.4f, S2.4g, S3.4b, S3.5e: the tools and topics chosen for the CV, among all the picks (R-78)
   skills: z
     .array(z.object({ skillId: SkillId, status: z.enum(['added', 'notNow', 'leftOut']), order: z.number().int() }))
     .default([]),
