@@ -1266,7 +1266,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | 1 to 2 years / 1 à 2 ans | 1 to 2 years | 1 à 2 ans d'expérience |
 | More than 3 years / Plus de 3 ans | More than 3 years | Plus de 3 ans d'expérience |
 
-The chip is preselected from the experience dates when they exist. Example: "1 to 2 years of customer service experience in shops, cafés and restaurants." / « 1 à 2 ans d'expérience en service à la clientèle dans le commerce et la restauration. »
+The chip is preselected from the dates of the jobs the sentence is about, when they exist. Choosing another field changes it. Example: "1 to 2 years of customer service experience in shops, cafés and restaurants." / « 1 à 2 ans d'expérience en service à la clientèle dans le commerce et la restauration. »
 
 IT support: "1 to 2 years of IT support experience with hardware and software." / « 1 à 2 ans d'expérience en soutien informatique pour le matériel et les logiciels. »
 

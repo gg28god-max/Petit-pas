@@ -173,6 +173,19 @@ test.describe('IT support kit (R-76)', () => {
     await expect(page.getByText(/digital content/i)).toHaveCount(0);
   });
 
+  test('changes the years with the job the intro is about', async ({ page }) => {
+    await seed(page, itSupport('S6.1', undefined, (s) => {
+      const it = { ...s.experiences[0]!, start: { year: 2024, month: 1 }, end: { year: 2024, month: 7 } };
+      const cafe = { ...it, id: 'cafe0001', decks: ['shops' as const], worlds: ['shops' as const], roleId: 'barista', start: { year: 2019, month: 1 }, end: { year: 2023, month: 1 } };
+      s.experiences = [it, cafe];
+      s.profile = { fields: [], strengths: [], variant: 0 };
+    }));
+    await open(page, '/en/play');
+    await expect(page.getByText('Less than a year of IT support experience with hardware and software.').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Customer service in shops' }).click();
+    await expect(page.getByText('More than 3 years of customer service experience in shops, cafés and restaurants.').first()).toBeVisible();
+  });
+
   test('stage 3 goes from tools to knowledge to two situations, then groups the skills', async ({ page }) => {
     await seed(page, itSupport('S3.4'));
     await open(page, '/en/play');

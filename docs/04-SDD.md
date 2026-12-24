@@ -474,7 +474,7 @@ A kit is written in bible section 8.7 and generated into `src/content/generated/
 | S3.5b | `KnowledgeStep`. Shows only knowledge linked to a card they said yes to, and is left out when there is none |
 | S3.5c, S3.5d | `ScenarioStep` with the kit's two situations |
 | S3.6 | Suggestions grouped: what you can do, what you know, how you work |
-| S6.1 | `src/lib/cv/intro-fields.ts`: the kit's own intro wording (bible 14) in place of "digital" for that job. A saved choice follows the role, so older CVs and changed roles never keep the wrong field |
+| S6.1 | `src/lib/cv/intro-fields.ts`: the kit's own intro wording (bible 14) in place of "digital" for that job. A saved choice follows the role, so older CVs and changed roles never keep the wrong field. For everyone, `introDuration` counts only the jobs in the chosen field, and months worked in two jobs at once count once |
 
 Saved as `knowledge: SkillId[]` (default `[]`, so CVs saved before kits still open). To add a kit: write it in the bible and run `npm run messages`. The screens need no change.
 

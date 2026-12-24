@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { kits } from '@/content/generated/kits';
-import { introFieldOptions } from '@/lib/cv/intro-fields';
+import { introDuration, introFieldOptions } from '@/lib/cv/intro-fields';
 import { introText, toCvView, toPlainText } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
 import { current, timeline } from '@/lib/journey/engine';
@@ -117,6 +117,25 @@ describe('role kits (R-76)', () => {
     s.profile.fields = ['it'];
     s.experiences.shift();
     expect(introText(s, 'en', 'CA')).toContain('Digital content and design experience');
+  });
+
+  it('counts only the years of the jobs the intro is about', () => {
+    const now = new Date(2026, 11, 1);
+    const s = support();
+    Object.assign(s.experiences[0]!, { start: { year: 2026, month: 6 }, current: true });
+    const cafe = { ...blankExperience('b'), decks: ['shops' as const], roleId: 'barista', start: { year: 2022, month: 1 }, end: { year: 2025, month: 6 } };
+    s.experiences.push(cafe);
+    expect(introDuration(s, 'it', now)).toBe('lt1');
+    expect(introDuration(s, 'shops', now)).toBe('gt3');
+    // Never worked in this field, or no dates: nothing is preselected.
+    expect(introDuration(s, 'digital', now)).toBeUndefined();
+    expect(introDuration(support(), 'it', now)).toBeUndefined();
+    // Two jobs in a row add up; two jobs at the same time do not.
+    const job = (id: string, from: number, to: number) => ({ ...cafe, id, start: { year: from, month: 1 }, end: { year: to, month: 1 } });
+    s.experiences = [job('c', 2022, 2024), job('d', 2024, 2026)];
+    expect(introDuration(s, 'shops', now)).toBe('gt3');
+    s.experiences = [job('c', 2022, 2024), job('d', 2022, 2024)];
+    expect(introDuration(s, 'shops', now)).toBe('y1to2');
   });
 
   it('keeps knowledge when saving, and still opens a CV saved before kits', () => {

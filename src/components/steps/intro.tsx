@@ -8,7 +8,7 @@ import { skills as allSkills } from '@/content/generated/skills';
 import { pick } from '@/content/pick';
 import type { IntroFieldId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { introField, introFieldOptions } from '@/lib/cv/intro-fields';
+import { introDuration, introField, introFieldOptions } from '@/lib/cv/intro-fields';
 import { introText } from '@/lib/cv/view';
 import { chosenSkills, topSoftSkills } from '@/lib/skills/infer';
 import type { CvState } from '@/store/schema';
@@ -16,20 +16,6 @@ import { LinePreview } from './discover';
 import { ChipGroup, ChoiceButton, ChoiceList } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
-
-/** Preselects the duration from the experience dates (bible 14). */
-function durationFrom(state: CvState): string | undefined {
-  const now = new Date();
-  let months = 0;
-  for (const e of state.experiences) {
-    if (!e.start) continue;
-    const end = e.current ? { year: now.getFullYear(), month: now.getMonth() + 1 } : e.end;
-    if (!end) continue;
-    months += Math.max(0, (end.year - e.start.year) * 12 + ((end.month ?? 6) - (e.start.month ?? 6)));
-  }
-  if (!months) return undefined;
-  return months < 12 ? 'lt1' : months < 36 ? 'y1to2' : 'gt3';
-}
 
 function Preview({ state, cv, ui, market }: { state: CvState } & Pick<StepProps, 'cv' | 'ui' | 'market'>) {
   const text = introText(state, cv, market);
@@ -43,7 +29,13 @@ export function Intro1Step({ state, nav, frame, cv, ui, market }: StepProps) {
   const say = useSay();
   const options = introFieldOptions(state);
   const [field, setField] = useState<IntroFieldId>(introField(state) ?? options[0]!);
-  const [duration, setDuration] = useState(state.profile.duration ?? durationFrom(state));
+  const [duration, setDuration] = useState(state.profile.duration ?? introDuration(state, field));
+  const chooseField = (id: IntroFieldId) => {
+    if (id === field) return;
+    setField(id);
+    // The years belong to the jobs the sentence is about, so they change with it.
+    setDuration(introDuration(state, id));
+  };
   const draft: CvState = { ...state, profile: { ...state.profile, fields: [field, ...options.filter((o) => o !== field)], duration, strengths: [], variant: 0 } };
   return (
     <StepFrame
@@ -60,7 +52,7 @@ export function Intro1Step({ state, nav, frame, cv, ui, market }: StepProps) {
       {options.length > 1 ? (
         <ChoiceList>
           {options.map((o) => (
-            <ChoiceButton key={o} selected={field === o} onClick={() => setField(o)}>
+            <ChoiceButton key={o} selected={field === o} onClick={() => chooseField(o)}>
               {`${say(introFields[o]!.field)} ${say(introFields[o]!.where)}`.replace(/^./, (c) => c.toLocaleUpperCase(ui))}
             </ChoiceButton>
           ))}
