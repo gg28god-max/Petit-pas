@@ -36,8 +36,8 @@ describe('content shapes (zod)', () => {
     expect(decks.flatMap((d) => d.roles)).toHaveLength(34);
     expect(decks.flatMap((d) => d.scenes)).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('s.'))).toHaveLength(24);
-    expect(skills.filter((s) => s.id.startsWith('h.'))).toHaveLength(70);
-    expect(skills.filter((s) => s.id.startsWith('k.'))).toHaveLength(10);
+    expect(skills.filter((s) => s.id.startsWith('h.'))).toHaveLength(89);
+    expect(skills.filter((s) => s.id.startsWith('k.'))).toHaveLength(19);
     expect(new Set(languages.map((l) => l.code)).size).toBe(languages.length);
   });
 

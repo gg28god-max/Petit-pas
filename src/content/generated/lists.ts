@@ -715,6 +715,49 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "en": "for websites and apps",
       "fr": "pour des sites et des applications"
     }
+  },
+  "dev": {
+    "field": {
+      "en": "software and web development",
+      "fr": {
+        "CA": "en développement Web et logiciel",
+        "FR": "en développement web et logiciel"
+      }
+    },
+    "where": {
+      "en": "for websites and apps",
+      "fr": "pour des sites et des applications"
+    }
+  },
+  "qa": {
+    "field": {
+      "en": "software testing",
+      "fr": "en test de logiciels"
+    },
+    "where": {
+      "en": "for websites and apps",
+      "fr": "pour des sites et des applications"
+    }
+  },
+  "data": {
+    "field": {
+      "en": "data analysis",
+      "fr": "en analyse de données"
+    },
+    "where": {
+      "en": "with spreadsheets and charts",
+      "fr": "avec des tableurs et des graphiques"
+    }
+  },
+  "pm": {
+    "field": {
+      "en": "project coordination",
+      "fr": "en coordination de projets"
+    },
+    "where": {
+      "en": "from planning to follow-up",
+      "fr": "de la planification au suivi"
+    }
   }
 };
 

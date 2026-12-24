@@ -52,7 +52,12 @@ export function cursorIndex(s: CvState, list = timeline(s)): number {
     const i = list.findIndex((e) => e.def.id === after?.id && (!c.itemId || e.itemId === c.itemId));
     if (i !== -1) return i;
   }
-  // The step is gone (for example a "when" changed): go to the first step not done yet.
+  // The step is gone (for example tools were answered earlier, at S2.4b): go to the step that comes after it.
+  if (at !== -1 && !ALL_STEPS[at]?.per) {
+    const i = list.findIndex((e) => ALL_STEPS.indexOf(e.def) > at);
+    if (i !== -1) return i;
+  }
+  // Otherwise, the first step not done yet.
   const open = list.findIndex((e) => !s.progress.completed.includes(e.key));
   return open === -1 ? list.length - 1 : open;
 }

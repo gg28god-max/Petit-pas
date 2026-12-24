@@ -17,6 +17,26 @@ export function kitOf(state: Pick<CvState, 'experiences'>): Kit | undefined {
   return undefined;
 }
 
+type Jobs = Pick<CvState, 'experiences'>;
+
+/** "Your skills" (R-77, S2.4b to S2.4d) comes before the cards, when the role is known by then and has a kit. */
+const asksSkills = (state: Jobs, index: number): boolean => {
+  const exp = state.experiences[index];
+  return Boolean(exp && !exp.nameLater && kitForRole(exp.roleId));
+};
+const earlier = (state: Jobs, index: number) => state.experiences.slice(0, index).filter((_, i) => asksSkills(state, i));
+
+/** What they know and can do: once for each kit, so two similar jobs never ask twice. */
+export const asksKitSkills = (state: Jobs, index: number): boolean =>
+  asksSkills(state, index) && !earlier(state, index).some((e) => kitForRole(e.roleId) === kitForRole(state.experiences[index]?.roleId));
+
+/** What people count on them for: about the person, so once. */
+export const asksStrengths = (state: Jobs, index: number): boolean => asksSkills(state, index) && earlier(state, index).length === 0;
+
+/** Tools and knowledge were answered before the cards, so stage 3 doesn't ask again. Skipped is not answered. */
+export const toolsAnswered = (state: Pick<CvState, 'experiences' | 'progress'>): boolean =>
+  state.experiences.some((e, i) => asksKitSkills(state, i) && state.progress.completed.includes(`S2.4b#${e.id}`));
+
 /** True when the person said yes to a task that uses this knowledge. */
 export function knowledgeBacked(state: Pick<CvState, 'experiences'>, skillId: string): boolean {
   const usedIn = kits.flatMap((k) => k.knowledge.filter((x) => x.skill === skillId).flatMap((x) => x.usedIn));

@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { it } from 'vitest';
 import { pick } from '@/content/pick';
 import { cards, decks, rows } from '@/content/generated/decks';
-import { kits } from '@/content/generated/kits';
+import { canDo, kits } from '@/content/generated/kits';
 import { introDurations, introFields, introGoals } from '@/content/generated/lists';
 import { skills } from '@/content/generated/skills';
 import { introText } from '@/lib/cv/view';
@@ -70,6 +70,12 @@ it('writes the content review file', () => {
       total += 1;
     }
   }
+  out.push('');
+
+  // "Your skills" (PRD R-77): what people tap before the cards.
+  out.push('## Your skills: sentences to tap (S2.4c, S2.4d)', '', '| Id | English | Québec French | France French |', '|---|---|---|---|');
+  for (const [id, text] of [...canDo.map((c) => [c.card, c.text] as const), ...skills.flatMap((s) => (s.says ? [[s.id, s.says] as const] : []))])
+    out.push(`| ${id} | ${cell(pick(text, 'en', 'CA'))} | ${cell(pick(text, 'fr', 'CA'))} | ${cell(pick(text, 'fr', 'FR'))} |`);
   out.push('');
 
   // Skill names (what recruiters would call it).

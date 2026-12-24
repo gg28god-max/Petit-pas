@@ -6,7 +6,7 @@ import type { Experience } from '@/store/schema';
 
 // Rounds of cards (R-20, SDD 9.2): 6 cards first, then 8, most common first, never a card twice.
 // From round 2, universal cards are mixed in. The chosen role comes before the place: cards from its own worlds first, best fit first.
-// A role with a kit (R-76) starts with the kit's own cards instead.
+// A role with a kit (R-76) starts with the kit's own cards instead, those for the skills picked at S2.4c first (R-77).
 // "I'm stuck" (R-27) moves a scene's cards to the front, before everything else.
 
 export const FIRST_ROUND = 6;
@@ -32,7 +32,10 @@ function roleFirst(ids: string[], roleId: string | undefined): string[] {
   return [...ids].sort((a, b) => fit(b) - fit(a));
 }
 
-type QueueInput = Pick<Experience, 'decks' | 'stuck' | 'roleId'>;
+type QueueInput = Pick<Experience, 'decks' | 'stuck' | 'roleId'> & {
+  /** Cards that go with the "I can…" sentences picked at S2.4c (R-77). */
+  canDo?: readonly string[];
+};
 
 /**
  * The worlds to take cards from, in groups: the role's own worlds first, then the other places the person chose.
@@ -58,6 +61,14 @@ function takeTurns(ids: DeckId[]): string[] {
   return out;
 }
 
+/** The kit's first round: cards for what the person says they can do, then the kit's other first cards. */
+function kitFirst(exp: Pick<QueueInput, 'roleId' | 'canDo'>): string[] {
+  const kit = kitForRole(exp.roleId);
+  if (!kit) return [];
+  const picked = [...kit.cards, ...kit.more].filter((id) => exp.canDo?.includes(id));
+  return [...new Set([...picked, ...kit.cards])];
+}
+
 /** All cards for an experience in the order they will be shown. */
 export function fullQueue(exp: QueueInput): string[] {
   const [own, others] = worldGroups(exp);
@@ -72,8 +83,16 @@ export function fullQueue(exp: QueueInput): string[] {
   });
   mixed.push(...universal.slice(u));
   const kit = kitForRole(exp.roleId);
-  const unique = [...new Set([...exp.stuck, ...(kit ? [...kit.cards, ...kit.more] : []), ...roleFirst(mixed, exp.roleId)])];
-  return unique;
+  const usual = roleFirst(mixed, exp.roleId);
+  return [...new Set([...exp.stuck, ...(kit ? [...kitFirst(exp), ...kit.more, ...afterKit(usual, exp.roleId)] : usual)])];
+}
+
+/** After a kit: cards sharing a hands-on skill with the role, then everyday cards, then the rest of the place's cards. */
+function afterKit(ids: string[], roleId: string | undefined): string[] {
+  const hands = new Set(catalogRoleById(roleId)?.skills.filter((s) => s.startsWith('h.')));
+  const everyday = new Set(deckCards('universal'));
+  const rank = (id: string) => (everyday.has(id) ? 1 : (cardSkills.get(id) ?? []).some((s) => hands.has(s)) ? 0 : 2);
+  return [...ids].sort((a, b) => rank(a) - rank(b));
 }
 
 type RoundInput = QueueInput & { cards: ReadonlyArray<{ cardId: string }> };
@@ -85,7 +104,7 @@ export function remaining(exp: RoundInput): string[] {
 
 /** The cards of a new round. */
 export function nextRound(exp: RoundInput & { rounds: number }): string[] {
-  return remaining(exp).slice(0, exp.rounds <= 1 ? (kitForRole(exp.roleId)?.cards.length ?? FIRST_ROUND) : LATER_ROUND);
+  return remaining(exp).slice(0, exp.rounds <= 1 ? kitFirst(exp).length || FIRST_ROUND : LATER_ROUND);
 }
 
 /** Cards that will be levelled up (R-22, R-23): "a lot" first, at most 4, only cards with rows. */

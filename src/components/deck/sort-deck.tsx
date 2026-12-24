@@ -162,7 +162,7 @@ export function SortDeck({
         aria-label={current?.text}
         tabIndex={0}
         onKeyDown={onKeyDown}
-        className="relative mx-auto h-52 w-full max-w-md rounded-card sm:h-60"
+        className="relative mx-auto h-52 w-full max-w-md rounded-card sm:h-60 sm:[@media(max-height:820px)]:h-36"
       >
         {next ? (
           <div aria-hidden="true" className="absolute inset-0 translate-y-2 scale-[0.96] rounded-card bg-accent" />

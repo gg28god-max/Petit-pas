@@ -163,5 +163,93 @@ export const samples: Array<{ card: string; chips: string[]; en: string; frCA: s
     "en": "Improved designs based on feedback from users, making screens easier to understand",
     "frCA": "Amélioration de designs à partir de commentaires d’utilisatrices et d’utilisateurs, ce qui a rendu les écrans plus faciles à comprendre",
     "frFR": "Amélioration de designs à partir de retours d’utilisatrices et d’utilisateurs, ce qui a rendu les écrans plus faciles à comprendre"
+  },
+  {
+    "card": "DV1",
+    "chips": [
+      "site",
+      "js",
+      "business"
+    ],
+    "en": "Built a website with JavaScript for a small business",
+    "frCA": "Développement d’un site Web en JavaScript pour une petite entreprise",
+    "frFR": "Développement d’un site web en JavaScript pour une petite entreprise"
+  },
+  {
+    "card": "DV2",
+    "chips": [
+      "app",
+      "errors"
+    ],
+    "en": "Found and fixed bugs in an app by reading error messages",
+    "frCA": "Recherche et correction de bogues dans une application en lisant les messages d’erreur",
+    "frFR": "Recherche et correction de bugs dans une application en lisant les messages d’erreur"
+  },
+  {
+    "card": "DV4",
+    "chips": [],
+    "en": "Tracked and shared code changes with version control",
+    "frCA": "Suivi et partage des versions du code"
+  },
+  {
+    "card": "QA1",
+    "chips": [
+      "mobile",
+      "phones"
+    ],
+    "en": "Tested a mobile app step by step on phones and tablets",
+    "frCA": "Test d’une application mobile étape par étape sur des téléphones et des tablettes"
+  },
+  {
+    "card": "QA3",
+    "chips": [
+      "steps",
+      "jira"
+    ],
+    "en": "Wrote clear bug reports with steps to repeat the bug in Jira",
+    "frCA": "Rédaction de rapports de bogues clairs avec les étapes pour reproduire le bogue dans Jira",
+    "frFR": "Rédaction de rapports de bugs clairs avec les étapes pour reproduire le bug dans Jira"
+  },
+  {
+    "card": "DA1",
+    "chips": [
+      "sales",
+      "excel",
+      "mid"
+    ],
+    "en": "Cleaned and organized sales data in Excel (1,000 to 10,000 rows)",
+    "frCA": "Nettoyage et organisation de données de vente dans Excel (1 000 à 10 000 lignes)"
+  },
+  {
+    "card": "DA3",
+    "chips": [
+      "dashboards",
+      "managers"
+    ],
+    "en": "Created dashboards to present results to managers",
+    "frCA": "Création de tableaux de bord pour présenter des résultats à la direction"
+  },
+  {
+    "card": "PC1",
+    "chips": [
+      "software",
+      "jira"
+    ],
+    "en": "Tracked tasks and deadlines for a software project in Jira",
+    "frCA": "Suivi des tâches et des échéances d’un projet logiciel dans Jira"
+  },
+  {
+    "card": "PC2",
+    "chips": [],
+    "en": "Gathered and documented project needs",
+    "frCA": "Collecte et documentation des besoins d’un projet"
+  },
+  {
+    "card": "PC5",
+    "chips": [
+      "design"
+    ],
+    "en": "Coordinated work between design and development teams",
+    "frCA": "Coordination du travail entre les équipes de design et de développement"
   }
 ];

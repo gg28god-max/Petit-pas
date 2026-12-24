@@ -302,6 +302,14 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | no_skill_yet | No skills from this one yet. That's fine. | Pas de compétence pour celle-ci. Aucun souci. |
 | know_hint | Tap only what you really used. | Touchez seulement ce que vous avez vraiment utilisé. |
 | know_none | None of these | Rien de tout ça |
+| pick_tools | Tools | Outils |
+| pick_topics | Things you learned | Ce que vous avez appris |
+| pick_used_hint | Once is enough. Work, school and home all count. | Même une seule fois, ça compte : au travail, à l'école ou à la maison. |
+| pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
+| pick_strong_hint | Pick up to 3. | Choisissez-en jusqu'à 3. |
+| pick_real_hint | Did you do this here? | L'avez-vous fait ici ? |
+| pick_left | You also picked these | Vous avez aussi choisi |
+| pick_left_hint | Add one only if you have an example in mind. | Ajoutez-en seulement si vous avez un exemple en tête. |
 | skills_can | What you can do | Ce que vous savez faire |
 | skills_know | What you know | Ce que vous savez |
 | skills_how | How you work | Votre façon de travailler |
@@ -428,6 +436,9 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.2 | Where did it happen? Pick one or two. / Où ça se passait ? Choisissez-en un ou deux. | The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.3 | What was your role? / Quel était votre rôle ? | Role chips from the deck (section 8). "Something else" opens a typed field. In a French CV, a small choice follows: "On your CV: {feminine} · {masculine}" / « Sur votre CV : {féminin} · {masculin} » |
 | S2.4 | Where and when? Both are optional. / Où et quand ? Les deux sont facultatifs. | Place (typed). Start and end: month and year buttons. "I still do this" / « J'y suis encore ». "I don't remember the month" / « Je ne me souviens plus du mois » |
+| S2.4b | What have you used or learned? / Qu'avez-vous déjà utilisé ou appris ? | Only with a role kit: 4 tools and 3 topics, then "Show me more" for the rest of the kit, then every tool in section 10.2 |
+| S2.4c | What can you do, even a little? / Que savez-vous faire, même un peu ? | Only with a role kit: the sentences in section 8.7, plus "I'm not sure" |
+| S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
 | S2.5 | Tap what's true for you. / Touchez ce qui est vrai pour vous. | Sort deck |
 | S2.6 | Add one or two details. / Ajoutez un ou deux détails. | Chip rows |
 | S2.7 | Here's what recruiters would call it. / Voici comment on appelle ça en recrutement. | Flip. Each skill: Add to my CV · Not now · Not sure it counts |
@@ -928,7 +939,11 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | Kit | Name (En / Fr) | Roles | First cards | More cards | Tools | Situations |
 |---|---|---|---|---|---|---|
 | it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | h.windows, h.macos, h.ms-suite, h.zendesk, h.jira, h.teamviewer | TS1, TS2 |
-| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | T01, T02 | h.figma, h.miro, h.photoshop, h.illustrator, h.canva, h.html-css | TS6, TS7 |
+| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | T01, T02, T03 | h.figma, h.miro, h.photoshop, h.illustrator, h.canva, h.html-css | TS6, TS7 |
+| dev | Web and software development / Développement Web et logiciel · *France:* Développement web et logiciel | webdev, software-dev | DV1, DV2, DV3, DV4, DV5 | T01, T02, T03 | h.html-css, h.javascript, h.python, h.version-control, h.sql, h.react | TS3, SC6 |
+| qa | Software testing / Test de logiciels | qa-tester | QA1, QA2, QA3, QA4, QA5 | T01, T02, T03 | h.jira, h.ms-excel, h.browser-tools, h.postman, h.selenium, h.sql | TS4, TS5 |
+| data | Data analysis / Analyse de données | data-analyst | DA1, DA2, DA3, DA4, DA5 | T01, T02, T03 | h.ms-excel, h.google-sheets, h.sql, h.python, h.power-bi, h.tableau | TS8, TS9 |
+| pm | Project coordination / Coordination de projets | project-coordinator | PC1, PC2, PC3, PC4, PC5 | T01, T02, T03 | h.jira, h.trello, h.ms-project, h.ms-excel, h.video-calls, h.notion | TS10, TS2 |
 
 **Kit cards** (`T` cards are written to fit any tech kit)
 
@@ -946,6 +961,26 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | UX3 | You asked people questions, or watched them use something. / Vous posiez des questions aux gens, ou les regardiez utiliser un produit. | En: **Gathered / Gather** · `feedback on how people use {ux.product\|a product}[ {UX3.how}][ ({UX3.size})]`<br>Fr: `Collecte de commentaires sur l'utilisation {ux.product\|d'un produit}[ {UX3.how}][ ({UX3.size})]` · *France:* `Collecte de retours sur l'utilisation {ux.product\|d'un produit}[ {UX3.how}][ ({UX3.size})]` | ux.product, UX3.how, UX3.size | h.user-research, s.active-listening, s.empathy |
 | UX4 | You kept colours, fonts and buttons the same from screen to screen. / Vous gardiez les mêmes couleurs, polices et boutons d'un écran à l'autre. | En: **Kept / Keep** · `a consistent visual style across {UX4.where\|screens}[ {UX4.how}]`<br>Fr: `Maintien d'un style visuel cohérent {UX4.where\|d'un écran à l'autre}[ {UX4.how}]` | UX4.where, UX4.how | h.graphic-design, s.attention-to-detail |
 | UX5 | You changed a design after hearing what people thought. / Vous modifiiez un design après avoir écouté l'avis des gens. | En: **Improved / Improve** · `designs based on feedback[ from {UX5.who}][, {UX5.result}]`<br>Fr: `Amélioration de designs à partir de commentaires[ {UX5.who}][, {UX5.result}]` · *France:* `Amélioration de designs à partir de retours[ {UX5.who}][, {UX5.result}]` | UX5.who, UX5.result | h.user-research, s.adaptability |
+| DV1 | You built a page, an app or a feature that people could use. / Vous avez créé une page, une application ou une fonction que des gens pouvaient utiliser. | En: **Built / Build** · `{DV1.what\|working software features}[ {tool.code}][ for {DV1.for}]`<br>Fr: `Développement {DV1.what\|de fonctionnalités logicielles}[ {tool.code}][ pour {DV1.for}]` | DV1.what, tool.code, DV1.for | h.software-dev, s.problem-solving |
+| DV2 | You found and fixed bugs in code. / Vous trouviez et corrigiez des bogues dans du code. · *France:* Vous trouviez et corrigiez des bugs dans du code. | En: **Found and fixed / Find and fix** · `bugs in {DV2.where\|code}[ {DV2.how}][ {often}]`<br>Fr: `Recherche et correction de bogues[ {DV2.where}][ {DV2.how}][, {often}]` · *France:* `Recherche et correction de bugs[ {DV2.where}][ {DV2.how}][, {often}]` | DV2.where, DV2.how, often | h.software-dev, h.software-testing, s.problem-solving |
+| DV3 | You changed code that someone else had written. / Vous modifiiez du code écrit par quelqu'un d'autre. | En: **Updated and improved / Update and improve** · `existing code[ {DV3.from}][, {DV3.result}]`<br>Fr: `Modification et amélioration de code existant[ {DV3.from}][, {DV3.result}]` | DV3.from, DV3.result | h.software-dev, s.adaptability |
+| DV4 | You used a tool like Git to save and share your code. / Vous utilisiez un outil comme Git pour enregistrer et partager votre code. | En: **Tracked and shared / Track and share** · `code changes {DV4.tool\|with version control}[ {team}]`<br>Fr: `Suivi et partage des versions du code[ {DV4.tool}][, {team}]` | DV4.tool, team | h.version-control, s.teamwork |
+| DV5 | You checked that your work looked right on different screens. / Vous vérifiiez que votre travail s'affichait bien sur différents écrans. | En: **Checked / Check** · `pages {tech.screens\|on different screen sizes}[ {DV5.when}]`<br>Fr: `Vérification de l'affichage {tech.screens\|sur différents écrans}[ {DV5.when}]` | tech.screens, DV5.when | h.software-testing, s.attention-to-detail |
+| QA1 | You tried an app step by step to see what broke. / Vous essayiez une application étape par étape pour trouver ce qui ne marchait pas. | En: **Tested / Test** · `{QA1.what\|app features} step by step[ {tech.screens}][ {often}]`<br>Fr: `Test {QA1.what\|de fonctionnalités} étape par étape[ {tech.screens}][, {often}]` | QA1.what, tech.screens, often | h.software-testing, s.attention-to-detail |
+| QA2 | You wrote a list of what to check before testing. / Vous dressiez la liste des points à vérifier avant de tester. | En: **Wrote / Write** · `test checklists[ {QA2.when}][ ({QA2.size})]`<br>Fr: `Rédaction de listes de vérification pour les tests[ {QA2.when}][ ({QA2.size})]` | QA2.when, QA2.size | h.test-planning, s.planning |
+| QA3 | You described a bug clearly so someone could fix it. / Vous décriviez un bogue clairement pour qu'on puisse le corriger. · *France:* Vous décriviez un bug clairement pour qu'on puisse le corriger. | En: **Wrote / Write** · `clear bug reports[ {QA3.with}][ {QA3.where}][ {often}]`<br>Fr: `Rédaction de rapports de bogues clairs[ {QA3.with}][ {QA3.where}][, {often}]` · *France:* `Rédaction de rapports de bugs clairs[ {QA3.with}][ {QA3.where}][, {often}]` | QA3.with, QA3.where, often | h.bug-tracking, s.communication |
+| QA4 | You checked again after something was fixed. / Vous vérifiiez de nouveau après une correction. | En: **Retested / Retest** · `fixes to confirm they worked[ {tech.screens}][ {often}]`<br>Fr: `Vérification des corrections apportées[ {tech.screens}][, {often}]` | tech.screens, often | h.software-testing, s.reliability |
+| QA5 | You noticed something confusing and suggested a better way. / Vous remarquiez un élément peu clair et proposiez une meilleure idée. | En: **Suggested / Suggest** · `ways to make {ux.product\|an app} easier to use[, {QA5.result}]`<br>Fr: `Proposition d'améliorations pour faciliter l'utilisation {ux.product\|d'une application}[, {QA5.result}]` | ux.product, QA5.result | s.initiative, s.empathy |
+| DA1 | You cleaned up messy data or lists. / Vous mettiez de l'ordre dans des données ou des listes. | En: **Cleaned and organized / Clean and organize** · `{data.what\|data}[ {data.tool}][ ({DA1.size})]`<br>Fr: `Nettoyage et organisation {data.what\|de données}[ {data.tool}][ ({DA1.size})]` | data.what, data.tool, DA1.size | h.data-analysis, s.organization |
+| DA2 | You used formulas or queries to find an answer. / Vous utilisiez des formules ou des requêtes pour trouver une réponse. | En: **Analyzed / Analyze** · `{data.what\|data}[ {data.tool}] to answer specific questions[ {often}]`<br>Fr: `Analyse {data.what\|de données}[ {data.tool}] pour répondre à des questions précises[, {often}]` | data.what, data.tool, often | h.data-analysis, s.problem-solving |
+| DA3 | You turned numbers into charts. / Vous transformiez des chiffres en graphiques. | En: **Created / Create** · `{DA3.what\|charts}[ {DA3.tool}] to present results[ {data.for}]`<br>Fr: `Création {DA3.what\|de graphiques}[ {DA3.tool}] pour présenter des résultats[ {data.for}]` | DA3.what, DA3.tool, data.for | h.data-viz, s.communication |
+| DA4 | You noticed a number that looked wrong, and checked it. / Vous remarquiez un chiffre qui semblait faux, et vous le vérifiiez. | En: **Checked / Check** · `{data.what\|data} for errors[ {data.tool}][ {often}]`<br>Fr: `Vérification {data.what\|de données} et repérage d'erreurs[ {data.tool}][, {often}]` | data.what, data.tool, often | h.data-analysis, s.attention-to-detail |
+| DA5 | You explained what the numbers meant. / Vous expliquiez ce que les chiffres voulaient dire. | En: **Explained / Explain** · `results[ {data.for}][ {DA5.how}] to support decisions`<br>Fr: `Explication de résultats[ {data.for}][ {DA5.how}] pour faciliter les décisions` | data.for, DA5.how | s.communication, s.active-listening |
+| PC1 | You kept track of who does what, and by when. / Vous suiviez qui fait quoi, et pour quand. | En: **Tracked / Track** · `tasks and deadlines[ for {PC1.for}][ {PC1.tool}]`<br>Fr: `Suivi des tâches et des échéances[ {PC1.for}][ {PC1.tool}]` | PC1.for, PC1.tool | h.project-tracking, s.organization |
+| PC2 | You asked people what they needed, and wrote it down. / Vous demandiez aux gens ce qu'il leur fallait, et vous le notiez. | En: **Gathered and documented / Gather and document** · `project needs[ from {PC2.who}][ {PC2.how}]`<br>Fr: `Collecte et documentation des besoins {PC2.who\|d'un projet}[ {PC2.how}]` | PC2.who, PC2.how | h.requirements, s.active-listening |
+| PC3 | You organized meetings and sent a summary after. / Vous organisiez des réunions et envoyiez un résumé après. | En: **Organized / Organize** · `project meetings and follow-up notes[ for {PC3.size}][ {often}]`<br>Fr: `Organisation de réunions de projet et rédaction de comptes rendus[ {PC3.size}][, {often}]` | PC3.size, often | h.scheduling, h.minutes, s.organization |
+| PC4 | You saw a delay coming and told the team. / Vous voyiez venir un retard et préveniez l'équipe. | En: **Flagged / Flag** · `delays early[ to {PC4.who}][, {PC4.result}]`<br>Fr: `Signalement rapide des retards[ {PC4.who}][, {PC4.result}]` | PC4.who, PC4.result | h.project-tracking, s.responsibility |
+| PC5 | You helped two teams understand each other. / Vous aidiez deux équipes à se comprendre. | En: **Coordinated / Coordinate** · `work between {PC5.who\|teams}[ {PC5.how}]`<br>Fr: `Coordination du travail entre {PC5.who\|équipes}[ {PC5.how}]` | PC5.who, PC5.how | s.communication, s.leadership |
 
 **Kit rows**
 
@@ -971,6 +1006,37 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | UX4.how | With what? / Avec quoi ? | guide: with a style guide → avec un guide de style · library: with a component library (label: Reusable parts) → avec une bibliothèque de composants (label: Des éléments réutilisables) · brand: following brand guidelines (label: Brand rules) → selon les normes de la marque (label: Les normes d'une marque) | |
 | UX5.who | Whose opinion? / L'avis de qui ? | users: users → d'utilisatrices et d'utilisateurs (label: Les personnes qui l'utilisent) · team: teammates → de l'équipe (label: L'équipe) · clients: clients → de la clientèle (label: La clientèle) · teachers: teachers → du personnel enseignant (label: Le personnel enseignant) | |
 | UX5.result | What changed? / Qu'est-ce que ça a changé ? | clear: making screens easier to understand → ce qui a rendu les écrans plus faciles à comprendre · steps: reducing the number of steps → ce qui a réduit le nombre d'étapes | |
+| tech.screens | Where? / Où ? | phones: on phones and tablets → sur des téléphones et des tablettes · browsers: in different browsers → dans différents navigateurs · computers: on computers → sur des ordinateurs | |
+| DV1.what | What did you build? / Qu'avez-vous créé ? | site: a website → d'un site Web (label: Un site Web) · *France:* d'un site web (label: Un site web) · webapp: a web app → d'une application Web (label: Une application Web) · *France:* d'une application web (label: Une application web) · mobile: a mobile app → d'une application mobile (label: Une application mobile) · feature: new features in an existing app (label: A new feature) → de nouvelles fonctionnalités dans une application existante (label: Une nouvelle fonction) | |
+| DV1.for | For whom? / Pour qui ? | business: a small business → une petite entreprise · club: a student club → une association étudiante · class: a class project → un projet scolaire · personal: a personal project → un projet personnel | |
+| DV2.where | Where? / Où ? | site: a website → dans un site Web · *France:* dans un site web · app: an app → dans une application · game: a game → dans un jeu · class: a class project → dans un projet scolaire | |
+| DV2.how | How? / Comment ? | errors: by reading error messages → en lisant les messages d'erreur · steps: by testing step by step → en testant étape par étape · debugger: with a debugger → avec un débogueur | |
+| DV3.from | Whose code? / Le code de qui ? | team: written by teammates → écrit par l'équipe · previous: left by a previous developer → laissé par une autre personne · open: from an open-source project → issu d'un projet à code source ouvert · *France:* issu d'un projet open source | |
+| DV3.result | What changed? / Qu'est-ce que ça a changé ? | read: making it easier to read → ce qui l'a rendu plus facile à lire · fast: making it run faster → ce qui l'a rendu plus rapide | |
+| DV4.tool | Which tool? / Quel outil ? | git: with Git → avec Git · github: on GitHub → sur GitHub · gitlab: on GitLab → sur GitLab | |
+| DV5.when | When? / Quand ? | before: before going live → avant la mise en ligne · changes: after every change → après chaque modification | changes: proof (repetition) |
+| QA1.what | What did you test? / Qu'avez-vous testé ? | mobile: a mobile app → d'une application mobile (label: Une application mobile) · site: a website → d'un site Web (label: Un site Web) · *France:* d'un site web (label: Un site web) · game: a video game → d'un jeu vidéo (label: Un jeu vidéo) · features: new features → de nouvelles fonctionnalités (label: De nouvelles fonctions) | |
+| QA2.when | For what? / Pour quoi ? | new: for new features → de nouvelles fonctionnalités (label: De nouvelles fonctions) · release: before each release → avant chaque mise en ligne · changes: after each change → après chaque modification | release, changes: proof (repetition) |
+| QA2.size | About how long? / Environ combien d'étapes ? | few: fewer than 20 steps → moins de 20 étapes · mid: 20 to 50 steps → 20 à 50 étapes · many: more than 50 steps → plus de 50 étapes | mid, many: proof (scale) |
+| QA3.with | With what? / Avec quoi ? | steps: with steps to repeat the bug → avec les étapes pour reproduire le bogue · *France:* avec les étapes pour reproduire le bug · screens: with screenshots → avec des captures d'écran · video: with short videos → avec de courtes vidéos | |
+| QA3.where | Where did you write it down? / Où est-ce que vous le notiez ? | jira: in Jira → dans Jira · tracker: in a bug tracking tool → dans un outil de suivi des bogues · *France:* dans un outil de suivi des bugs · sheet: in a shared spreadsheet → dans un tableur partagé | jira: skill h.jira |
+| QA5.result | What did it give? / Qu'est-ce que ça a donné ? | used: with some ideas used by the team → dont certaines ont été retenues par l'équipe · fewer: reducing questions from users → ce qui a réduit le nombre de questions reçues | |
+| data.what | What kind? / De quel type ? | customers: customer lists → de listes de clientèle (label: Listes de clientèle) · sales: sales data → de données de vente (label: Données de vente) · survey: survey answers → de réponses à des sondages (label: Réponses à des sondages) · stock: stock lists → de listes de stocks (label: Listes de stocks) | |
+| data.tool | Which tool? / Quel outil ? | excel: in Excel → dans Excel · sheets: in Google Sheets → dans Google Sheets · sql: with SQL → avec SQL · python: with Python → avec Python | Skills: excel h.ms-excel · sheets h.google-sheets · sql h.sql · python h.python |
+| data.for | For whom? / Pour qui ? | team: to the team → à l'équipe (label: L'équipe) · managers: to managers → à la direction (label: La direction) · clients: to clients → à la clientèle (label: La clientèle) · class: to a class → à une classe (label: Une classe) | |
+| DA1.size | How big? / Quelle taille ? | small: up to 1,000 rows → jusqu'à 1 000 lignes · mid: 1,000 to 10,000 rows → 1 000 à 10 000 lignes · big: more than 10,000 rows → plus de 10 000 lignes | mid, big: proof (scale) |
+| DA3.what | What did you make? / Qu'est-ce que vous prépariez ? | charts: bar and line charts → de graphiques à barres et de courbes (label: Graphiques à barres et courbes) · dashboards: dashboards → de tableaux de bord (label: Tableaux de bord) · maps: maps → de cartes (label: Cartes) | |
+| DA3.tool | Which tool? / Quel outil ? | excel: in Excel → dans Excel · sheets: in Google Sheets → dans Google Sheets · powerbi: in Power BI → dans Power BI · tableau: in Tableau → dans Tableau | Skills: excel h.ms-excel · sheets h.google-sheets · powerbi h.power-bi · tableau h.tableau |
+| DA5.how | How? / Comment ? | person: in person → en personne · slides: in a short presentation → dans une courte présentation · report: in a short report → dans un court rapport | |
+| PC1.for | For what? / Pour quoi ? | software: a software project → d'un projet logiciel (label: Un projet logiciel) · site: a website project → d'un projet de site Web (label: Un projet de site Web) · *France:* d'un projet de site web (label: Un projet de site web) · event: an event → d'un événement (label: Un événement) · several: several projects at once → de plusieurs projets à la fois (label: Plusieurs projets à la fois) | several: proof (scale) |
+| PC1.tool | Which tool? / Quel outil ? | jira: in Jira → dans Jira · trello: in Trello → dans Trello · msproject: in Microsoft Project → dans Microsoft Project · excel: in Excel → dans Excel | Skills: jira h.jira · trello h.trello · msproject h.ms-project · excel h.ms-excel |
+| PC2.who | Whose needs? / Les besoins de qui ? | clients: clients → de la clientèle (label: La clientèle) · users: users → des utilisatrices et des utilisateurs (label: Les personnes qui l'utilisent) · teams: several teams → de plusieurs équipes (label: Plusieurs équipes) · managers: managers → de la direction (label: La direction) | |
+| PC2.how | How? / Comment ? | meetings: in meetings → lors de réunions · interviews: in one-on-one interviews → lors d'entrevues individuelles · *France:* lors d'entretiens individuels · survey: through a survey → au moyen d'un sondage | |
+| PC3.size | For how many people? / Pour combien de personnes ? | s5: a team of up to 5 (label: Up to 5) → pour une équipe de 5 personnes ou moins (label: 5 ou moins) · s15: a team of 6 to 15 (label: 6 to 15) → pour une équipe de 6 à 15 personnes (label: 6 à 15) · s16: more than 15 people (label: More than 15) → pour plus de 15 personnes (label: Plus de 15) | s15, s16: proof (scale) |
+| PC4.who | Who did you tell? / Qui préveniez-vous ? | team: the team → à l'équipe (label: L'équipe) · managers: managers → à la direction (label: La direction) · clients: clients → à la clientèle (label: La clientèle) | |
+| PC4.result | What did it give? / Qu'est-ce que ça a donné ? | plan: giving the team time to adjust the plan → ce qui a permis d'ajuster le plan à temps · deadline: helping the team meet its deadline → ce qui a aidé l'équipe à respecter l'échéance | |
+| PC5.who | Between whom? / Entre qui ? | design: design and development teams → les équipes de design et de développement · clients: clients and the technical team → la clientèle et l'équipe technique · remote: teams in different places → des équipes à distance | |
+| PC5.how | How? / Comment ? | checkins: in regular check-ins → lors de rencontres régulières · *France:* lors de points réguliers · writing: by chat and email → par clavardage et par courriel · *France:* par chat et par e-mail · video: by video call → par visioconférence | |
 
 **Kit knowledge** (names in section 10.5). A person only sees the items linked to a card they said yes to, so each one they tap can count.
 
@@ -986,6 +1052,73 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | ux | k.visual | UX1, UX4 |
 | ux | k.responsive | UX1, UX2 |
 | ux | k.interviews | UX3 |
+| dev | k.responsive | DV1, DV5 |
+| dev | k.accessibility | DV1, DV5 |
+| dev | k.security | DV1, DV3 |
+| dev | k.databases | DV1, DV3 |
+| dev | k.lifecycle | DV1, DV2, DV4 |
+| qa | k.tests | QA1, QA2, QA4 |
+| qa | k.lifecycle | QA2, QA3, QA4 |
+| qa | k.accessibility | QA1, QA5 |
+| qa | k.usability | QA5 |
+| qa | k.agile | QA2, QA3 |
+| data | k.data-quality | DA1, DA4 |
+| data | k.statistics | DA2, DA5 |
+| data | k.databases | DA1, DA2 |
+| data | k.charts | DA3 |
+| data | k.privacy | DA1, DA2 |
+| pm | k.agile | PC1, PC3 |
+| pm | k.lifecycle | PC1, PC5 |
+| pm | k.risks | PC2, PC4 |
+| pm | k.budget | PC1, PC4 |
+| pm | k.privacy | PC2, PC3 |
+**What you can do** (S2.4c). One plain sentence for each kit card. When someone taps it, the skill's name shows under it. The card that goes with it comes first at S2.5. A kit shows its 5 first cards' sentences and one from its other cards; "Show me more" opens the rest.
+
+| Card | Sentence (En / Fr) | Skill |
+|---|---|---|
+| IT1 | I can find out why a computer isn't working / Je sais trouver pourquoi un ordinateur ne fonctionne pas | s.problem-solving |
+| IT2 | I can set up a new computer or phone / Je sais préparer un nouvel ordinateur ou un nouveau téléphone | h.computer-setup |
+| IT3 | I can help someone with their devices, step by step / Je sais aider quelqu'un avec ses appareils, étape par étape | h.tech-support |
+| IT4 | I can keep clear notes on what was fixed / Je sais garder des notes claires sur ce qui a été réparé | h.documentation |
+| UX1 | I can sketch a screen / Je sais dessiner un écran | h.prototyping |
+| UX2 | I can make a clickable version of an idea / Je sais créer une version cliquable d'une idée | h.prototyping |
+| UX3 | I can test an idea with people / Je sais tester une idée avec des gens | h.user-research |
+| UX4 | I can keep the same style from screen to screen / Je sais garder le même style d'un écran à l'autre | h.graphic-design |
+| UX5 | I can improve a design after hearing opinions / Je sais améliorer un design après avoir écouté des avis | s.adaptability |
+| DV1 | I can build a simple page or app / Je sais créer une page ou une application simple | h.software-dev |
+| DV2 | I can find and fix a bug / Je sais trouver et corriger un bogue · *France:* Je sais trouver et corriger un bug | s.problem-solving |
+| DV3 | I can work with code someone else wrote / Je sais travailler avec du code écrit par quelqu'un d'autre | s.adaptability |
+| DV4 | I can save and share code with a tool like Git / Je sais enregistrer et partager du code avec un outil comme Git | h.version-control |
+| DV5 | I can check a page on different screens / Je sais vérifier une page sur différents écrans | h.software-testing |
+| QA1 | I can test an app step by step / Je sais tester une application étape par étape | h.software-testing |
+| QA2 | I can list what to check before a test / Je sais dresser la liste des points à vérifier avant un test | h.test-planning |
+| QA3 | I can describe a bug clearly / Je sais décrire un bogue clairement · *France:* Je sais décrire un bug clairement | h.bug-tracking |
+| QA4 | I can check that a fix really works / Je sais vérifier qu'une correction fonctionne vraiment | h.software-testing |
+| QA5 | I can spot what confuses people / Je sais repérer ce qui n'est pas clair pour les gens | s.empathy |
+| DA1 | I can clean up a messy list / Je sais mettre de l'ordre dans une liste | s.organization |
+| DA2 | I can find an answer with formulas / Je sais trouver une réponse avec des formules | h.data-analysis |
+| DA3 | I can turn numbers into a chart / Je sais transformer des chiffres en graphique | h.data-viz |
+| DA4 | I can spot a number that looks wrong / Je sais repérer un chiffre qui semble faux | s.attention-to-detail |
+| DA5 | I can explain what numbers mean / Je sais expliquer ce que des chiffres veulent dire | s.communication |
+| PC1 | I can track who does what, and by when / Je sais suivre qui fait quoi, et pour quand | h.project-tracking |
+| PC2 | I can ask people what they need and write it down / Je sais demander aux gens ce qu'il leur faut, et le noter | h.requirements |
+| PC3 | I can organize a meeting and send a summary / Je sais organiser une réunion et envoyer un résumé | h.scheduling |
+| PC4 | I can see a delay coming and tell the team / Je sais voir venir un retard et prévenir l'équipe | s.responsibility |
+| PC5 | I can help two teams understand each other / Je sais aider deux équipes à se comprendre | s.communication |
+| T01 | I can write a simple guide for others / Je sais rédiger un guide simple pour les autres | h.documentation |
+| T02 | I can share my progress with a team / Je sais faire le point avec une équipe | s.teamwork |
+| T03 | I can explain something technical in simple words / Je sais expliquer un sujet technique en mots simples | s.communication |
+
+**What people count on you for** (S2.4d). The 6 people skills shown first for each kit. The sentences are in section 10.1. "Show me more" opens the others, 6 at a time.
+
+| Kit | Shown first |
+|---|---|
+| it | s.patience, s.problem-solving, s.calm-under-pressure, s.communication, s.attention-to-detail, s.organization |
+| ux | s.attention-to-detail, s.active-listening, s.creativity, s.empathy, s.adaptability, s.planning |
+| dev | s.problem-solving, s.attention-to-detail, s.learning-agility, s.teamwork, s.adaptability, s.communication |
+| qa | s.attention-to-detail, s.communication, s.planning, s.reliability, s.initiative, s.empathy |
+| data | s.attention-to-detail, s.problem-solving, s.organization, s.communication, s.active-listening, s.teamwork |
+| pm | s.organization, s.communication, s.planning, s.leadership, s.responsibility, s.active-listening |
 
 **Sample lines**
 
@@ -1001,6 +1134,16 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 - UX3 + site + interviews + mid → "Gathered feedback on how people use a website through interviews (5 to 10 people)" / « Collecte de commentaires sur l'utilisation d'un site Web lors d'entrevues (5 à 10 personnes) » · *France:* « Collecte de retours sur l'utilisation d'un site web lors d'entretiens (5 à 10 personnes) »
 - UX4 with no chip → "Kept a consistent visual style across screens" / « Maintien d'un style visuel cohérent d'un écran à l'autre »
 - UX5 + users + clear → "Improved designs based on feedback from users, making screens easier to understand" / « Amélioration de designs à partir de commentaires d'utilisatrices et d'utilisateurs, ce qui a rendu les écrans plus faciles à comprendre » · *France:* « Amélioration de designs à partir de retours d'utilisatrices et d'utilisateurs, ce qui a rendu les écrans plus faciles à comprendre »
+- DV1 + site + js + business → "Built a website with JavaScript for a small business" / « Développement d'un site Web en JavaScript pour une petite entreprise » · *France:* « Développement d'un site web en JavaScript pour une petite entreprise »
+- DV2 + app + errors → "Found and fixed bugs in an app by reading error messages" / « Recherche et correction de bogues dans une application en lisant les messages d'erreur » · *France:* « Recherche et correction de bugs dans une application en lisant les messages d'erreur »
+- DV4 with no chip → "Tracked and shared code changes with version control" / « Suivi et partage des versions du code »
+- QA1 + mobile + phones → "Tested a mobile app step by step on phones and tablets" / « Test d'une application mobile étape par étape sur des téléphones et des tablettes »
+- QA3 + steps + jira → "Wrote clear bug reports with steps to repeat the bug in Jira" / « Rédaction de rapports de bogues clairs avec les étapes pour reproduire le bogue dans Jira » · *France:* « Rédaction de rapports de bugs clairs avec les étapes pour reproduire le bug dans Jira »
+- DA1 + sales + excel + mid → "Cleaned and organized sales data in Excel (1,000 to 10,000 rows)" / « Nettoyage et organisation de données de vente dans Excel (1 000 à 10 000 lignes) »
+- DA3 + dashboards + managers → "Created dashboards to present results to managers" / « Création de tableaux de bord pour présenter des résultats à la direction »
+- PC1 + software + jira → "Tracked tasks and deadlines for a software project in Jira" / « Suivi des tâches et des échéances d'un projet logiciel dans Jira »
+- PC2 with no chip → "Gathered and documented project needs" / « Collecte et documentation des besoins d'un projet »
+- PC5 + design → "Coordinated work between design and development teams" / « Coordination du travail entre les équipes de design et de développement »
 
 ---
 
@@ -1020,8 +1163,14 @@ Each screen says: "There's no wrong answer." / « Il n'y a pas de mauvaise répo
 | SC6 | Someone asks you to do something you've never done. What do you do first? / On vous demande de faire quelque chose que vous n'avez jamais fait. Que faites-vous d'abord ? | Look it up and learn it fast / Chercher l'information et apprendre vite → s.learning-agility · Try my own idea / Essayer ma propre idée → s.creativity · Say so honestly and ask who knows / Le dire franchement et demander qui sait → s.communication · Break it into small steps / Découper la tâche en petites étapes → s.planning |
 | TS1 | Someone's computer stops working just before a big meeting. They're stressed. What do you do first? / L'ordinateur de quelqu'un tombe en panne juste avant une grosse réunion. La personne est stressée. Que faites-vous d'abord ? | Let them explain what happened / La laisser expliquer ce qui s'est passé → s.active-listening · Find another computer fast / Trouver vite un autre ordinateur → s.problem-solving · Tell them simply what I'm going to do / Lui dire simplement ce que je vais faire → s.communication · Stay calm and check the basics / Garder mon calme et vérifier l'essentiel → s.calm-under-pressure |
 | TS2 | Ten requests are waiting. Everyone says theirs is urgent. What do you do first? / Dix demandes attendent. Chaque personne dit que la sienne est urgente. Que faites-vous d'abord ? | Sort them by what blocks people most / Les trier selon ce qui bloque le plus → s.time-management · Tell everyone when to expect an answer / Dire à chaque personne quand elle aura une réponse → s.communication · Ask a teammate to share the load / Demander à une ou un collègue de partager la charge → s.teamwork · Write them all in one list / Tout noter dans une seule liste → s.organization |
+| TS3 | Your work ran fine yesterday. Today it's broken. What do you do first? / Tout fonctionnait hier. Aujourd'hui, plus rien ne marche. Que faites-vous d'abord ? | Go back step by step to find the cause / Revenir étape par étape pour trouver la cause → s.problem-solving · Look closely at what changed / Regarder de près ce qui a changé → s.attention-to-detail · Ask someone to look with me / Demander à quelqu'un de regarder avec moi → s.teamwork · Take a breath, then try again / Prendre une pause, puis réessayer → s.calm-under-pressure |
+| TS4 | You find a serious bug the day before launch. What do you do first? / Vous trouvez un bogue sérieux la veille du lancement. Que faites-vous d'abord ? · *France:* Vous trouvez un bug sérieux la veille du lancement. Que faites-vous d'abord ? | Tell the team right away, with clear details / Prévenir l'équipe tout de suite, avec des détails clairs → s.communication · Check that it happens every time / Vérifier qu'il se produit chaque fois → s.attention-to-detail · Look for a safe workaround / Chercher une solution de rechange sûre → s.problem-solving · Stay on it until it's settled / Suivre le dossier jusqu'au bout → s.responsibility |
+| TS5 | You report a problem. A teammate says it isn't one. What do you do first? / Vous signalez un problème. Une personne de l'équipe dit que ce n'en est pas un. Que faites-vous d'abord ? | Show exactly how it happens / Montrer exactement comment il se produit → s.communication · Ask how they see it / Lui demander son point de vue → s.active-listening · Look for a solution we both accept / Chercher une solution qui nous convient → s.conflict-resolution · Reread what was agreed / Relire ce qui était convenu → s.attention-to-detail |
 | TS6 | You love your design. People don't understand it. What do you do first? / Vous aimez votre design. Les gens ne le comprennent pas. Que faites-vous d'abord ? | Ask what confused them / Leur demander ce qui n'était pas clair → s.active-listening · Imagine seeing it for the first time / Imaginer que je le vois pour la première fois → s.empathy · Try a completely new version / Essayer une toute nouvelle version → s.creativity · Let it go and change direction / Lâcher prise et changer de direction → s.adaptability |
 | TS7 | Three people give you opposite opinions on your work. What do you do first? / Trois personnes vous donnent des avis opposés sur votre travail. Que faites-vous d'abord ? | Look for the need behind each one / Chercher le besoin derrière chaque avis → s.empathy · Bring them together to talk / Les réunir pour en parler → s.conflict-resolution · Test it with someone new / Faire un essai avec une nouvelle personne → s.initiative · Write down and group the comments / Noter et regrouper les commentaires → s.organization |
+| TS8 | Your numbers don't match your colleague's. What do you do first? / Vos chiffres ne correspondent pas à ceux d'une ou d'un collègue. Que faites-vous d'abord ? | Compare them line by line / Les comparer ligne par ligne → s.attention-to-detail · Go through them together / Les revoir ensemble → s.teamwork · Look for where the gap starts / Chercher où commence l'écart → s.problem-solving · Wait to share them until I'm sure / Attendre d'en avoir le cœur net avant de les partager → s.responsibility |
+| TS9 | Someone has two minutes to understand your results. What do you do first? / Une personne a deux minutes pour comprendre vos résultats. Que faites-vous d'abord ? | Say the one thing that matters most / Dire la chose la plus importante → s.communication · Draw something simple / Dessiner quelque chose de simple → s.creativity · Ask what they need to decide / Lui demander ce qu'elle doit décider → s.active-listening · Prepare it in advance, in order / Préparer le tout d'avance, dans l'ordre → s.planning |
+| TS10 | The deadline is in two days. A key person is away. What do you do first? / L'échéance est dans deux jours. Une personne clé est absente. Que faites-vous d'abord ? | Redo the plan / Refaire le plan → s.planning · Take on part of the work myself / Prendre moi-même une partie du travail → s.initiative · Share out the tasks in the team / Répartir les tâches dans l'équipe → s.leadership · Warn whoever is waiting for the result / Prévenir les personnes qui attendent le résultat → s.responsibility |
 
 Every scenario also has "I'm not sure" / « Je ne sais pas trop », which adds no signal.
 
@@ -1036,7 +1185,7 @@ Every scenario also has "I'm not sure" / « Je ne sais pas trop », which adds n
 | caring | SC3, SC1, SC5 |
 | universal or none | SC1, SC2, SC5 |
 
-With a role kit (section 8.7), the kit's two situations (`TS`) are shown instead.
+With a role kit (section 8.7), the kit's two situations are shown instead.
 
 ### 9.2 Stage 3 to 7 questions
 
@@ -1067,34 +1216,36 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 
 ### 10.1 Soft skills (24)
 
-| ID | En | Fr |
-|---|---|---|
-| s.active-listening | Active listening | Écoute active |
-| s.adaptability | Adaptability | Capacité d'adaptation |
-| s.attention-to-detail | Attention to detail | Souci du détail |
-| s.calm-under-pressure | Calm under pressure | Sang-froid |
-| s.communication | Communication | Communication |
-| s.conflict-resolution | Conflict resolution | Résolution de conflits |
-| s.creativity | Creativity | Créativité |
-| s.customer-service | Customer service | Service à la clientèle · *France:* Relation client |
-| s.discretion | Discretion | Discrétion |
-| s.empathy | Empathy | Empathie |
-| s.initiative | Initiative | Sens de l'initiative |
-| s.intercultural | Intercultural communication | Communication interculturelle |
-| s.leadership | Leadership | Leadership |
-| s.learning-agility | Quick learning | Facilité d'apprentissage |
-| s.mentoring | Mentoring | Mentorat |
-| s.multitasking | Multitasking | Gestion des priorités |
-| s.organization | Organization | Sens de l'organisation |
-| s.patience | Patience | Patience |
-| s.planning | Planning | Planification |
-| s.problem-solving | Problem solving | Résolution de problèmes |
-| s.reliability | Reliability | Fiabilité |
-| s.responsibility | Sense of responsibility | Sens des responsabilités |
-| s.teamwork | Teamwork | Travail d'équipe |
-| s.time-management | Time management | Gestion du temps |
+The last column is what people tap at S2.4d.
 
-### 10.2 Hard skills (70), by group for the S3.4 grid
+| ID | En | Fr | What people count on you for (En / Fr) |
+|---|---|---|---|
+| s.active-listening | Active listening | Écoute active | I listen well / J'écoute bien les gens |
+| s.adaptability | Adaptability | Capacité d'adaptation | I adjust when plans change / Je m'adapte quand les plans changent |
+| s.attention-to-detail | Attention to detail | Souci du détail | I notice small details / Je remarque les petits détails |
+| s.calm-under-pressure | Calm under pressure | Sang-froid | I stay calm when it gets busy / Je garde mon calme quand ça s'accélère |
+| s.communication | Communication | Communication | I explain things clearly / J'explique les choses clairement |
+| s.conflict-resolution | Conflict resolution | Résolution de conflits | I help people settle disagreements / J'aide les gens à régler leurs désaccords |
+| s.creativity | Creativity | Créativité | I come up with new ideas / Je trouve de nouvelles idées |
+| s.customer-service | Customer service | Service à la clientèle · *France:* Relation client | I take good care of customers / Je prends bien soin de la clientèle |
+| s.discretion | Discretion | Discrétion | I keep private things private / Je sais garder une information privée |
+| s.empathy | Empathy | Empathie | I understand how people feel / Je comprends ce que les gens ressentent |
+| s.initiative | Initiative | Sens de l'initiative | I start without being asked / Je commence sans qu'on me le demande |
+| s.intercultural | Intercultural communication | Communication interculturelle | I get along with people from different cultures / Je m'entends bien avec des gens de cultures différentes |
+| s.leadership | Leadership | Leadership | I help a group move forward / J'aide un groupe à avancer |
+| s.learning-agility | Quick learning | Facilité d'apprentissage | I learn new things fast / J'apprends vite |
+| s.mentoring | Mentoring | Mentorat | I help new people learn / J'aide les nouvelles personnes à apprendre |
+| s.multitasking | Multitasking | Gestion des priorités | I handle several things at once / Je gère plusieurs choses à la fois |
+| s.organization | Organization | Sens de l'organisation | I keep things in order / Je garde les choses en ordre |
+| s.patience | Patience | Patience | I take my time with people / Je prends mon temps avec les gens |
+| s.planning | Planning | Planification | I think ahead / Je pense aux prochaines étapes |
+| s.problem-solving | Problem solving | Résolution de problèmes | I find a way when something is stuck / Je trouve une solution quand ça bloque |
+| s.reliability | Reliability | Fiabilité | I do what I say I'll do / Je fais ce que j'ai dit que je ferais |
+| s.responsibility | Sense of responsibility | Sens des responsabilités | I see things through to the end / Je m'occupe des choses jusqu'au bout |
+| s.teamwork | Teamwork | Travail d'équipe | I work well with others / Je travaille bien avec les autres |
+| s.time-management | Time management | Gestion du temps | I finish things on time / Je termine les choses à temps |
+
+### 10.2 Hard skills (89), by group for the S3.4 grid
 
 | Group (En / Fr) | ID | En | Fr |
 |---|---|---|---|
@@ -1168,6 +1319,25 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 | | h.zendesk ✱ | Zendesk | Zendesk |
 | | h.jira ✱ | Jira | Jira |
 | | h.teamviewer ✱ | TeamViewer | TeamViewer |
+| | h.software-dev | Software development | Développement logiciel |
+| | h.version-control | Version control (Git) | Gestion de versions (Git) |
+| | h.react ✱ | React | React |
+| | h.test-planning | Test planning | Planification de tests |
+| | h.bug-tracking | Bug reporting and tracking | Signalement et suivi de bogues · *France:* Signalement et suivi de bugs |
+| | h.browser-tools | Browser developer tools | Outils de développement du navigateur |
+| | h.postman ✱ | Postman | Postman |
+| | h.selenium ✱ | Selenium | Selenium |
+| Data and projects / Données et projets | h.data-analysis | Data analysis | Analyse de données |
+| | h.data-viz | Data visualization | Visualisation de données |
+| | h.google-sheets ✱ | Google Sheets | Google Sheets |
+| | h.sql ✱ | SQL | SQL |
+| | h.power-bi ✱ | Power BI | Power BI |
+| | h.tableau ✱ | Tableau | Tableau |
+| | h.project-tracking | Project tracking | Suivi de projet |
+| | h.requirements | Requirements gathering | Analyse des besoins · *France:* Recueil des besoins |
+| | h.trello ✱ | Trello | Trello |
+| | h.ms-project ✱ | Microsoft Project | Microsoft Project |
+| | h.notion ✱ | Notion | Notion |
 
 ### 10.3 Behaviour ladder for tools (S3.5)
 
@@ -1185,7 +1355,7 @@ Skill names are nouns (R-36). In a French sentence or list, the first letter bec
 | Knowledge | Knowledge: | Connaissances : |
 | Soft skills | Personal strengths: | Qualités personnelles : |
 
-### 10.5 Knowledge (10)
+### 10.5 Knowledge (19)
 
 What someone knows, used by the role kits (section 8.7). It is suggested only when the person says they used it **and** said yes to a task that uses it.
 
@@ -1201,6 +1371,15 @@ What someone knows, used by the role kits (section 8.7). It is suggested only wh
 | k.visual | Visual design principles | Principes de design visuel |
 | k.responsive | Responsive design | Conception Web adaptative · *France:* Responsive design |
 | k.interviews | User interview methods | Méthodes d'entrevue utilisateur · *France:* Méthodes d'entretien utilisateur |
+| k.databases | Database basics | Notions de bases de données |
+| k.lifecycle | Software development life cycle | Cycle de développement logiciel |
+| k.tests | Types of software tests | Types de tests logiciels |
+| k.agile | Agile methods | Méthodes agiles |
+| k.data-quality | Data quality | Qualité des données |
+| k.statistics | Basic statistics | Notions de statistique |
+| k.charts | Choosing the right chart | Choix du bon type de graphique |
+| k.risks | Project scope and risks | Portée et risques d'un projet · *France:* Périmètre et risques d'un projet |
+| k.budget | Project budget basics | Notions de budget de projet |
 
 ---
 
@@ -1297,6 +1476,10 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | universal | working with people / in busy environments | auprès du public / dans des environnements animés |
 | it (role kit) | IT support / with hardware and software | en soutien informatique · *France:* en support informatique / pour le matériel et les logiciels |
 | ux (role kit) | UX and UI design / for websites and apps | en design UX et UI / pour des sites et des applications |
+| dev (role kit) | software and web development / for websites and apps | en développement Web et logiciel · *France:* en développement web et logiciel / pour des sites et des applications |
+| qa (role kit) | software testing / for websites and apps | en test de logiciels / pour des sites et des applications |
+| data (role kit) | data analysis / with spreadsheets and charts | en analyse de données / avec des tableurs et des graphiques |
+| pm (role kit) | project coordination / from planning to follow-up | en coordination de projets / de la planification au suivi |
 
 | Duration chip (label En / Fr) | En | Fr |
 |---|---|---|

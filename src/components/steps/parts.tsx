@@ -13,6 +13,8 @@ export function ChoiceButton({
   hint,
   lang,
   icon,
+  compact,
+  disabled,
 }: {
   selected?: boolean;
   onClick: () => void;
@@ -21,16 +23,21 @@ export function ChoiceButton({
   lang?: string;
   /** A clay icon or a flag. Decoration only: the words carry the meaning. */
   icon?: ReactNode;
+  /** For lists where several can be picked: smaller text, and room for the hint so nothing jumps. */
+  compact?: boolean;
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
+      disabled={disabled}
       lang={lang}
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
         'edge flex min-h-14 w-full items-center gap-3 rounded-control bg-card px-4 py-3 text-left text-lg font-semibold hover:bg-accent',
         icon && 'min-h-[4.5rem]',
+        compact && 'min-h-[4.75rem] text-base leading-snug disabled:text-muted-foreground disabled:hover:bg-card',
         selected && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
       )}
     >

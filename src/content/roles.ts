@@ -223,7 +223,7 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
       fr: ['programmeur', 'programmeuse', 'code', 'site web', 'developpement web', 'frontend', 'wordpress'],
     },
     decks: ['digital'],
-    skills: ['h.html-css', 'h.javascript', 'h.website-cms', 'h.software-testing', 's.problem-solving'],
+    skills: ['h.software-dev', 'h.html-css', 'h.javascript', 'h.version-control', 'h.website-cms', 'h.software-testing', 's.problem-solving'],
     kindHint: 'paid',
   },
   freelance: {
@@ -690,7 +690,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['coordination', 'chargee de projet', 'charge de projet', 'suivi', 'planification', 'gestion projet'],
     },
     decks: ['office', 'digital'],
-    skills: ['s.planning', 's.organization', 'h.scheduling', 'h.minutes', 's.communication'],
+    skills: ['h.project-tracking', 'h.requirements', 's.planning', 's.organization', 'h.scheduling', 'h.minutes', 's.communication'],
     kindHint: 'paid',
   },
   {
@@ -795,7 +795,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['programmeuse', 'programmeur', 'developpement', 'code', 'logiciel', 'ingenieur logiciel', 'python', 'fullstack'],
     },
     decks: ['digital'],
-    skills: ['h.javascript', 'h.python', 'h.html-css', 'h.software-testing', 's.problem-solving'],
+    skills: ['h.software-dev', 'h.javascript', 'h.python', 'h.html-css', 'h.version-control', 'h.software-testing', 's.problem-solving'],
     kindHint: 'paid',
   },
   {
@@ -811,7 +811,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['assurance qualite', 'testeur jeux video', 'bogues', 'bugs', 'qa', 'test logiciel'],
     },
     decks: ['digital'],
-    skills: ['h.software-testing', 's.attention-to-detail', 's.problem-solving', 's.communication'],
+    skills: ['h.software-testing', 'h.bug-tracking', 'h.test-planning', 's.attention-to-detail', 's.problem-solving', 's.communication'],
     kindHint: 'paid',
   },
   {
@@ -824,7 +824,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['donnees', 'statistiques', 'excel', 'rapports', 'bi', 'analyse'],
     },
     decks: ['digital', 'office'],
-    skills: ['h.ms-excel', 'h.python', 'h.research', 's.attention-to-detail', 's.problem-solving'],
+    skills: ['h.data-analysis', 'h.data-viz', 'h.data-entry', 'h.ms-excel', 'h.python', 'h.research', 's.attention-to-detail', 's.problem-solving'],
     kindHint: 'paid',
   },
   {

@@ -47,7 +47,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   const exp = expOf(state, entry.itemId);
   const deckIds = worldsFor({ decks: exp?.decks ?? [], roleId: exp?.roleId });
   const kitCards = entry.def.id === 'S2.5c' ? kitForRole(exp?.roleId)?.cards : undefined;
-  const [round, setRound] = useState<string[]>(() => kitCards ?? (exp ? nextRound(exp) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
+  const [round, setRound] = useState<string[]>(() => kitCards ?? (exp ? nextRound({ ...exp, canDo: state.canDo }) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
   const [stuckOpen, setStuckOpen] = useState(false);
 
   const answers = exp?.cards ?? [];
@@ -76,7 +76,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
       experienceHere(d).rounds += 1;
     });
     const e = experienceHere(structuredClone(state));
-    setRound(nextRound({ ...e, rounds: (exp?.rounds ?? 1) + 1 }));
+    setRound(nextRound({ ...e, canDo: state.canDo, rounds: (exp?.rounds ?? 1) + 1 }));
   };
 
   const stuckScene = (cardIds: string[]) => {
@@ -90,13 +90,16 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   };
 
   const scenes = deckIds.flatMap((id) => decks.find((d) => d.id === id)?.scenes ?? []).slice(0, 4);
+  // After "Your skills" (R-77), the cards look for real examples of what was picked.
+  const kit = kitForRole(exp?.roleId);
+  const followsPicks = Boolean(kit && [...kit.cards, ...kit.more].some((id) => state.canDo.includes(id)));
   const intro = `folio.deck_intro_${deckIds[0]}` as 'folio.deck_intro_shops';
 
   return (
     <StepFrame
       {...frame}
       question={roundDone ? t('folio.end_of_a_round') : t('questions.S2_5')}
-      hint={roundDone ? undefined : t(intro)}
+      hint={roundDone ? undefined : followsPicks ? t('journey.pick_real_hint') : t(intro)}
       mood={roundDone ? 'happy' : 'thinking'}
       left={undefined}
       ways={

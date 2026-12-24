@@ -30,7 +30,13 @@ export async function open(page: Page, path: string) {
   await page.locator('html[data-ready="true"]').waitFor();
 }
 
+/** Waits for fades and slides to end, so colours are checked as people see them, not halfway through a fade. */
+export async function settled(page: Page) {
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity));
+}
+
 export async function expectNoAxeViolations(page: Page) {
+  await settled(page);
   const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 }

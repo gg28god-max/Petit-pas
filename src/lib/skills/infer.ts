@@ -1,4 +1,5 @@
 import { cards, rows } from '@/content/generated/decks';
+import { canDo as canDoLines } from '@/content/generated/kits';
 import { scenarios, skills as allSkills } from '@/content/generated/skills';
 import { knowledgeBacked } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
@@ -41,6 +42,9 @@ function experienceSignals(tally: Tally, exp: CvState['experiences'][number]) {
   }
 }
 
+/** Skills behind the "I can…" sentences (S2.4c). */
+const canDoSkills = (state: CvState) => [...new Set(canDoLines.filter((c) => state.canDo.includes(c.card)).map((c) => c.skill))];
+
 export function signals(state: CvState): Tally {
   const tally: Tally = new Map();
   for (const exp of state.experiences) experienceSignals(tally, exp);
@@ -51,6 +55,8 @@ export function signals(state: CvState): Tally {
     add(tally, option.skill, 'tile');
     if (answer.real) add(tally, option.skill, 'action');
   }
+  // Picked before the cards (R-77): a tile. A yes to a card that shows the same skill is the action.
+  for (const id of new Set([...canDoSkills(state), ...state.countOn])) add(tally, id, 'tile');
   // Knowledge counts when they say they used it (tile) and said yes to a task that uses it (action).
   for (const id of state.knowledge) {
     add(tally, id, 'tile');
@@ -91,6 +97,13 @@ export function pendingSuggestions(state: CvState): string[] {
     .filter(([id, s]) => passes(s) && !done.has(id) && skillById.has(id))
     .sort((a, b) => b[1].total - a[1].total)
     .map(([id]) => id);
+}
+
+/** Skills the person picked before the cards (R-77) with no example yet. Shown at S3.6, so no pick is silently lost. */
+export function pickedWithoutExample(state: CvState): string[] {
+  const all = signals(state);
+  const done = decided(state);
+  return [...new Set([...canDoSkills(state), ...state.countOn, ...state.knowledge])].filter((id) => !passes(all.get(id)) && !done.has(id) && skillById.has(id));
 }
 
 /** The skills shown on the CV, in the user's order (R-30: tools taught first, then on my own). */

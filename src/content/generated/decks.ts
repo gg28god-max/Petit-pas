@@ -4438,6 +4438,1102 @@ export const rows: Record<string, ChipRow> = {
         "skills": []
       }
     ]
+  },
+  "tech.screens": {
+    "id": "tech.screens",
+    "question": {
+      "en": "Where?",
+      "fr": "Où ?"
+    },
+    "chips": [
+      {
+        "id": "phones",
+        "en": "on phones and tablets",
+        "fr": "sur des téléphones et des tablettes",
+        "skills": []
+      },
+      {
+        "id": "browsers",
+        "en": "in different browsers",
+        "fr": "dans différents navigateurs",
+        "skills": []
+      },
+      {
+        "id": "computers",
+        "en": "on computers",
+        "fr": "sur des ordinateurs",
+        "skills": []
+      }
+    ]
+  },
+  "DV1.what": {
+    "id": "DV1.what",
+    "question": {
+      "en": "What did you build?",
+      "fr": "Qu’avez-vous créé ?"
+    },
+    "chips": [
+      {
+        "id": "site",
+        "en": "a website",
+        "fr": {
+          "CA": "d’un site Web",
+          "FR": "d’un site web"
+        },
+        "skills": [],
+        "label": {
+          "en": "A website",
+          "fr": {
+            "CA": "Un site Web",
+            "FR": "Un site web"
+          }
+        }
+      },
+      {
+        "id": "webapp",
+        "en": "a web app",
+        "fr": {
+          "CA": "d’une application Web",
+          "FR": "d’une application web"
+        },
+        "skills": [],
+        "label": {
+          "en": "A web app",
+          "fr": {
+            "CA": "Une application Web",
+            "FR": "Une application web"
+          }
+        }
+      },
+      {
+        "id": "mobile",
+        "en": "a mobile app",
+        "fr": "d’une application mobile",
+        "skills": [],
+        "label": {
+          "en": "A mobile app",
+          "fr": "Une application mobile"
+        }
+      },
+      {
+        "id": "feature",
+        "en": "new features in an existing app",
+        "fr": "de nouvelles fonctionnalités dans une application existante",
+        "skills": [],
+        "label": {
+          "en": "A new feature",
+          "fr": "Une nouvelle fonction"
+        }
+      }
+    ]
+  },
+  "DV1.for": {
+    "id": "DV1.for",
+    "question": {
+      "en": "For whom?",
+      "fr": "Pour qui ?"
+    },
+    "chips": [
+      {
+        "id": "business",
+        "en": "a small business",
+        "fr": "une petite entreprise",
+        "skills": []
+      },
+      {
+        "id": "club",
+        "en": "a student club",
+        "fr": "une association étudiante",
+        "skills": []
+      },
+      {
+        "id": "class",
+        "en": "a class project",
+        "fr": "un projet scolaire",
+        "skills": []
+      },
+      {
+        "id": "personal",
+        "en": "a personal project",
+        "fr": "un projet personnel",
+        "skills": []
+      }
+    ]
+  },
+  "DV2.where": {
+    "id": "DV2.where",
+    "question": {
+      "en": "Where?",
+      "fr": "Où ?"
+    },
+    "chips": [
+      {
+        "id": "site",
+        "en": "a website",
+        "fr": {
+          "CA": "dans un site Web",
+          "FR": "dans un site web"
+        },
+        "skills": []
+      },
+      {
+        "id": "app",
+        "en": "an app",
+        "fr": "dans une application",
+        "skills": []
+      },
+      {
+        "id": "game",
+        "en": "a game",
+        "fr": "dans un jeu",
+        "skills": []
+      },
+      {
+        "id": "class",
+        "en": "a class project",
+        "fr": "dans un projet scolaire",
+        "skills": []
+      }
+    ]
+  },
+  "DV2.how": {
+    "id": "DV2.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "errors",
+        "en": "by reading error messages",
+        "fr": "en lisant les messages d’erreur",
+        "skills": []
+      },
+      {
+        "id": "steps",
+        "en": "by testing step by step",
+        "fr": "en testant étape par étape",
+        "skills": []
+      },
+      {
+        "id": "debugger",
+        "en": "with a debugger",
+        "fr": "avec un débogueur",
+        "skills": []
+      }
+    ]
+  },
+  "DV3.from": {
+    "id": "DV3.from",
+    "question": {
+      "en": "Whose code?",
+      "fr": "Le code de qui ?"
+    },
+    "chips": [
+      {
+        "id": "team",
+        "en": "written by teammates",
+        "fr": "écrit par l’équipe",
+        "skills": []
+      },
+      {
+        "id": "previous",
+        "en": "left by a previous developer",
+        "fr": "laissé par une autre personne",
+        "skills": []
+      },
+      {
+        "id": "open",
+        "en": "from an open-source project",
+        "fr": {
+          "CA": "issu d’un projet à code source ouvert",
+          "FR": "issu d’un projet open source"
+        },
+        "skills": []
+      }
+    ]
+  },
+  "DV3.result": {
+    "id": "DV3.result",
+    "question": {
+      "en": "What changed?",
+      "fr": "Qu’est-ce que ça a changé ?"
+    },
+    "chips": [
+      {
+        "id": "read",
+        "en": "making it easier to read",
+        "fr": "ce qui l’a rendu plus facile à lire",
+        "skills": []
+      },
+      {
+        "id": "fast",
+        "en": "making it run faster",
+        "fr": "ce qui l’a rendu plus rapide",
+        "skills": []
+      }
+    ]
+  },
+  "DV4.tool": {
+    "id": "DV4.tool",
+    "question": {
+      "en": "Which tool?",
+      "fr": "Quel outil ?"
+    },
+    "chips": [
+      {
+        "id": "git",
+        "en": "with Git",
+        "fr": "avec Git",
+        "skills": []
+      },
+      {
+        "id": "github",
+        "en": "on GitHub",
+        "fr": "sur GitHub",
+        "skills": []
+      },
+      {
+        "id": "gitlab",
+        "en": "on GitLab",
+        "fr": "sur GitLab",
+        "skills": []
+      }
+    ]
+  },
+  "DV5.when": {
+    "id": "DV5.when",
+    "question": {
+      "en": "When?",
+      "fr": "Quand ?"
+    },
+    "chips": [
+      {
+        "id": "before",
+        "en": "before going live",
+        "fr": "avant la mise en ligne",
+        "skills": []
+      },
+      {
+        "id": "changes",
+        "en": "after every change",
+        "fr": "après chaque modification",
+        "skills": [],
+        "proof": "repetition"
+      }
+    ]
+  },
+  "QA1.what": {
+    "id": "QA1.what",
+    "question": {
+      "en": "What did you test?",
+      "fr": "Qu’avez-vous testé ?"
+    },
+    "chips": [
+      {
+        "id": "mobile",
+        "en": "a mobile app",
+        "fr": "d’une application mobile",
+        "skills": [],
+        "label": {
+          "en": "A mobile app",
+          "fr": "Une application mobile"
+        }
+      },
+      {
+        "id": "site",
+        "en": "a website",
+        "fr": {
+          "CA": "d’un site Web",
+          "FR": "d’un site web"
+        },
+        "skills": [],
+        "label": {
+          "en": "A website",
+          "fr": {
+            "CA": "Un site Web",
+            "FR": "Un site web"
+          }
+        }
+      },
+      {
+        "id": "game",
+        "en": "a video game",
+        "fr": "d’un jeu vidéo",
+        "skills": [],
+        "label": {
+          "en": "A video game",
+          "fr": "Un jeu vidéo"
+        }
+      },
+      {
+        "id": "features",
+        "en": "new features",
+        "fr": "de nouvelles fonctionnalités",
+        "skills": [],
+        "label": {
+          "en": "New features",
+          "fr": "De nouvelles fonctions"
+        }
+      }
+    ]
+  },
+  "QA2.when": {
+    "id": "QA2.when",
+    "question": {
+      "en": "For what?",
+      "fr": "Pour quoi ?"
+    },
+    "chips": [
+      {
+        "id": "new",
+        "en": "for new features",
+        "fr": "de nouvelles fonctionnalités",
+        "skills": [],
+        "label": {
+          "en": "For new features",
+          "fr": "De nouvelles fonctions"
+        }
+      },
+      {
+        "id": "release",
+        "en": "before each release",
+        "fr": "avant chaque mise en ligne",
+        "skills": [],
+        "proof": "repetition"
+      },
+      {
+        "id": "changes",
+        "en": "after each change",
+        "fr": "après chaque modification",
+        "skills": [],
+        "proof": "repetition"
+      }
+    ]
+  },
+  "QA2.size": {
+    "id": "QA2.size",
+    "question": {
+      "en": "About how long?",
+      "fr": "Environ combien d’étapes ?"
+    },
+    "chips": [
+      {
+        "id": "few",
+        "en": "fewer than 20 steps",
+        "fr": "moins de 20 étapes",
+        "skills": []
+      },
+      {
+        "id": "mid",
+        "en": "20 to 50 steps",
+        "fr": "20 à 50 étapes",
+        "skills": [],
+        "proof": "scale"
+      },
+      {
+        "id": "many",
+        "en": "more than 50 steps",
+        "fr": "plus de 50 étapes",
+        "skills": [],
+        "proof": "scale"
+      }
+    ]
+  },
+  "QA3.with": {
+    "id": "QA3.with",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "steps",
+        "en": "with steps to repeat the bug",
+        "fr": {
+          "CA": "avec les étapes pour reproduire le bogue",
+          "FR": "avec les étapes pour reproduire le bug"
+        },
+        "skills": []
+      },
+      {
+        "id": "screens",
+        "en": "with screenshots",
+        "fr": "avec des captures d’écran",
+        "skills": []
+      },
+      {
+        "id": "video",
+        "en": "with short videos",
+        "fr": "avec de courtes vidéos",
+        "skills": []
+      }
+    ]
+  },
+  "QA3.where": {
+    "id": "QA3.where",
+    "question": {
+      "en": "Where did you write it down?",
+      "fr": "Où est-ce que vous le notiez ?"
+    },
+    "chips": [
+      {
+        "id": "jira",
+        "en": "in Jira",
+        "fr": "dans Jira",
+        "skills": [
+          "h.jira"
+        ]
+      },
+      {
+        "id": "tracker",
+        "en": "in a bug tracking tool",
+        "fr": {
+          "CA": "dans un outil de suivi des bogues",
+          "FR": "dans un outil de suivi des bugs"
+        },
+        "skills": []
+      },
+      {
+        "id": "sheet",
+        "en": "in a shared spreadsheet",
+        "fr": "dans un tableur partagé",
+        "skills": []
+      }
+    ]
+  },
+  "QA5.result": {
+    "id": "QA5.result",
+    "question": {
+      "en": "What did it give?",
+      "fr": "Qu’est-ce que ça a donné ?"
+    },
+    "chips": [
+      {
+        "id": "used",
+        "en": "with some ideas used by the team",
+        "fr": "dont certaines ont été retenues par l’équipe",
+        "skills": []
+      },
+      {
+        "id": "fewer",
+        "en": "reducing questions from users",
+        "fr": "ce qui a réduit le nombre de questions reçues",
+        "skills": []
+      }
+    ]
+  },
+  "data.what": {
+    "id": "data.what",
+    "question": {
+      "en": "What kind?",
+      "fr": "De quel type ?"
+    },
+    "chips": [
+      {
+        "id": "customers",
+        "en": "customer lists",
+        "fr": "de listes de clientèle",
+        "skills": [],
+        "label": {
+          "en": "Customer lists",
+          "fr": "Listes de clientèle"
+        }
+      },
+      {
+        "id": "sales",
+        "en": "sales data",
+        "fr": "de données de vente",
+        "skills": [],
+        "label": {
+          "en": "Sales data",
+          "fr": "Données de vente"
+        }
+      },
+      {
+        "id": "survey",
+        "en": "survey answers",
+        "fr": "de réponses à des sondages",
+        "skills": [],
+        "label": {
+          "en": "Survey answers",
+          "fr": "Réponses à des sondages"
+        }
+      },
+      {
+        "id": "stock",
+        "en": "stock lists",
+        "fr": "de listes de stocks",
+        "skills": [],
+        "label": {
+          "en": "Stock lists",
+          "fr": "Listes de stocks"
+        }
+      }
+    ]
+  },
+  "data.tool": {
+    "id": "data.tool",
+    "question": {
+      "en": "Which tool?",
+      "fr": "Quel outil ?"
+    },
+    "chips": [
+      {
+        "id": "excel",
+        "en": "in Excel",
+        "fr": "dans Excel",
+        "skills": [
+          "h.ms-excel"
+        ]
+      },
+      {
+        "id": "sheets",
+        "en": "in Google Sheets",
+        "fr": "dans Google Sheets",
+        "skills": [
+          "h.google-sheets"
+        ]
+      },
+      {
+        "id": "sql",
+        "en": "with SQL",
+        "fr": "avec SQL",
+        "skills": [
+          "h.sql"
+        ]
+      },
+      {
+        "id": "python",
+        "en": "with Python",
+        "fr": "avec Python",
+        "skills": [
+          "h.python"
+        ]
+      }
+    ]
+  },
+  "data.for": {
+    "id": "data.for",
+    "question": {
+      "en": "For whom?",
+      "fr": "Pour qui ?"
+    },
+    "chips": [
+      {
+        "id": "team",
+        "en": "to the team",
+        "fr": "à l’équipe",
+        "skills": [],
+        "label": {
+          "en": "To the team",
+          "fr": "L’équipe"
+        }
+      },
+      {
+        "id": "managers",
+        "en": "to managers",
+        "fr": "à la direction",
+        "skills": [],
+        "label": {
+          "en": "To managers",
+          "fr": "La direction"
+        }
+      },
+      {
+        "id": "clients",
+        "en": "to clients",
+        "fr": "à la clientèle",
+        "skills": [],
+        "label": {
+          "en": "To clients",
+          "fr": "La clientèle"
+        }
+      },
+      {
+        "id": "class",
+        "en": "to a class",
+        "fr": "à une classe",
+        "skills": [],
+        "label": {
+          "en": "To a class",
+          "fr": "Une classe"
+        }
+      }
+    ]
+  },
+  "DA1.size": {
+    "id": "DA1.size",
+    "question": {
+      "en": "How big?",
+      "fr": "Quelle taille ?"
+    },
+    "chips": [
+      {
+        "id": "small",
+        "en": "up to 1,000 rows",
+        "fr": "jusqu’à 1 000 lignes",
+        "skills": []
+      },
+      {
+        "id": "mid",
+        "en": "1,000 to 10,000 rows",
+        "fr": "1 000 à 10 000 lignes",
+        "skills": [],
+        "proof": "scale"
+      },
+      {
+        "id": "big",
+        "en": "more than 10,000 rows",
+        "fr": "plus de 10 000 lignes",
+        "skills": [],
+        "proof": "scale"
+      }
+    ]
+  },
+  "DA3.what": {
+    "id": "DA3.what",
+    "question": {
+      "en": "What did you make?",
+      "fr": "Qu’est-ce que vous prépariez ?"
+    },
+    "chips": [
+      {
+        "id": "charts",
+        "en": "bar and line charts",
+        "fr": "de graphiques à barres et de courbes",
+        "skills": [],
+        "label": {
+          "en": "Bar and line charts",
+          "fr": "Graphiques à barres et courbes"
+        }
+      },
+      {
+        "id": "dashboards",
+        "en": "dashboards",
+        "fr": "de tableaux de bord",
+        "skills": [],
+        "label": {
+          "en": "Dashboards",
+          "fr": "Tableaux de bord"
+        }
+      },
+      {
+        "id": "maps",
+        "en": "maps",
+        "fr": "de cartes",
+        "skills": [],
+        "label": {
+          "en": "Maps",
+          "fr": "Cartes"
+        }
+      }
+    ]
+  },
+  "DA3.tool": {
+    "id": "DA3.tool",
+    "question": {
+      "en": "Which tool?",
+      "fr": "Quel outil ?"
+    },
+    "chips": [
+      {
+        "id": "excel",
+        "en": "in Excel",
+        "fr": "dans Excel",
+        "skills": [
+          "h.ms-excel"
+        ]
+      },
+      {
+        "id": "sheets",
+        "en": "in Google Sheets",
+        "fr": "dans Google Sheets",
+        "skills": [
+          "h.google-sheets"
+        ]
+      },
+      {
+        "id": "powerbi",
+        "en": "in Power BI",
+        "fr": "dans Power BI",
+        "skills": [
+          "h.power-bi"
+        ]
+      },
+      {
+        "id": "tableau",
+        "en": "in Tableau",
+        "fr": "dans Tableau",
+        "skills": [
+          "h.tableau"
+        ]
+      }
+    ]
+  },
+  "DA5.how": {
+    "id": "DA5.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "person",
+        "en": "in person",
+        "fr": "en personne",
+        "skills": []
+      },
+      {
+        "id": "slides",
+        "en": "in a short presentation",
+        "fr": "dans une courte présentation",
+        "skills": []
+      },
+      {
+        "id": "report",
+        "en": "in a short report",
+        "fr": "dans un court rapport",
+        "skills": []
+      }
+    ]
+  },
+  "PC1.for": {
+    "id": "PC1.for",
+    "question": {
+      "en": "For what?",
+      "fr": "Pour quoi ?"
+    },
+    "chips": [
+      {
+        "id": "software",
+        "en": "a software project",
+        "fr": "d’un projet logiciel",
+        "skills": [],
+        "label": {
+          "en": "A software project",
+          "fr": "Un projet logiciel"
+        }
+      },
+      {
+        "id": "site",
+        "en": "a website project",
+        "fr": {
+          "CA": "d’un projet de site Web",
+          "FR": "d’un projet de site web"
+        },
+        "skills": [],
+        "label": {
+          "en": "A website project",
+          "fr": {
+            "CA": "Un projet de site Web",
+            "FR": "Un projet de site web"
+          }
+        }
+      },
+      {
+        "id": "event",
+        "en": "an event",
+        "fr": "d’un événement",
+        "skills": [],
+        "label": {
+          "en": "An event",
+          "fr": "Un événement"
+        }
+      },
+      {
+        "id": "several",
+        "en": "several projects at once",
+        "fr": "de plusieurs projets à la fois",
+        "skills": [],
+        "label": {
+          "en": "Several projects at once",
+          "fr": "Plusieurs projets à la fois"
+        },
+        "proof": "scale"
+      }
+    ]
+  },
+  "PC1.tool": {
+    "id": "PC1.tool",
+    "question": {
+      "en": "Which tool?",
+      "fr": "Quel outil ?"
+    },
+    "chips": [
+      {
+        "id": "jira",
+        "en": "in Jira",
+        "fr": "dans Jira",
+        "skills": [
+          "h.jira"
+        ]
+      },
+      {
+        "id": "trello",
+        "en": "in Trello",
+        "fr": "dans Trello",
+        "skills": [
+          "h.trello"
+        ]
+      },
+      {
+        "id": "msproject",
+        "en": "in Microsoft Project",
+        "fr": "dans Microsoft Project",
+        "skills": [
+          "h.ms-project"
+        ]
+      },
+      {
+        "id": "excel",
+        "en": "in Excel",
+        "fr": "dans Excel",
+        "skills": [
+          "h.ms-excel"
+        ]
+      }
+    ]
+  },
+  "PC2.who": {
+    "id": "PC2.who",
+    "question": {
+      "en": "Whose needs?",
+      "fr": "Les besoins de qui ?"
+    },
+    "chips": [
+      {
+        "id": "clients",
+        "en": "clients",
+        "fr": "de la clientèle",
+        "skills": [],
+        "label": {
+          "en": "Clients",
+          "fr": "La clientèle"
+        }
+      },
+      {
+        "id": "users",
+        "en": "users",
+        "fr": "des utilisatrices et des utilisateurs",
+        "skills": [],
+        "label": {
+          "en": "Users",
+          "fr": "Les personnes qui l’utilisent"
+        }
+      },
+      {
+        "id": "teams",
+        "en": "several teams",
+        "fr": "de plusieurs équipes",
+        "skills": [],
+        "label": {
+          "en": "Several teams",
+          "fr": "Plusieurs équipes"
+        }
+      },
+      {
+        "id": "managers",
+        "en": "managers",
+        "fr": "de la direction",
+        "skills": [],
+        "label": {
+          "en": "Managers",
+          "fr": "La direction"
+        }
+      }
+    ]
+  },
+  "PC2.how": {
+    "id": "PC2.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "meetings",
+        "en": "in meetings",
+        "fr": "lors de réunions",
+        "skills": []
+      },
+      {
+        "id": "interviews",
+        "en": "in one-on-one interviews",
+        "fr": {
+          "CA": "lors d’entrevues individuelles",
+          "FR": "lors d’entretiens individuels"
+        },
+        "skills": []
+      },
+      {
+        "id": "survey",
+        "en": "through a survey",
+        "fr": "au moyen d’un sondage",
+        "skills": []
+      }
+    ]
+  },
+  "PC3.size": {
+    "id": "PC3.size",
+    "question": {
+      "en": "For how many people?",
+      "fr": "Pour combien de personnes ?"
+    },
+    "chips": [
+      {
+        "id": "s5",
+        "en": "a team of up to 5",
+        "fr": "pour une équipe de 5 personnes ou moins",
+        "skills": [],
+        "label": {
+          "en": "Up to 5",
+          "fr": "5 ou moins"
+        }
+      },
+      {
+        "id": "s15",
+        "en": "a team of 6 to 15",
+        "fr": "pour une équipe de 6 à 15 personnes",
+        "skills": [],
+        "label": {
+          "en": "6 to 15",
+          "fr": "6 à 15"
+        },
+        "proof": "scale"
+      },
+      {
+        "id": "s16",
+        "en": "more than 15 people",
+        "fr": "pour plus de 15 personnes",
+        "skills": [],
+        "label": {
+          "en": "More than 15",
+          "fr": "Plus de 15"
+        },
+        "proof": "scale"
+      }
+    ]
+  },
+  "PC4.who": {
+    "id": "PC4.who",
+    "question": {
+      "en": "Who did you tell?",
+      "fr": "Qui préveniez-vous ?"
+    },
+    "chips": [
+      {
+        "id": "team",
+        "en": "the team",
+        "fr": "à l’équipe",
+        "skills": [],
+        "label": {
+          "en": "The team",
+          "fr": "L’équipe"
+        }
+      },
+      {
+        "id": "managers",
+        "en": "managers",
+        "fr": "à la direction",
+        "skills": [],
+        "label": {
+          "en": "Managers",
+          "fr": "La direction"
+        }
+      },
+      {
+        "id": "clients",
+        "en": "clients",
+        "fr": "à la clientèle",
+        "skills": [],
+        "label": {
+          "en": "Clients",
+          "fr": "La clientèle"
+        }
+      }
+    ]
+  },
+  "PC4.result": {
+    "id": "PC4.result",
+    "question": {
+      "en": "What did it give?",
+      "fr": "Qu’est-ce que ça a donné ?"
+    },
+    "chips": [
+      {
+        "id": "plan",
+        "en": "giving the team time to adjust the plan",
+        "fr": "ce qui a permis d’ajuster le plan à temps",
+        "skills": []
+      },
+      {
+        "id": "deadline",
+        "en": "helping the team meet its deadline",
+        "fr": "ce qui a aidé l’équipe à respecter l’échéance",
+        "skills": []
+      }
+    ]
+  },
+  "PC5.who": {
+    "id": "PC5.who",
+    "question": {
+      "en": "Between whom?",
+      "fr": "Entre qui ?"
+    },
+    "chips": [
+      {
+        "id": "design",
+        "en": "design and development teams",
+        "fr": "les équipes de design et de développement",
+        "skills": []
+      },
+      {
+        "id": "clients",
+        "en": "clients and the technical team",
+        "fr": "la clientèle et l’équipe technique",
+        "skills": []
+      },
+      {
+        "id": "remote",
+        "en": "teams in different places",
+        "fr": "des équipes à distance",
+        "skills": []
+      }
+    ]
+  },
+  "PC5.how": {
+    "id": "PC5.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "checkins",
+        "en": "in regular check-ins",
+        "fr": {
+          "CA": "lors de rencontres régulières",
+          "FR": "lors de points réguliers"
+        },
+        "skills": []
+      },
+      {
+        "id": "writing",
+        "en": "by chat and email",
+        "fr": {
+          "CA": "par clavardage et par courriel",
+          "FR": "par chat et par e-mail"
+        },
+        "skills": []
+      },
+      {
+        "id": "video",
+        "en": "by video call",
+        "fr": "par visioconférence",
+        "skills": []
+      }
+    ]
   }
 };
 
@@ -6536,6 +7632,468 @@ export const cards: Card[] = [
     "skills": [
       "h.user-research",
       "s.adaptability"
+    ]
+  },
+  {
+    "id": "DV1",
+    "deck": "digital",
+    "front": {
+      "en": "You built a page, an app or a feature that people could use.",
+      "fr": "Vous avez créé une page, une application ou une fonction que des gens pouvaient utiliser."
+    },
+    "en": {
+      "past": "Built",
+      "present": "Build",
+      "rest": "{DV1.what|working software features}[ {tool.code}][ for {DV1.for}]"
+    },
+    "fr": "Développement {DV1.what|de fonctionnalités logicielles}[ {tool.code}][ pour {DV1.for}]",
+    "rows": [
+      "DV1.what",
+      "tool.code",
+      "DV1.for"
+    ],
+    "skills": [
+      "h.software-dev",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "DV2",
+    "deck": "digital",
+    "front": {
+      "en": "You found and fixed bugs in code.",
+      "fr": {
+        "CA": "Vous trouviez et corrigiez des bogues dans du code.",
+        "FR": "Vous trouviez et corrigiez des bugs dans du code."
+      }
+    },
+    "en": {
+      "past": "Found and fixed",
+      "present": "Find and fix",
+      "rest": "bugs in {DV2.where|code}[ {DV2.how}][ {often}]"
+    },
+    "fr": {
+      "CA": "Recherche et correction de bogues[ {DV2.where}][ {DV2.how}][, {often}]",
+      "FR": "Recherche et correction de bugs[ {DV2.where}][ {DV2.how}][, {often}]"
+    },
+    "rows": [
+      "DV2.where",
+      "DV2.how",
+      "often"
+    ],
+    "skills": [
+      "h.software-dev",
+      "h.software-testing",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "DV3",
+    "deck": "digital",
+    "front": {
+      "en": "You changed code that someone else had written.",
+      "fr": "Vous modifiiez du code écrit par quelqu’un d’autre."
+    },
+    "en": {
+      "past": "Updated and improved",
+      "present": "Update and improve",
+      "rest": "existing code[ {DV3.from}][, {DV3.result}]"
+    },
+    "fr": "Modification et amélioration de code existant[ {DV3.from}][, {DV3.result}]",
+    "rows": [
+      "DV3.from",
+      "DV3.result"
+    ],
+    "skills": [
+      "h.software-dev",
+      "s.adaptability"
+    ]
+  },
+  {
+    "id": "DV4",
+    "deck": "digital",
+    "front": {
+      "en": "You used a tool like Git to save and share your code.",
+      "fr": "Vous utilisiez un outil comme Git pour enregistrer et partager votre code."
+    },
+    "en": {
+      "past": "Tracked and shared",
+      "present": "Track and share",
+      "rest": "code changes {DV4.tool|with version control}[ {team}]"
+    },
+    "fr": "Suivi et partage des versions du code[ {DV4.tool}][, {team}]",
+    "rows": [
+      "DV4.tool",
+      "team"
+    ],
+    "skills": [
+      "h.version-control",
+      "s.teamwork"
+    ]
+  },
+  {
+    "id": "DV5",
+    "deck": "digital",
+    "front": {
+      "en": "You checked that your work looked right on different screens.",
+      "fr": "Vous vérifiiez que votre travail s’affichait bien sur différents écrans."
+    },
+    "en": {
+      "past": "Checked",
+      "present": "Check",
+      "rest": "pages {tech.screens|on different screen sizes}[ {DV5.when}]"
+    },
+    "fr": "Vérification de l’affichage {tech.screens|sur différents écrans}[ {DV5.when}]",
+    "rows": [
+      "tech.screens",
+      "DV5.when"
+    ],
+    "skills": [
+      "h.software-testing",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "QA1",
+    "deck": "digital",
+    "front": {
+      "en": "You tried an app step by step to see what broke.",
+      "fr": "Vous essayiez une application étape par étape pour trouver ce qui ne marchait pas."
+    },
+    "en": {
+      "past": "Tested",
+      "present": "Test",
+      "rest": "{QA1.what|app features} step by step[ {tech.screens}][ {often}]"
+    },
+    "fr": "Test {QA1.what|de fonctionnalités} étape par étape[ {tech.screens}][, {often}]",
+    "rows": [
+      "QA1.what",
+      "tech.screens",
+      "often"
+    ],
+    "skills": [
+      "h.software-testing",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "QA2",
+    "deck": "digital",
+    "front": {
+      "en": "You wrote a list of what to check before testing.",
+      "fr": "Vous dressiez la liste des points à vérifier avant de tester."
+    },
+    "en": {
+      "past": "Wrote",
+      "present": "Write",
+      "rest": "test checklists[ {QA2.when}][ ({QA2.size})]"
+    },
+    "fr": "Rédaction de listes de vérification pour les tests[ {QA2.when}][ ({QA2.size})]",
+    "rows": [
+      "QA2.when",
+      "QA2.size"
+    ],
+    "skills": [
+      "h.test-planning",
+      "s.planning"
+    ]
+  },
+  {
+    "id": "QA3",
+    "deck": "digital",
+    "front": {
+      "en": "You described a bug clearly so someone could fix it.",
+      "fr": {
+        "CA": "Vous décriviez un bogue clairement pour qu’on puisse le corriger.",
+        "FR": "Vous décriviez un bug clairement pour qu’on puisse le corriger."
+      }
+    },
+    "en": {
+      "past": "Wrote",
+      "present": "Write",
+      "rest": "clear bug reports[ {QA3.with}][ {QA3.where}][ {often}]"
+    },
+    "fr": {
+      "CA": "Rédaction de rapports de bogues clairs[ {QA3.with}][ {QA3.where}][, {often}]",
+      "FR": "Rédaction de rapports de bugs clairs[ {QA3.with}][ {QA3.where}][, {often}]"
+    },
+    "rows": [
+      "QA3.with",
+      "QA3.where",
+      "often"
+    ],
+    "skills": [
+      "h.bug-tracking",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "QA4",
+    "deck": "digital",
+    "front": {
+      "en": "You checked again after something was fixed.",
+      "fr": "Vous vérifiiez de nouveau après une correction."
+    },
+    "en": {
+      "past": "Retested",
+      "present": "Retest",
+      "rest": "fixes to confirm they worked[ {tech.screens}][ {often}]"
+    },
+    "fr": "Vérification des corrections apportées[ {tech.screens}][, {often}]",
+    "rows": [
+      "tech.screens",
+      "often"
+    ],
+    "skills": [
+      "h.software-testing",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "QA5",
+    "deck": "digital",
+    "front": {
+      "en": "You noticed something confusing and suggested a better way.",
+      "fr": "Vous remarquiez un élément peu clair et proposiez une meilleure idée."
+    },
+    "en": {
+      "past": "Suggested",
+      "present": "Suggest",
+      "rest": "ways to make {ux.product|an app} easier to use[, {QA5.result}]"
+    },
+    "fr": "Proposition d’améliorations pour faciliter l’utilisation {ux.product|d’une application}[, {QA5.result}]",
+    "rows": [
+      "ux.product",
+      "QA5.result"
+    ],
+    "skills": [
+      "s.initiative",
+      "s.empathy"
+    ]
+  },
+  {
+    "id": "DA1",
+    "deck": "digital",
+    "front": {
+      "en": "You cleaned up messy data or lists.",
+      "fr": "Vous mettiez de l’ordre dans des données ou des listes."
+    },
+    "en": {
+      "past": "Cleaned and organized",
+      "present": "Clean and organize",
+      "rest": "{data.what|data}[ {data.tool}][ ({DA1.size})]"
+    },
+    "fr": "Nettoyage et organisation {data.what|de données}[ {data.tool}][ ({DA1.size})]",
+    "rows": [
+      "data.what",
+      "data.tool",
+      "DA1.size"
+    ],
+    "skills": [
+      "h.data-analysis",
+      "s.organization"
+    ]
+  },
+  {
+    "id": "DA2",
+    "deck": "digital",
+    "front": {
+      "en": "You used formulas or queries to find an answer.",
+      "fr": "Vous utilisiez des formules ou des requêtes pour trouver une réponse."
+    },
+    "en": {
+      "past": "Analyzed",
+      "present": "Analyze",
+      "rest": "{data.what|data}[ {data.tool}] to answer specific questions[ {often}]"
+    },
+    "fr": "Analyse {data.what|de données}[ {data.tool}] pour répondre à des questions précises[, {often}]",
+    "rows": [
+      "data.what",
+      "data.tool",
+      "often"
+    ],
+    "skills": [
+      "h.data-analysis",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "DA3",
+    "deck": "digital",
+    "front": {
+      "en": "You turned numbers into charts.",
+      "fr": "Vous transformiez des chiffres en graphiques."
+    },
+    "en": {
+      "past": "Created",
+      "present": "Create",
+      "rest": "{DA3.what|charts}[ {DA3.tool}] to present results[ {data.for}]"
+    },
+    "fr": "Création {DA3.what|de graphiques}[ {DA3.tool}] pour présenter des résultats[ {data.for}]",
+    "rows": [
+      "DA3.what",
+      "DA3.tool",
+      "data.for"
+    ],
+    "skills": [
+      "h.data-viz",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "DA4",
+    "deck": "digital",
+    "front": {
+      "en": "You noticed a number that looked wrong, and checked it.",
+      "fr": "Vous remarquiez un chiffre qui semblait faux, et vous le vérifiiez."
+    },
+    "en": {
+      "past": "Checked",
+      "present": "Check",
+      "rest": "{data.what|data} for errors[ {data.tool}][ {often}]"
+    },
+    "fr": "Vérification {data.what|de données} et repérage d’erreurs[ {data.tool}][, {often}]",
+    "rows": [
+      "data.what",
+      "data.tool",
+      "often"
+    ],
+    "skills": [
+      "h.data-analysis",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "DA5",
+    "deck": "digital",
+    "front": {
+      "en": "You explained what the numbers meant.",
+      "fr": "Vous expliquiez ce que les chiffres voulaient dire."
+    },
+    "en": {
+      "past": "Explained",
+      "present": "Explain",
+      "rest": "results[ {data.for}][ {DA5.how}] to support decisions"
+    },
+    "fr": "Explication de résultats[ {data.for}][ {DA5.how}] pour faciliter les décisions",
+    "rows": [
+      "data.for",
+      "DA5.how"
+    ],
+    "skills": [
+      "s.communication",
+      "s.active-listening"
+    ]
+  },
+  {
+    "id": "PC1",
+    "deck": "digital",
+    "front": {
+      "en": "You kept track of who does what, and by when.",
+      "fr": "Vous suiviez qui fait quoi, et pour quand."
+    },
+    "en": {
+      "past": "Tracked",
+      "present": "Track",
+      "rest": "tasks and deadlines[ for {PC1.for}][ {PC1.tool}]"
+    },
+    "fr": "Suivi des tâches et des échéances[ {PC1.for}][ {PC1.tool}]",
+    "rows": [
+      "PC1.for",
+      "PC1.tool"
+    ],
+    "skills": [
+      "h.project-tracking",
+      "s.organization"
+    ]
+  },
+  {
+    "id": "PC2",
+    "deck": "digital",
+    "front": {
+      "en": "You asked people what they needed, and wrote it down.",
+      "fr": "Vous demandiez aux gens ce qu’il leur fallait, et vous le notiez."
+    },
+    "en": {
+      "past": "Gathered and documented",
+      "present": "Gather and document",
+      "rest": "project needs[ from {PC2.who}][ {PC2.how}]"
+    },
+    "fr": "Collecte et documentation des besoins {PC2.who|d’un projet}[ {PC2.how}]",
+    "rows": [
+      "PC2.who",
+      "PC2.how"
+    ],
+    "skills": [
+      "h.requirements",
+      "s.active-listening"
+    ]
+  },
+  {
+    "id": "PC3",
+    "deck": "digital",
+    "front": {
+      "en": "You organized meetings and sent a summary after.",
+      "fr": "Vous organisiez des réunions et envoyiez un résumé après."
+    },
+    "en": {
+      "past": "Organized",
+      "present": "Organize",
+      "rest": "project meetings and follow-up notes[ for {PC3.size}][ {often}]"
+    },
+    "fr": "Organisation de réunions de projet et rédaction de comptes rendus[ {PC3.size}][, {often}]",
+    "rows": [
+      "PC3.size",
+      "often"
+    ],
+    "skills": [
+      "h.scheduling",
+      "h.minutes",
+      "s.organization"
+    ]
+  },
+  {
+    "id": "PC4",
+    "deck": "digital",
+    "front": {
+      "en": "You saw a delay coming and told the team.",
+      "fr": "Vous voyiez venir un retard et préveniez l’équipe."
+    },
+    "en": {
+      "past": "Flagged",
+      "present": "Flag",
+      "rest": "delays early[ to {PC4.who}][, {PC4.result}]"
+    },
+    "fr": "Signalement rapide des retards[ {PC4.who}][, {PC4.result}]",
+    "rows": [
+      "PC4.who",
+      "PC4.result"
+    ],
+    "skills": [
+      "h.project-tracking",
+      "s.responsibility"
+    ]
+  },
+  {
+    "id": "PC5",
+    "deck": "digital",
+    "front": {
+      "en": "You helped two teams understand each other.",
+      "fr": "Vous aidiez deux équipes à se comprendre."
+    },
+    "en": {
+      "past": "Coordinated",
+      "present": "Coordinate",
+      "rest": "work between {PC5.who|teams}[ {PC5.how}]"
+    },
+    "fr": "Coordination du travail entre {PC5.who|équipes}[ {PC5.how}]",
+    "rows": [
+      "PC5.who",
+      "PC5.how"
+    ],
+    "skills": [
+      "s.communication",
+      "s.leadership"
     ]
   }
 ];

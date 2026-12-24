@@ -467,9 +467,12 @@ A kit is written in bible section 8.7 and generated into `src/content/generated/
 
 | Where | With a kit |
 |---|---|
-| `rounds.ts` | Queue: "I'm stuck" cards, the kit's 5 cards, its extra cards, then the deck as usual. Round 1 has 5 cards |
+| `rounds.ts` | Queue: "I'm stuck" cards, the kit's 5 cards, its extra cards, cards that share a hands-on skill with the role, everyday cards, then the rest of the place's cards. Round 1 has 5 cards |
 | S2.5c | Same sort deck with the kit's cards, only when the role was named after sorting (S2.5b) |
+| S2.4b to S2.4d | "Your skills" (R-77), `src/components/steps/your-skills.tsx`. `asksKitSkills` and `asksStrengths` in `kits.ts` decide when. Saved as `toolPicks`, `knowledge`, `canDo` (the card ID each sentence leads to) and `countOn` (at most 3), all for the person, not the job |
+| Cards after S2.4c | `kitFirst` in `rounds.ts`: cards for the picked sentences, then the kit's other first cards. A pick from the kit's extra cards joins round 1 |
 | S3.1 to S3.3 | Left out |
+| S3.4, S3.5b | Left out when S2.4b was answered (`toolsAnswered`). Skipped is not answered |
 | S3.4 | The kit's tools first, then the full list under "Show me more" |
 | S3.5b | `KnowledgeStep`. Shows only knowledge linked to a card they said yes to, and is left out when there is none |
 | S3.5c, S3.5d | `ScenarioStep` with the kit's two situations |
@@ -499,6 +502,7 @@ The app suggests a skill only when two things the user said point to it.
 | Tool ladder "I've tried it with help" | **basics** (never counted) |
 | Knowledge tapped at S3.5b | **tile** |
 | The same knowledge, with a yes to a linked task card | **action** |
+| "I can…" sentence (S2.4c) or people skill (S2.4d) picked | **tile** |
 
 ### 10.2 The rule
 
@@ -956,5 +960,7 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 17 Home screen | One welcome screen | Three simple screens (start, hello, roadmap), clay icons on choices, flags beside the app language, CV language and country | The user's request on 22 Dec 2026, inspired by Duolingo and Brilliant, with our own drawings |
 | 9.1 Lessons | 8 quick lessons between steps | Switched off (`LESSONS_ON`), content kept | The user's request on 22 Dec 2026: go straight to building the CV |
 | 9.2 Card order | Most common first | Cards that fit the chosen role come first, then most common first | The user's request on 22 Dec 2026: two people in the same place but with different roles saw the same cards |
-| 9.5 Role kits | Same tools and situations for every role | IT support has its own cards, tools, knowledge and situations, and the CV can show a "Knowledge" line | The user's request on 23 Dec 2026. UX and UI design added on 24 Dec 2026. Plan for four more tech kits: `docs/06-tech-skill-kits.md` |
+| 9.5 Role kits | Same tools and situations for every role | Seven tech roles have their own cards, tools, knowledge and situations (six kits), and the CV can show a "Knowledge" line | The user's request on 23 Dec 2026. The five other tech kits added on 24 Dec 2026. Where they come from: `docs/06-tech-skill-kits.md` |
 | 9.2 Worlds and roles | The place decided which cards a person saw | The role's own worlds come first, then the place | Reported by the user on 24 Dec 2026: a UX / UI designer in an office saw "You answered phones" |
+| 9.5 Your skills | Skills were worked out only after the cards | With a kit, three picking screens come before the cards (R-77). The seven tech roles first | The user's request on 24 Dec 2026: help people see which skills they have before they sort cards |
+| 14 Sort deck | One card height | A shorter card on screens under 820 px high | The three answer buttons were hidden under the bottom bar on short laptops |

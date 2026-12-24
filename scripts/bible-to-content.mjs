@@ -432,6 +432,7 @@ for (const [deckId, start] of DECKS) {
 // ---------- section 8.7: role kits ----------
 
 const kits = [];
+const canDo = [];
 {
   const lines = block('### 8.7 ');
   const ts = tables(lines);
@@ -440,6 +441,8 @@ const kits = [];
   readCards(ts.find((t) => t.header[0] === 'ID').rows, 'digital');
   readRows(ts);
   const knowledgeRows = ts.find((t) => t.header[1] === 'Knowledge').rows;
+  for (const [card, sentence, skill] of ts.find((t) => t.header[0] === 'Card').rows) canDo.push({ card, text: both(sentence, `what you can do, ${card}`), skill });
+  const strengthRows = ts.find((t) => t.header[1] === 'Shown first').rows;
   for (const [id, name, roles, first, more, tools, situations] of ts.find((t) => t.header[1].startsWith('Name')).rows) {
     kits.push({
       id,
@@ -450,6 +453,7 @@ const kits = [];
       tools: list(tools),
       knowledge: knowledgeRows.filter((r) => r[0] === id).map(([, skill, usedIn]) => ({ skill, usedIn: list(usedIn) })),
       scenarios: list(situations),
+      strengths: list(strengthRows.find((r) => r[0] === id)?.[1] ?? ''),
     });
   }
   for (const [kitId] of knowledgeRows) if (!kits.some((k) => k.id === kitId)) fail('kit knowledge', `unknown kit ${kitId}`);
@@ -476,8 +480,8 @@ const scenariosByDeck = Object.fromEntries(
 
 const skills = [];
 const skillGroups = [];
-for (const [id, en, frCell] of tables(block('### 10.1 '))[0].rows) {
-  skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: false });
+for (const [id, en, frCell, sentence] of tables(block('### 10.1 '))[0].rows) {
+  skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: false, says: both(sentence, id) });
 }
 {
   let group = null;
@@ -599,7 +603,15 @@ for (const k of kits) {
   if (!introFields[k.id]) fail(`kit ${k.id}`, 'no intro wording in section 14');
   for (const id of [...k.cards, ...k.more, ...k.knowledge.flatMap((x) => x.usedIn)]) if (!cardIds.has(id)) fail(`kit ${k.id}`, `unknown card ${id}`);
   for (const id of [...k.tools, ...k.knowledge.map((x) => x.skill)]) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
+  for (const id of k.strengths) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
+  for (const id of [...k.cards, ...k.more]) if (!canDo.some((c) => c.card === id)) fail(`kit ${k.id}`, `no "I can" sentence for ${id}`);
   for (const id of k.scenarios) if (!scenarios.some((s) => s.id === id)) fail(`kit ${k.id}`, `unknown situation ${id}`);
+}
+
+for (const c of canDo) {
+  const card = cards.find((x) => x.id === c.card);
+  if (!card) fail('what you can do', `unknown card ${c.card}`);
+  else if (!card.skills.includes(c.skill)) fail(`what you can do, ${c.card}`, `the card does not show ${c.skill}`);
 }
 
 if (problems.length) {
@@ -621,7 +633,7 @@ write(
     `export const cards: Card[] = ${json(cards)};\n\n` +
     `export const decks: Deck[] = ${json(decks)};\n`,
 );
-write('kits.ts', `import type { Kit } from '../types';\n\nexport const kits: Kit[] = ${json(kits)};\n`);
+write('kits.ts', `import type { CanDo, Kit } from '../types';\n\nexport const kits: Kit[] = ${json(kits)};\n\nexport const canDo: CanDo[] = ${json(canDo)};\n`);
 write(
   'skills.ts',
   `import type { Scenario, Skill, SkillGroup, T } from '../types';\n\n` +

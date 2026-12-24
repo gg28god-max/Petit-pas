@@ -8,7 +8,11 @@ export const skills: Skill[] = [
       "en": "Active listening",
       "fr": "Écoute active"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I listen well",
+      "fr": "J’écoute bien les gens"
+    }
   },
   {
     "id": "s.adaptability",
@@ -16,7 +20,11 @@ export const skills: Skill[] = [
       "en": "Adaptability",
       "fr": "Capacité d’adaptation"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I adjust when plans change",
+      "fr": "Je m’adapte quand les plans changent"
+    }
   },
   {
     "id": "s.attention-to-detail",
@@ -24,7 +32,11 @@ export const skills: Skill[] = [
       "en": "Attention to detail",
       "fr": "Souci du détail"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I notice small details",
+      "fr": "Je remarque les petits détails"
+    }
   },
   {
     "id": "s.calm-under-pressure",
@@ -32,7 +44,11 @@ export const skills: Skill[] = [
       "en": "Calm under pressure",
       "fr": "Sang-froid"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I stay calm when it gets busy",
+      "fr": "Je garde mon calme quand ça s’accélère"
+    }
   },
   {
     "id": "s.communication",
@@ -40,7 +56,11 @@ export const skills: Skill[] = [
       "en": "Communication",
       "fr": "Communication"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I explain things clearly",
+      "fr": "J’explique les choses clairement"
+    }
   },
   {
     "id": "s.conflict-resolution",
@@ -48,7 +68,11 @@ export const skills: Skill[] = [
       "en": "Conflict resolution",
       "fr": "Résolution de conflits"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I help people settle disagreements",
+      "fr": "J’aide les gens à régler leurs désaccords"
+    }
   },
   {
     "id": "s.creativity",
@@ -56,7 +80,11 @@ export const skills: Skill[] = [
       "en": "Creativity",
       "fr": "Créativité"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I come up with new ideas",
+      "fr": "Je trouve de nouvelles idées"
+    }
   },
   {
     "id": "s.customer-service",
@@ -67,7 +95,11 @@ export const skills: Skill[] = [
         "FR": "Relation client"
       }
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I take good care of customers",
+      "fr": "Je prends bien soin de la clientèle"
+    }
   },
   {
     "id": "s.discretion",
@@ -75,7 +107,11 @@ export const skills: Skill[] = [
       "en": "Discretion",
       "fr": "Discrétion"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I keep private things private",
+      "fr": "Je sais garder une information privée"
+    }
   },
   {
     "id": "s.empathy",
@@ -83,7 +119,11 @@ export const skills: Skill[] = [
       "en": "Empathy",
       "fr": "Empathie"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I understand how people feel",
+      "fr": "Je comprends ce que les gens ressentent"
+    }
   },
   {
     "id": "s.initiative",
@@ -91,7 +131,11 @@ export const skills: Skill[] = [
       "en": "Initiative",
       "fr": "Sens de l’initiative"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I start without being asked",
+      "fr": "Je commence sans qu’on me le demande"
+    }
   },
   {
     "id": "s.intercultural",
@@ -99,7 +143,11 @@ export const skills: Skill[] = [
       "en": "Intercultural communication",
       "fr": "Communication interculturelle"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I get along with people from different cultures",
+      "fr": "Je m’entends bien avec des gens de cultures différentes"
+    }
   },
   {
     "id": "s.leadership",
@@ -107,7 +155,11 @@ export const skills: Skill[] = [
       "en": "Leadership",
       "fr": "Leadership"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I help a group move forward",
+      "fr": "J’aide un groupe à avancer"
+    }
   },
   {
     "id": "s.learning-agility",
@@ -115,7 +167,11 @@ export const skills: Skill[] = [
       "en": "Quick learning",
       "fr": "Facilité d’apprentissage"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I learn new things fast",
+      "fr": "J’apprends vite"
+    }
   },
   {
     "id": "s.mentoring",
@@ -123,7 +179,11 @@ export const skills: Skill[] = [
       "en": "Mentoring",
       "fr": "Mentorat"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I help new people learn",
+      "fr": "J’aide les nouvelles personnes à apprendre"
+    }
   },
   {
     "id": "s.multitasking",
@@ -131,7 +191,11 @@ export const skills: Skill[] = [
       "en": "Multitasking",
       "fr": "Gestion des priorités"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I handle several things at once",
+      "fr": "Je gère plusieurs choses à la fois"
+    }
   },
   {
     "id": "s.organization",
@@ -139,7 +203,11 @@ export const skills: Skill[] = [
       "en": "Organization",
       "fr": "Sens de l’organisation"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I keep things in order",
+      "fr": "Je garde les choses en ordre"
+    }
   },
   {
     "id": "s.patience",
@@ -147,7 +215,11 @@ export const skills: Skill[] = [
       "en": "Patience",
       "fr": "Patience"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I take my time with people",
+      "fr": "Je prends mon temps avec les gens"
+    }
   },
   {
     "id": "s.planning",
@@ -155,7 +227,11 @@ export const skills: Skill[] = [
       "en": "Planning",
       "fr": "Planification"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I think ahead",
+      "fr": "Je pense aux prochaines étapes"
+    }
   },
   {
     "id": "s.problem-solving",
@@ -163,7 +239,11 @@ export const skills: Skill[] = [
       "en": "Problem solving",
       "fr": "Résolution de problèmes"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I find a way when something is stuck",
+      "fr": "Je trouve une solution quand ça bloque"
+    }
   },
   {
     "id": "s.reliability",
@@ -171,7 +251,11 @@ export const skills: Skill[] = [
       "en": "Reliability",
       "fr": "Fiabilité"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I do what I say I’ll do",
+      "fr": "Je fais ce que j’ai dit que je ferais"
+    }
   },
   {
     "id": "s.responsibility",
@@ -179,7 +263,11 @@ export const skills: Skill[] = [
       "en": "Sense of responsibility",
       "fr": "Sens des responsabilités"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I see things through to the end",
+      "fr": "Je m’occupe des choses jusqu’au bout"
+    }
   },
   {
     "id": "s.teamwork",
@@ -187,7 +275,11 @@ export const skills: Skill[] = [
       "en": "Teamwork",
       "fr": "Travail d’équipe"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I work well with others",
+      "fr": "Je travaille bien avec les autres"
+    }
   },
   {
     "id": "s.time-management",
@@ -195,7 +287,11 @@ export const skills: Skill[] = [
       "en": "Time management",
       "fr": "Gestion du temps"
     },
-    "proper": false
+    "proper": false,
+    "says": {
+      "en": "I finish things on time",
+      "fr": "Je termine les choses à temps"
+    }
   },
   {
     "id": "h.cash-handling",
@@ -888,6 +984,183 @@ export const skills: Skill[] = [
     "proper": true
   },
   {
+    "id": "h.software-dev",
+    "group": "g8",
+    "name": {
+      "en": "Software development",
+      "fr": "Développement logiciel"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.version-control",
+    "group": "g8",
+    "name": {
+      "en": "Version control (Git)",
+      "fr": "Gestion de versions (Git)"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.react",
+    "group": "g8",
+    "name": {
+      "en": "React",
+      "fr": "React"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.test-planning",
+    "group": "g8",
+    "name": {
+      "en": "Test planning",
+      "fr": "Planification de tests"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.bug-tracking",
+    "group": "g8",
+    "name": {
+      "en": "Bug reporting and tracking",
+      "fr": {
+        "CA": "Signalement et suivi de bogues",
+        "FR": "Signalement et suivi de bugs"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "h.browser-tools",
+    "group": "g8",
+    "name": {
+      "en": "Browser developer tools",
+      "fr": "Outils de développement du navigateur"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.postman",
+    "group": "g8",
+    "name": {
+      "en": "Postman",
+      "fr": "Postman"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.selenium",
+    "group": "g8",
+    "name": {
+      "en": "Selenium",
+      "fr": "Selenium"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.data-analysis",
+    "group": "g9",
+    "name": {
+      "en": "Data analysis",
+      "fr": "Analyse de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.data-viz",
+    "group": "g9",
+    "name": {
+      "en": "Data visualization",
+      "fr": "Visualisation de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.google-sheets",
+    "group": "g9",
+    "name": {
+      "en": "Google Sheets",
+      "fr": "Google Sheets"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sql",
+    "group": "g9",
+    "name": {
+      "en": "SQL",
+      "fr": "SQL"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.power-bi",
+    "group": "g9",
+    "name": {
+      "en": "Power BI",
+      "fr": "Power BI"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.tableau",
+    "group": "g9",
+    "name": {
+      "en": "Tableau",
+      "fr": "Tableau"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.project-tracking",
+    "group": "g9",
+    "name": {
+      "en": "Project tracking",
+      "fr": "Suivi de projet"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.requirements",
+    "group": "g9",
+    "name": {
+      "en": "Requirements gathering",
+      "fr": {
+        "CA": "Analyse des besoins",
+        "FR": "Recueil des besoins"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "h.trello",
+    "group": "g9",
+    "name": {
+      "en": "Trello",
+      "fr": "Trello"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-project",
+    "group": "g9",
+    "name": {
+      "en": "Microsoft Project",
+      "fr": "Microsoft Project"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.notion",
+    "group": "g9",
+    "name": {
+      "en": "Notion",
+      "fr": "Notion"
+    },
+    "proper": true
+  },
+  {
     "id": "k.os",
     "name": {
       "en": "Windows and macOS systems",
@@ -981,6 +1254,81 @@ export const skills: Skill[] = [
       }
     },
     "proper": false
+  },
+  {
+    "id": "k.databases",
+    "name": {
+      "en": "Database basics",
+      "fr": "Notions de bases de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.lifecycle",
+    "name": {
+      "en": "Software development life cycle",
+      "fr": "Cycle de développement logiciel"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.tests",
+    "name": {
+      "en": "Types of software tests",
+      "fr": "Types de tests logiciels"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.agile",
+    "name": {
+      "en": "Agile methods",
+      "fr": "Méthodes agiles"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.data-quality",
+    "name": {
+      "en": "Data quality",
+      "fr": "Qualité des données"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.statistics",
+    "name": {
+      "en": "Basic statistics",
+      "fr": "Notions de statistique"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.charts",
+    "name": {
+      "en": "Choosing the right chart",
+      "fr": "Choix du bon type de graphique"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.risks",
+    "name": {
+      "en": "Project scope and risks",
+      "fr": {
+        "CA": "Portée et risques d’un projet",
+        "FR": "Périmètre et risques d’un projet"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.budget",
+    "name": {
+      "en": "Project budget basics",
+      "fr": "Notions de budget de projet"
+    },
+    "proper": false
   }
 ];
 
@@ -1039,6 +1387,13 @@ export const skillGroups: SkillGroup[] = [
     "name": {
       "en": "Computers and IT",
       "fr": "Informatique"
+    }
+  },
+  {
+    "id": "g9",
+    "name": {
+      "en": "Data and projects",
+      "fr": "Données et projets"
     }
   }
 ];
@@ -1376,6 +1731,132 @@ export const scenarios: Scenario[] = [
     ]
   },
   {
+    "id": "TS3",
+    "prompt": {
+      "en": "Your work ran fine yesterday. Today it’s broken. What do you do first?",
+      "fr": "Tout fonctionnait hier. Aujourd’hui, plus rien ne marche. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Go back step by step to find the cause",
+          "fr": "Revenir étape par étape pour trouver la cause"
+        },
+        "skill": "s.problem-solving"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Look closely at what changed",
+          "fr": "Regarder de près ce qui a changé"
+        },
+        "skill": "s.attention-to-detail"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Ask someone to look with me",
+          "fr": "Demander à quelqu’un de regarder avec moi"
+        },
+        "skill": "s.teamwork"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Take a breath, then try again",
+          "fr": "Prendre une pause, puis réessayer"
+        },
+        "skill": "s.calm-under-pressure"
+      }
+    ]
+  },
+  {
+    "id": "TS4",
+    "prompt": {
+      "en": "You find a serious bug the day before launch. What do you do first?",
+      "fr": {
+        "CA": "Vous trouvez un bogue sérieux la veille du lancement. Que faites-vous d’abord ?",
+        "FR": "Vous trouvez un bug sérieux la veille du lancement. Que faites-vous d’abord ?"
+      }
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Tell the team right away, with clear details",
+          "fr": "Prévenir l’équipe tout de suite, avec des détails clairs"
+        },
+        "skill": "s.communication"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Check that it happens every time",
+          "fr": "Vérifier qu’il se produit chaque fois"
+        },
+        "skill": "s.attention-to-detail"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Look for a safe workaround",
+          "fr": "Chercher une solution de rechange sûre"
+        },
+        "skill": "s.problem-solving"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Stay on it until it’s settled",
+          "fr": "Suivre le dossier jusqu’au bout"
+        },
+        "skill": "s.responsibility"
+      }
+    ]
+  },
+  {
+    "id": "TS5",
+    "prompt": {
+      "en": "You report a problem. A teammate says it isn’t one. What do you do first?",
+      "fr": "Vous signalez un problème. Une personne de l’équipe dit que ce n’en est pas un. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Show exactly how it happens",
+          "fr": "Montrer exactement comment il se produit"
+        },
+        "skill": "s.communication"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Ask how they see it",
+          "fr": "Lui demander son point de vue"
+        },
+        "skill": "s.active-listening"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Look for a solution we both accept",
+          "fr": "Chercher une solution qui nous convient"
+        },
+        "skill": "s.conflict-resolution"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Reread what was agreed",
+          "fr": "Relire ce qui était convenu"
+        },
+        "skill": "s.attention-to-detail"
+      }
+    ]
+  },
+  {
     "id": "TS6",
     "prompt": {
       "en": "You love your design. People don’t understand it. What do you do first?",
@@ -1454,6 +1935,129 @@ export const scenarios: Scenario[] = [
           "fr": "Noter et regrouper les commentaires"
         },
         "skill": "s.organization"
+      }
+    ]
+  },
+  {
+    "id": "TS8",
+    "prompt": {
+      "en": "Your numbers don’t match your colleague’s. What do you do first?",
+      "fr": "Vos chiffres ne correspondent pas à ceux d’une ou d’un collègue. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Compare them line by line",
+          "fr": "Les comparer ligne par ligne"
+        },
+        "skill": "s.attention-to-detail"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Go through them together",
+          "fr": "Les revoir ensemble"
+        },
+        "skill": "s.teamwork"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Look for where the gap starts",
+          "fr": "Chercher où commence l’écart"
+        },
+        "skill": "s.problem-solving"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Wait to share them until I’m sure",
+          "fr": "Attendre d’en avoir le cœur net avant de les partager"
+        },
+        "skill": "s.responsibility"
+      }
+    ]
+  },
+  {
+    "id": "TS9",
+    "prompt": {
+      "en": "Someone has two minutes to understand your results. What do you do first?",
+      "fr": "Une personne a deux minutes pour comprendre vos résultats. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Say the one thing that matters most",
+          "fr": "Dire la chose la plus importante"
+        },
+        "skill": "s.communication"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Draw something simple",
+          "fr": "Dessiner quelque chose de simple"
+        },
+        "skill": "s.creativity"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Ask what they need to decide",
+          "fr": "Lui demander ce qu’elle doit décider"
+        },
+        "skill": "s.active-listening"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Prepare it in advance, in order",
+          "fr": "Préparer le tout d’avance, dans l’ordre"
+        },
+        "skill": "s.planning"
+      }
+    ]
+  },
+  {
+    "id": "TS10",
+    "prompt": {
+      "en": "The deadline is in two days. A key person is away. What do you do first?",
+      "fr": "L’échéance est dans deux jours. Une personne clé est absente. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Redo the plan",
+          "fr": "Refaire le plan"
+        },
+        "skill": "s.planning"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Take on part of the work myself",
+          "fr": "Prendre moi-même une partie du travail"
+        },
+        "skill": "s.initiative"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Share out the tasks in the team",
+          "fr": "Répartir les tâches dans l’équipe"
+        },
+        "skill": "s.leadership"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Warn whoever is waiting for the result",
+          "fr": "Prévenir les personnes qui attendent le résultat"
+        },
+        "skill": "s.responsibility"
       }
     ]
   }

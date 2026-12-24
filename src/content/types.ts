@@ -85,6 +85,7 @@ export const Skill = z.object({
   group: z.string().optional(),
   name: T,
   proper: z.boolean().default(false), // ✱ in the bible: keeps its capital inside a French line
+  says: T.optional(), // people skills: the plain sentence tapped at S2.4d
 });
 export type Skill = z.input<typeof Skill>;
 
@@ -105,8 +106,13 @@ export const Kit = z.object({
   tools: z.array(SkillId).length(6),
   knowledge: z.array(z.object({ skill: SkillId, usedIn: z.array(CardId).min(1) })).length(5),
   scenarios: z.array(z.string()).length(2),
+  strengths: z.array(SkillId).length(6), // S2.4d: the people skills shown first
 });
 export type Kit = z.infer<typeof Kit>;
+
+/** S2.4c: "I can sketch a screen", the card it leads to and the skill recruiters would name. */
+export const CanDo = z.object({ card: CardId, text: T, skill: SkillId });
+export type CanDo = z.infer<typeof CanDo>;
 
 export const MarketItem = z.object({ id: z.string(), market: Market, name: T });
 export type MarketItem = z.input<typeof MarketItem>;

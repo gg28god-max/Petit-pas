@@ -1,7 +1,7 @@
 # Skill kits: office jobs in technology
 
-**Status:** IT support (23 December 2026) and UX and UI design (24 December 2026) are built. The other four are still drafts.
-**Words of the two built kits:** the [content bible](03-content-bible.md), sections 8.7, 9.1 and 10, is now the only source for app text. It also has the "Level up" details and a "Knowledge" line for the CV, which this draft did not have.
+**Status:** all six kits are built (IT support on 23 December 2026, the others on 24 December 2026). This page is the record of the plan.
+**Words:** the [content bible](03-content-bible.md), sections 8.7, 9.1, 10 and 14, is now the only source for app text. It also has the "Level up" details, the profile sentences and a "Knowledge" line for the CV, which this plan did not have.
 
 ---
 
@@ -326,14 +326,13 @@ The words are ours. We used Canada's job profiles (OaSIS 2025, called SIPeC in F
 | Development | [21234 Web developers](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21234.00&version=2025.0), [21232 Software developers](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21232.00&version=2025.0) | Games and animation, planning large systems |
 | Testing | [22222 Testing technicians](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=22222.00&version=2025.0) | Telecom tests, setting up test equipment, writing test policies |
 | UX and UI | [21233 Web designers](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21233.00&version=2025.0) | Leading teams, building site features. This profile is close to UX, not identical |
-| Data analysis | **Not checked:** the page we tried (21223) does not exist | |
-| Project coordination | **Partly checked:** [21221 Business systems specialists](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21221.00&version=2025.0) covers needs and work between teams, not coordination itself | Strategy and system design |
+| Data analysis | **Partly checked:** [21211 Data scientists](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21211.00&version=2025.0) covers cleaning data and charts. [21223.01 Database analysts](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21223.01&version=2025.0) covers queries. No profile fits a junior data analyst exactly, and checking errors and explaining results are only touched on | Machine learning, designing databases |
+| Project coordination | **Partly checked:** [13100 Administrative officers](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=13100.00&version=2025.0) covers deadlines and coordinating people. [21221 Business systems specialists](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21221.00&version=2025.0) covers needs and work between teams. Neither names meeting notes or warning about delays | Budgets and contracts, supervising staff |
 
 ---
 
-## 8. Still to do before building the other four
+## 8. Still to do
 
-1. Your review of the two built kits.
-2. A native French reader, for Québec and France wording.
-3. The detail chips for "Level up" on each new card (how often, for whom, with what result).
-4. An official source for data analysis and project coordination.
+1. A native French reader, for Québec and France wording (`reports/content-review.md`).
+2. Someone who does data analysis, and someone who coordinates projects, to read their kit: no official profile covers those two fully.
+3. Your own try of each kit.

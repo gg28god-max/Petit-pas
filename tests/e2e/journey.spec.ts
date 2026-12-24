@@ -150,7 +150,7 @@ function itSupport(stepId: string, itemId?: string, change?: (s: Seed) => void) 
   });
 }
 
-test.describe('IT support kit (R-76)', () => {
+test.describe('role kits (R-76)', () => {
   test('shows its own cards, tools, knowledge and situations, and they reach the CV', async ({ page }) => {
     await seed(page, itSupport('S2.5', BARISTA, (s) => { s.experiences[0]!.cards = []; s.experiences[0]!.sortDone = false; }));
     await open(page, '/en/play');
@@ -181,6 +181,97 @@ test.describe('IT support kit (R-76)', () => {
     }
     await page.getByRole('button', { name: 'Show me more' }).click();
     await expect(deck).toContainText('You wrote a guide or notes');
+  });
+
+  for (const [roleId, card, name, tools] of [
+    ['software-dev', 'DV1', 'Web and software development', ['HTML and CSS', 'JavaScript', 'Python', 'Version control (Git)', 'SQL', 'React']],
+    ['qa-tester', 'QA1', 'Software testing', ['Jira', 'Microsoft Excel', 'Browser developer tools', 'Postman', 'Selenium', 'SQL']],
+    ['data-analyst', 'DA1', 'Data analysis', ['Microsoft Excel', 'Google Sheets', 'SQL', 'Python', 'Power BI', 'Tableau']],
+    ['project-coordinator', 'PC1', 'Project coordination', ['Jira', 'Trello', 'Microsoft Project', 'Microsoft Excel', 'Video meeting tools (Teams, Zoom)', 'Notion']],
+  ] as const)
+    test(`${roleId}: own tools, then knowledge, then two situations`, async ({ page }) => {
+      await seed(page, itSupport('S3.4', undefined, (s) => {
+        Object.assign(s.experiences[0]!, { decks: ['office'], worlds: ['office'], roleId, cards: [{ cardId: card, sort: 'lots', picks: {}, order: 0, hidden: false }] });
+      }));
+      await open(page, '/en/play');
+      await expect(page.getByRole('group', { name }).getByRole('button')).toHaveText([...tools]);
+      await page.getByRole('button', { name: 'None of these for now' }).click();
+      await expect(page).toHaveURL(/#S3\.5b$/);
+      await page.getByRole('button', { name: 'None of these' }).click();
+      await expect(page).toHaveURL(/#S3\.5c$/);
+      await page.getByRole('button', { name: 'I’m not sure' }).click();
+      await expect(page).toHaveURL(/#S3\.5d$/);
+    });
+
+  const skillsStep = (stepId: string, roleId: string) =>
+    itSupport(stepId, BARISTA, (s) => {
+      Object.assign(s.experiences[0]!, { decks: ['office'], worlds: ['office'], roleId, cards: [], sortDone: false });
+      Object.assign(s, { toolPicks: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [] });
+    });
+
+  test('your skills: three screens, then the cards follow the picks (R-77)', async ({ page }) => {
+    await seed(page, skillsStep('S2.4b', 'ux-designer'));
+    await open(page, '/en/play');
+    const h1 = page.getByRole('heading', { level: 1 });
+    await expect(h1).toHaveText('What have you used or learned?');
+    await expect(page.getByRole('group', { name: 'Tools' }).getByRole('button')).toHaveText(['Figma', 'Miro', 'Adobe Photoshop', 'Adobe Illustrator']);
+    await expect(page.getByRole('group', { name: 'Things you learned' }).getByRole('button')).toHaveCount(3);
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Figma' }).click();
+    await page.getByRole('button', { name: 'Show me more' }).click();
+    await page.getByRole('button', { name: 'Canva' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+
+    await expect(h1).toHaveText('What can you do, even a little?');
+    const test = page.getByRole('button', { name: 'I can test an idea with people' });
+    await expect(page.getByText('User research')).toHaveCount(0);
+    await test.click();
+    await expect(test).toHaveAttribute('aria-pressed', 'true');
+    await expect(test).toContainText('User research');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Continue' }).click();
+
+    await expect(h1).toHaveText('What do people count on you for?');
+    for (const name of ['I notice small details', 'I listen well', 'I come up with new ideas']) await page.getByRole('button', { name }).click();
+    await expect(page.getByRole('button', { name: 'I think ahead' })).toBeDisabled();
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Continue' }).click();
+
+    await expect(page).toHaveURL(/#S2\.5$/);
+    await expect(page.getByText('Did you do this here?')).toBeVisible();
+    await expect(page.locator('[aria-roledescription="deck"]')).toContainText('You asked people questions');
+    // The answer buttons are in reach without scrolling, on a short laptop screen too.
+    const button = (await page.getByRole('button', { name: 'Did this', exact: true }).boundingBox())!;
+    const bar = (await page.getByRole('button', { name: 'I’m stuck' }).boundingBox())!;
+    expect(button.y + button.height).toBeLessThanOrEqual(bar.y);
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state);
+    expect(saved).toMatchObject({ toolPicks: ['h.figma', 'h.canva'], canDo: ['UX3'], countOn: ['s.attention-to-detail', 's.active-listening', 's.creativity'] });
+
+    // Back shows the picks again.
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'I listen well' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('your skills: "not sure" is always fine, with the keyboard too', async ({ page }) => {
+    await seed(page, skillsStep('S2.4b', 'data-analyst'));
+    await open(page, '/en/play');
+    for (const [name, url] of [['None of these', /#S2\.4c$/], ['I’m not sure', /#S2\.4d$/], ['I’m not sure', /#S2\.5$/]] as const) {
+      await page.getByRole('button', { name }).focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(url);
+    }
+    await expect(page.locator('[aria-roledescription="deck"]')).toContainText('You cleaned up messy data or lists.');
+  });
+
+  test('your skills: a pick with no example comes back in the skill list, never on the CV by itself', async ({ page }) => {
+    await seed(page, itSupport('S3.6', undefined, (s) => {
+      Object.assign(s, { canDo: ['IT2'], countOn: [], toolPicks: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [] });
+      s.experiences[0]!.cards = [{ cardId: 'IT4', sort: 'did', picks: {}, order: 0, hidden: false }];
+    }));
+    await open(page, '/en/play');
+    await expect(page.getByRole('heading', { level: 2, name: 'You also picked these' })).toBeVisible();
+    const skill = page.getByRole('group', { name: 'Computer and phone setup' });
+    await expect(skill.getByRole('button', { name: 'Add to my CV' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('writes an IT support intro', async ({ page }) => {
@@ -266,6 +357,8 @@ test.describe('ready to fly (stage 7)', () => {
   });
 
   test('saves a copy, erases everything, and opens the copy again', async ({ page }) => {
+    // Listen from the start: a click can otherwise come before the browser reports file windows.
+    page.on('filechooser', () => {});
     await seed(page, stage7('S7.2'));
     await open(page, '/en/play');
     const [copy] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a copy' }).click()]);

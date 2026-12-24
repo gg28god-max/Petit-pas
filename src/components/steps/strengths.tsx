@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { scenarios, scenariosByDeck, skillGroups, skills as allSkills, toolLadder } from '@/content/generated/skills';
 import { useMarketT } from '@/i18n/use-market-t';
 import { kitOf, knowledgeOptions } from '@/lib/kits';
-import { chosenSkills, pendingSuggestions, skillById } from '@/lib/skills/infer';
+import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
 import { SkillDecision, decide } from './discover';
@@ -72,7 +72,7 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
   );
 }
 
-const everyHardSkill = skillGroups.flatMap((g) => allSkills.filter((s) => s.group === g.id).map((s) => ({ ...s, groupName: g.name })));
+export const everyHardSkill = skillGroups.flatMap((g) => allSkills.filter((s) => s.group === g.id).map((s) => ({ ...s, groupName: g.name })));
 const PAGE = 6;
 
 /** S3.4: tools used, even once. Grouped, 6 at a time, then "Show me more". A role kit's own tools come first (R-76). */
@@ -227,6 +227,8 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
   const groups = (kitOf(state) ? KINDS.map((k) => ({ label: k.label, ids: pending.filter((id) => id.startsWith(k.prefix)) })) : [{ label: undefined, ids: pending }]).filter(
     (g) => g.ids.length > 0,
   );
+  const [picked] = useState(() => pickedWithoutExample(state).filter((id) => !pending.includes(id)));
+  const [pickedShown, setPickedShown] = useState(4);
   const added = state.skills.filter((s) => s.status === 'added').sort((a, b) => a.order - b.order);
   const chosen = chosenSkills(state);
 
@@ -252,6 +254,24 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
           </ul>
         </section>
       ))}
+      {picked.length ? (
+        <section className="flex flex-col gap-3">
+          <div>
+            <h2 className="font-heading text-lg font-semibold">{t('journey.pick_left')}</h2>
+            <p className="text-sm text-muted-foreground">{t('journey.pick_left_hint')}</p>
+          </div>
+          <ul className="flex flex-col gap-3">
+            {picked.slice(0, pickedShown).map((id) => (
+              <SkillDecision key={id} skillId={id} state={state} nav={nav} />
+            ))}
+          </ul>
+          {pickedShown < picked.length ? (
+            <Button variant="outline" className="self-start" onClick={() => setPickedShown(picked.length)}>
+              {t('common.show_more')}
+            </Button>
+          ) : null}
+        </section>
+      ) : null}
       {added.length ? (
         <section className="flex flex-col gap-2">
           <h2 className="font-heading text-lg font-semibold">{t('common.your_cv')}</h2>

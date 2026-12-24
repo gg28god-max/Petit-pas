@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { cards, decks } from '@/content/generated/decks';
 import { kits } from '@/content/generated/kits';
+import { catalogRoleById } from '@/content/roles';
 import { introDuration, introFieldOptions } from '@/lib/cv/intro-fields';
 import { introText, toCvView, toPlainText } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
@@ -46,7 +48,7 @@ describe('role kits (R-76)', () => {
 
   it('never shows kit cards to another role', () => {
     const kitCards = kits.flatMap((k) => [...k.cards, ...k.more]);
-    for (const roleId of [undefined, 'webdev', 'barista']) {
+    for (const roleId of [undefined, 'copywriter', 'barista']) {
       const queue = fullQueue({ decks: ['digital'], stuck: [], roleId });
       expect(queue.filter((id) => kitCards.includes(id))).toEqual([]);
     }
@@ -58,7 +60,7 @@ describe('role kits (R-76)', () => {
       const first = nextRound({ ...exp, cards: [], rounds: 1 });
       expect(first).toEqual(['UX1', 'UX2', 'UX3', 'UX4', 'UX5']);
       const second = nextRound({ ...exp, cards: first.map((cardId) => ({ cardId })), rounds: 2 });
-      expect(second.slice(0, 3)).toEqual(['T01', 'T02', 'D02']);
+      expect(second.slice(0, 4)).toEqual(['T01', 'T02', 'T03', 'D02']);
       expect(second.filter((id) => /^[ORSC]\d/.test(id))).toEqual([]);
     }
     const s = support({ UX1: 'did', UX3: 'did' }, 'ux-designer');
@@ -108,6 +110,40 @@ describe('role kits (R-76)', () => {
     expect(fr).toContain('Diagnostic et résolution de problèmes informatiques');
   });
 
+  it.each([
+    ['webdev', 'DV', ['TS3', 'SC6'], 'Software and web development experience for websites and apps.', 'Expérience en développement Web et logiciel pour des sites et des applications.'],
+    ['software-dev', 'DV', ['TS3', 'SC6'], 'Software and web development experience for websites and apps.', 'Expérience en développement Web et logiciel pour des sites et des applications.'],
+    ['qa-tester', 'QA', ['TS4', 'TS5'], 'Software testing experience for websites and apps.', 'Expérience en test de logiciels pour des sites et des applications.'],
+    ['data-analyst', 'DA', ['TS8', 'TS9'], 'Data analysis experience with spreadsheets and charts.', 'Expérience en analyse de données avec des tableurs et des graphiques.'],
+    ['project-coordinator', 'PC', ['TS10', 'TS2'], 'Project coordination experience from planning to follow-up.', 'Expérience en coordination de projets de la planification au suivi.'],
+  ])('gives %s its own cards, knowledge, situations and intro, wherever they worked', (roleId, prefix, situations, en, fr) => {
+    const own = [1, 2, 3, 4, 5].map((n) => `${prefix}${n}`);
+    for (const deck of ['office', 'digital', 'shops', 'universal'] as const) {
+      const exp = { decks: [deck], stuck: [], roleId };
+      expect(nextRound({ ...exp, cards: [], rounds: 1 })).toEqual(own);
+      expect(nextRound({ ...exp, cards: own.map((cardId) => ({ cardId })), rounds: 2 }).slice(0, 3)).toEqual(['T01', 'T02', 'T03']);
+    }
+    const s = support(Object.fromEntries(own.map((id) => [id, 'did' as const])), roleId);
+    expect(knowledgeOptions(s)).toHaveLength(5);
+    expect(kits.find((k) => k.roles.includes(roleId))!.scenarios).toEqual(situations);
+    expect(steps(s, 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
+    s.profile.fields = ['digital'];
+    expect(introText(s, 'en', 'CA')).toBe(en);
+    expect(introText(s, 'fr', 'CA')).toBe(fr);
+  });
+
+  it('keeps the second round close to the role too', () => {
+    const byId = new Map(cards.map((c) => [c.id, c]));
+    for (const kit of kits)
+      for (const roleId of kit.roles)
+        for (const place of decks) {
+          const skills = catalogRoleById(roleId)!.skills.filter((s) => s.startsWith('h.'));
+          const second = nextRound({ decks: [place.id], stuck: [], roleId, rounds: 2, cards: kit.cards.map((cardId) => ({ cardId })) });
+          const unrelated = second.filter((id) => !kit.more.includes(id) && byId.get(id)!.deck !== 'universal' && !byId.get(id)!.skills.some((s) => skills.includes(s)));
+          expect(unrelated, `${roleId} in ${place.id}`).toEqual([]);
+        }
+  });
+
   it('writes an IT support intro, in both languages and markets', () => {
     const s = support();
     expect(introFieldOptions(s)).toEqual(['it']);
@@ -127,7 +163,7 @@ describe('role kits (R-76)', () => {
     s.profile.fields = ['digital'];
     expect(introText(s, 'en', 'CA')).toContain('IT support experience');
     // Another digital job: both are offered, and the saved choice stays.
-    s.experiences.push({ ...blankExperience('b'), decks: ['digital', 'shops'], roleId: 'webdev' });
+    s.experiences.push({ ...blankExperience('b'), decks: ['digital', 'shops'], roleId: 'copywriter' });
     expect(introFieldOptions(s)).toEqual(['it', 'digital', 'shops']);
     expect(introText(s, 'en', 'CA')).toContain('Digital content and design experience');
     // The IT support job is gone: its wording goes too.
@@ -163,7 +199,12 @@ describe('role kits (R-76)', () => {
     // Saved on a general situation that an IT support CV no longer shows: go to the first open step.
     const s = support();
     s.progress.cursor = { stepId: 'S3.1' };
-    s.progress.completed = timeline(s).filter((e) => e.def.stage < 3).map((e) => e.key);
+    const done = timeline(s).filter((e) => e.def.stage < 3).map((e) => e.key);
+    s.progress.completed = done.filter((key) => !key.startsWith('S2.4')).concat('S2.4#a');
     expect(current(s).def.id).toBe('S3.4');
+    // Tools picked at S2.4b since then: the tool screen is gone too, so go on, never back.
+    s.progress.completed = done;
+    s.progress.cursor = { stepId: 'S3.4' };
+    expect(current(s).def.id).toBe('S3.5c');
   });
 });
