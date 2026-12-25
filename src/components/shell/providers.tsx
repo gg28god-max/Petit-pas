@@ -6,7 +6,7 @@ import { type ReactNode, useEffect } from 'react';
 import { isAppLocale } from '@/i18n/routing';
 import { useSound } from '@/lib/sound/use-sound';
 import { onStorageProblem, STATE_KEY, storageAvailable } from '@/lib/storage/safe-storage';
-import { isEcho, useStore } from '@/store/store';
+import { readOtherTab, useStore } from '@/store/store';
 import { useUi } from '@/store/ui-store';
 
 /** Storage notices (SDD section 8.7) and two open tabs kept in step (SDD section 8.5). */
@@ -20,9 +20,8 @@ function useStorageWatch() {
     const stop = onStorageProblem(() => showNotice('notice_full'));
     // Another tab saved: read its data (the newest save wins) and say so.
     const onStorage = (event: StorageEvent) => {
-      if (event.key !== STATE_KEY || event.newValue === null || isEcho(event.newValue)) return;
-      void useStore.persist.rehydrate();
-      showNotice('notice_other_tab');
+      if (event.key !== STATE_KEY || event.newValue === null) return;
+      if (readOtherTab(event.newValue)) showNotice('notice_other_tab');
     };
     window.addEventListener('storage', onStorage);
     return () => {

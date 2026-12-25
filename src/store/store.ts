@@ -26,6 +26,8 @@ export type Store = CvState &
 
 let brokenOnRead = false;
 let lastWritten = '';
+/** True while this tab reads what another tab saved. */
+let readingOtherTab = false;
 
 /** JSON with sorted keys, so the same data always gives the same text. */
 export function canonical(value: unknown): string {
@@ -37,7 +39,7 @@ export function canonical(value: unknown): string {
 }
 
 /** True when saved text from another tab holds the same data this tab last saved (an echo, not a change). */
-export function isEcho(raw: string): boolean {
+function isEcho(raw: string): boolean {
   try {
     return canonical((JSON.parse(raw) as { state?: unknown }).state) === lastWritten;
   } catch {
@@ -66,6 +68,9 @@ export const persistStorage: PersistStorage<CvState> = {
     return null;
   },
   setItem(name, value) {
+    // Zustand saves right after every read. Saving another tab's data back would make two tabs on different
+    // versions of the app answer each other forever.
+    if (readingOtherTab) return;
     lastWritten = canonical(value.state);
     safeStorage.setItem(name, JSON.stringify(value));
   },
@@ -143,5 +148,42 @@ export const useStore = create<Store>()(
     },
   ),
 );
+
+/** The CV itself, without the settings: what "updated from your other tab" is about. */
+const cvPart = (state: CvState) => canonical({ ...savedPart(state), settings: undefined });
+
+/**
+ * Takes over what another tab saved, without saving it again. True when the CV changed, not only a setting.
+ * An older version of the app leaves out settings it doesn't know; this tab keeps its own value for those.
+ */
+export function readOtherTab(raw: string): boolean {
+  if (isEcho(raw)) return false;
+  const before = useStore.getState();
+  const cv = cvPart(before);
+  readingOtherTab = true;
+  try {
+    void useStore.persist.rehydrate(); // storage is synchronous, so this is done when it returns
+    const known = savedSettings(raw);
+    if (known) useStore.setState((state) => ({ settings: { ...before.settings, ...pick(state.settings, known) } }));
+    lastWritten = canonical(savedPart(useStore.getState()));
+  } finally {
+    readingOtherTab = false;
+  }
+  return cvPart(useStore.getState()) !== cv;
+}
+
+/** The names of the settings in saved text, or nothing when it can't be read. */
+function savedSettings(raw: string): string[] | undefined {
+  try {
+    const settings = (JSON.parse(raw) as { state?: { settings?: unknown } }).state?.settings;
+    return settings && typeof settings === 'object' ? Object.keys(settings) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function pick(settings: Settings, names: string[]): Partial<Settings> {
+  return Object.fromEntries(Object.entries(settings).filter(([name]) => names.includes(name)));
+}
 
 export const useSettings = () => useStore((state) => state.settings);

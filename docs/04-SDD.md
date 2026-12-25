@@ -364,7 +364,7 @@ const CvState = z.object({
 
 ### 8.5 Two tabs (R-66)
 
-Each tab listens for the browser's `storage` event on `petit-pas:state`. When another tab saves, this tab reloads the store from storage (`persist.rehydrate()`) and shows `notice_other_tab`. The newest save wins.
+Each tab listens for the browser's `storage` event on `petit-pas:state`. When another tab saves, this tab reloads the store from storage (`readOtherTab`), and shows `notice_other_tab` when the CV changed, not for a setting. The newest save wins. **Reading never saves the data again:** a tab still running an older version leaves out settings it doesn't know, so two tabs that saved back what they read would answer each other forever (found on 25 Dec 2026). For those settings, this tab keeps its own value.
 
 ### 8.6 Save a copy, Open a copy, Erase (R-63, R-64)
 
