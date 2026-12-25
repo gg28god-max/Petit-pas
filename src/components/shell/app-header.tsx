@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { BrandMark } from './brand-mark';
 import { LanguageSwitch } from './language-switch';
 import { Notices } from './notices';
 import { SettingsSheet } from './settings-sheet';
@@ -33,9 +33,7 @@ export function AppHeader({
       {bare ? null : <SkipLink />}
       <header className="sticky top-0 z-40 bg-background/80 shadow-[0_12px_24px_-14px_rgb(0_0_0/0.9)] backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2 sm:px-4">
-          <Link href="/" className="display text-lg whitespace-nowrap max-[22rem]:text-[0.95rem] sm:text-2xl">
-            Petit Pas
-          </Link>
+          <BrandMark compact />
           <div className="flex items-center gap-2 max-[22rem]:gap-1.5">
             {language ? <LanguageSwitch /> : null}
             <SoundButton />

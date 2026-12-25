@@ -1,4 +1,4 @@
-import { Archivo, Atkinson_Hyperlegible_Next, Figtree, Fredoka, Nunito } from 'next/font/google';
+import { Architects_Daughter, Archivo, Atkinson_Hyperlegible_Next, Figtree, Fredoka, Nunito } from 'next/font/google';
 
 // next/font downloads the files at build time and serves them from our own site,
 // so visitors never contact Google (PRD R-62). Only the fonts the app uses are preloaded.
@@ -32,4 +32,11 @@ export const atkinson = Atkinson_Hyperlegible_Next({
   adjustFontFallback: false,
 });
 
-export const fontVariables = [archivo.variable, figtree.variable, nunito.variable, fredoka.variable, atkinson.variable].join(' ');
+export const architects = Architects_Daughter({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-architects',
+  display: 'swap',
+});
+
+export const fontVariables = [archivo.variable, figtree.variable, architects.variable, nunito.variable, fredoka.variable, atkinson.variable].join(' ');

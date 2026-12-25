@@ -125,10 +125,10 @@
 }
 
 :root {
-  /* App fonts, proposed at T-05: Nunito for text, Fredoka for headings. /lab compares the options. */
-  /* Discord look: Figtree for text (for gg sans), Archivo wide and heavy for titles (for ABC Ginto Nord). */
+  /* App fonts: Figtree for text, Archivo for titles, Architects Daughter for the sketched brand wordmark. */
   --font-app: var(--font-figtree);
   --font-display: var(--font-archivo);
+  --font-brand: var(--font-architects);
 }
 
 @layer base {
@@ -225,15 +225,14 @@
     color: var(--color-foreground);
   }
 
-  /* Discord's display headline: widest, heaviest, italic capitals. Only for short titles. */
+  /* Hand-lettered notebook brand wordmark ("Petit Pas"), matching Folio's 2B pencil sketch style. */
   .display {
-    font-family: var(--font-display), var(--font-app), ui-rounded, system-ui, sans-serif;
-    font-stretch: 125%;
-    font-weight: 900;
-    font-style: italic;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 0.92;
+    font-family: var(--font-brand), var(--font-app), ui-rounded, system-ui, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
   }
 
   /* A stop on the roadmap: hover lifts the icon, a press pushes the platform top down into its wall. */

@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { Link } from '@/i18n/navigation';
 import { AppHeader, SkipLink } from './app-header';
+import { BrandMark } from './brand-mark';
 import { LanguageSwitch } from './language-switch';
 import { Notices } from './notices';
 import { SettingsSheet } from './settings-sheet';
@@ -20,9 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <SkipLink />
       <div className="hidden lg:block">
         <div className="sticky top-0 flex h-dvh flex-col gap-8 overflow-y-auto bg-popover/45 px-4 py-6">
-          <Link href="/" className="display px-3 text-2xl whitespace-nowrap">
-            Petit Pas
-          </Link>
+          <BrandMark className="px-2" />
           <nav aria-label={t('menu')}>
             <PlaceLinks />
           </nav>
