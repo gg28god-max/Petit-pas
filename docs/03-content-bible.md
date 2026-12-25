@@ -177,6 +177,8 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | resume | Continue where I left off | Reprendre où j'en étais |
 | choose_language | Choose your language | Choisissez votre langue |
 | menu | Menu | Menu |
+| menu_fold | Make the menu smaller | Réduire le menu |
+| menu_unfold | Make the menu bigger | Agrandir le menu |
 | close | Close | Fermer |
 | sound | Sound | Son |
 | volume | Volume | Volume |

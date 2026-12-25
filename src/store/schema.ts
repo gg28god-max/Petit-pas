@@ -13,6 +13,7 @@ export const Settings = z.object({
   volume: z.number().min(0).max(1),
   calmMode: z.boolean(),
   motion: z.enum(['system', 'reduced']),
+  menuFolded: z.boolean().default(false), // R-81: the left menu shows icons only
 });
 export type Settings = z.infer<typeof Settings>;
 
@@ -133,6 +134,7 @@ export function defaultSettings(uiLocale: Lang = 'en'): Settings {
     volume: 0.6,
     calmMode: false,
     motion: 'system',
+    menuFolded: false,
   };
 }
 

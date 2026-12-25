@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
  * Petit Pas header wordmark: hand-lettered Architects Daughter paired with a crisp mini waving Folio mark.
  * The decorative mark is hidden from screen readers so the link's accessible name remains "Petit Pas".
  */
-export function BrandMark({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function BrandMark({ className, compact = false, markOnly = false }: { className?: string; compact?: boolean; /** Only the drawing, for the folded menu. */ markOnly?: boolean }) {
   return (
     <Link
       href="/"
@@ -26,7 +26,7 @@ export function BrandMark({ className, compact = false }: { className?: string; 
           compact ? 'size-7 max-[22rem]:size-5 sm:size-9' : 'size-9',
         )}
       />
-      <span className={cn('display', compact ? 'text-xl max-[22rem]:text-[0.9rem] sm:text-[1.6rem]' : 'text-[1.6rem]')}>
+      <span className={cn('display', markOnly && 'sr-only', compact ? 'text-xl max-[22rem]:text-[0.9rem] sm:text-[1.6rem]' : 'text-[1.6rem]')}>
         Petit Pas
       </span>
     </Link>

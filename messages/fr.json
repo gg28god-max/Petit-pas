@@ -105,6 +105,8 @@
     "resume": "Reprendre où j’en étais",
     "choose_language": "Choisissez votre langue",
     "menu": "Menu",
+    "menu_fold": "Réduire le menu",
+    "menu_unfold": "Agrandir le menu",
     "close": "Fermer",
     "sound": "Son",
     "volume": "Volume",

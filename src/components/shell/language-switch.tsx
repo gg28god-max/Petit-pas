@@ -12,7 +12,7 @@ import { useStore } from '@/store/store';
  * Moves the same page to the other language (/en/… ↔ /fr/…). The saved CV is shared, because
  * localStorage belongs to the whole site (SDD section 4). No cookie is written.
  */
-export function LanguageSwitch({ className }: { className?: string }) {
+export function LanguageSwitch({ className, flagOnly = false }: { className?: string; flagOnly?: boolean }) {
   const locale = useLocale();
   const pathname = usePathname();
   const setSetting = useStore((state) => state.setSetting);
@@ -24,6 +24,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
       locale={other}
       hrefLang={other}
       lang={other}
+      title={flagOnly ? LOCALE_NAMES[other] : undefined}
       onClick={() => {
         if (isAppLocale(other)) setSetting('uiLocale', other);
       }}
@@ -34,7 +35,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
     >
       <Flag name={languageFlag(other)} className="h-5" />
       {/* On narrow phones the flag stands alone, so the whole top bar fits. Screen readers still hear the name. */}
-      <span className="max-[25rem]:sr-only">{LOCALE_NAMES[other]}</span>
+      <span className={flagOnly ? 'sr-only' : 'max-[25rem]:sr-only'}>{LOCALE_NAMES[other]}</span>
     </Link>
   );
 }

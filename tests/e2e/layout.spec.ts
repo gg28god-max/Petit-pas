@@ -21,7 +21,7 @@ for (const width of [320, 353, 360, 375, 390, 401]) {
     test(`the top bar fits at ${width} px: ${lang}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 740 });
       await open(page, `/${lang}/play`);
-      const menu = await page.getByRole('button', { name: 'Menu' }).boundingBox();
+      const menu = await page.getByRole('button', { name: 'Menu', exact: true }).boundingBox();
       expect(menu!.x + menu!.width).toBeLessThanOrEqual(width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await expect(page.getByRole('link', { name: lang === 'en' ? 'Français' : 'English' })).toBeVisible();

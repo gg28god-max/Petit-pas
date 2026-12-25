@@ -149,7 +149,7 @@ petit-pas/
 [locale]/layout
 └─ Providers: NextIntlClientProvider · MotionConfig · SoundProvider · StoreGate (waits for loading)
    ├─ SkipLink ("Skip to the step" / « Aller à l'étape »)
-   ├─ AppShell. From 1024 px, a left menu: logo · Questions · Your path · Your CV · language · sound (R-50) · Settings
+   ├─ AppShell. From 1024 px, a left menu: logo · Questions · Your path · Your CV · language · sound (R-50) · Settings. It folds to icons (R-81, `settings.menuFolded`)
    │          Below that, a top bar: logo · language · sound · Menu (the same places, then the settings)
    │          Settings: Save a copy · Open a copy · Calm mode · Reduce motion · Volume · About · Erase
    ├─ Notices (role="status"): storage problems, "updated from your other tab"

@@ -105,6 +105,8 @@ declare const messages: {
     "resume": "Continue where I left off",
     "choose_language": "Choose your language",
     "menu": "Menu",
+    "menu_fold": "Make the menu smaller",
+    "menu_unfold": "Make the menu bigger",
     "close": "Close",
     "sound": "Sound",
     "volume": "Volume",

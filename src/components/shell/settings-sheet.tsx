@@ -29,7 +29,15 @@ function SettingRow({ label, children, hint }: { label: ReactNode; children: Rea
 }
 
 /** The menu (SDD section 5): languages, sound, calm mode, motion, copies, about, erase. Every change is saved at once. */
-export function SettingsSheet({ label }: { /** The left menu's version: a wide button with this name, without the page links. */ label?: string } = {}) {
+export function SettingsSheet({
+  label,
+  iconOnly = false,
+}: {
+  /** The left menu's version: a wide button with this name, without the page links. */
+  label?: string;
+  /** The folded left menu: the icon alone. The name stays for screen readers. */
+  iconOnly?: boolean;
+} = {}) {
   const t = useTranslations();
   const locale = useLocale();
   const pathname = usePathname();
@@ -42,10 +50,10 @@ export function SettingsSheet({ label }: { /** The left menu's version: a wide b
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" className={label ? 'w-full' : 'min-w-12 px-3 sm:px-5'}>
+        <Button variant="outline" title={iconOnly ? label : undefined} className={iconOnly ? 'size-12 px-0' : label ? 'w-full' : 'min-w-12 px-3 sm:px-5'}>
           {label ? <Settings aria-hidden="true" /> : <Menu aria-hidden="true" />}
           {/* Icon only on narrow screens; the word stays for screen readers. */}
-          <span className={label ? undefined : 'sr-only sm:not-sr-only'}>{label ?? t('app.menu')}</span>
+          <span className={iconOnly ? 'sr-only' : label ? undefined : 'sr-only sm:not-sr-only'}>{label ?? t('app.menu')}</span>
         </Button>
       </SheetTrigger>
       <SheetContent side="right" closeLabel={t('app.close')} className="w-[min(24rem,100vw)] overflow-y-auto border-l-2 p-0">
