@@ -1,5 +1,6 @@
 'use client';
 
+import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { type SortDecision, SortDeck } from '@/components/deck/sort-deck';
 import { FlipCard } from '@/components/flip/flip-card';
@@ -10,7 +11,8 @@ import { cards as allCards, decks, rows } from '@/content/generated/decks';
 import { pickFr } from '@/content/pick';
 import type { Chip as ChipT, Lang, Market } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { cardLine } from '@/lib/cv/line';
+import { cardLine, cardLineParts } from '@/lib/cv/line';
+import { experienceEntry } from '@/lib/cv/view';
 import { experienceLines } from '@/lib/journey/engine';
 import { experienceHere } from '@/lib/journey/actions';
 import { levelUpCards, MAX_CHIPS, nextRound, remaining, worldsFor } from '@/lib/journey/rounds';
@@ -20,6 +22,7 @@ import { useSound } from '@/lib/sound/use-sound';
 import { frScreen } from '@/lib/typography';
 import type { CvState } from '@/store/schema';
 import { expOf } from './experience';
+import { PaperSnippet } from './paper-snippet';
 import { useSay } from './say';
 import type { StepProps } from './types';
 
@@ -153,6 +156,8 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const [cardIndex, setCardIndex] = useState(0);
   const [rowIndex, setRowIndex] = useState(0);
   const [upgraded, setUpgraded] = useState(false);
+  const [hoveredChipId, setHoveredChipId] = useState<string | undefined>(undefined);
+  const [lastLanded, setLastLanded] = useState<{ rowId?: string; seq: number }>({ seq: 0 });
 
   const cardId = targets[cardIndex];
   const card = cardId ? cardById.get(cardId) : undefined;
@@ -173,12 +178,15 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
     });
 
   const nextRow = () => {
+    setHoveredChipId(undefined);
     const after = rowIndex + 1;
     if (!card || after >= card.rows.length) setUpgraded(true);
     setRowIndex(after);
   };
 
   const nextCard = () => {
+    setHoveredChipId(undefined);
+    setLastLanded({ seq: 0 });
     setUpgraded(false);
     setRowIndex(0);
     if (cardIndex + 1 >= targets.length) nav.finish();
@@ -189,12 +197,17 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
     if (!row) return;
     const current = picks[row.id] ?? [];
     if (row.multi) {
-      const next = current.includes(chip.id) ? current.filter((x) => x !== chip.id) : current.length < budget ? [...current, chip.id] : current;
+      const removing = current.includes(chip.id);
+      const next = removing ? current.filter((x) => x !== chip.id) : current.length < budget ? [...current, chip.id] : current;
       setPicks(row.id, next);
+      if (!removing && next.length > current.length) {
+        setLastLanded((prev) => ({ rowId: row.id, seq: prev.seq + 1 }));
+      }
       play('select');
       return;
     }
     setPicks(row.id, [chip.id]);
+    setLastLanded((prev) => ({ rowId: row.id, seq: prev.seq + 1 }));
     play('lineLands');
     if (used + 1 - current.length >= MAX_CHIPS) setUpgraded(true);
     nextRow();
@@ -210,6 +223,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
 
   const showDone = upgraded || cardDone;
   const stepBack = () => {
+    setHoveredChipId(undefined);
     if (upgraded) {
       setUpgraded(false);
       setRowIndex(Math.max(0, (card?.rows.length ?? 1) - 1));
@@ -219,8 +233,23 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       setCardIndex(cardIndex - 1);
       setRowIndex(0);
       setUpgraded(false);
+      setLastLanded({ seq: 0 });
     }
   };
+
+  const sectionKey = exp?.kind === 'volunteer' ? 'journey.part_volunteer' : exp?.kind === 'other' ? 'journey.part_other' : 'journey.part_work';
+  const entryView = exp ? experienceEntry(exp, cv, market) : undefined;
+  const roleSubtitle = [entryView?.title, exp?.place.trim()].filter(Boolean).join(' · ') || undefined;
+  const parts = cardLineParts(card, {
+    lang: cv,
+    market,
+    picks,
+    present: exp?.current,
+    activeRowId: !showDone ? row?.id : undefined,
+    previewChipId: !showDone ? hoveredChipId : undefined,
+  });
+  const totalSlots = Math.min(card.rows.length, MAX_CHIPS);
+  const filledSlots = card.rows.filter((rId) => (picks[rId]?.length ?? 0) > 0).length;
 
   return (
     <StepFrame
@@ -249,15 +278,38 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       onContinue={showDone ? nextCard : row?.multi ? nextRow : undefined}
       continueLabel={showDone ? t('journey.next_card') : undefined}
     >
-      <p className="text-sm font-semibold text-muted-foreground">{t('journey.level_line')}</p>
-      <LinePreview text={line(cv)} meaning={ui !== cv ? line(ui) : undefined} cv={cv} />
+      <PaperSnippet
+        sectionHeading={t(sectionKey)}
+        roleSubtitle={roleSubtitle}
+        parts={parts}
+        meaning={ui !== cv ? line(ui) : undefined}
+        cv={cv}
+        justLandedRowId={lastLanded.rowId}
+        landSeq={lastLanded.seq}
+        totalSlots={totalSlots}
+        filledSlots={filledSlots}
+        done={showDone}
+      />
       {!showDone && row ? (
         <div role="group" aria-label={say(row.question)} className="flex flex-wrap gap-2">
           {row.chips.map((chip) => {
             const on = (picks[row.id] ?? []).includes(chip.id);
+            const disabled = row.multi && !on && (picks[row.id]?.length ?? 0) >= budget;
             return (
-              <Chip key={chip.id} selected={on} disabled={row.multi && !on && (picks[row.id]?.length ?? 0) >= budget} onSelectedChange={() => pickChip(chip)}>
-                {chipLabel(chip, ui, market, say)}
+              <Chip
+                key={chip.id}
+                selected={on}
+                disabled={disabled}
+                onPointerEnter={() => !disabled && setHoveredChipId(chip.id)}
+                onPointerLeave={() => setHoveredChipId((cur) => (cur === chip.id ? undefined : cur))}
+                onFocus={() => !disabled && setHoveredChipId(chip.id)}
+                onBlur={() => setHoveredChipId((cur) => (cur === chip.id ? undefined : cur))}
+                onSelectedChange={() => pickChip(chip)}
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  {!on ? <Plus aria-hidden="true" className="size-4 shrink-0 text-blurple-soft" strokeWidth={2.75} /> : null}
+                  <span>{chipLabel(chip, ui, market, say)}</span>
+                </span>
               </Chip>
             );
           })}

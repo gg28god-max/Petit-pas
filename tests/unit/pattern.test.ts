@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { cards } from '@/content/generated/decks';
+import { cards, rows as deckRows } from '@/content/generated/decks';
 import { formatRange } from '@/lib/dates';
-import { cardLine } from '@/lib/cv/line';
+import { cardLine, cardLineParts } from '@/lib/cv/line';
 import { fillPattern } from '@/lib/pattern/fill';
 import { joinList } from '@/lib/pattern/join-list';
 import { PatternError, parsePattern } from '@/lib/pattern/parse';
@@ -61,6 +61,31 @@ describe('card lines', () => {
     expect(cardLine(card('U16'), { lang: 'fr', market: 'FR', picks: {} })).toBe('Personne de référence pour les questions de l’équipe');
     expect(cardLine(card('U16'), { lang: 'fr', market: 'OTHER', picks: {} })).toBe('Personne de référence pour les questions de l’équipe');
     expect(cardLine(card('U16'), { lang: 'fr', market: 'CA', picks: {} })).toBe('Personne-ressource pour les questions de l’équipe');
+  });
+  it('cardLineParts matches cardLine text across every card and locates active slots + hover previews', () => {
+    for (const c of cards) {
+      for (const lang of ['en', 'fr'] as const) {
+        const picks: Record<string, string[]> = {};
+        const firstRowId = c.rows[0];
+        if (firstRowId) {
+          const firstChip = deckRows[firstRowId]?.chips[0];
+          if (firstChip) picks[firstRowId] = [firstChip.id];
+        }
+        const plain = cardLine(c, { lang, market: 'CA', picks });
+        const parts = cardLineParts(c, { lang, market: 'CA', picks });
+        const joined = parts.map((p) => (p.kind === 'slot' ? (p.text ?? '') : p.text)).join('');
+        expect(joined).toBe(plain);
+      }
+    }
+    // Hovering a chip previews it right inside the active slot in exact grammatical position
+    const preview = cardLineParts(card('U01'), {
+      lang: 'en',
+      market: 'CA',
+      picks: {},
+      activeRowId: 'who',
+      previewChipId: 'customers',
+    });
+    expect(preview.some((p) => p.kind === 'slot' && p.preview && p.text?.includes('customers'))).toBe(true);
   });
 });
 
