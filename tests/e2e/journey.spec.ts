@@ -151,6 +151,27 @@ function itSupport(stepId: string, itemId?: string, change?: (s: Seed) => void) 
 }
 
 test.describe('role kits (R-76)', () => {
+  for (const lang of ['en', 'fr']) {
+    test(`pointing at an answer previews it without moving the answer buttons (${lang})`, async ({ page }) => {
+      await seed(page, itSupport('S2.6', BARISTA));
+      await open(page, `/${lang}/play`);
+      const chips = page.locator('main button[data-selected]');
+      const tops = () => chips.evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top + window.scrollY)));
+      for (const round of [1, 2]) {
+        await expect(chips.first()).toBeVisible();
+        await page.mouse.move(2, 2);
+        await settled(page);
+        const still = await tops();
+        for (let i = 0; i < still.length; i++) {
+          await chips.nth(i).hover();
+          await settled(page);
+          expect(await tops(), `question ${round}, answer ${i + 1}`).toEqual(still);
+        }
+        if (round === 1) await chips.last().click();
+      }
+    });
+  }
+
   test('shows its own cards, tools, knowledge and situations, and they reach the CV', async ({ page }) => {
     await seed(page, itSupport('S2.5', BARISTA, (s) => { s.experiences[0]!.cards = []; s.experiences[0]!.sortDone = false; }));
     await open(page, '/en/play');

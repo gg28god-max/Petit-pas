@@ -240,14 +240,10 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const sectionKey = exp?.kind === 'volunteer' ? 'journey.part_volunteer' : exp?.kind === 'other' ? 'journey.part_other' : 'journey.part_work';
   const entryView = exp ? experienceEntry(exp, cv, market) : undefined;
   const roleSubtitle = [entryView?.title, exp?.place.trim()].filter(Boolean).join(' · ') || undefined;
-  const parts = cardLineParts(card, {
-    lang: cv,
-    market,
-    picks,
-    present: exp?.current,
-    activeRowId: !showDone ? row?.id : undefined,
-    previewChipId: !showDone ? hoveredChipId : undefined,
-  });
+  const partsWith = (previewChipId?: string) =>
+    cardLineParts(card, { lang: cv, market, picks, present: exp?.current, activeRowId: !showDone ? row?.id : undefined, previewChipId });
+  const parts = partsWith(!showDone ? hoveredChipId : undefined);
+  const sizes = !showDone && row ? [partsWith(), ...row.chips.map((chip) => partsWith(chip.id))] : [];
   const totalSlots = Math.min(card.rows.length, MAX_CHIPS);
   const filledSlots = card.rows.filter((rId) => (picks[rId]?.length ?? 0) > 0).length;
 
@@ -282,6 +278,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
         sectionHeading={t(sectionKey)}
         roleSubtitle={roleSubtitle}
         parts={parts}
+        sizes={sizes}
         meaning={ui !== cv ? line(ui) : undefined}
         cv={cv}
         justLandedRowId={lastLanded.rowId}

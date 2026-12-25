@@ -13,6 +13,8 @@ type PaperSnippetProps = {
   roleSubtitle?: string;
   /** Segment-aware line parts (text, filled phrases, active slot). */
   parts: FilledPart[];
+  /** The line as it would look with each possible answer. Room is kept for the longest, so a preview never moves the buttons. */
+  sizes: FilledPart[][];
   /** Meaning in the app language when CV language differs (R-31). */
   meaning?: string;
   /** Language of the CV line itself. */
@@ -42,27 +44,72 @@ const PAPER_GRAIN_SVG =
  */
 function StaggeredPhrase({ text, landSeq, reduce }: { text: string; landSeq: number; reduce: boolean }) {
   if (reduce) return <>{text}</>;
-  const chars = Array.from(text);
-  const stepSec = Math.min(0.02, 0.24 / Math.max(1, chars.length));
+  const total = Array.from(text).length;
+  const stepSec = Math.min(0.02, 0.24 / Math.max(1, total));
+  // Letters are grouped by word, so a line breaks between words and wraps the same way as plain text.
+  const pieces = text.split(/( +)/).filter(Boolean);
+  const starts = pieces.map((_, i) => Array.from(pieces.slice(0, i).join('')).length);
 
   return (
     <>
-      {chars.map((ch, idx) => (
-        <motion.span
-          key={`${landSeq}-${idx}`}
-          initial={{ opacity: 0, y: 4, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{
-            delay: idx * stepSec,
-            duration: 0.14,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="inline-block whitespace-pre"
-        >
-          {ch}
-        </motion.span>
-      ))}
+      {pieces.map((piece, p) =>
+        piece.trim() === '' ? (
+          piece
+        ) : (
+          <span key={`${landSeq}-${p}`} className="whitespace-nowrap">
+            {Array.from(piece).map((ch, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 4, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: (starts[p]! + i) * stepSec, duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block whitespace-pre"
+              >
+                {ch}
+              </motion.span>
+            ))}
+          </span>
+        ),
+      )}
     </>
+  );
+}
+
+/** Shapes shared by the line people see and the hidden lines that keep its room. They must match. */
+const LINE = 'col-start-1 row-start-1 text-[1.0625rem] leading-relaxed font-semibold sm:text-lg';
+const FILLED = 'inline-block rounded-md';
+const FILLED_PAD = 'px-1.5 py-0.5';
+const SLOT = 'inline-flex min-h-[1.65em] items-center gap-1 rounded-md border-[1.5px] border-dashed px-2 py-0 align-baseline';
+const BLANK_PLUS = 'size-3.5 shrink-0 opacity-75';
+const CARET = 'inline-block h-[1em] w-[1.5px] rounded-full bg-[#434fd6]/75';
+const BLANK_LINE = 'inline-block w-6 border-b-[1.5px] border-dotted border-[#434fd6]/40';
+
+/** A hidden copy of the line that only takes up room, in the same grid cell as the real one. */
+function SizeLine({ parts }: { parts: FilledPart[] }) {
+  return (
+    <div aria-hidden="true" data-size-line className={cn(LINE, 'pointer-events-none invisible')}>
+      {parts.map((part, index) =>
+        part.kind === 'text' ? (
+          <span key={index}>{part.text}</span>
+        ) : part.kind === 'filled' ? (
+          <span key={index} className={cn(FILLED, FILLED_PAD)}>
+            {part.text}
+          </span>
+        ) : (
+          <span key={index} className={SLOT}>
+            {part.text ? (
+              <span>{part.text}</span>
+            ) : (
+              <>
+                <Plus className={BLANK_PLUS} strokeWidth={2.75} />
+                <span className={CARET} />
+                <span className={BLANK_LINE} />
+              </>
+            )}
+          </span>
+        ),
+      )}
+    </div>
   );
 }
 
@@ -72,12 +119,13 @@ function StaggeredPhrase({ text, landSeq, reduce }: { text: string; landSeq: num
  *   echoing Folio (no "Live line" text badge clutter).
  * - Shows the exact CV section + role/place so users immediately see where this bullet lives.
  * - Tactile paper "thud" + squash-and-stretch bubble drop-in + snappy letter-by-letter reveal.
- * - Live inline dashed blank with a quiet blinking ink caret that previews hovered chips in real time.
+ * - Live inline dashed blank with a still ink caret that previews hovered chips in real time.
  */
 export function PaperSnippet({
   sectionHeading,
   roleSubtitle,
   parts,
+  sizes,
   meaning,
   cv,
   justLandedRowId,
@@ -182,88 +230,90 @@ export function PaperSnippet({
             •
           </span>
           <div className="min-w-0 flex-1">
-            <p lang={cv === 'fr' ? 'fr' : 'en'} className="text-[1.0625rem] leading-relaxed font-semibold text-[#161938] sm:text-lg">
-              {parts.map((part, index) => {
-                if (part.kind === 'text') {
-                  return <span key={`t-${index}`}>{part.text}</span>;
-                }
+            <div className="grid">
+              <p lang={cv === 'fr' ? 'fr' : 'en'} className={cn(LINE, 'text-[#161938]')}>
+                {parts.map((part, index) => {
+                  if (part.kind === 'text') {
+                    return <span key={`t-${index}`}>{part.text}</span>;
+                  }
 
-                if (part.kind === 'filled') {
-                  const isFresh = part.rowId === justLandedRowId && landSeq > 0;
+                  if (part.kind === 'filled') {
+                    const isFresh = part.rowId === justLandedRowId && landSeq > 0;
+                    return (
+                      <motion.span
+                        key={`f-${part.rowId}-${isFresh ? landSeq : 'settled'}`}
+                        initial={
+                          isFresh && !reduce
+                            ? { y: -7, scaleX: 0.88, scaleY: 1.14, rotate: -1.4, backgroundColor: 'rgba(67, 79, 214, 0.20)' }
+                            : false
+                        }
+                        animate={
+                          isFresh && !reduce
+                            ? {
+                                y: [null, 1, 0],
+                                scaleX: [null, 1.06, 0.99, 1],
+                                scaleY: [null, 0.93, 1.01, 1],
+                                rotate: [null, 0.4, 0],
+                                backgroundColor: done ? 'rgba(67, 79, 214, 0)' : 'rgba(67, 79, 214, 0.09)',
+                              }
+                            : {
+                                y: 0,
+                                scaleX: 1,
+                                scaleY: 1,
+                                rotate: 0,
+                                backgroundColor: done ? 'rgba(67, 79, 214, 0)' : 'rgba(67, 79, 214, 0.09)',
+                              }
+                        }
+                        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                        className={cn(
+                          FILLED,
+                          'origin-bottom transition-colors duration-300',
+                          done ? 'text-[#161938]' : cn(FILLED_PAD, 'text-[#3641b8]'),
+                        )}
+                      >
+                        {isFresh ? <StaggeredPhrase text={part.text} landSeq={landSeq} reduce={reduce} /> : part.text}
+                      </motion.span>
+                    );
+                  }
+
+                  // Active fill-in-the-blank slot (empty or live chip hover preview)
+                  const hasPreview = Boolean(part.preview && part.text);
+                  const hasFallback = Boolean(!part.preview && part.text);
                   return (
                     <motion.span
-                      key={`f-${part.rowId}-${isFresh ? landSeq : 'settled'}`}
-                      initial={
-                        isFresh && !reduce
-                          ? { y: -7, scaleX: 0.88, scaleY: 1.14, rotate: -1.4, backgroundColor: 'rgba(67, 79, 214, 0.20)' }
-                          : false
-                      }
-                      animate={
-                        isFresh && !reduce
-                          ? {
-                              y: [null, 1, 0],
-                              scaleX: [null, 1.06, 0.99, 1],
-                              scaleY: [null, 0.93, 1.01, 1],
-                              rotate: [null, 0.4, 0],
-                              backgroundColor: done ? 'rgba(67, 79, 214, 0)' : 'rgba(67, 79, 214, 0.09)',
-                            }
-                          : {
-                              y: 0,
-                              scaleX: 1,
-                              scaleY: 1,
-                              rotate: 0,
-                              backgroundColor: done ? 'rgba(67, 79, 214, 0)' : 'rgba(67, 79, 214, 0.09)',
-                            }
-                      }
-                      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                      key={`s-${part.rowId}`}
+                      aria-hidden={!hasFallback ? true : undefined}
+                      layout={!reduce}
+                      initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                       className={cn(
-                        'inline-block origin-bottom rounded-md transition-colors duration-300',
-                        done ? 'px-0 py-0 text-[#161938]' : 'px-1.5 py-0.5 text-[#3641b8]',
+                        SLOT,
+                        'transition-colors duration-150',
+                        hasPreview
+                          ? 'border-[#434fd6]/70 bg-[#434fd6]/12 text-[#3641b8]'
+                          : 'border-[#434fd6]/45 bg-[#434fd6]/[0.06] text-[#434fd6]',
                       )}
                     >
-                      {isFresh ? <StaggeredPhrase text={part.text} landSeq={landSeq} reduce={reduce} /> : part.text}
+                      {hasPreview ? (
+                        <span className="font-semibold">{part.text}</span>
+                      ) : hasFallback ? (
+                        <span>{part.text}</span>
+                      ) : (
+                        <>
+                          <Plus className={BLANK_PLUS} strokeWidth={2.75} />
+                          <span className={CARET} />
+                          <span className={BLANK_LINE} />
+                        </>
+                      )}
                     </motion.span>
                   );
-                }
-
-                // Active fill-in-the-blank slot (empty or live chip hover preview)
-                const hasPreview = Boolean(part.preview && part.text);
-                const hasFallback = Boolean(!part.preview && part.text);
-                return (
-                  <motion.span
-                    key={`s-${part.rowId}`}
-                    aria-hidden={!hasFallback ? true : undefined}
-                    layout={!reduce}
-                    initial={reduce ? false : { opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                    className={cn(
-                      'inline-flex min-h-[1.65em] items-center gap-1 rounded-md border-[1.5px] border-dashed px-2 py-0 align-baseline transition-colors duration-150',
-                      hasPreview
-                        ? 'border-[#434fd6]/70 bg-[#434fd6]/12 text-[#3641b8]'
-                        : 'border-[#434fd6]/45 bg-[#434fd6]/[0.06] text-[#434fd6]',
-                    )}
-                  >
-                    {hasPreview ? (
-                      <span className="font-semibold">{part.text}</span>
-                    ) : hasFallback ? (
-                      <span>{part.text}</span>
-                    ) : (
-                      <>
-                        <Plus className="size-3.5 shrink-0 opacity-75" strokeWidth={2.75} />
-                        <span
-                          className={cn(
-                            'inline-block h-[1em] w-[1.5px] rounded-full bg-[#434fd6]/75',
-                            !reduce && 'animate-pulse',
-                          )}
-                        />
-                        <span className="inline-block w-6 border-b-[1.5px] border-dotted border-[#434fd6]/40" />
-                      </>
-                    )}
-                  </motion.span>
-                );
-              })}
-            </p>
+                })}
+              </p>
+              {sizes.map((size, index) => (
+                <SizeLine key={index} parts={size} />
+              ))}
+            </div>
 
             {meaning ? <p className="mt-1.5 text-sm leading-snug text-[#555a78]">{meaning}</p> : null}
           </div>
