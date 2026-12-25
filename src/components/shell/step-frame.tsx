@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, Lightbulb } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
@@ -71,7 +71,6 @@ export function StepFrame({
   const coachId = useId();
   const [openKey, setOpenKey] = useState<string | null>(null);
   const coachOpen = Boolean(coach && openKey === stepKey);
-  const speechText = typeof hint === 'string' && hint.trim() ? `${question} ${hint}` : question;
 
   useEffect(() => {
     if (first.current) {
@@ -123,17 +122,21 @@ export function StepFrame({
                 className="group relative shrink-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:size-28" />
-                <span
+                {/* Subtle hand-drawn pencil lightbulb floating above Folio's shoulder */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/coach/pencil/lightbulb.webp"
+                  alt=""
                   aria-hidden="true"
+                  width={28}
+                  height={28}
                   className={cn(
-                    'pointer-events-none absolute right-0.5 bottom-1 grid size-5 place-items-center rounded-full shadow-raise transition-all duration-150 sm:right-1 sm:bottom-1.5 sm:size-6',
+                    'pointer-events-none absolute -top-1.5 -left-1 size-5 object-contain select-none transition-all duration-200 sm:-top-1 sm:-left-1.5 sm:size-7',
                     coachOpen
-                      ? 'scale-105 bg-primary text-primary-foreground'
-                      : 'bg-card/95 text-blurple-soft group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground',
+                      ? 'scale-110 -rotate-6 opacity-100'
+                      : 'opacity-70 group-hover:scale-110 group-hover:-rotate-6 group-hover:opacity-100',
                   )}
-                >
-                  <Lightbulb className="size-3 sm:size-3.5" strokeWidth={2.5} />
-                </span>
+                />
               </button>
             ) : (
               <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:size-28" />
@@ -151,7 +154,6 @@ export function StepFrame({
               open={coachOpen}
               onClose={() => setOpenKey(null)}
               coach={coach}
-              speechText={speechText}
             />
           ) : null}
           <div className="flex flex-1 flex-col gap-4">{children}</div>

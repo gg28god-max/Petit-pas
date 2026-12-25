@@ -4,19 +4,21 @@ import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { defaultState } from '@/store/schema';
 
 describe('getFolioCoach', () => {
-  it('provides non-empty bilingual tips and cheers for every step kind in EN, FR-CA, and FR-FR', () => {
+  it('provides clean bilingual tips (no em dashes) and sketches for every step kind in EN, FR-CA, and FR-FR', () => {
     const state = defaultState();
     const kinds = Array.from(new Set<StepKind>(ALL_STEPS.map((s) => s.kind)));
     for (const kind of kinds) {
-      const en = getFolioCoach(kind, state, 'en', 'CA');
-      const frCa = getFolioCoach(kind, state, 'fr', 'CA');
-      const frFr = getFolioCoach(kind, state, 'fr', 'FR');
-      expect(en.tip.length).toBeGreaterThan(15);
-      expect(frCa.tip.length).toBeGreaterThan(15);
-      expect(frFr.tip.length).toBeGreaterThan(15);
-      expect(en.speechLang).toBe('en-CA');
-      expect(frCa.speechLang).toBe('fr-CA');
-      expect(frFr.speechLang).toBe('fr-FR');
+      for (const coach of [
+        getFolioCoach(kind, state, 'en', 'CA'),
+        getFolioCoach(kind, state, 'fr', 'CA'),
+        getFolioCoach(kind, state, 'fr', 'FR'),
+      ]) {
+        expect(coach.tip.length).toBeGreaterThan(15);
+        expect(coach.tip).not.toContain('—');
+        expect(coach.cheer).not.toContain('—');
+        if (coach.example) expect(coach.example).not.toContain('—');
+        expect(['lightbulb', 'map-pin', 'magnifier', 'diploma']).toContain(coach.sketch);
+      }
     }
   });
 
@@ -39,5 +41,6 @@ describe('getFolioCoach', () => {
     });
     const coach = getFolioCoach('levelUp', state, 'en', 'CA');
     expect(coach.cheer).toContain('2 solid CV lines');
+    expect(coach.cheer).not.toContain('—');
   });
 });

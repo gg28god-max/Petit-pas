@@ -5,34 +5,35 @@ import type { StepKind } from '@/lib/journey/steps';
 import { frScreen } from '@/lib/typography';
 import type { CvState } from '@/store/schema';
 
+export type CoachSketchId = 'lightbulb' | 'map-pin' | 'magnifier' | 'diploma';
+
 export type FolioCoachContent = {
   /** Accessible button label for tapping Folio. */
   triggerLabel: string;
-  /** Short header inside the tip card ("Folio's tip" / "Astuce de Folio"). */
+  /** Short accessible title for the tip card ("Folio's tip" / "Astuce de Folio"). */
   title: string;
-  /** Concise 1–2 sentence recruiter-backed tip for the current step. */
+  /** Hand-drawn 2B pencil sketch supporting this tip. */
+  sketch: CoachSketchId;
+  /** Concise 1–2 sentence recruiter-backed tip for the current step (zero em dashes). */
   tip: string;
-  /** Optional micro-label for the example ("Example" / "Exemple"). */
+  /** Micro-label for the example ("Example" / "Exemple"). */
   exampleLabel: string;
   /** Optional concrete sample answer or transformation for this step. */
   example?: string;
   /** Dynamic, progress-aware encouragement line based on the user's real CV state. */
   cheer: string;
-  /** Read-aloud button labels (browser-local Web Speech API, zero network calls). */
-  listenLabel: string;
-  stopLabel: string;
   closeLabel: string;
-  /** BCP-47 speech locale matching user language + market. */
-  speechLang: 'en-CA' | 'fr-CA' | 'fr-FR';
 };
 
 type TipEntry = {
+  sketch: CoachSketchId;
   tip: T;
   example?: T;
 };
 
 const TIPS: Record<StepKind, TipEntry> = {
   market: {
+    sketch: 'map-pin',
     tip: {
       en: 'Canada and France use slightly different CV formats (Letter vs A4, date style, and phrasing). Picking your region sets everything up for you.',
       fr: {
@@ -42,18 +43,21 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   cvLang: {
+    sketch: 'map-pin',
     tip: {
-      en: 'You can answer in one language while Petit Pas writes your CV in another—helpful when applying in a second language.',
-      fr: 'Vous pouvez répondre dans une langue pendant que Petit Pas rédige votre CV dans une autre — très pratique pour postuler dans une autre langue.',
+      en: 'You can answer in one language while Petit Pas writes your CV in another. That is handy when applying in a second language.',
+      fr: 'Vous pouvez répondre dans une langue pendant que Petit Pas rédige votre CV dans une autre. C’est très pratique pour postuler dans une autre langue.',
     },
   },
   lesson: {
+    sketch: 'lightbulb',
     tip: {
-      en: 'Quick tips like this show what recruiters look for in the first few seconds. There is no test score—tap freely.',
+      en: 'Quick tips like this show what recruiters look for in the first few seconds. There is no test score, so tap freely.',
       fr: 'Ces petits repères montrent ce que les recruteurs regardent en premier. Il n’y a aucune note : touchez librement.',
     },
   },
   name: {
+    sketch: 'map-pin',
     tip: {
       en: 'Use the name you want employers to call you. No title (Mr/Ms) and no date of birth or photo needed in Canada.',
       fr: {
@@ -67,8 +71,9 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   city: {
+    sketch: 'map-pin',
     tip: {
-      en: 'City alone is enough—recruiters do not need your full street address, and leaving it off protects your privacy.',
+      en: 'City alone is enough. Recruiters do not need your full street address, and leaving it off protects your privacy.',
       fr: 'La ville suffit : les recruteurs n’ont pas besoin de votre adresse complète, et cela protège votre vie privée.',
     },
     example: {
@@ -77,6 +82,7 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   phone: {
+    sketch: 'map-pin',
     tip: {
       en: 'A phone number where someone can leave a voicemail helps employers reach you fast. You can always skip and add it later.',
       fr: 'Un numéro où l’on peut vous laisser un message vocal aide les employeurs à vous joindre vite. Vous pouvez aussi le rajouter plus tard.',
@@ -87,8 +93,9 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   email: {
+    sketch: 'map-pin',
     tip: {
-      en: 'A clean firstname.lastname address looks great to recruiters—but any email you check regularly works fine.',
+      en: 'A clean firstname.lastname address looks great to recruiters, though any email you check regularly works fine.',
       fr: 'Une adresse simple (prenom.nom@…) fait très propre, mais toute adresse que vous consultez régulièrement convient.',
     },
     example: {
@@ -97,21 +104,24 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   kind: {
+    sketch: 'lightbulb',
     tip: {
       en: 'Paid jobs, volunteering, school teams, caregiving, and personal projects all build real skills employers value.',
       fr: 'Emplois payés, bénévolat, projets d’école, entraide familiale ou projets personnels : tout cela développe de vraies compétences.',
     },
   },
   world: {
+    sketch: 'map-pin',
     tip: {
-      en: 'Pick the place closest to what you did—it just chooses the most relevant everyday activity cards for the next step.',
+      en: 'Pick the place closest to what you did. It simply chooses the most relevant everyday activity cards for the next step.',
       fr: 'Choisissez le milieu le plus proche de votre expérience : cela permet simplement de vous proposer des cartes plus pertinentes.',
     },
   },
   role: {
+    sketch: 'magnifier',
     tip: {
-      en: 'Search in everyday words (like "cashier" or "helping customers")—or tap to name your role after sorting what you did.',
-      fr: 'Cherchez avec des mots simples (comme « caisse » ou « accueil ») — ou nommez votre rôle après avoir trié vos tâches.',
+      en: 'Search in everyday words (like "cashier" or "helping customers"), or name your role after sorting what you did.',
+      fr: 'Cherchez avec des mots simples (comme « caisse » ou « accueil »), ou nommez votre rôle après avoir trié vos tâches.',
     },
     example: {
       en: 'Barista · Sales Representative · Volunteer Coordinator',
@@ -122,22 +132,25 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   roleAfter: {
+    sketch: 'magnifier',
     tip: {
-      en: 'Now that you picked what you actually did, choose the title that sounds closest—you can type your own wording anytime.',
-      fr: 'Maintenant que vous avez choisi ce que vous faisiez, prenez le titre le plus proche — vous pouvez aussi écrire le vôtre.',
+      en: 'Now that you picked what you actually did, choose the title that sounds closest. You can type your own wording anytime.',
+      fr: 'Maintenant que vous avez choisi ce que vous faisiez, prenez le titre le plus proche. Vous pouvez aussi écrire le vôtre.',
     },
   },
   placeDates: {
+    sketch: 'map-pin',
     tip: {
-      en: 'Rough dates—even just the year—are completely fine. Recruiters look for the big picture, not exact days.',
-      fr: 'Des dates approximatives — même juste l’année — suffisent largement. Les recruteurs cherchent surtout la vue d’ensemble.',
+      en: 'Rough dates, even just the year, are completely fine. Recruiters look for the big picture, not exact days.',
+      fr: 'Des dates approximatives, même juste l’année, suffisent largement. Les recruteurs cherchent surtout la vue d’ensemble.',
     },
     example: {
-      en: 'Café du Coin, Montréal · June 2024 – Present',
+      en: 'Café du Coin, Montréal · June 2024 to Present',
       fr: { CA: 'Café du Coin, Montréal · Depuis juin 2024', FR: 'Café du Coin, Lyon · Depuis juin 2024' },
     },
   },
   sort: {
+    sketch: 'magnifier',
     tip: {
       en: 'Go with your gut! "Did this a lot!" moves your strongest points to the top. Tapping "Not me" is completely normal.',
       fr: 'Fiez-vous à votre instinct ! « Fait souvent ! » place vos meilleurs points en haut. Passer des cartes avec « Pas moi » est tout à fait normal.',
@@ -148,102 +161,118 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   levelUp: {
+    sketch: 'lightbulb',
     tip: {
-      en: 'One concrete detail—a number, how often, or how you did it—helps a recruiter picture you on the job in 6 seconds.',
+      en: 'Adding one concrete detail (a number, how often, or how you did it) helps a recruiter picture you on the job in 6 seconds.',
       fr: 'Un seul détail concret (un chiffre, la fréquence ou la façon de faire) aide un recruteur à vous imaginer en poste en quelques secondes.',
     },
     example: {
-      en: '• Serve 50 to 100 customers a day in English and French',
-      fr: '• Accueil et service de 50 à 100 personnes par jour',
+      en: 'Serve 50 to 100 customers a day in English and French',
+      fr: 'Accueil et service de 50 à 100 personnes par jour',
     },
   },
   flip: {
+    sketch: 'magnifier',
     tip: {
       en: 'Recruiters search CVs for these exact skill words. Only add the ones that feel genuinely true for you.',
       fr: 'Les recruteurs repèrent ces mots-clés en un coup d’œil. Ajoutez uniquement ceux qui vous ressemblent vraiment.',
     },
   },
   another: {
+    sketch: 'lightbulb',
     tip: {
       en: 'One or two solid experiences are plenty for a great first CV. Adding a volunteer role or project can also show range.',
       fr: 'Une ou deux expériences bien décrites suffisent pour un excellent CV. Un bénévolat ou un projet peut aussi faire la différence.',
     },
   },
   pickTools: {
+    sketch: 'lightbulb',
     tip: {
       en: 'Count tools you used at work, in class, or on personal projects. You do not need to be an expert to list a tool.',
       fr: 'Comptez les outils utilisés au travail, en cours ou dans vos projets. Pas besoin d’être expert pour les mentionner.',
     },
   },
   pickTopics: {
+    sketch: 'lightbulb',
     tip: {
-      en: 'Pick areas you have actually practiced—even a little. They help show employers what you already know.',
+      en: 'Pick areas you have actually practiced, even a little. They help show employers what you already know.',
       fr: 'Choisissez les sujets que vous avez réellement pratiqués, même un peu : ils montrent ce que vous connaissez déjà.',
     },
   },
   bestTools: {
+    sketch: 'magnifier',
     tip: {
       en: 'A short, focused list of your top tools reads much stronger on a CV than a huge wall of software names.',
       fr: 'Une liste courte de vos meilleurs outils a beaucoup plus d’impact sur un CV qu’une longue liste de logiciels.',
     },
   },
   bestTopics: {
+    sketch: 'magnifier',
     tip: {
-      en: 'Highlight the areas you want to be hired for next—keeping your Skills section sharp makes it easy to scan.',
+      en: 'Highlight the areas you want to be hired for next. Keeping your Skills section sharp makes it easy to scan.',
       fr: 'Mettez en avant les sujets sur lesquels vous voulez travailler ensuite : une rubrique Compétences ciblée se lit beaucoup mieux.',
     },
   },
   pickCan: {
+    sketch: 'lightbulb',
     tip: {
       en: 'Tap anything you feel comfortable doing. We will use your picks to bring up matching real-world examples next.',
       fr: 'Touchez ce que vous savez faire à l’aise : vos choix serviront à vous proposer des exemples concrets juste après.',
     },
   },
   pickStrong: {
+    sketch: 'lightbulb',
     tip: {
-      en: 'Think about what teammates, friends, or teachers naturally count on you for—two or three honest strengths are ideal.',
+      en: 'Think about what teammates, friends, or teachers naturally count on you for. Two or three honest strengths are ideal.',
       fr: 'Pensez à ce pour quoi vos collègues, amis ou professeurs comptent sur vous : deux ou trois atouts sincères suffisent.',
     },
   },
   scenario: {
+    sketch: 'lightbulb',
     tip: {
-      en: 'There is no trick question here—pick what sounds most like how you actually react, and we will translate it into CV strengths.',
+      en: 'There is no trick question here. Pick what sounds most like how you actually react, and we will turn it into CV strengths.',
       fr: 'Il n’y a aucun piège ici : choisissez ce qui correspond le plus à votre façon naturelle de réagir.',
     },
   },
   toolGrid: {
+    sketch: 'lightbulb',
     tip: {
-      en: 'Include everyday tools too (cash registers, spreadsheets, messaging apps, kitchen or warehouse gear)—employers look for them.',
+      en: 'Include everyday tools too (cash registers, spreadsheets, messaging apps, kitchen or warehouse gear). Employers look for them.',
       fr: 'Pensez aussi aux outils du quotidien (caisse, tableur, outils de messagerie, équipement d’atelier) : les employeurs les recherchent.',
     },
   },
   toolLadder: {
+    sketch: 'lightbulb',
     tip: {
-      en: 'Be honest about your comfort level—it helps you feel confident if an interviewer asks about a tool.',
+      en: 'Be honest about your comfort level. It helps you feel confident if an interviewer asks about a tool.',
       fr: 'Restez sincère sur votre niveau d’aisance : vous serez beaucoup plus confiant(e) si on vous pose la question en entretien.',
     },
   },
   knowledge: {
+    sketch: 'magnifier',
     tip: {
-      en: 'Choose the topics you have real hands-on experience with—they round out your Skills section neatly.',
+      en: 'Choose the topics you have real hands-on experience with. They round out your Skills section neatly.',
       fr: 'Sélectionnez les domaines dans lesquels vous avez une vraie pratique : ils complètent bien vos compétences.',
     },
   },
   skillList: {
+    sketch: 'magnifier',
     tip: {
       en: 'Aim for a clean, focused set of skills you can talk about in an interview. You can turn any item on or off anytime.',
       fr: 'Visez une sélection claire de compétences dont vous pouvez parler en entrevue. Vous pouvez tout ajuster à tout moment.',
     },
   },
   eduLevel: {
+    sketch: 'diploma',
     tip: {
       en: 'Diplomas from another country, unfinished programs, and short training courses all count on your CV.',
       fr: 'Diplômes obtenus à l’étranger, études en cours ou formations courtes : tout compte sur un CV.',
     },
   },
   eduSchool: {
+    sketch: 'diploma',
     tip: {
-      en: 'The school name and program are plenty—no need to list grades unless you want to.',
+      en: 'The school name and program are plenty. There is no need to list grades unless you want to.',
       fr: 'Le nom de l’établissement et du programme suffit : pas besoin d’ajouter vos notes.',
     },
     example: {
@@ -252,30 +281,35 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   eduStatus: {
+    sketch: 'diploma',
     tip: {
       en: 'If you are still studying, listing your expected year shows employers you are actively building your skills.',
       fr: 'Si vous étudiez encore, indiquer l’année prévue montre que vous continuez activement à vous former.',
     },
   },
   eduAnother: {
+    sketch: 'diploma',
     tip: {
-      en: 'Your highest or most relevant diploma is usually enough—add another only if it supports the jobs you want.',
+      en: 'Your highest or most relevant diploma is usually enough. Add another only if it supports the jobs you want.',
       fr: 'Votre diplôme le plus élevé ou le plus pertinent suffit souvent : ajoutez-en un autre seulement s’il appuie votre objectif.',
     },
   },
   languages: {
+    sketch: 'map-pin',
     tip: {
       en: 'Speaking two or more languages is a big advantage. If you only speak one language, it stays off the CV automatically.',
       fr: 'Parler deux langues ou plus est un vrai atout. Si vous n’en parlez qu’une, la rubrique reste discrètement masquée.',
     },
   },
   languageLadder: {
+    sketch: 'map-pin',
     tip: {
-      en: 'Pick the level that matches how comfortable you are at work—honesty prevents awkward surprises in interviews.',
+      en: 'Pick the level that matches how comfortable you are at work. Honesty prevents awkward surprises in interviews.',
       fr: 'Choisissez le niveau où vous êtes vraiment à l’aise au travail : l’honnêteté évite toute mauvaise surprise en entretien.',
     },
   },
   certificates: {
+    sketch: 'diploma',
     tip: {
       en: 'First aid, food safety, WHMIS/SIMDUT, driver’s licence, or short online certificates can tip the scales in your favour.',
       fr: {
@@ -285,6 +319,7 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   intro1: {
+    sketch: 'lightbulb',
     tip: {
       en: 'Your intro is just 2 quick sentences at the top of your CV so a recruiter understands your background right away.',
       fr: 'Votre profil tient en 2 courtes phrases en haut du CV pour qu’un recruteur saisisse vite votre parcours.',
@@ -295,26 +330,30 @@ const TIPS: Record<StepKind, TipEntry> = {
     },
   },
   intro2: {
+    sketch: 'lightbulb',
     tip: {
       en: 'Naming the kind of role you want helps recruiters immediately see where you fit on their team.',
       fr: 'Préciser le type de poste recherché aide les recruteurs à voir tout de suite où vous auriez votre place.',
     },
   },
   introReview: {
+    sketch: 'magnifier',
     tip: {
-      en: 'Read it out loud once—if it sounds natural and honest to you, it is ready for your CV.',
+      en: 'Read it out loud once. If it sounds natural and honest to you, it is ready for your CV.',
       fr: 'Relisez-le une fois à voix haute : s’il vous paraît naturel et fidèle à qui vous êtes, il est prêt.',
     },
   },
   checklist: {
+    sketch: 'magnifier',
     tip: {
       en: 'One clean, airy page beats two crowded ones. Tap any item to polish it, or head straight to download.',
       fr: 'Une page claire et aérée vaut mieux que deux pages chargées. Touchez un élément pour le peaufiner, ou passez au téléchargement.',
     },
   },
   download: {
+    sketch: 'diploma',
     tip: {
-      en: 'Everything stays on your device—download your PDF anytime, and save a private backup file if you want to edit later.',
+      en: 'Everything stays on your device. Download your PDF anytime, and save a private backup file if you want to edit later.',
       fr: 'Tout reste sur votre appareil : téléchargez votre PDF quand vous voulez, et gardez une copie privée pour le modifier plus tard.',
     },
   },
@@ -332,8 +371,8 @@ function buildCheer(state: CvState, ui: Lang, market: Market): string {
 
   if (bullets >= 2) {
     return ui === 'en'
-      ? `You already built ${bullets} solid CV lines—you’re doing great.`
-      : frScreen(`Vous avez déjà ${bullets} belles lignes sur votre CV — bravo !`);
+      ? `You already built ${bullets} solid CV lines. You’re doing great.`
+      : frScreen(`Vous avez déjà ${bullets} belles lignes sur votre CV. Bravo !`);
   }
   if (skills >= 3) {
     return ui === 'en'
@@ -342,12 +381,12 @@ function buildCheer(state: CvState, ui: Lang, market: Market): string {
   }
   if (doneStages >= 2) {
     return ui === 'en'
-      ? `${doneStages} sections done already—and you can tweak anything later.`
-      : frScreen(`Déjà ${doneStages} sections terminées — et vous pourrez tout ajuster plus tard.`);
+      ? `${doneStages} sections done already, and you can tweak anything later.`
+      : frScreen(`Déjà ${doneStages} sections terminées, et vous pourrez tout ajuster plus tard.`);
   }
   return pickText(
     {
-      en: 'No wrong answers here—you can skip or edit anything anytime.',
+      en: 'No wrong answers here. You can skip or edit anything anytime.',
       fr: 'Aucune mauvaise réponse ici : vous pouvez passer ou modifier chaque étape plus tard.',
     },
     ui,
@@ -364,13 +403,11 @@ export function getFolioCoach(kind: StepKind, state: CvState, ui: Lang, market: 
   return {
     triggerLabel: ui === 'en' ? 'Tap Folio for a tip and example' : 'Touchez Folio pour une astuce et un exemple',
     title: ui === 'en' ? 'Folio’s tip' : 'Astuce de Folio',
+    sketch: entry.sketch,
     tip: pickText(entry.tip, ui, market),
     exampleLabel: ui === 'en' ? 'Example' : 'Exemple',
     example: entry.example ? pickText(entry.example, ui, market) : undefined,
     cheer: buildCheer(state, ui, market),
-    listenLabel: ui === 'en' ? 'Listen' : 'Écouter',
-    stopLabel: ui === 'en' ? 'Stop' : 'Arrêter',
     closeLabel: ui === 'en' ? 'Close tip' : 'Fermer l’astuce',
-    speechLang: ui === 'en' ? 'en-CA' : market === 'FR' ? 'fr-FR' : 'fr-CA',
   };
 }
