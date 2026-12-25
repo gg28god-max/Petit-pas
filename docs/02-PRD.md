@@ -41,7 +41,7 @@
 
 **Goals for v1**
 1. A person who has avoided their CV finishes a downloadable page, says every line is true, and does not feel judged.
-2. The first CV line appears within two minutes of reaching the "What you've done" stage.
+2. The first CV line appears within two minutes of reaching the "Work Experience" stage.
 3. One journey gives an English CV and a French CV, for Canada and for France.
 
 **Non-goals for v1:** AI writing, accounts, cover letters, tailoring to a job ad, Word export, more than two languages.
@@ -73,7 +73,7 @@ We track nothing about real users (R-62), so these checks happen in tests and us
 | R-04 | No timers, countdowns or time limits anywhere |
 | R-05 | The current part of the progress bar fills as the person goes. Screen readers hear what is left in small numbers ("2 quick taps left"), never a total step count |
 | R-06 | Typing only for names, places, contact details and an optional custom job title. Never "describe…" questions. Dates use pickers |
-| R-07 | The CV preview is never blank. Soft example lines show where content will go |
+| R-07 | The CV preview is never blank. Beside a question, every part of the CV shows from the start, the empty ones too (R-79) |
 | R-08 | Tone is warm, light and adult. No baby talk, fear or guilt. We say "small step" and « petit pas » |
 | R-09 | No red for mistakes. "Not quite" uses the amber panel with "Try again" and "See answer" |
 | R-10 | Folio, the mascot, is never sad, angry or disappointed |
@@ -87,11 +87,11 @@ We track nothing about real users (R-62), so these checks happen in tests and us
 ### 5.1 Overview
 
 ```
- 0 Welcome  →  1 About you  →  2 What you've done  →  3 What you're good at
-     →  4 What you've learned  →  5 Little extras  →  6 Your intro  →  7 Ready to fly
+ 0 Start  →  1 Name and contact  →  2 Work Experience  →  3 Skills
+     →  4 Education  →  5 Languages and Certifications  →  6 Profile  →  7 Download
 ```
 
-The start screen has one sentence and one main button. The roadmap has its own screen: one path with one glowing next step (research report, section 6.2). Each screen has one job (the user's decision, 22 Dec 2026). On a wide screen, the menu is on the left and the live CV sits beside the question. On a phone, it is a "Your CV" panel that slides up.
+The start screen has one sentence and one main button. The roadmap has its own screen: one path with one glowing next step (research report, section 6.2). Each screen has one job (the user's decision, 22 Dec 2026). On a wide screen, the menu is on the left and the CV map (R-79) sits beside the question. On a phone, a tiny picture of the CV shows the current part, and a tap opens the map in a panel that slides up.
 
 | ID | Rule |
 |---|---|
@@ -100,6 +100,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-15 | Each lesson takes 60 seconds or less, has at most 3 items, and always shows "I know this, skip" |
 | R-16 | Lessons compare two examples, give the reason after the choice, and end on a good example |
 | R-17 | The intro (profile) is built last, from earlier answers |
+| R-79 | **The CV map** (the user's request, 25 Dec 2026). People always see which part of the CV they are filling. Stages carry the CV's own headings. Every question names its part ("On your CV: Skills"), and the map shows all the parts in the CV's real order with that one lit and marked "You are here". It follows where the answer goes: tools asked during a job light Skills. Empty parts say what goes there, and "Optional", "Add later" or "We'll write this last" when that helps. One language alone says why it stays off the CV. An earlier part can be opened from the map, then the person comes back. None of these notes reach the PDF |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -109,14 +110,14 @@ The lessons in this table are not shown for now (see above). Step and lesson IDs
 
 | Stage | Steps | What lands on the CV |
 |---|---|---|
-| **0 Welcome** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
-| **1 About you** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. **Milestone 1** when the name appears |
-| **2 What you've done** (coral) | Lesson L3 · then for each experience: S2.1 Kind (paid, volunteering, something else) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · with a role kit, "Your skills" (R-77): S2.4b Tools, S2.4e Topics, S2.4f and S2.4g Your best ones (R-78), S2.4c What you can do, S2.4d What people count on you for · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
-| **3 What you're good at** (mint) | Lesson L6 · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.4b Your best tools (R-78), S3.5, S3.5b What you needed to know, S3.5e Your best topics (R-78), S3.5c–S3.5d two situations, S3.6. S3.4 is left out when S2.4b was answered, S3.5b when S2.4e was | Skills. **Milestone 3** at the end |
-| **4 What you've learned** (sunny) | S4.1 Level reached · S4.2 School and program · S4.3 Status and year · S4.4 Another? | Education |
-| **5 Little extras** (lilac) | S5.1 Languages · S5.2 How well? (a deck) · S5.3 Certificates | Languages, certifications |
-| **6 Your intro** (peach) | Lesson L8 · S6.1 Sentence 1 · S6.2 Sentence 2 · S6.3 Review | Profile |
-| **7 Ready to fly** (mint tint) | Lesson L7 · S7.1 Friendly checklist · S7.2 Download, copy, save | **Milestone 4.** Confetti, once |
+| **0 Start** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
+| **1 Name and contact** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. **Milestone 1** when the name appears |
+| **2 Work Experience** (coral) | Lesson L3 · then for each experience: S2.1 Kind (paid, volunteering, something else) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · with a role kit, "Your skills" (R-77): S2.4b Tools, S2.4e Topics, S2.4f and S2.4g Your best ones (R-78), S2.4c What you can do, S2.4d What people count on you for · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
+| **3 Skills** (mint) | Lesson L6 · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.4b Your best tools (R-78), S3.5, S3.5b What you needed to know, S3.5e Your best topics (R-78), S3.5c–S3.5d two situations, S3.6. S3.4 is left out when S2.4b was answered, S3.5b when S2.4e was | Skills. **Milestone 3** at the end |
+| **4 Education** (sunny) | S4.1 Level reached · S4.2 School and program · S4.3 Status and year · S4.4 Another? | Education |
+| **5 Languages and Certifications** (lilac) | S5.1 Languages · S5.2 How well? (a deck) · S5.3 Certificates | Languages, certifications |
+| **6 Profile** (peach) | Lesson L8 · S6.1 Sentence 1 · S6.2 Sentence 2 · S6.3 Review | Profile |
+| **7 Download** (mint tint) | Lesson L7 · S7.1 Friendly checklist · S7.2 Download, copy, save | **Milestone 4.** Confetti, once |
 
 - **Milestone 2** comes when stage 1 is finished.
 - **Size:** 33 steps (plus 8 lessons when they are on) for a CV with one experience. Each extra experience adds about 8 steps. At 30 to 60 seconds a step, that is 25 to 40 minutes over one to five sittings. This is a design goal to test.
@@ -346,7 +347,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17 |
+| Journey | R-13 to R-17, R-79 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

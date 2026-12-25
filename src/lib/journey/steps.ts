@@ -73,17 +73,17 @@ export const LESSONS_ON: boolean = false;
 
 /** Every step, lessons included, in PRD order. */
 export const ALL_STEPS: StepDef[] = [
-  // 0 Welcome. S0.1 is the welcome screen itself (app language, sound, privacy line).
+  // 0 Start. S0.1 is the welcome screen itself (app language, sound, privacy line).
   { id: 'S0.2', stage: 0, kind: 'market' },
   { id: 'S0.3', stage: 0, kind: 'cvLang' },
   lesson('L1', 0),
-  // 1 About you
+  // 1 Name and contact
   lesson('L2', 1),
   { id: 'S1.1', stage: 1, kind: 'name' },
   { id: 'S1.2', stage: 1, kind: 'city' },
   { id: 'S1.3', stage: 1, kind: 'phone' },
   { id: 'S1.4', stage: 1, kind: 'email' },
-  // 2 What you've done: S2.1 to S2.8 repeat for each experience
+  // 2 Work Experience: S2.1 to S2.8 repeat for each experience
   lesson('L3', 2),
   { id: 'S2.1', stage: 2, kind: 'kind', per: 'experience' },
   { id: 'S2.2', stage: 2, kind: 'world', per: 'experience' },
@@ -106,7 +106,7 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S2.6', stage: 2, kind: 'levelUp', per: 'experience', when: (s, i) => (s.experiences[i]?.cards ?? []).some((c) => c.sort !== 'not') },
   { id: 'S2.7', stage: 2, kind: 'flip', per: 'experience' },
   { id: 'S2.8', stage: 2, kind: 'another', per: 'experience' },
-  // 3 What you're good at
+  // 3 Skills
   lesson('L6', 3),
   { id: 'S3.1', stage: 3, kind: 'scenario', scenario: 0, when: noKit },
   { id: 'S3.2', stage: 3, kind: 'scenario', scenario: 1, when: noKit },
@@ -120,21 +120,21 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S3.5c', stage: 3, kind: 'scenario', scenario: 0, when: hasKit },
   { id: 'S3.5d', stage: 3, kind: 'scenario', scenario: 1, when: hasKit },
   { id: 'S3.6', stage: 3, kind: 'skillList' },
-  // 4 What you've learned: S4.1 to S4.4 repeat for each school
+  // 4 Education: S4.1 to S4.4 repeat for each school
   { id: 'S4.1', stage: 4, kind: 'eduLevel', per: 'education' },
   { id: 'S4.2', stage: 4, kind: 'eduSchool', per: 'education', when: (s, i) => Boolean(s.education[i]?.levelId) },
   { id: 'S4.3', stage: 4, kind: 'eduStatus', per: 'education', when: (s, i) => Boolean(s.education[i]?.levelId) },
   { id: 'S4.4', stage: 4, kind: 'eduAnother', per: 'education', when: (s, i) => Boolean(s.education[i]?.levelId) },
-  // 5 Little extras
+  // 5 Languages and Certifications
   { id: 'S5.1', stage: 5, kind: 'languages' },
   { id: 'S5.2', stage: 5, kind: 'languageLadder', when: (s) => s.languages.length > 0 },
   { id: 'S5.3', stage: 5, kind: 'certificates' },
-  // 6 Your intro
+  // 6 Profile
   lesson('L8', 6),
   { id: 'S6.1', stage: 6, kind: 'intro1' },
   { id: 'S6.2', stage: 6, kind: 'intro2' },
   { id: 'S6.3', stage: 6, kind: 'introReview' },
-  // 7 Ready to fly
+  // 7 Download
   lesson('L7', 7),
   { id: 'S7.1', stage: 7, kind: 'checklist' },
   { id: 'S7.2', stage: 7, kind: 'download' },

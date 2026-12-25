@@ -155,15 +155,15 @@ petit-pas/
    ├─ Notices (role="status"): storage problems, "updated from your other tab"
    └─ page
       ├─ play → Journey
-      │   ├─ StageBar: back arrow, one slim bar in eight parts, stage icon and name that open a checklist of the eight stages; taps left for screen readers only (R-05). Stages are reopened from /path (R-13)
+      │   ├─ StageBar: back arrow, one slim bar in eight parts, then CvPlace: a tiny picture of the CV and the part this question fills, which opens the CV map below 1280 px (R-79); taps left for screen readers only (R-05). Stages are reopened from /path (R-13)
       │   ├─ StepFrame: Folio beside a speech bubble holding the question heading (gets focus) · step body
       │   │   · WaysOut: Skip for now · None of these / I'm not sure (R-03)
       │   │   └─ step body, by kind:
       │   │      Choice · TextField · MonthYearPicker · LessonPlayer · WorldPicker · RolePicker
       │   │      SortDeck · LevelUp · FlipCard · ScenarioPick · ToolGrid · LadderDeck · SkillList
       │   │      EducationForm · LanguagePick · CertificatePick · IntroBuilder · Checklist · DownloadPanel
-      │   ├─ CvPanel: side panel from 1280 px wide; below that, a "Your CV" button opens a sheet
-      │   │   └─ CvPreview (never blank: soft example lines, R-07)
+      │   ├─ CV map: beside the question from 1280 px wide; below that, CvPlace opens it in a sheet
+      │   │   └─ CvMap (every part, the empty ones too, the current one lit: R-07, R-79)
       │   └─ GameLayer: XpToast · StreakBadge · MilestoneBanner · Confetti (hidden in calm mode)
       ├─ cv → CvPreview (full size) · LineControls (hide, move up, move down) · DownloadPanel
       └─ about → Credits · Privacy
@@ -536,7 +536,8 @@ It returns plain data that the preview, the PDF and the plain text all read (R-6
 type CvView = {
   lang: 'en' | 'fr'; langTag: 'en-CA' | 'fr-CA' | 'fr-FR'; paper: 'LETTER' | 'A4'   // R-54
   name: string; contactLine: string                                              // "Montréal, QC | 514-… | …"
-  sections: Array<{ id: SectionId; heading: string; entries: Entry[] }>
+  sections: Array<{ id: SectionId; heading: string; entries: Entry[] }>          // only those with content
+  outline: Array<{ id: SectionId; heading: string }>                              // all of them, in order, for the CV map
 }
 type Entry = { title: string; subtitle: string; bullets: string[] }   // subtitle = "Place | dates"
 ```
@@ -548,6 +549,8 @@ type Entry = { title: string; subtitle: string; bullets: string[] }   // subtitl
 - **Skills:** up to three lines, "Tools and techniques:", "Knowledge:" (role kits only) and "Personal strengths:" (bible 10.4). In French, skill names start in lowercase inside the line unless they are proper names.
 - **Languages:** shown when there is more than one. **Certifications:** shown when there is any.
 - **Empty CV:** the preview shows soft grey example lines where content will go (R-07). They never reach the PDF or the plain text.
+
+**The CV map (R-79, added 25 Dec 2026):** `src/lib/cv/parts.ts` says which part each question fills (`partOf`) and how every part stands (`cvParts`: here, filled, done, note). `cv-map.tsx` draws it from the same `CvView`, so its order is always the order of the PDF. Beside a question it is brief: the lit part in full, the others in a line or two. The panel scrolls to the lit part; the page never moves. A hidden live line reads "On your CV: Skills" only when the part changes. `visitPart` opens an earlier part and comes back (R-13).
 
 ### 11.2 Dates (R-55)
 
@@ -937,6 +940,7 @@ GitHub Actions runs `typecheck`, `lint`, `test` and `build` on every push. Playw
 | R-71, R-73 | Target size; 320 px and zoom | 16, 17 | T-06, T-45 |
 | R-75 | Credits | Bible 16 | T-43 |
 | R-76 | Role kits | 9.5, 10.1 | After CP5 |
+| R-79 | The CV map | 5, 11.1 | After CP5 |
 
 ---
 
@@ -972,3 +976,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 5 Progress line | Stage name, step number, stages done and taps left | Stage icon and name only | The user's request on 24 Dec 2026: too many words. The bar already shows it |
 | 9.5 Tools and topics | The first group starts open | Every group starts closed | Reported by the user on 24 Dec 2026: with a group open, a person did not see that more groups were below |
 | 9.5 Tools and topics | At most 12 tools and 8 topics | No limit, then "Pick your best" (R-78): 6 tools and 3 topics for the CV | A user test on 24 Dec 2026: people want to pick everything they know, then choose |
+| 5, 11 CV map | Friendly stage names ("What you've done"), a checklist of stages under the progress bar, and a CV that showed only filled sections | The CV's own headings everywhere, and one CV map in place of the checklist and the "Your CV" button (R-79) | The user's request on 25 Dec 2026: people did not know which part of the CV they were working on |

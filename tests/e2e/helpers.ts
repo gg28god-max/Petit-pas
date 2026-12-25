@@ -36,6 +36,8 @@ export async function settled(page: Page) {
 }
 
 export async function expectNoAxeViolations(page: Page) {
+  // From the top: a button halfway under the sticky header while scrolling is not a small button.
+  await page.evaluate(() => window.scrollTo(0, 0));
   await settled(page);
   const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);

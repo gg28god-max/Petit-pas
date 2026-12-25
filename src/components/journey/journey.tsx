@@ -1,10 +1,9 @@
 'use client';
 
-import { FileText } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { type ComponentType, useEffect, useId, useState } from 'react';
-import { CvPreview } from '@/components/cv/cv-preview';
+import { type ComponentType, useEffect } from 'react';
+import { CvMap } from '@/components/cv/cv-map';
 import { loadPdf } from '@/components/cv/download-panel';
 import { ContactStep, CvLangStep, MarketStep } from '@/components/steps/about-you';
 import { FlipStep, LevelUpStep, SortStep } from '@/components/steps/discover';
@@ -16,17 +15,17 @@ import { KnowledgeStep, PickCanStep, PickStrongStep, PickToolsStep, PickTopicsSt
 import { ScenarioStep, SkillListStep, ToolLadderStep } from '@/components/steps/strengths';
 import type { FrameBase, StepProps } from '@/components/steps/types';
 import { BestToolsStep, BestTopicsStep } from '@/components/steps/pick-best';
-import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { visitStage } from '@/lib/journey/actions';
+import { cvParts, partOf, visitPart, type PartId } from '@/lib/cv/parts';
+import { toCvView } from '@/lib/cv/view';
 import { back, current, remaining, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
 import type { StepKind } from '@/lib/journey/steps';
 import { savedPart, useStore } from '@/store/store';
 import { useUi } from '@/store/ui-store';
 import { GameLayer } from './game-layer';
-import { StageBar, StagePanel, StagePill } from './stage-bar';
+import { CvPlace, StageBar } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
 
 // Loaded only if a lesson is shown (they are off for now: LESSONS_ON in steps.ts).
@@ -113,13 +112,16 @@ export function Journey() {
   const nav = useNav();
   const cvOpen = useUi((s) => s.cvOpen);
   const setCvOpen = useUi((s) => s.setCvOpen);
-  const [openForKey, setOpenForKey] = useState<string | null>(null);
-  const stagePanelId = useId();
   const entry = current(state);
   const { stage } = entry.def;
-  const stagesOpen = openForKey === entry.key;
-  const toggleStages = () => setOpenForKey((k) => (k === entry.key ? null : entry.key));
-  const closeStages = () => setOpenForKey(null);
+  const view = toCvView(state, state.settings.cvLocale, state.settings.market);
+  const parts = cvParts(state, view, entry);
+  const cvPart = partOf(state, entry);
+  const openCv = () => setCvOpen(true);
+  const openPart = (id: PartId) => {
+    setCvOpen(false);
+    nav.apply((d) => visitPart(d, id));
+  };
 
   useAddressSync(entry.def.id, nav.back);
 
@@ -140,45 +142,8 @@ export function Journey() {
     left: entry.def.kind === 'lesson' || stageDone(state, stage) ? undefined : remaining(state),
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
-    place: (
-      <StagePill
-        here={stage}
-        open={stagesOpen}
-        panelId={stagePanelId}
-        onToggle={toggleStages}
-      />
-    ),
-    top: (
-      <StageBar
-        here={stage}
-        done={(s) => stageDone(state, s)}
-        reached={reached}
-        part={part}
-        open={stagesOpen}
-        onToggle={toggleStages}
-      />
-    ),
-    panel: (
-      <StagePanel
-        id={stagePanelId}
-        open={stagesOpen}
-        onClose={closeStages}
-        here={stage}
-        done={(s) => stageDone(state, s)}
-        reached={reached}
-        part={part}
-        onSelect={(targetStage) => {
-          closeStages();
-          nav.apply((d) => visitStage(d, targetStage));
-        }}
-      />
-    ),
-    corner: (
-      // "Your CV" opens a sheet (PRD 5.1). The widest screens show the CV beside the question instead.
-      <Button variant="outline" size="icon" className="xl:hidden" aria-label={t('common.your_cv')} title={t('common.your_cv')} onClick={() => setCvOpen(true)}>
-        <FileText aria-hidden="true" />
-      </Button>
-    ),
+    place: <CvPlace here={stage} part={cvPart} parts={parts} onOpen={openCv} />,
+    top: <StageBar here={stage} done={(s) => stageDone(state, s)} reached={reached} part={part} onOpen={openCv} />,
   };
 
   const Body = BODY[entry.def.kind];
@@ -191,17 +156,25 @@ export function Journey() {
         <Body key={entry.key} {...props} />
       </main>
 
-      {/* The widest screens: the CV sits beside the question. */}
-      <aside aria-label={t('common.your_cv')} tabIndex={0} className="sticky top-0 hidden max-h-dvh self-start overflow-y-auto py-8 xl:block">
-        <CvPreview state={state} compact />
+      {/* Outside the step, so it stays put: read out only when the part of the CV changes. */}
+      <p aria-live="polite" className="sr-only">
+        {cvPart ? t('journey.on_cv_part', { part: t(`journey.part_${cvPart}`) }) : null}
+      </p>
+
+      {/* The widest screens: the CV map sits beside the question. */}
+      <aside aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="sticky top-0 hidden max-h-dvh self-start overflow-y-auto py-8 xl:block">
+        <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
       </aside>
 
       <Sheet open={cvOpen} onOpenChange={setCvOpen}>
-        <SheetContent side="bottom" closeLabel={t('app.close')} className="max-h-[85dvh] overflow-y-auto border-t-2 p-4">
+        <SheetContent side="bottom" closeLabel={t('app.close')} className="max-h-[85dvh] border-t-2 p-4">
           <SheetHeader className="p-0 pb-3">
             <SheetTitle className="font-heading text-xl">{t('common.your_cv')}</SheetTitle>
           </SheetHeader>
-          <CvPreview state={state} compact />
+          {/* Only the CV scrolls, so the close button is always there. */}
+          <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="min-h-0 overflow-y-auto rounded-card">
+            <CvMap state={state} view={view} parts={parts} onOpen={openPart} />
+          </div>
         </SheetContent>
       </Sheet>
 

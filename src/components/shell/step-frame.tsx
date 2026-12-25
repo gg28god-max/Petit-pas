@@ -18,12 +18,8 @@ type StepFrameProps = {
   bird?: boolean;
   /** Above the step: the progress bar on the journey. */
   top?: ReactNode;
-  /** The stage's name or interactive stage pill, under the progress bar. */
+  /** Under the progress bar: the part of the CV this question fills. */
   place?: ReactNode;
-  /** Optional expandable panel directly beneath the progress header (e.g. section checklist). */
-  panel?: ReactNode;
-  /** At the end of the progress row: the "Your CV" button. */
-  corner?: ReactNode;
   /** Steps left in this stage: "2 quick taps left", read out by screen readers (R-05). */
   left?: number;
   onBack?: () => void;
@@ -52,8 +48,6 @@ export function StepFrame({
   bird,
   top,
   place,
-  panel,
-  corner,
   left,
   onBack,
   onSkip,
@@ -81,7 +75,7 @@ export function StepFrame({
 
   return (
     <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8">
-      {/* One quiet row: back, how far you are, your CV. */}
+      {/* One quiet row: back, how far you are. */}
       <div className="flex min-h-12 items-center gap-3">
         {onBack ? (
           <Button variant="ghost" size="icon" aria-label={t('back')} title={t('back')} onClick={onBack} className="-ml-3">
@@ -89,14 +83,12 @@ export function StepFrame({
           </Button>
         ) : null}
         {top}
-        {corner}
       </div>
       {place ? <div className="mt-1 min-w-0 text-sm font-semibold text-muted-foreground">{typeof place === 'string' ? <p>{place}</p> : place}</div> : null}
       {/* The bar shows this to the eye; the words are for screen readers only. */}
       <p aria-live="polite" className="sr-only">
         {left ? t('left_small', { n: left }) : null}
       </p>
-      {panel}
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div

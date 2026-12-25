@@ -190,16 +190,18 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 
 **Journey words** (added at CP4 for review: small screen words the sections below did not name. Rows marked † copy answers already written in sections 4, 6, 9 and 15.)
 
+The `stage_` and `part_` names are the CV's own headings (section 17), so the app and the CV always use the same words (R-79).
+
 | Key | English | Français |
 |---|---|---|
-| stage_0 | Welcome | Bienvenue |
-| stage_1 | About you | À propos de vous |
-| stage_2 | What you've done | Ce que vous avez fait |
-| stage_3 | What you're good at | Vos points forts |
-| stage_4 | What you've learned | Ce que vous avez appris |
-| stage_5 | Little extras | Les petits plus |
-| stage_6 | Your intro | Votre profil |
-| stage_7 | Ready to fly | Prêt à partir |
+| stage_0 | Start | Début |
+| stage_1 | Name and contact | Nom et coordonnées |
+| stage_2 | Work Experience | Expérience professionnelle |
+| stage_3 | Skills | Compétences |
+| stage_4 | Education | Formation |
+| stage_5 | Languages and Certifications | Langues et certifications |
+| stage_6 | Profile | Profil |
+| stage_7 | Download | Téléchargement |
 | path_next | Next step | Prochaine étape |
 | path_done | Done. Tap to look again | Fait. Touchez pour revoir |
 | path_later | Later | Plus tard |
@@ -214,8 +216,33 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | about_3 | Find the skills you already have. | Trouvez les compétences que vous avez déjà. |
 | about_4 | School and courses. | Études et formations. |
 | about_5 | Languages and certificates. | Langues et certificats. |
-| about_6 | A few lines to introduce you. | Quelques lignes pour vous présenter. |
+| about_6 | Two sentences for the top of your CV. We write them last. | Deux phrases pour le haut de votre CV. On les écrit à la fin. |
 | about_7 | A last check, then download your CV. | Une dernière vérification, puis téléchargez votre CV. |
+| on_cv | On your CV | Sur votre CV |
+| on_cv_part | On your CV: {part} | Sur votre CV : {part} |
+| map_here | You are here | Vous êtes ici |
+| map_last | We'll write this last | On l'écrira à la fin |
+| map_optional | Optional | Facultatif |
+| map_add_later | Add later | À ajouter plus tard |
+| map_one_language | With only one language, this section stays off your CV. | Avec une seule langue, cette section n'apparaît pas sur votre CV. |
+| part_contact | Name and contact | Nom et coordonnées |
+| part_profile | Profile | Profil |
+| part_work | Work Experience | Expérience professionnelle |
+| part_volunteer | Volunteer Experience | Bénévolat |
+| part_other | Other Experience | Autres expériences |
+| part_education | Education | Formation |
+| part_skills | Skills | Compétences |
+| part_languages | Languages | Langues |
+| part_certs | Certifications | Certifications |
+| part_help_contact | Who you are and how to reach you | Qui vous êtes et comment vous joindre |
+| part_help_profile | Two sentences about you | Deux phrases sur vous |
+| part_help_work | Your jobs and what you did there | Vos emplois et ce que vous y avez fait |
+| part_help_volunteer | Your volunteer work | Vos activités bénévoles |
+| part_help_other | School, clubs, family and projects | École, clubs, famille et projets |
+| part_help_education | School and courses | Études et formations |
+| part_help_skills | Tools, knowledge and strengths | Outils, connaissances et atouts |
+| part_help_languages | The languages you speak | Les langues que vous parlez |
+| part_help_certs | First aid, licences and more | Secourisme, permis et autres |
 | market_ca | Canada † | Canada |
 | market_fr | France † | France |
 | market_other | Somewhere else † | Ailleurs |

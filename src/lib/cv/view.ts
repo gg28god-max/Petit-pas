@@ -36,6 +36,8 @@ export type CvView = {
   name: string;
   contactLine: string;
   sections: CvSection[];
+  /** Every section in this CV's order with its heading, the empty ones included (for the CV map, R-79). */
+  outline: Array<Pick<CvSection, 'id' | 'heading'>>;
   empty: boolean;
 };
 
@@ -188,19 +190,21 @@ export function toCvView(state: CvState, lang: Lang, market: Market, withHidden 
   const intro = introText(state, lang, market);
   const eduFirst = work.length === 0 || state.experiences.length < 2;
 
-  const sections: CvSection[] = [];
-  if (intro) sections.push(section('profile', 'h_profile', [], [{ key: 'intro', text: intro }]));
-  if (eduFirst && edu.length) sections.push(section('education', 'h_education', edu));
-  if (work.length) sections.push(section('work', 'h_work', work));
-  if (volunteer.length) sections.push(section('volunteer', 'h_volunteer', volunteer));
-  if (other.length) sections.push(section('other', 'h_other', other));
-  if (!eduFirst && edu.length) sections.push(section('education', 'h_education', edu));
-  const skills = skillsLines(state, lang, market);
-  if (skills.length) sections.push(section('skills', 'h_skills', [], skills));
-  const langs = languageLines(state, lang, market);
-  if (langs.length) sections.push(section('languages', 'h_languages', [], langs));
-  const certs = certLines(state, lang, market);
-  if (certs.length) sections.push(section('certs', 'h_certs', [], certs));
+  const order: SectionId[] = eduFirst
+    ? ['profile', 'education', 'work', 'volunteer', 'other', 'skills', 'languages', 'certs']
+    : ['profile', 'work', 'volunteer', 'other', 'education', 'skills', 'languages', 'certs'];
+  const all: Record<SectionId, CvSection> = {
+    profile: section('profile', 'h_profile', [], intro ? [{ key: 'intro', text: intro }] : []),
+    education: section('education', 'h_education', edu),
+    work: section('work', 'h_work', work),
+    volunteer: section('volunteer', 'h_volunteer', volunteer),
+    other: section('other', 'h_other', other),
+    skills: section('skills', 'h_skills', [], skillsLines(state, lang, market)),
+    languages: section('languages', 'h_languages', [], languageLines(state, lang, market)),
+    certs: section('certs', 'h_certs', [], certLines(state, lang, market)),
+  };
+  // Only sections with something in them are on the CV.
+  const sections = order.map((id) => all[id]).filter((s) => s.entries.length > 0 || s.lines.length > 0);
 
   const c = state.contact;
   return {
@@ -210,6 +214,7 @@ export function toCvView(state: CvState, lang: Lang, market: Market, withHidden 
     name: c.name.trim(),
     contactLine: [c.city, c.phone, c.email].map((x) => x.trim()).filter(Boolean).join(' | '),
     sections,
+    outline: order.map((id) => ({ id, heading: all[id].heading })),
     empty: !c.name.trim() && sections.length === 0,
   };
 }

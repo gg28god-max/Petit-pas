@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { at, expectNoAxeViolations, open, type Seed, seed, walkthrough, goTo } from './helpers';
 
 const BARISTA = 'fkhhbcuv';
@@ -55,7 +55,7 @@ test.describe('first steps (stages 0 and 1)', () => {
   test('a returning visitor is welcomed back with where they were (R-12)', async ({ page }) => {
     await seed(page, at('S2.1', 'new'));
     await open(page, '/en');
-    await expect(page.getByText('Last time: About you. Next: What you’ve done.')).toBeVisible();
+    await expect(page.getByText('Last time: Name and contact. Next: Work Experience.')).toBeVisible();
     await page.getByRole('link', { name: 'Continue where I left off' }).click();
     await expect(page).toHaveURL(/#S2\.1$/);
   });
@@ -586,14 +586,14 @@ test.describe('roadmap (R-13)', () => {
     await expect(page).toHaveURL(/\/en\/path$/);
     const road = page.getByRole('navigation', { name: 'Your path' });
     await expect(road.getByRole('listitem')).toHaveCount(8);
-    await expect(road.locator('[aria-current="step"]')).toContainText('What you’re good at');
+    await expect(road.locator('[aria-current="step"]')).toContainText('Skills');
     // The card starts on the next step. Tapping a stop shows what it is, without leaving the page.
     const card = page.getByRole('main');
     await expect(card.getByText('Find the skills you already have.')).toBeVisible();
-    await road.getByRole('button', { name: /Your intro/ }).click();
-    await expect(card.getByText('A few lines to introduce you.')).toBeVisible();
+    await road.getByRole('button', { name: /^Profile/ }).click();
+    await expect(card.getByText('Two sentences for the top of your CV. We write them last.')).toBeVisible();
     // A stage further on can't be opened yet: tapping it again stays here.
-    await road.getByRole('button', { name: /Your intro/ }).click();
+    await road.getByRole('button', { name: /^Profile/ }).click();
     await expect(page).toHaveURL(/\/en\/path$/);
 
     // Coming back to the roadmap always starts on the next step, not on the last stop tapped.
@@ -602,15 +602,52 @@ test.describe('roadmap (R-13)', () => {
     await goTo(page, 'Your path');
     await expect(card.getByText('Find the skills you already have.')).toBeVisible();
 
-    await road.getByRole('button', { name: /About you/ }).click();
+    await road.getByRole('button', { name: /^Name and contact/ }).click();
     await page.getByRole('button', { name: 'Look again', exact: true }).click();
     await expect(page).toHaveURL(/\/en\/play/);
     await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Step 2 of 8');
 
     await goTo(page, 'Your path');
-    await page.getByRole('navigation', { name: 'Your path' }).getByRole('button', { name: /What you’re good at/ }).click();
+    await page.getByRole('navigation', { name: 'Your path' }).getByRole('button', { name: /^Skills/ }).click();
     await page.getByRole('button', { name: 'Open this step' }).click();
     await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Step 4 of 8');
+  });
+});
+
+test.describe('the CV map (R-79)', () => {
+  /** The map: beside the question on the widest screens, or in the "Your CV" panel. */
+  async function map(page: Page) {
+    const button = page.getByRole('button', { name: /^On your CV/ });
+    if (await button.isVisible()) await button.click();
+    return page.getByRole('article', { name: 'Your CV' });
+  }
+
+  test('names the part of the CV on the question, lights it on the map, and shows the empty parts too', async ({ page }) => {
+    await seed(page, at('S4.1', 'new', (s) => {
+      s.education = [];
+      s.profile = { fields: [], strengths: [], variant: 0 };
+      s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3'];
+    }));
+    await open(page, '/en/play');
+    await expect(page.getByRole('main').getByText('Education', { exact: true }).filter({ visible: true })).toBeVisible();
+    const cv = await map(page);
+    const lit = cv.locator('[aria-current="step"]');
+    await expect(lit).toHaveCount(1);
+    await expect(lit).toContainText('Education');
+    await expect(lit).toContainText('You are here');
+    await expect(lit).toBeInViewport();
+    await expect(cv.getByRole('heading', { name: 'Profile' })).toBeVisible();
+    await expect(cv.getByText('We’ll write this last')).toBeVisible();
+  });
+
+  test('opens an earlier part from the map, then comes back', async ({ page }) => {
+    await seed(page, at('S6.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5'])));
+    await open(page, '/en/play');
+    await (await map(page)).getByRole('button', { name: /^Certifications/ }).click();
+    await expect(page).toHaveURL(/#S5\.3$/);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Skip for now' }).click();
+    await expect(page).toHaveURL(/#S6\.1$/);
   });
 });
 
@@ -636,6 +673,16 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
     ['full CV', '/fr/cv', () => stage7('S7.2')],
     ['about', '/en/about', () => stage7('S7.2')],
   ];
+  test('no violations: the CV map open (/fr/play, CV in English)', async ({ page }) => {
+    await seed(page, at('S3.6'));
+    await open(page, '/fr/play');
+    const button = page.getByRole('button', { name: /^Sur votre CV/ });
+    if (await button.isVisible()) await button.click();
+    await expect(page.getByRole('article', { name: 'Votre CV' }).getByText('Vous êtes ici')).toBeVisible();
+    // On small screens the panel scrolls to the lit part, and its close button stays in sight.
+    if (await page.getByRole('dialog').isVisible()) await expect(page.getByRole('button', { name: 'Fermer' })).toBeInViewport();
+    await expectNoAxeViolations(page);
+  });
   for (const [name, path, state] of screens) {
     test(`no violations: ${name} (${path})`, async ({ page }) => {
       await seed(page, state());
