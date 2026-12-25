@@ -1,4 +1,4 @@
-import { stageDone, stageReached, type Entry } from '@/lib/journey/engine';
+import { cursorIndex, stageDone, stageReached, timeline, type Entry } from '@/lib/journey/engine';
 import { visitStage } from '@/lib/journey/actions';
 import type { Stage } from '@/lib/journey/steps';
 import type { CvState, Experience } from '@/store/schema';
@@ -57,6 +57,8 @@ export type CvPart = {
   filled: boolean;
   /** Filled, and its questions are behind the person. */
   done: boolean;
+  /** How much of its questions is behind the person, 0 to 1. Skills can start during a job. */
+  progress: number;
   /** Its questions can be opened again from the map. */
   canOpen: boolean;
   note?: PartNote;
@@ -66,6 +68,15 @@ export type CvPart = {
 export function cvParts(state: CvState, view: CvView, here: Entry): CvPart[] {
   const herePart = partOf(state, here);
   const reached = stageReached(state);
+  // While an earlier part is open again, count from where the person was.
+  const list = timeline(state);
+  const { returnTo } = state.progress;
+  const at = Math.max(cursorIndex(state, list), returnTo ? cursorIndex({ ...state, progress: { ...state.progress, cursor: returnTo } }, list) : 0);
+  const owners = list.map((entry) => partOf(state, entry));
+  const progressOf = (id: PartId) => {
+    const steps = owners.flatMap((owner, i) => (owner === id ? [i] : []));
+    return steps.length ? steps.filter((i) => i < at).length / steps.length : 0;
+  };
   const kinds = new Set<PartId>(state.experiences.flatMap((e) => (e.kind ? [KIND_PART[e.kind]] : [])));
   if (herePart && PART_STAGE[herePart] === 2) kinds.add(herePart);
   if (kinds.size === 0) kinds.add('work');
@@ -77,7 +88,7 @@ export function cvParts(state: CvState, view: CvView, here: Entry): CvPart[] {
       const isHere = id === herePart;
       const filled = id === 'contact' ? Boolean(view.name || view.contactLine) : view.sections.some((s) => s.id === id);
       const passed = stage !== here.def.stage && (stageDone(state, stage) || stage < reached);
-      const part: CvPart = { id, here: isHere, filled, done: filled && passed && !isHere, canOpen: stage !== here.def.stage && stage <= reached };
+      const part: CvPart = { id, here: isHere, filled, done: filled && passed && !isHere, progress: filled || isHere ? progressOf(id) : 0, canOpen: stage !== here.def.stage && stage <= reached };
       if (filled) return part;
       if (id === 'languages' && state.languages.length === 1) part.note = 'one_language';
       else if (id === 'languages' || id === 'certs') part.note = 'optional';

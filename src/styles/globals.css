@@ -259,6 +259,13 @@
   }
 }
 
+/* The CV map (R-79): the marker leans towards the page, and a finished part's check pops in.
+   cv-map.tsx adds these only when movement is welcome (not with reduced motion or calm mode). */
+@keyframes map-nudge { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(2px); } }
+@keyframes map-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.map-nudge { animation: map-nudge 1.8s ease-in-out infinite; }
+.map-pop { animation: map-pop 420ms var(--ease-soft); }
+
 /* The roadmap's small movements: the next step's icon floats, a picked icon hops, the card slides in.
    Never with reduced motion or calm mode. */
 @keyframes road-float { 0%, 100% { translate: 0 -10px; } 50% { translate: 0 -18px; } }

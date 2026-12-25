@@ -638,7 +638,26 @@ test.describe('the CV map (R-79)', () => {
     await expect(lit).toContainText('You are here');
     await expect(lit).toBeInViewport();
     await expect(cv.getByRole('heading', { name: 'Profile' })).toBeVisible();
+    await expect(cv.locator('[data-status="done"]').first()).toContainText('Name and contact');
+    await expect(cv.locator('[data-part="certs"]')).toHaveAttribute('data-status', /waiting|started/);
     await expect(cv.getByText('We’ll write this last')).toBeVisible();
+  });
+
+  test('the "You are here" marker stands outside the CV and follows the question', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seed(page, at('S5.2', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4'])));
+    await open(page, '/en/play');
+    const cv = page.getByRole('article', { name: 'Your CV' });
+    const marker = page.locator('aside [data-marker]');
+    const besideThe = async (part: string) => {
+      await expect(cv.locator('[aria-current="step"]')).toHaveAttribute('data-part', part);
+      await expect.poll(async () => Math.abs((await marker.boundingBox())!.y - (await cv.locator('[aria-current="step"]').boundingBox())!.y)).toBeLessThan(3);
+      const [m, c] = [(await marker.boundingBox())!, (await cv.boundingBox())!];
+      expect(m.x + m.width).toBeLessThanOrEqual(c.x + 1);
+    };
+    await besideThe('languages');
+    await page.getByRole('button', { name: 'Skip for now' }).click();
+    await besideThe('certs');
   });
 
   test('opens an earlier part from the map, then comes back', async ({ page }) => {
@@ -680,7 +699,7 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
     await page.locator('#step').waitFor(); // isVisible() does not wait
     const button = page.getByRole('button', { name: /^Sur votre CV/ });
     if (await button.isVisible()) await button.click();
-    await expect(page.getByRole('article', { name: 'Votre CV' }).getByText('Vous êtes ici')).toBeVisible();
+    await expect(page.getByRole('article', { name: 'Votre CV' }).locator('[aria-current="step"]')).toContainText('Vous êtes ici');
     // On small screens the panel scrolls to the lit part, and its close button stays in sight.
     if (await page.getByRole('dialog').isVisible()) await expect(page.getByRole('button', { name: 'Fermer' })).toBeInViewport();
     await expectNoAxeViolations(page);

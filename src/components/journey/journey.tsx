@@ -162,7 +162,7 @@ export function Journey() {
       </p>
 
       {/* The widest screens: the CV map sits beside the question. */}
-      <aside aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="sticky top-0 hidden max-h-dvh self-start overflow-y-auto py-8 xl:block">
+      <aside aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="sticky top-0 -ml-14 hidden max-h-dvh self-start overflow-y-auto py-8 xl:block">
         <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
       </aside>
 

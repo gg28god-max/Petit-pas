@@ -91,6 +91,17 @@ describe('the CV map (R-79)', () => {
     expect(byId(s, 'languages')).toMatchObject({ filled: true });
   });
 
+  it('fills a part’s circle as its questions go by, and keeps it while an earlier part is open', () => {
+    const email = at('S1.4', (d) => (d.contact.name = 'Amina'));
+    expect(byId(email, 'contact')).toMatchObject({ progress: 0.75, done: false });
+    expect(byId(email, 'work').progress).toBe(0);
+    const s = full();
+    s.progress = { ...s.progress, completed: ['stage-0', 'stage-1', 'stage-2'], cursor: { stepId: 'S1.1' }, returnTo: { stepId: 'S3.6' } };
+    expect(byId(s, 'work')).toMatchObject({ progress: 1, done: true });
+    expect(byId(s, 'skills').progress).toBeGreaterThan(0);
+    expect(byId(s, 'skills').done).toBe(false);
+  });
+
   it('opens a part and comes back, and certifications open on their own question', () => {
     const s = at('S6.1', (d) => {
       d.progress.completed = STAGES.slice(0, 6).map((x) => `stage-${x}`);
