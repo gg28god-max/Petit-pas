@@ -39,7 +39,11 @@ export async function expectNoAxeViolations(page: Page) {
   // From the top: a button halfway under the sticky header while scrolling is not a small button.
   await page.evaluate(() => window.scrollTo(0, 0));
   await settled(page);
+  // "More below" floats over the answers, so one halfway under it looks too small to the scan. A scroll shows it whole.
+  // The button is scanned by itself in the "More below" test.
+  const more = await page.addStyleTag({ content: '[data-more] { display: none !important; }' });
   const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  await more.evaluate((el) => (el as Element).remove());
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 }
 

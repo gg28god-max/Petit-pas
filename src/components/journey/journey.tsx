@@ -25,6 +25,7 @@ import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { sectionProgress } from '@/lib/journey/section';
 import type { StepKind } from '@/lib/journey/steps';
 import { savedPart, useStore } from '@/store/store';
+import { cn } from '@/lib/utils';
 import { useUi } from '@/store/ui-store';
 import { GameLayer } from './game-layer';
 import { CvPlace, LeftLine, SectionBar, StageBar } from './stage-bar';
@@ -172,7 +173,15 @@ export function Journey() {
   const props: StepProps = { entry, state, nav, frame, topAt, ui, cv: state.settings.cvLocale, market: state.settings.market };
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-10 lg:pr-4 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-12 xl:pr-6">
+    <div
+      className={cn(
+        'mx-auto grid w-full grid-cols-[minmax(0,1fr)] lg:gap-10 lg:pr-4 xl:gap-12 xl:pr-6',
+        // A folded menu gives its room to the CV, so the page being built is easier to read (R-81).
+        state.settings.menuFolded
+          ? 'max-w-7xl lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_30rem]'
+          : 'max-w-6xl lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_21rem]',
+      )}
+    >
       <main id="main" className={`stage-${stage} mx-auto w-full max-w-2xl min-w-0`}>
         {/* Key by step, so each step starts with fresh local state. */}
         <Body key={entry.key} {...props} />

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 import { at, expectNoAxeViolations, open, type Seed, seed, settled, walkthrough, goTo } from './helpers';
 
@@ -149,6 +150,36 @@ function itSupport(stepId: string, itemId?: string, change?: (s: Seed) => void) 
     change?.(s);
   });
 }
+
+test.describe('"More below" (R-82)', () => {
+  test('shows while answers are hidden, scrolls to them, then goes away', async ({ page }) => {
+    await seed(page, itSupport('S2.4b', BARISTA));
+    await open(page, '/en/play');
+    const more = page.getByRole('button', { name: 'More below' });
+    await expect(more).toBeVisible();
+    await settled(page);
+    expect((await new AxeBuilder({ page }).include('[data-more]').analyze()).violations.map((v) => v.id)).toEqual([]);
+    const before = await page.evaluate(() => window.scrollY);
+    // With the keyboard, all the way to the end: focus is never lost when the button goes.
+    await more.focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 100);
+    for (let i = 0; i < 12 && (await more.isVisible()); i++) {
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(600);
+    }
+    await expect(more).toBeHidden();
+    expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BUTTON');
+    await expect(page).toHaveURL(/#S2\.4b$/);
+  });
+
+  test('stays away when everything is in view', async ({ page }) => {
+    await seed(page, at('S1.2'));
+    await open(page, '/en/play');
+    await expect(page.getByRole('button', { name: 'Skip for now' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'More below' })).toBeHidden();
+  });
+});
 
 test.describe('short computer windows', () => {
   for (const lang of ['en', 'fr']) {
@@ -754,6 +785,21 @@ test.describe('the CV map (R-79)', () => {
     // Phones and small tablets keep the button that opens it.
     await page.setViewportSize({ width: 1000, height: 700 });
     await expect(page.getByRole('button', { name: /^On your CV/ })).toBeVisible();
+  });
+
+  test('folding the menu gives its room to the CV', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Phones have no left menu.');
+    for (const width of [1067, 1440]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/en/about');
+      await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: at('S1.2'), version: 1 }));
+      await open(page, '/en/play');
+      const cv = page.getByRole('article', { name: 'Your CV' });
+      const before = (await cv.boundingBox())!.width;
+      await page.getByRole('button', { name: 'Make the menu smaller' }).click();
+      await expect.poll(async () => (await cv.boundingBox())!.width).toBeGreaterThan(before + 60);
+      expect((await page.locator('main input').first().boundingBox())!.width).toBeGreaterThan(420);
+    }
   });
 
   test('opens an earlier part from the map, then comes back', async ({ page }) => {

@@ -38,6 +38,7 @@ declare const messages: {
     "good_for_now": "Good for now",
     "back": "Back",
     "skip_for_now": "Skip for now",
+    "more_below": "More below",
     "none_of_these": "None of these",
     "not_sure": "I’m not sure",
     "dont_know": "I don’t know",

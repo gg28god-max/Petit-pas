@@ -102,7 +102,8 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-17 | The intro (profile) is built last, from earlier answers |
 | R-79 | **The CV map** (the user's request, 25 Dec 2026). People always see which part of the CV they are filling. Stages carry the CV's own headings. Below 1024 px, where the map is not beside the question, every question names its part ("On your CV: Skills"), and the map shows all the parts in the CV's real order with that one lit. "You are here" stands outside the page with Folio and slides to the part being filled. Every part has a circle: empty, filling up, then a green check. Done, current and not-yet parts differ in text, circle and words, never in colour alone. It follows where the answer goes: tools asked during a job light Skills. Empty parts say what goes there, and "Optional", "Add later" or "We'll write this last" when that helps. One language alone says why it stays off the CV. An earlier part can be opened from the map, then the person comes back. None of these notes reach the PDF |
 | R-80 | **What is left, and what comes next** (the user's request, 25 Dec 2026). Beside the CV map, the progress bar shows the current section only, and one short line says "3 small steps left · Next: Skills". Work Experience counts in three short chunks: the job, your skills, what you did there. The number stays small and is planned so it doesn't go up. "Next" is left out when it isn't known yet or is already lit on the map. No time, no percentage. Smaller screens keep the eight-part bar and the CV button; screen readers hear the line everywhere |
-| R-81 | **A menu that folds** (the user's request, 25 Dec 2026). From 1024 px, a button beside the logo makes the left menu smaller: icons only, so the question gets more room. The same button brings the names back. The choice is remembered. Every icon keeps its name for screen readers and when pointed at. Phones keep the top bar |
+| R-81 | **A menu that folds** (the user's request, 25 Dec 2026). From 1024 px, a button beside the logo makes the left menu smaller: icons only, and the CV beside the question gets wider. The same button brings the names back. The choice is remembered. Every icon keeps its name for screen readers and when pointed at. Phones keep the top bar |
+| R-82 | **More below** (the user's request, 25 Dec 2026). When part of a question is hidden under the bottom bar, a "More below" button floats above the bar, on every screen size. A press moves down most of a screen; it goes away at the end. It doesn't move or count on its own |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -349,7 +350,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-81 |
+| Journey | R-13 to R-17, R-79 to R-82 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

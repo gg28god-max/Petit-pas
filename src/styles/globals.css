@@ -146,7 +146,7 @@
     /* Keeps focused or scrolled-to items clear of the sticky header and the step's bottom bar
        (WCAG 2.2, 2.4.11 Focus Not Obscured). */
     scroll-padding-top: 5rem;
-    scroll-padding-bottom: 10rem;
+    scroll-padding-bottom: 12rem;
   }
 
   body {

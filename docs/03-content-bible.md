@@ -102,6 +102,7 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | good_for_now | Good for now | C'est bon pour l'instant |
 | back | Back | Retour |
 | skip_for_now | Skip for now | Passer pour l'instant |
+| more_below | More below | Voir plus bas |
 | none_of_these | None of these | Aucune de ces réponses |
 | not_sure | I'm not sure | Je ne sais pas trop |
 | dont_know | I don't know | Je ne sais pas |
