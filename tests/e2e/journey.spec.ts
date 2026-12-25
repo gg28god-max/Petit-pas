@@ -617,6 +617,7 @@ test.describe('roadmap (R-13)', () => {
 test.describe('the CV map (R-79)', () => {
   /** The map: beside the question on the widest screens, or in the "Your CV" panel. */
   async function map(page: Page) {
+    await page.locator('#step').waitFor(); // isVisible() does not wait
     const button = page.getByRole('button', { name: /^On your CV/ });
     if (await button.isVisible()) await button.click();
     return page.getByRole('article', { name: 'Your CV' });
@@ -676,6 +677,7 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
   test('no violations: the CV map open (/fr/play, CV in English)', async ({ page }) => {
     await seed(page, at('S3.6'));
     await open(page, '/fr/play');
+    await page.locator('#step').waitFor(); // isVisible() does not wait
     const button = page.getByRole('button', { name: /^Sur votre CV/ });
     if (await button.isVisible()) await button.click();
     await expect(page.getByRole('article', { name: 'Votre CV' }).getByText('Vous êtes ici')).toBeVisible();
