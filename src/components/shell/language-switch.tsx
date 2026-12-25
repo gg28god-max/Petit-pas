@@ -28,12 +28,13 @@ export function LanguageSwitch({ className }: { className?: string }) {
         if (isAppLocale(other)) setSetting('uiLocale', other);
       }}
       className={cn(
-        'edge inline-flex min-h-12 items-center gap-2 rounded-control bg-card px-3 text-base font-bold hover:bg-accent sm:px-4',
+        'edge inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-control bg-card px-3 text-base font-bold hover:bg-accent sm:px-4',
         className,
       )}
     >
-      <Flag name={languageFlag(other)} className="h-5 max-[22rem]:hidden" />
-      {LOCALE_NAMES[other]}
+      <Flag name={languageFlag(other)} className="h-5" />
+      {/* On narrow phones the flag stands alone, so the whole top bar fits. Screen readers still hear the name. */}
+      <span className="max-[25rem]:sr-only">{LOCALE_NAMES[other]}</span>
     </Link>
   );
 }

@@ -16,6 +16,19 @@ const screens: [string, string, () => Seed | null][] = [
   ['about', '/fr/about', () => null],
 ];
 
+for (const width of [320, 353, 360, 375, 390, 401]) {
+  for (const lang of ['en', 'fr']) {
+    test(`the top bar fits at ${width} px: ${lang}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 740 });
+      await open(page, `/${lang}/play`);
+      const menu = await page.getByRole('button', { name: 'Menu' }).boundingBox();
+      expect(menu!.x + menu!.width).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await expect(page.getByRole('link', { name: lang === 'en' ? 'Français' : 'English' })).toBeVisible();
+    });
+  }
+}
+
 for (const width of [320, 375]) {
   for (const [name, path, state] of screens) {
     test(`no sideways scrolling at ${width} px: ${name}`, async ({ page }) => {
