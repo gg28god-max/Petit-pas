@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Short computer windows (under 760 px high): less air and a smaller question, so the answers are in view. */
+@custom-variant short (@media (min-width: 40rem) and (max-height: 47.5rem));
+
 /*
  * Petit Pas design tokens (SDD section 17). Dark "night sky" theme after Discord's site (changed
  * 22 Dec 2026): a deep indigo page, white headings, lavender body text, Blurple for the main action.

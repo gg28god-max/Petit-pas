@@ -72,7 +72,7 @@ function TopCard({
   return (
     <motion.div
       className={cn(
-        'absolute inset-0 flex touch-none flex-col items-center justify-between overflow-hidden rounded-card bg-gradient-to-b from-[#252b66] to-[#1d2254] px-5 pt-3.5 pb-5 shadow-[0_16px_32px_rgba(4,6,22,0.55)] select-none',
+        'absolute inset-0 flex touch-none flex-col items-center justify-between overflow-hidden rounded-card bg-gradient-to-b from-[#252b66] to-[#1d2254] px-5 pt-3.5 pb-5 short:pt-2 short:pb-3 shadow-[0_16px_32px_rgba(4,6,22,0.55)] select-none',
         !reduce && 'cursor-grab active:cursor-grabbing',
       )}
       style={reduce ? undefined : { x, y, rotate }}
@@ -87,14 +87,14 @@ function TopCard({
       }}
     >
       {/* Subtle card position counter (replaces the old coral top band) */}
-      <div className="flex w-full items-center justify-end">
+      <div className="flex w-full items-center justify-end short:absolute short:top-2 short:right-4 short:w-auto">
         <span aria-hidden="true" className="font-mono text-xs font-medium tabular-nums text-muted-foreground/80">
           {position} / {total}
         </span>
       </div>
 
       {/* Hand-drawn 2B graphite pencil spot illustration matching Folio */}
-      <div className="relative flex flex-1 items-center justify-center py-1">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center py-1">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute h-20 w-36 rounded-full blur-2xl"
@@ -108,11 +108,11 @@ function TopCard({
           draggable={false}
           decoding="async"
           fetchPriority="high"
-          className="pointer-events-none relative h-[6.5rem] w-[9.5rem] object-contain select-none sm:h-[7.75rem] sm:w-[11.5rem] sm:[@media(max-height:820px)]:h-[5.25rem] sm:[@media(max-height:820px)]:w-[7.75rem]"
+          className="pointer-events-none relative h-[6.5rem] w-[9.5rem] object-contain select-none sm:h-[7.75rem] sm:w-[11.5rem] sm:[@media(max-height:820px)]:h-[5.25rem] sm:[@media(max-height:820px)]:w-[7.75rem] short:h-full! short:max-h-[5.25rem]"
         />
       </div>
 
-      <p className="w-full px-1 text-center text-lg leading-snug font-semibold text-balance text-foreground sm:text-xl">
+      <p className="w-full px-1 text-center text-lg leading-snug font-semibold text-balance text-foreground sm:text-xl short:text-lg">
         {card.text}
       </p>
 
@@ -135,10 +135,10 @@ function TopCard({
 }
 
 const ACTION_BUTTON_BASE =
-  'group inline-flex min-h-12 min-w-12 flex-col items-center gap-1.5 rounded-xl px-1 py-0.5 cursor-pointer transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40';
+  'group inline-flex min-h-12 min-w-12 flex-col items-center gap-1.5 short:gap-1 rounded-xl px-1 py-0.5 cursor-pointer transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40';
 
 const ACTION_CIRCLE_BASE =
-  'inline-flex size-[54px] items-center justify-center rounded-full shadow-[0_6px_14px_rgba(4,6,22,0.46)] transition-transform duration-150 group-hover:scale-105 group-active:scale-95';
+  'inline-flex size-[54px] items-center justify-center rounded-full short:size-11 shadow-[0_6px_14px_rgba(4,6,22,0.46)] transition-transform duration-150 group-hover:scale-105 group-active:scale-95';
 
 /**
  * The sort deck (S2.5): swipe right "Did this", left "Not me", up "Did this a lot!" (R-19).
@@ -197,14 +197,14 @@ export function SortDeck({
   };
 
   return (
-    <div className={cn('flex flex-col items-center gap-4', className)}>
+    <div className={cn('flex flex-col items-center gap-4 short:gap-3', className)}>
       <div
         role="group"
         aria-roledescription="deck"
         aria-label={current?.text}
         tabIndex={0}
         onKeyDown={onKeyDown}
-        className="relative mx-auto h-[16.5rem] w-full max-w-[24rem] rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-[18.25rem] sm:[@media(max-height:820px)]:h-[14.25rem]"
+        className="relative mx-auto h-[16.5rem] w-full max-w-[24rem] rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-[18.25rem] sm:[@media(max-height:820px)]:h-[14.25rem] short:h-[clamp(8.5rem,100dvh_-_26rem,14.25rem)]! short:max-w-[30rem]"
       >
         {next ? (
           <div aria-hidden="true" className="absolute inset-x-3 -bottom-2 h-full rounded-card bg-[#242a62]/55" />
@@ -262,7 +262,7 @@ export function SortDeck({
         </button>
       </div>
 
-      <p aria-live="polite" className="text-center text-xs font-medium text-muted-foreground">
+      <p aria-live="polite" className="text-center text-xs font-medium text-muted-foreground short:sr-only">
         {left > 0 ? t('left_small', { n: left }) : null}
       </p>
     </div>

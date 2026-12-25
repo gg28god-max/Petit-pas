@@ -150,6 +150,28 @@ function itSupport(stepId: string, itemId?: string, change?: (s: Seed) => void) 
   });
 }
 
+test.describe('short computer windows', () => {
+  for (const lang of ['en', 'fr']) {
+    for (const height of [549, 640, 720]) {
+      test(`the card and its three answers are in view without scrolling (${lang}, ${height} px high)`, async ({ page, isMobile }) => {
+        test.skip(isMobile, 'Computer windows only.');
+        await page.setViewportSize({ width: 1067, height });
+        await seed(page, at('S2.5', BARISTA, (s) => { s.experiences[0]!.cards = []; s.experiences[0]!.sortDone = false; s.settings.menuFolded = true; }));
+        await open(page, `/${lang}/play`);
+        const deck = page.locator('[aria-roledescription="deck"]');
+        await expect(deck).toBeInViewport({ ratio: 1 });
+        const bar = (await page.getByRole('button', { name: /^(Skip for now|Passer pour l’instant)$/ }).boundingBox())!;
+        const answers = page.getByRole('button', { name: /^(Not me|Did this|Did this a lot!|Pas moi|Je l’ai fait|Souvent\s?!)$/ });
+        await expect(answers).toHaveCount(3);
+        for (const answer of await answers.all()) {
+          const box = (await answer.boundingBox())!;
+          expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
+        }
+      });
+    }
+  }
+});
+
 test.describe('role kits (R-76)', () => {
   for (const lang of ['en', 'fr']) {
     test(`pointing at an answer previews it without moving the answer buttons (${lang})`, async ({ page }) => {

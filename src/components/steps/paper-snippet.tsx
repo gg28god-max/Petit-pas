@@ -159,7 +159,7 @@ export function PaperSnippet({
       }}
     >
       <div
-        className="on-light relative overflow-hidden rounded-card px-5 py-4 sm:px-6 sm:py-5"
+        className="on-light relative overflow-hidden rounded-card px-5 py-4 sm:px-6 sm:py-5 short:py-3"
         style={{
           background: 'linear-gradient(180deg, #fffefb 0%, #f8f6ef 100%)',
           boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.95)',

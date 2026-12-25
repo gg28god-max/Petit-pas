@@ -83,7 +83,7 @@ export function StepFrame({
   const hasWays = Boolean(onSkip || ways);
 
   return (
-    <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8">
+    <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8 short:pt-2">
       {/* One quiet row: back, how far you are. */}
       <div className="flex min-h-12 items-center gap-3">
         {onBack ? (
@@ -102,7 +102,7 @@ export function StepFrame({
         <motion.div
           key={stepKey}
           id="step"
-          className="mt-6 flex flex-1 flex-col gap-8 pb-6 sm:mt-10"
+          className="mt-6 flex flex-1 flex-col gap-8 pb-6 sm:mt-10 short:mt-2 short:gap-4 short:pb-2"
           initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}
@@ -123,7 +123,7 @@ export function StepFrame({
                   onClick={() => setOpenKey((cur) => (cur === stepKey ? null : stepKey))}
                   className="group relative shrink-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-28" />
+                  <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-28 short:size-20" />
                   {/* Subtle hand-drawn pencil lightbulb floating above Folio's shoulder */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -141,10 +141,10 @@ export function StepFrame({
                   />
                 </button>
               ) : (
-                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-28" />
+                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-28 short:size-20" />
               )}
-              <div className="bg-stage relative mb-2 min-w-0 flex-1 rounded-panel px-5 py-4 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:px-7 sm:@md:py-6">
-                <h1 ref={questionRef} tabIndex={-1} className="text-xl leading-snug outline-none sm:@md:text-question">
+              <div className="bg-stage relative mb-2 min-w-0 flex-1 rounded-panel px-5 py-4 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:px-7 sm:@md:py-6 short:mb-1 short:px-5 short:py-3">
+                <h1 ref={questionRef} tabIndex={-1} className="text-xl leading-snug outline-none sm:@md:text-question short:text-xl">
                   {question}
                 </h1>
                 {hint ? <div className="mt-1.5 text-base font-medium text-white">{hint}</div> : null}
@@ -165,7 +165,7 @@ export function StepFrame({
 
       {/* Other ways out on the left, the main action on the right (under each other on phones). */}
       {hasWays || onContinue ? (
-        <div className="sticky bottom-0 z-20 -mx-4 flex flex-col gap-1 bg-linear-to-t from-background from-75% to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 lg:pb-8">
+        <div className="sticky bottom-0 z-20 -mx-4 flex flex-col gap-1 bg-linear-to-t from-background from-75% to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 lg:pb-8 short:pt-2 short:pb-2">
           <div className="flex flex-wrap items-center justify-center gap-x-1 sm:-ml-4 sm:justify-start">
             {ways}
             {onSkip ? (

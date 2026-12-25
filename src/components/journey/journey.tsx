@@ -184,7 +184,7 @@ export function Journey() {
       </p>
 
       {/* On every computer-sized window, the CV map sits beside the question. The gap leaves air around the "You are here" tag. */}
-      <aside aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="sticky top-0 -ml-14 hidden max-h-dvh self-start overflow-y-auto py-8 [scrollbar-width:none] lg:block">
+      <aside aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="sticky top-0 -ml-14 hidden max-h-dvh self-start overflow-y-auto py-8 short:py-3 [scrollbar-width:none] lg:block">
         <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
       </aside>
 
