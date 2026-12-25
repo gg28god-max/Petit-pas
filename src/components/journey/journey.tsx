@@ -172,7 +172,7 @@ export function Journey() {
   const props: StepProps = { entry, state, nav, frame, topAt, ui, cv: state.settings.cvLocale, market: state.settings.market };
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-6 lg:pr-5 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-8 xl:pr-8">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-10 lg:pr-4 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-12 xl:pr-6">
       <main id="main" className={`stage-${stage} mx-auto w-full max-w-2xl min-w-0`}>
         {/* Key by step, so each step starts with fresh local state. */}
         <Body key={entry.key} {...props} />
@@ -183,7 +183,7 @@ export function Journey() {
         {cvPart ? t('journey.on_cv_part', { part: t(`journey.part_${cvPart}`) }) : null}
       </p>
 
-      {/* On every computer-sized window, the CV map sits beside the question. */}
+      {/* On every computer-sized window, the CV map sits beside the question. The gap leaves air around the "You are here" tag. */}
       <aside aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="sticky top-0 -ml-14 hidden max-h-dvh self-start overflow-y-auto py-8 [scrollbar-width:none] lg:block">
         <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
       </aside>

@@ -713,7 +713,7 @@ test.describe('the CV map (R-79)', () => {
   });
 
   test('the CV stays beside the question on small computer windows, with room for both', async ({ page }) => {
-    for (const [width, folded] of [[1024, false], [1067, true]] as const) {
+    for (const [width, folded] of [[1024, false], [1067, true], [1280, false], [1440, false]] as const) {
       await page.setViewportSize({ width, height: 700 });
       await page.goto('/en/about');
       await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: at('S1.2', undefined, (s) => (s.settings.menuFolded = folded)), version: 1 }));
@@ -722,6 +722,10 @@ test.describe('the CV map (R-79)', () => {
       const question = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
       expect(question.x + question.width).toBeLessThan(cv.x);
       expect(question.width).toBeGreaterThan(200);
+      // The "You are here" tag has air on its left: it never touches the answers.
+      const tag = (await page.locator('aside [data-marker]').boundingBox())!;
+      const answer = (await page.locator('main input').first().boundingBox())!;
+      expect(tag.x - (answer.x + answer.width)).toBeGreaterThanOrEqual(16);
       expect(cv.x + cv.width).toBeLessThanOrEqual(width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     }
