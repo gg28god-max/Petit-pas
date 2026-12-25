@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { at, expectNoAxeViolations, open, type Seed, seed, walkthrough, goTo } from './helpers';
+import { at, expectNoAxeViolations, open, type Seed, seed, settled, walkthrough, goTo } from './helpers';
 
 const BARISTA = 'fkhhbcuv';
 
@@ -656,6 +656,9 @@ test.describe('the CV map (R-79)', () => {
       expect(m.x + m.width).toBeLessThanOrEqual(c.x + 1);
     };
     await besideThe('languages');
+    // It stands still while the person reads: nothing in the map moves on its own.
+    await settled(page);
+    expect(await page.locator('aside').last().evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
     await page.getByRole('button', { name: 'Skip for now' }).click();
     await besideThe('certs');
   });
