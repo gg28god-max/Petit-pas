@@ -21,6 +21,7 @@ import { useMarketT } from '@/i18n/use-market-t';
 import { cvParts, partOf, visitPart, type PartId } from '@/lib/cv/parts';
 import { toCvView } from '@/lib/cv/view';
 import { back, current, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
+import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { sectionProgress } from '@/lib/journey/section';
 import type { StepKind } from '@/lib/journey/steps';
 import { savedPart, useStore } from '@/store/store';
@@ -157,6 +158,7 @@ export function Journey() {
     left: leftText,
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
+    coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),
     place: (
       <>
         <CvPlace here={stage} part={cvPart} parts={parts} onOpen={openCv} />

@@ -1,11 +1,14 @@
 'use client';
 
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Lightbulb } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Folio, type FolioMood } from '@/components/folio/folio';
+import { FolioCoachCard } from '@/components/folio/folio-coach';
 import { Button } from '@/components/ui/button';
+import type { FolioCoachContent } from '@/lib/journey/folio-coach';
+import { cn } from '@/lib/utils';
 
 type StepFrameProps = {
   /** Changes for every step, so the step animates in and focus moves to the question. */
@@ -28,6 +31,8 @@ type StepFrameProps = {
   skipLabel?: string;
   /** Other ways out: "None of these", "I'm not sure", "I know this, skip". */
   ways?: ReactNode;
+  /** Optional on-demand recruiter tip, example, cheer & local read-aloud opened when clicking Folio. */
+  coach?: FolioCoachContent;
   onContinue?: () => void;
   continueLabel?: string;
   continueDisabled?: boolean;
@@ -53,6 +58,7 @@ export function StepFrame({
   onSkip,
   skipLabel,
   ways,
+  coach,
   onContinue,
   continueLabel,
   continueDisabled,
@@ -62,6 +68,10 @@ export function StepFrame({
   const reduce = useReducedMotionConfig();
   const questionRef = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
+  const coachId = useId();
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const coachOpen = Boolean(coach && openKey === stepKey);
+  const speechText = typeof hint === 'string' && hint.trim() ? `${question} ${hint}` : question;
 
   useEffect(() => {
     if (first.current) {
@@ -102,7 +112,32 @@ export function StepFrame({
           {/* Folio asks the question: the character on the left, the words in a bubble on the stage's own
               gradient. It is the one bright thing above the answers. White text: 4.5:1 or more. */}
           <div className="flex items-end gap-4 sm:gap-6">
-            <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:size-28" />
+            {coach ? (
+              <button
+                type="button"
+                aria-expanded={coachOpen}
+                aria-controls={coachId}
+                aria-label={coach.triggerLabel}
+                title={coach.title}
+                onClick={() => setOpenKey((cur) => (cur === stepKey ? null : stepKey))}
+                className="group relative shrink-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:size-28" />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute right-0.5 bottom-1 grid size-5 place-items-center rounded-full shadow-raise transition-all duration-150 sm:right-1 sm:bottom-1.5 sm:size-6',
+                    coachOpen
+                      ? 'scale-105 bg-primary text-primary-foreground'
+                      : 'bg-card/95 text-blurple-soft group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground',
+                  )}
+                >
+                  <Lightbulb className="size-3 sm:size-3.5" strokeWidth={2.5} />
+                </span>
+              </button>
+            ) : (
+              <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:size-28" />
+            )}
             <div className="bg-stage relative mb-2 min-w-0 flex-1 rounded-panel px-5 py-4 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:mb-4 sm:px-7 sm:py-6">
               <h1 ref={questionRef} tabIndex={-1} className="text-xl leading-snug outline-none sm:text-question">
                 {question}
@@ -110,6 +145,15 @@ export function StepFrame({
               {hint ? <div className="mt-1.5 text-base font-medium text-white">{hint}</div> : null}
             </div>
           </div>
+          {coach ? (
+            <FolioCoachCard
+              id={coachId}
+              open={coachOpen}
+              onClose={() => setOpenKey(null)}
+              coach={coach}
+              speechText={speechText}
+            />
+          ) : null}
           <div className="flex flex-1 flex-col gap-4">{children}</div>
         </motion.div>
       </AnimatePresence>
