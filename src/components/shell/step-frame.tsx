@@ -110,42 +110,45 @@ export function StepFrame({
         >
           {/* Folio asks the question: the character on the left, the words in a bubble on the stage's own
               gradient. It is the one bright thing above the answers. White text: 4.5:1 or more. */}
-          <div className="flex items-end gap-4 sm:gap-6">
-            {coach ? (
-              <button
-                type="button"
-                aria-expanded={coachOpen}
-                aria-controls={coachId}
-                aria-label={coach.triggerLabel}
-                title={coach.title}
-                onClick={() => setOpenKey((cur) => (cur === stepKey ? null : stepKey))}
-                className="group relative shrink-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:size-28" />
-                {/* Subtle hand-drawn pencil lightbulb floating above Folio's shoulder */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/coach/pencil/lightbulb.webp"
-                  alt=""
-                  aria-hidden="true"
-                  width={28}
-                  height={28}
-                  className={cn(
-                    'pointer-events-none absolute -top-1.5 -left-1 size-5 object-contain select-none transition-all duration-200 sm:-top-1 sm:-left-1.5 sm:size-7',
-                    coachOpen
-                      ? 'scale-110 -rotate-6 opacity-100'
-                      : 'opacity-70 group-hover:scale-110 group-hover:-rotate-6 group-hover:opacity-100',
-                  )}
-                />
-              </button>
-            ) : (
-              <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:size-28" />
-            )}
-            <div className="bg-stage relative mb-2 min-w-0 flex-1 rounded-panel px-5 py-4 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:mb-4 sm:px-7 sm:py-6">
-              <h1 ref={questionRef} tabIndex={-1} className="text-xl leading-snug outline-none sm:text-question">
-                {question}
-              </h1>
-              {hint ? <div className="mt-1.5 text-base font-medium text-white">{hint}</div> : null}
+          {/* The sizes follow the room there is, so it still fits when the menu and the CV are both beside it. */}
+          <div className="@container">
+            <div className="flex items-end gap-4 sm:@md:gap-6">
+              {coach ? (
+                <button
+                  type="button"
+                  aria-expanded={coachOpen}
+                  aria-controls={coachId}
+                  aria-label={coach.triggerLabel}
+                  title={coach.title}
+                  onClick={() => setOpenKey((cur) => (cur === stepKey ? null : stepKey))}
+                  className="group relative shrink-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-28" />
+                  {/* Subtle hand-drawn pencil lightbulb floating above Folio's shoulder */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/coach/pencil/lightbulb.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width={28}
+                    height={28}
+                    className={cn(
+                      'pointer-events-none absolute -top-1.5 -left-1 size-5 object-contain select-none transition-all duration-200 sm:@md:-top-1 sm:@md:-left-1.5 sm:@md:size-7',
+                      coachOpen
+                        ? 'scale-110 -rotate-6 opacity-100'
+                        : 'opacity-70 group-hover:scale-110 group-hover:-rotate-6 group-hover:opacity-100',
+                    )}
+                  />
+                </button>
+              ) : (
+                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-28" />
+              )}
+              <div className="bg-stage relative mb-2 min-w-0 flex-1 rounded-panel px-5 py-4 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:px-7 sm:@md:py-6">
+                <h1 ref={questionRef} tabIndex={-1} className="text-xl leading-snug outline-none sm:@md:text-question">
+                  {question}
+                </h1>
+                {hint ? <div className="mt-1.5 text-base font-medium text-white">{hint}</div> : null}
+              </div>
             </div>
           </div>
           {coach ? (
@@ -163,7 +166,7 @@ export function StepFrame({
       {/* Other ways out on the left, the main action on the right (under each other on phones). */}
       {hasWays || onContinue ? (
         <div className="sticky bottom-0 z-20 -mx-4 flex flex-col gap-1 bg-linear-to-t from-background from-75% to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 lg:pb-8">
-          <div className="flex flex-wrap items-center justify-center gap-x-1 sm:-ml-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-1 sm:-ml-4 sm:justify-start">
             {ways}
             {onSkip ? (
               <Button variant="ghost" size="sm" onClick={onSkip}>

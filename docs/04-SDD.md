@@ -155,14 +155,14 @@ petit-pas/
    ├─ Notices (role="status"): storage problems, "updated from your other tab"
    └─ page
       ├─ play → Journey
-      │   ├─ StageBar: back arrow, one slim bar in eight parts, then CvPlace: a tiny picture of the CV and the part this question fills, which opens the CV map below 1280 px (R-79); from 1280 px, SectionBar and LeftLine instead: one bar for the section, and what is left and next (R-80). Stages are reopened from /path (R-13)
+      │   ├─ StageBar: back arrow, one slim bar in eight parts, then CvPlace: a tiny picture of the CV and the part this question fills, which opens the CV map below 1024 px (R-79); from 1024 px, SectionBar and LeftLine instead: one bar for the section, and what is left and next (R-80). Stages are reopened from /path (R-13)
       │   ├─ StepFrame: Folio beside a speech bubble holding the question heading (gets focus) · step body
       │   │   · WaysOut: Skip for now · None of these / I'm not sure (R-03)
       │   │   └─ step body, by kind:
       │   │      Choice · TextField · MonthYearPicker · LessonPlayer · WorldPicker · RolePicker
       │   │      SortDeck · LevelUp · FlipCard · ScenarioPick · ToolGrid · LadderDeck · SkillList
       │   │      EducationForm · LanguagePick · CertificatePick · IntroBuilder · Checklist · DownloadPanel
-      │   ├─ CV map: beside the question from 1280 px wide; below that, CvPlace opens it in a sheet
+      │   ├─ CV map: beside the question from 1024 px wide (narrower below 1280 px); below that, CvPlace opens it in a sheet
       │   │   └─ CvMap (every part, the empty ones too, the current one lit: R-07, R-79)
       │   └─ GameLayer: XpToast · StreakBadge · MilestoneBanner · Confetti (hidden in calm mode)
       ├─ cv → CvPreview (full size) · LineControls (hide, move up, move down) · DownloadPanel
@@ -814,7 +814,7 @@ A unit test recomputes these from the CSS file, for both scopes, so a token chan
 | Display titles | Class `display`: Archivo at its widest (wdth 125), weight 900, italic, all capitals, -0.01em tracking, line height 0.92, like Discord's ABC Ginto Nord. Only for short titles (the welcome "Petit Pas", page titles, the header name) |
 | Headings and step questions | Archivo, wdth 112, weight 800, upright, sentence case: the same family as the titles, but long questions stay readable for our audience |
 | Spacing | Tailwind's 4 px scale |
-| Breakpoints | Tailwind defaults. The left menu appears at `lg` (1024 px), the CV side panel at `xl` (1280 px) |
+| Breakpoints | Tailwind defaults. The left menu and the CV beside the question appear at `lg` (1024 px); the CV is wider from `xl` (1280 px) |
 | App font | **Changed 22 Dec 2026 to match Discord:** Figtree for text (stand-in for gg sans) and Archivo for headings (stand-in for ABC Ginto Nord; Discord's fonts are not free to use). Both loaded with `next/font`, which copies the files into the site, so there is no request to Google at runtime (R-62). The CP3 choice (Fredoka and Nunito) stays only on `/lab` |
 
 ---
@@ -976,6 +976,7 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 14 Sort deck | One card height | A shorter card on screens under 820 px high | The three answer buttons were hidden under the bottom bar on short laptops |
 | 5 Progress line | Stage name, step number, stages done and taps left | Stage icon and name only | The user's request on 24 Dec 2026: too many words. The bar already shows it |
 | 5 Progress line | Stage name and a tiny CV at every size | From 1280 px, "3 small steps left · Next: Skills" and a bar for the section only | The user's decision on 25 Dec 2026: the CV map beside it already says where you are |
+| 5, 11 CV map | Beside the question from 1280 px | From 1024 px, so every computer-sized window shows it. Folio's bubble sizes itself to the room there is | The user's request on 25 Dec 2026: always see the CV being built |
 | 9.5 Tools and topics | The first group starts open | Every group starts closed | Reported by the user on 24 Dec 2026: with a group open, a person did not see that more groups were below |
 | 9.5 Tools and topics | At most 12 tools and 8 topics | No limit, then "Pick your best" (R-78): 6 tools and 3 topics for the CV | A user test on 24 Dec 2026: people want to pick everything they know, then choose |
 | 5, 11 CV map | Friendly stage names ("What you've done"), a checklist of stages under the progress bar, and a CV that showed only filled sections | The CV's own headings everywhere, and one CV map in place of the checklist and the "Your CV" button (R-79) | The user's request on 25 Dec 2026: people did not know which part of the CV they were working on |

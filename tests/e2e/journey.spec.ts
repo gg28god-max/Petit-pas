@@ -678,7 +678,7 @@ test.describe('the CV map (R-79)', () => {
       s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3'];
     }));
     await open(page, '/en/play');
-    const wide = page.viewportSize()!.width >= 1280;
+    const wide = page.viewportSize()!.width >= 1024;
     await expect(page.getByRole('button', { name: /^On your CV Education/ })).toBeVisible({ visible: !wide });
     const cv = await map(page);
     const lit = cv.locator('[aria-current="step"]');
@@ -710,6 +710,24 @@ test.describe('the CV map (R-79)', () => {
     expect(await page.locator('aside').last().evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
     await page.getByRole('button', { name: 'Skip for now' }).click();
     await besideThe('certs');
+  });
+
+  test('the CV stays beside the question on small computer windows, with room for both', async ({ page }) => {
+    for (const [width, folded] of [[1024, false], [1067, true]] as const) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/en/about');
+      await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: at('S1.2', undefined, (s) => (s.settings.menuFolded = folded)), version: 1 }));
+      await open(page, '/en/play');
+      const cv = (await page.getByRole('article', { name: 'Your CV' }).boundingBox())!;
+      const question = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
+      expect(question.x + question.width).toBeLessThan(cv.x);
+      expect(question.width).toBeGreaterThan(200);
+      expect(cv.x + cv.width).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    }
+    // Phones and small tablets keep the button that opens it.
+    await page.setViewportSize({ width: 1000, height: 700 });
+    await expect(page.getByRole('button', { name: /^On your CV/ })).toBeVisible();
   });
 
   test('opens an earlier part from the map, then comes back', async ({ page }) => {

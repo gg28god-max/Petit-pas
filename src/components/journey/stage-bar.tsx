@@ -29,7 +29,7 @@ type StageBarProps = {
 };
 
 /**
- * Enhanced 8-stage progress bar, below 1280 px (from there, the CV map shows the whole and SectionBar the rest):
+ * Enhanced 8-stage progress bar, below 1024 px (from there, the CV map shows the whole and SectionBar the rest):
  * - Completed sections show in Mint with a crisp checkmark (never color alone, R-73).
  * - The active section stands out with a highlighted Blurple fill tracking step-by-step progress.
  * - Upcoming sections stay quietly recessed so done vs not-done reads at a glance.
@@ -52,7 +52,7 @@ export function StageBar({ here, done, reached, part, onOpen }: StageBarProps) {
       : '';
 
   return (
-    <div className="relative flex-1 xl:hidden" onPointerLeave={() => setHovered(null)}>
+    <div className="relative flex-1 lg:hidden" onPointerLeave={() => setHovered(null)}>
       <div
         role="progressbar"
         aria-label={ta('your_path')}
@@ -152,7 +152,7 @@ export function StageBar({ here, done, reached, part, onOpen }: StageBarProps) {
   );
 }
 
-/** From 1280 px, beside the CV map: one bar for the current section only, so it fills quickly (R-80). */
+/** From 1024 px, beside the CV map: one bar for the current section only, so it fills quickly (R-80). */
 export function SectionBar({ label, text, progress }: { label: string; text?: string; progress: SectionProgress }) {
   const percent = Math.round(progress.part * 100);
   return (
@@ -163,7 +163,7 @@ export function SectionBar({ label, text, progress }: { label: string; text?: st
       aria-valuemax={100}
       aria-valuenow={percent}
       aria-valuetext={text}
-      className="hidden h-4 flex-1 overflow-hidden rounded-full bg-white/10 xl:block"
+      className="hidden h-4 flex-1 overflow-hidden rounded-full bg-white/10 lg:block"
     >
       {/* A first sliver from the start, so it never looks untouched. */}
       <span className="block h-full rounded-full bg-primary shadow-[inset_0_2px_0_rgb(255_255_255/0.28)] transition-[width] duration-500" style={{ width: `${Math.max(6, percent)}%` }} />
@@ -174,11 +174,11 @@ export function SectionBar({ label, text, progress }: { label: string; text?: st
 /** Under that bar: "3 small steps left · Next: Skills". Screen readers get the same words from the step frame. */
 export function LeftLine({ left, next }: { left: string; next?: string }) {
   return (
-    <p aria-hidden="true" className="hidden min-h-8 items-center gap-2 text-base xl:flex">
+    <p aria-hidden="true" className="hidden min-h-8 py-1 text-base leading-6 lg:block">
       <span className="font-bold text-foreground">{left}</span>
       {next ? (
         <>
-          <span className="text-muted-foreground">·</span>
+          <span className="text-muted-foreground">{' · '}</span>
           <span className="font-medium text-muted-foreground">{next}</span>
         </>
       ) : null}
@@ -196,7 +196,7 @@ type CvPlaceProps = {
 
 /**
  * Right under the progress bar: a tiny picture of the CV with the current part lit, and that part's name (R-79).
- * A press opens the CV map. Only below 1280 px: from there the map itself is beside the question.
+ * A press opens the CV map. Only below 1024 px: from there the map itself is beside the question.
  */
 export function CvPlace({ here, part, parts, onOpen }: CvPlaceProps) {
   const t = useTranslations('journey');
@@ -205,7 +205,7 @@ export function CvPlace({ here, part, parts, onOpen }: CvPlaceProps) {
       type="button"
       aria-haspopup="dialog"
       onClick={onOpen}
-      className="group -ml-2 inline-flex min-h-12 max-w-full cursor-pointer items-center gap-3 rounded-control px-2 py-1 text-left transition-[background-color,transform] duration-150 select-none hover:bg-card/85 active:scale-[0.98] xl:hidden"
+      className="group -ml-2 inline-flex min-h-12 max-w-full cursor-pointer items-center gap-3 rounded-control px-2 py-1 text-left transition-[background-color,transform] duration-150 select-none hover:bg-card/85 active:scale-[0.98] lg:hidden"
     >
       <CvMini parts={parts} />
       <span className="min-w-0">
