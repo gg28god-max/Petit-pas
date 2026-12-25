@@ -220,6 +220,10 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | about_7 | A last check, then download your CV. | Une dernière vérification, puis téléchargez votre CV. |
 | on_cv | On your CV | Sur votre CV |
 | on_cv_part | On your CV: {part} | Sur votre CV : {part} |
+| steps_left | {n, plural, one {Last small step} other {# small steps left}} | {n, plural, one {Dernier petit pas} other {Encore # petits pas}} |
+| next_up | Next: {name} | Ensuite : {name} |
+| next_skills | Your skills | Vos compétences |
+| next_did | What you did there | Ce que vous y avez fait |
 | map_here | You are here | Vous êtes ici |
 | map_last | We'll write this last | On l'écrira à la fin |
 | map_optional | Optional | Facultatif |

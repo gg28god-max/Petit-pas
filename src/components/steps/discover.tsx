@@ -144,7 +144,7 @@ const chipLabel = (chip: ChipT, ui: Lang, market: Market, say: (t: { en: string;
 };
 
 /** S2.6: level up, one row at a time, up to 3 chips per card (R-22). The line grows as chips are added. */
-export function LevelUpStep({ entry, state, nav, frame, ui, cv, market }: StepProps) {
+export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const play = useSound();
@@ -229,7 +229,8 @@ export function LevelUpStep({ entry, state, nav, frame, ui, cv, market }: StepPr
       question={showDone ? t('folio.line_upgraded') : row ? say(row.question) : t('questions.S2_6')}
       hint={showDone ? undefined : cardIndex === 0 && rowIndex === 0 ? t('folio.level_up_start') : say(card.front)}
       mood={showDone ? 'happy' : 'thinking'}
-      left={targets.length - cardIndex}
+      top={topAt(cardIndex / targets.length)}
+      left={t('common.left_small', { n: targets.length - cardIndex })}
       onBack={upgraded || rowIndex > 0 || cardIndex > 0 ? stepBack : frame.onBack}
       ways={
         !showDone ? (

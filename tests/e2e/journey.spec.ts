@@ -605,12 +605,39 @@ test.describe('roadmap (R-13)', () => {
     await road.getByRole('button', { name: /^Name and contact/ }).click();
     await page.getByRole('button', { name: 'Look again', exact: true }).click();
     await expect(page).toHaveURL(/\/en\/play/);
-    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Step 2 of 8');
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', /^(Step 2 of 8|4 small steps left · Next: .+)$/);
 
     await goTo(page, 'Your path');
     await page.getByRole('navigation', { name: 'Your path' }).getByRole('button', { name: /^Skills/ }).click();
     await page.getByRole('button', { name: 'Open this step' }).click();
-    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Step 4 of 8');
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', /^(Step 4 of 8|\d small steps left · Next: Education)$/);
+  });
+});
+
+test.describe('what is left and what comes next (R-80)', () => {
+  test('beside the CV map: one bar and one short line that count down', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await seed(page, at('S5.2', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4'])));
+    await open(page, '/en/play');
+    const main = page.getByRole('main');
+    const bar = page.getByRole('progressbar');
+    await expect(bar).toHaveCount(1);
+    await expect(main.getByText('2 small steps left', { exact: true })).toBeVisible();
+    await expect(main.getByText('Next: Profile', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^On your CV/ })).toBeHidden();
+    const before = Number(await bar.getAttribute('aria-valuenow'));
+    await page.getByRole('button', { name: 'Skip for now' }).click();
+    await expect(main.getByText('Last small step', { exact: true })).toBeVisible();
+    await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow'))).toBeGreaterThan(before);
+  });
+
+  test('on smaller screens: the eight parts and the CV button stay', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await seed(page, at('S5.2'));
+    await open(page, '/en/play');
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Step 6 of 8');
+    await expect(page.getByRole('button', { name: /^On your CV Languages/ })).toBeVisible();
+    await expect(page.getByRole('main').getByText('2 small steps left', { exact: true })).toBeHidden();
   });
 });
 
@@ -630,7 +657,8 @@ test.describe('the CV map (R-79)', () => {
       s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3'];
     }));
     await open(page, '/en/play');
-    await expect(page.getByRole('main').getByText('Education', { exact: true }).filter({ visible: true })).toBeVisible();
+    const wide = page.viewportSize()!.width >= 1280;
+    await expect(page.getByRole('button', { name: /^On your CV Education/ })).toBeVisible({ visible: !wide });
     const cv = await map(page);
     const lit = cv.locator('[aria-current="step"]');
     await expect(lit).toHaveCount(1);

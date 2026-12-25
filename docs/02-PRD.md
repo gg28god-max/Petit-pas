@@ -71,7 +71,7 @@ We track nothing about real users (R-62), so these checks happen in tests and us
 | R-02 | Each step is designed to take under 60 seconds |
 | R-03 | Every question has ways out. Always "Back" and "Skip for now". Choice questions also have "None of these" or "I'm not sure" |
 | R-04 | No timers, countdowns or time limits anywhere |
-| R-05 | The current part of the progress bar fills as the person goes. Screen readers hear what is left in small numbers ("2 quick taps left"), never a total step count |
+| R-05 | The current part of the progress bar fills as the person goes. Screen readers hear what is left in small numbers ("3 small steps left"), never a total step count |
 | R-06 | Typing only for names, places, contact details and an optional custom job title. Never "describe…" questions. Dates use pickers |
 | R-07 | The CV preview is never blank. Beside a question, every part of the CV shows from the start, the empty ones too (R-79) |
 | R-08 | Tone is warm, light and adult. No baby talk, fear or guilt. We say "small step" and « petit pas » |
@@ -100,7 +100,8 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-15 | Each lesson takes 60 seconds or less, has at most 3 items, and always shows "I know this, skip" |
 | R-16 | Lessons compare two examples, give the reason after the choice, and end on a good example |
 | R-17 | The intro (profile) is built last, from earlier answers |
-| R-79 | **The CV map** (the user's request, 25 Dec 2026). People always see which part of the CV they are filling. Stages carry the CV's own headings. Every question names its part ("On your CV: Skills"), and the map shows all the parts in the CV's real order with that one lit. "You are here" stands outside the page with Folio and slides to the part being filled. Every part has a circle: empty, filling up, then a green check. Done, current and not-yet parts differ in text, circle and words, never in colour alone. It follows where the answer goes: tools asked during a job light Skills. Empty parts say what goes there, and "Optional", "Add later" or "We'll write this last" when that helps. One language alone says why it stays off the CV. An earlier part can be opened from the map, then the person comes back. None of these notes reach the PDF |
+| R-79 | **The CV map** (the user's request, 25 Dec 2026). People always see which part of the CV they are filling. Stages carry the CV's own headings. Below 1280 px, where the map is not beside the question, every question names its part ("On your CV: Skills"), and the map shows all the parts in the CV's real order with that one lit. "You are here" stands outside the page with Folio and slides to the part being filled. Every part has a circle: empty, filling up, then a green check. Done, current and not-yet parts differ in text, circle and words, never in colour alone. It follows where the answer goes: tools asked during a job light Skills. Empty parts say what goes there, and "Optional", "Add later" or "We'll write this last" when that helps. One language alone says why it stays off the CV. An earlier part can be opened from the map, then the person comes back. None of these notes reach the PDF |
+| R-80 | **What is left, and what comes next** (the user's request, 25 Dec 2026). Beside the CV map, the progress bar shows the current section only, and one short line says "3 small steps left · Next: Skills". Work Experience counts in three short chunks: the job, your skills, what you did there. The number stays small and is planned so it doesn't go up. "Next" is left out when it isn't known yet or is already lit on the map. No time, no percentage. Smaller screens keep the eight-part bar and the CV button; screen readers hear the line everywhere |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -347,7 +348,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 |
+| Journey | R-13 to R-17, R-79, R-80 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

@@ -7,6 +7,7 @@ import { CvMini } from '@/components/cv/cv-map';
 import { ClayIcon } from '@/components/icons/clay-icon';
 import { STAGE_ICONS } from '@/components/icons/stage-icons';
 import type { CvPart, PartId } from '@/lib/cv/parts';
+import type { SectionProgress } from '@/lib/journey/section';
 import { STAGES, type Stage } from '@/lib/journey/steps';
 import { cn } from '@/lib/utils';
 
@@ -28,7 +29,7 @@ type StageBarProps = {
 };
 
 /**
- * Enhanced 8-stage progress bar:
+ * Enhanced 8-stage progress bar, below 1280 px (from there, the CV map shows the whole and SectionBar the rest):
  * - Completed sections show in Mint with a crisp checkmark (never color alone, R-73).
  * - The active section stands out with a highlighted Blurple fill tracking step-by-step progress.
  * - Upcoming sections stay quietly recessed so done vs not-done reads at a glance.
@@ -51,7 +52,7 @@ export function StageBar({ here, done, reached, part, onOpen }: StageBarProps) {
       : '';
 
   return (
-    <div className="relative flex-1" onPointerLeave={() => setHovered(null)}>
+    <div className="relative flex-1 xl:hidden" onPointerLeave={() => setHovered(null)}>
       <div
         role="progressbar"
         aria-label={ta('your_path')}
@@ -151,6 +152,40 @@ export function StageBar({ here, done, reached, part, onOpen }: StageBarProps) {
   );
 }
 
+/** From 1280 px, beside the CV map: one bar for the current section only, so it fills quickly (R-80). */
+export function SectionBar({ label, text, progress }: { label: string; text?: string; progress: SectionProgress }) {
+  const percent = Math.round(progress.part * 100);
+  return (
+    <div
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percent}
+      aria-valuetext={text}
+      className="hidden h-4 flex-1 overflow-hidden rounded-full bg-white/10 xl:block"
+    >
+      {/* A first sliver from the start, so it never looks untouched. */}
+      <span className="block h-full rounded-full bg-primary shadow-[inset_0_2px_0_rgb(255_255_255/0.28)] transition-[width] duration-500" style={{ width: `${Math.max(6, percent)}%` }} />
+    </div>
+  );
+}
+
+/** Under that bar: "3 small steps left · Next: Skills". Screen readers get the same words from the step frame. */
+export function LeftLine({ left, next }: { left: string; next?: string }) {
+  return (
+    <p aria-hidden="true" className="hidden min-h-8 items-center gap-2 text-base xl:flex">
+      <span className="font-bold text-foreground">{left}</span>
+      {next ? (
+        <>
+          <span className="text-muted-foreground">·</span>
+          <span className="font-medium text-muted-foreground">{next}</span>
+        </>
+      ) : null}
+    </p>
+  );
+}
+
 type CvPlaceProps = {
   here: Stage;
   /** The part of the CV this question fills. None for the first two questions and the last check. */
@@ -161,31 +196,23 @@ type CvPlaceProps = {
 
 /**
  * Right under the progress bar: a tiny picture of the CV with the current part lit, and that part's name (R-79).
- * A press opens the CV map. On the widest screens the map is already beside the question, so it is only a label.
+ * A press opens the CV map. Only below 1280 px: from there the map itself is beside the question.
  */
 export function CvPlace({ here, part, parts, onOpen }: CvPlaceProps) {
   const t = useTranslations('journey');
-  const label = (
-    <>
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onOpen}
+      className="group -ml-2 inline-flex min-h-12 max-w-full cursor-pointer items-center gap-3 rounded-control px-2 py-1 text-left transition-[background-color,transform] duration-150 select-none hover:bg-card/85 active:scale-[0.98] xl:hidden"
+    >
       <CvMini parts={parts} />
       <span className="min-w-0">
         {part ? <span className="block leading-tight text-muted-foreground">{t('on_cv')} </span> : null}
         <span className="block truncate text-base leading-tight font-bold text-foreground">{part ? t(`part_${part}`) : t(`stage_${here}`)}</span>
       </span>
-    </>
-  );
-  return (
-    <>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={onOpen}
-        className="group -ml-2 inline-flex min-h-12 max-w-full cursor-pointer items-center gap-3 rounded-control px-2 py-1 text-left transition-[background-color,transform] duration-150 select-none hover:bg-card/85 active:scale-[0.98] xl:hidden"
-      >
-        {label}
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
-      </button>
-      <div className="hidden min-h-12 items-center gap-3 xl:flex">{label}</div>
-    </>
+      <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
+    </button>
   );
 }

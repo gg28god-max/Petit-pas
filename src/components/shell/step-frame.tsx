@@ -18,10 +18,10 @@ type StepFrameProps = {
   bird?: boolean;
   /** Above the step: the progress bar on the journey. */
   top?: ReactNode;
-  /** Under the progress bar: the part of the CV this question fills. */
+  /** Under the progress bar: what is left and what comes next, or the part of the CV on smaller screens. */
   place?: ReactNode;
-  /** Steps left in this stage: "2 quick taps left", read out by screen readers (R-05). */
-  left?: number;
+  /** "3 small steps left · Next: Skills", read out by screen readers on every screen size (R-05). */
+  left?: string;
   onBack?: () => void;
   /** "Skip for now" (R-03). */
   onSkip?: () => void;
@@ -85,9 +85,8 @@ export function StepFrame({
         {top}
       </div>
       {place ? <div className="mt-1 min-w-0 text-sm font-semibold text-muted-foreground">{typeof place === 'string' ? <p>{place}</p> : place}</div> : null}
-      {/* The bar shows this to the eye; the words are for screen readers only. */}
       <p aria-live="polite" className="sr-only">
-        {left ? t('left_small', { n: left }) : null}
+        {left}
       </p>
 
       <AnimatePresence mode="wait" initial={false}>

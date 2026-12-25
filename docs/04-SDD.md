@@ -155,7 +155,7 @@ petit-pas/
    ├─ Notices (role="status"): storage problems, "updated from your other tab"
    └─ page
       ├─ play → Journey
-      │   ├─ StageBar: back arrow, one slim bar in eight parts, then CvPlace: a tiny picture of the CV and the part this question fills, which opens the CV map below 1280 px (R-79); taps left for screen readers only (R-05). Stages are reopened from /path (R-13)
+      │   ├─ StageBar: back arrow, one slim bar in eight parts, then CvPlace: a tiny picture of the CV and the part this question fills, which opens the CV map below 1280 px (R-79); from 1280 px, SectionBar and LeftLine instead: one bar for the section, and what is left and next (R-80). Stages are reopened from /path (R-13)
       │   ├─ StepFrame: Folio beside a speech bubble holding the question heading (gets focus) · step body
       │   │   · WaysOut: Skip for now · None of these / I'm not sure (R-03)
       │   │   └─ step body, by kind:
@@ -434,7 +434,8 @@ The order follows PRD section 5.2 exactly. When lessons are on:
 | `next(state)` | Finds the first step after the cursor whose `when` is true |
 | `back(state)` | Goes to the previous shown step. Never loses answers |
 | `openStage(n)` | Opens a finished stage from the path (R-13). After its last step, returns to the cursor |
-| `remaining(state)` | Counts the steps left in the current stage, for "2 quick taps left" (R-05). Never a total |
+| `remaining(state)` | Counts the steps left in the current stage. Never a total |
+| `sectionProgress(state, inside)` | In `section.ts`: steps left before the next section or chunk, how full the bar is, and what comes next (R-80). Steps that only join after an answer are counted from the start |
 | `recap(state)` | Gives `{ lastDone, next }` for the return line (R-12) |
 | `canDownload(state)` | True when the CV has a name and one visible experience line (R-14) |
 
@@ -974,6 +975,7 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9.5 Tools and topics | One screen with 6 tools and 5 topics, then "Show me more" for every skill in the app | Two screens, 39 to 92 tools and 19 to 27 topics for each kit in named groups, a search box, and nothing from another line of work | Reported by the user on 24 Dec 2026: a software developer saw "Money and tills" |
 | 14 Sort deck | One card height | A shorter card on screens under 820 px high | The three answer buttons were hidden under the bottom bar on short laptops |
 | 5 Progress line | Stage name, step number, stages done and taps left | Stage icon and name only | The user's request on 24 Dec 2026: too many words. The bar already shows it |
+| 5 Progress line | Stage name and a tiny CV at every size | From 1280 px, "3 small steps left · Next: Skills" and a bar for the section only | The user's decision on 25 Dec 2026: the CV map beside it already says where you are |
 | 9.5 Tools and topics | The first group starts open | Every group starts closed | Reported by the user on 24 Dec 2026: with a group open, a person did not see that more groups were below |
 | 9.5 Tools and topics | At most 12 tools and 8 topics | No limit, then "Pick your best" (R-78): 6 tools and 3 topics for the CV | A user test on 24 Dec 2026: people want to pick everything they know, then choose |
 | 5, 11 CV map | Friendly stage names ("What you've done"), a checklist of stages under the progress bar, and a CV that showed only filled sections | The CV's own headings everywhere, and one CV map in place of the checklist and the "Your CV" button (R-79) | The user's request on 25 Dec 2026: people did not know which part of the CV they were working on |

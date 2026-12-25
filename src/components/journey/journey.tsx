@@ -20,12 +20,13 @@ import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cvParts, partOf, visitPart, type PartId } from '@/lib/cv/parts';
 import { toCvView } from '@/lib/cv/view';
-import { back, current, remaining, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
+import { back, current, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
+import { sectionProgress } from '@/lib/journey/section';
 import type { StepKind } from '@/lib/journey/steps';
 import { savedPart, useStore } from '@/store/store';
 import { useUi } from '@/store/ui-store';
 import { GameLayer } from './game-layer';
-import { CvPlace, StageBar } from './stage-bar';
+import { CvPlace, LeftLine, SectionBar, StageBar } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
 
 // Loaded only if a lesson is shown (they are off for now: LESSONS_ON in steps.ts).
@@ -135,19 +136,38 @@ export function Journey() {
   const part = stagePart(state);
   const canBack = back(state) !== null;
 
+  // What is left before the next thing, and what it is (R-80). Not on the last check and the download: the end is in sight.
+  const progress = sectionProgress(state);
+  const left = stage === 7 || entry.def.kind === 'lesson' ? undefined : t('journey.steps_left', { n: progress.left });
+  const nextName = progress.next && ('stage' in progress.next ? t(`journey.stage_${progress.next.stage}`) : t(`journey.next_${progress.next.chunk}`));
+  const next = left && nextName ? t('journey.next_up', { name: nextName }) : undefined;
+  const leftText = [left, next].filter(Boolean).join(' · ') || undefined;
+
+  const topAt = (inside: number) => (
+    <>
+      <StageBar here={stage} done={(s) => stageDone(state, s)} reached={reached} part={part} onOpen={openCv} />
+      <SectionBar label={cvPart ? t(`journey.part_${cvPart}`) : t(`journey.stage_${stage}`)} text={leftText} progress={sectionProgress(state, inside)} />
+    </>
+  );
+
   const frame: FrameBase = {
     stepKey: entry.key,
     folds,
     bird: stage === 7,
-    left: entry.def.kind === 'lesson' || stageDone(state, stage) ? undefined : remaining(state),
+    left: leftText,
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
-    place: <CvPlace here={stage} part={cvPart} parts={parts} onOpen={openCv} />,
-    top: <StageBar here={stage} done={(s) => stageDone(state, s)} reached={reached} part={part} onOpen={openCv} />,
+    place: (
+      <>
+        <CvPlace here={stage} part={cvPart} parts={parts} onOpen={openCv} />
+        {left ? <LeftLine left={left} next={next} /> : null}
+      </>
+    ),
+    top: topAt(0),
   };
 
   const Body = BODY[entry.def.kind];
-  const props: StepProps = { entry, state, nav, frame, ui, cv: state.settings.cvLocale, market: state.settings.market };
+  const props: StepProps = { entry, state, nav, frame, topAt, ui, cv: state.settings.cvLocale, market: state.settings.market };
 
   return (
     <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-8 xl:pr-8">

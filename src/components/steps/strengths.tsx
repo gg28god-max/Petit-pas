@@ -88,7 +88,7 @@ const LADDER = ['help', 'own', 'taught'] as const;
 const LADDER_ICONS: Record<(typeof LADDER)[number], ClayIconName> = { help: 'bulb', own: 'wrench', taught: 'star' };
 
 /** S3.5: how well, one tool at a time (R-30). "On my own" and "shown someone" go on the list as the person's own choice. */
-export function ToolLadderStep({ state, nav, frame }: StepProps) {
+export function ToolLadderStep({ state, nav, frame, topAt }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const play = useSound();
@@ -124,7 +124,7 @@ export function ToolLadderStep({ state, nav, frame }: StepProps) {
 
   if (!skill) return null;
   return (
-    <StepFrame {...frame} stepKey={`${frame.stepKey}:${index}`} question={t('questions.S3_5')} left={tools.length - index} onBack={index > 0 ? () => setIndex(index - 1) : frame.onBack}>
+    <StepFrame {...frame} stepKey={`${frame.stepKey}:${index}`} question={t('questions.S3_5')} top={topAt(index / tools.length)} left={t('common.left_small', { n: tools.length - index })} onBack={index > 0 ? () => setIndex(index - 1) : frame.onBack}>
       <p className="rounded-card bg-card p-5 text-center text-2xl font-bold shadow-lift">{say(skill.name)}</p>
       <ChoiceList label={say(skill.name)}>
         {LADDER.map((ladder, i) => (

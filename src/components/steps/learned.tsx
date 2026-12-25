@@ -217,7 +217,7 @@ export function LanguagesStep({ state, nav, frame }: StepProps) {
 }
 
 /** S5.2: how well, one language at a time. */
-export function LanguageLadderStep({ state, nav, frame }: StepProps) {
+export function LanguageLadderStep({ state, nav, frame, topAt }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const play = useSound();
@@ -244,7 +244,8 @@ export function LanguageLadderStep({ state, nav, frame }: StepProps) {
       {...frame}
       stepKey={`${frame.stepKey}:${index}`}
       question={t('questions.S5_2')}
-      left={state.languages.length - index}
+      top={topAt(index / state.languages.length)}
+      left={t('common.left_small', { n: state.languages.length - index })}
       mood="happy"
       onBack={index > 0 ? () => setIndex(index - 1) : frame.onBack}
     >
