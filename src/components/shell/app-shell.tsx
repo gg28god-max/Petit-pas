@@ -30,7 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className={cn('[--bar:66px] lg:grid lg:[--bar:0px]', folded ? 'lg:grid-cols-[5.5rem_minmax(0,1fr)]' : 'lg:grid-cols-[15rem_minmax(0,1fr)]')}>
       <SkipLink />
       <div className="hidden lg:block">
-        <div className="sticky top-0 flex h-dvh flex-col gap-8 overflow-y-auto bg-popover/45 px-4 py-6">
+        <div className="sticky top-0 flex h-dvh flex-col gap-8 overflow-y-auto [scrollbar-width:none] bg-popover/45 px-4 py-6">
           <div className={cn('flex items-center', folded ? 'flex-col gap-4' : 'justify-between')}>
             <BrandMark markOnly={folded} />
             <Button
