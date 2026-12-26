@@ -180,6 +180,8 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | menu | Menu | Menu |
 | menu_fold | Make the menu smaller | Réduire le menu |
 | menu_unfold | Make the menu bigger | Agrandir le menu |
+| cv_fold | Hide your CV | Masquer votre CV |
+| cv_unfold | Show your CV | Afficher votre CV |
 | close | Close | Fermer |
 | sound | Sound | Son |
 | volume | Volume | Volume |

@@ -14,6 +14,7 @@ export const Settings = z.object({
   calmMode: z.boolean(),
   motion: z.enum(['system', 'reduced']),
   menuFolded: z.boolean().default(false), // R-81: the left menu shows icons only
+  cvFolded: z.boolean().default(false), // R-86: the CV beside the question is folded to a tiny page
 });
 export type Settings = z.infer<typeof Settings>;
 
@@ -135,6 +136,7 @@ export function defaultSettings(uiLocale: Lang = 'en'): Settings {
     calmMode: false,
     motion: 'system',
     menuFolded: false,
+    cvFolded: false,
   };
 }
 

@@ -108,6 +108,8 @@ declare const messages: {
     "menu": "Menu",
     "menu_fold": "Make the menu smaller",
     "menu_unfold": "Make the menu bigger",
+    "cv_fold": "Hide your CV",
+    "cv_unfold": "Show your CV",
     "close": "Close",
     "sound": "Sound",
     "volume": "Volume",

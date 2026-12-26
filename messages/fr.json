@@ -108,6 +108,8 @@
     "menu": "Menu",
     "menu_fold": "Réduire le menu",
     "menu_unfold": "Agrandir le menu",
+    "cv_fold": "Masquer votre CV",
+    "cv_unfold": "Afficher votre CV",
     "close": "Fermer",
     "sound": "Son",
     "volume": "Volume",

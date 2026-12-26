@@ -1,6 +1,48 @@
 import { expect, test } from '@playwright/test';
 import { at, expectNoAxeViolations, goTo, open, seed } from './helpers';
 
+test.describe('the CV beside the question folds (R-86)', () => {
+  test.skip(({ isMobile }) => isMobile, 'Phones show the CV in a panel instead.');
+
+  test('hides, leaves a tiny CV that still catches answers, and stays hidden', async ({ page }) => {
+    await seed(page, at('S2.1', 'fkhhbcuv'));
+    await open(page, '/en/play');
+    const cv = page.getByRole('article', { name: 'Your CV' });
+    const hide = page.getByRole('button', { name: 'Hide your CV' });
+    const show = page.getByRole('button', { name: 'Show your CV' });
+    await expect(cv).toBeVisible();
+    const box = (await hide.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48);
+
+    await hide.focus();
+    await page.keyboard.press('Enter');
+    // The same button brings it back, so the keyboard stays where it was.
+    await expect(show).toBeFocused();
+    await expect(cv).toHaveCount(0);
+    await expect(show.locator('[data-cv-mini]')).toBeVisible();
+    await expectNoAxeViolations(page);
+
+    // A picked answer still shows where it goes.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(() => {
+      const w = window as unknown as { flown: number };
+      w.flown = 0;
+      new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => (w.flown += n instanceof HTMLElement && 'flying' in n.dataset ? 1 : 0)))).observe(document.body, { childList: true });
+    });
+    await page.getByRole('button', { name: 'Volunteering' }).click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { flown: number }).flown)).toBe(1);
+
+    // The next question and a reload keep the choice.
+    await expect(page).toHaveURL(/#S2\.2$/);
+    await expect(show).toBeVisible();
+    await page.reload();
+    await expect(show).toBeVisible();
+    await show.click();
+    await expect(hide).toBeFocused();
+    await expect(cv).toBeVisible();
+  });
+});
+
 test.describe('the left menu folds (R-81)', () => {
   test.skip(({ isMobile }) => isMobile, 'Phones have the top bar instead.');
 

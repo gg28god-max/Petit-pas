@@ -107,6 +107,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-83 | **Two short intros** (user tests, 26 Dec 2026: people forgot what the questions were about). Work Experience and Skills, the two longest sections, each start with one screen: what comes next, and a drawing. It asks nothing, gives no points and isn't counted in "small steps left". The first shows only before the first experience, the second until Skills is done |
 | R-84 | **Every question makes sense on its own** (user tests, 26 Dec 2026). The section's name is above every question, big, on every screen size. With several experiences it also says which one, where there is room. Questions follow the first answer: "Where did you work?", "Where did you volunteer?" |
 | R-85 | **Answers fly into the CV** (the user's request, 26 Dec 2026). A picked answer sends a small copy into the lit part of the CV, which then lights up once. On phones it goes to the tiny CV above the question. Once per pick, under a second, and nothing waits for it. With reduced motion only the light shows; in calm mode, neither |
+| R-86 | **A CV that folds** (the user's request, 26 Dec 2026). From 1024 px, a button above the CV hides it, for people who want only the question. A tiny CV stays, with the current part lit, and picked answers still fly to it. The same button brings the CV back. The choice is remembered. It shows by default. Phones keep the panel |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -353,7 +354,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-85 |
+| Journey | R-13 to R-17, R-79 to R-86 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |
