@@ -98,27 +98,6 @@ export function cvParts(state: CvState, view: CvView, here: Entry): CvPart[] {
     });
 }
 
-/**
- * What a part says on the CV so far, short enough for one line of the folded CV (R-86): the name, the job titles,
- * the skills and languages without their labels and levels. Empty when the part says nothing yet.
- */
-export function partSummary(id: PartId, view: CvView): string {
-  if (id === 'contact') return view.name || view.contactLine;
-  const section = view.sections.find((s) => s.id === id);
-  if (!section) return '';
-  const said = [
-    ...section.entries.map((e) => e.title || e.subtitle),
-    ...section.lines.map(({ text }) => {
-      const colon = text.indexOf(':');
-      if (colon < 0) return text;
-      if (id === 'languages') return text.slice(0, colon).trim();
-      return id === 'skills' ? text.slice(colon + 1).trim() : text;
-    }),
-  ].filter(Boolean);
-  const line = said.join(', ');
-  return line.charAt(0).toLocaleUpperCase(view.lang) + line.slice(1);
-}
-
 /** Opens a part's questions from the map, then comes back to where the person was (R-13). */
 export function visitPart(draft: CvState, id: PartId): void {
   visitStage(draft, PART_STAGE[id]);

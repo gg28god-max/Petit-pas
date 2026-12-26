@@ -28,15 +28,16 @@ test.describe('the CV beside the question folds (R-86)', () => {
     for (const name of ['Name and contact', 'Profile', 'Education', 'Skills', 'Languages', 'Certifications']) await expect(bar.getByText(name, { exact: true })).toBeVisible();
     const lit = bar.locator('[aria-current="step"]');
     await expect(lit).toContainText('Work Experience');
-    // Short rows, with the icon on the left of the name, and what is on the CV so far under it.
+    // Short rows, with the icon on the left of the name.
     for (const row of await bar.getByRole('listitem').all()) {
       const [r, icon, name] = [(await row.boundingBox())!, (await row.locator('svg').first().boundingBox())!, (await row.locator('.font-bold').boundingBox())!];
       expect(r.height).toBeGreaterThanOrEqual(48);
-      expect(r.height).toBeLessThanOrEqual(80);
+      expect(r.height).toBeLessThanOrEqual(56);
       expect(icon.x + icon.width).toBeLessThanOrEqual(name.x);
     }
-    await expect(bar.locator('[data-part="contact"] [data-on-cv]')).toHaveText('Amina Diallo');
-    await expect(bar.locator('[data-part="languages"] [data-on-cv]')).toHaveText('English, French, Spanish');
+    // The names of the parts and nothing else (the rest is for screen readers).
+    await expect(bar.getByText('Optional')).toHaveCount(0);
+    await expect(bar.getByText('Amina Diallo')).toHaveCount(0);
     await expectNoAxeViolations(page);
 
     // A picked answer still shows where it goes.

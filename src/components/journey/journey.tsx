@@ -234,7 +234,7 @@ export function Journey() {
           </button>
         </div>
         {cvFolded ? (
-          <CvRail view={view} parts={parts} live={live} onOpen={openPart} />
+          <CvRail parts={parts} live={live} onOpen={openPart} />
         ) : (
           <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="min-h-0 overflow-y-auto rounded-t-card pb-8 [scrollbar-width:none] short:pb-3">
             <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
