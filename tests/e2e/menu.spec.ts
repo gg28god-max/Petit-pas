@@ -26,7 +26,17 @@ test.describe('the CV beside the question folds (R-86)', () => {
     expect(edge.height).toBe(size.height);
     expect(Math.round(edge.x + edge.width)).toBe(size.width);
     for (const name of ['Name and contact', 'Profile', 'Education', 'Skills', 'Languages', 'Certifications']) await expect(bar.getByText(name, { exact: true })).toBeVisible();
-    await expect(bar.locator('[aria-current="step"]')).toContainText('Work Experience');
+    const lit = bar.locator('[aria-current="step"]');
+    await expect(lit).toContainText('Work Experience');
+    // Short rows, with the icon on the left of the name, and what is on the CV so far under it.
+    for (const row of await bar.getByRole('listitem').all()) {
+      const [r, icon, name] = [(await row.boundingBox())!, (await row.locator('svg').first().boundingBox())!, (await row.locator('.font-bold').boundingBox())!];
+      expect(r.height).toBeGreaterThanOrEqual(48);
+      expect(r.height).toBeLessThanOrEqual(80);
+      expect(icon.x + icon.width).toBeLessThanOrEqual(name.x);
+    }
+    await expect(bar.locator('[data-part="contact"] [data-on-cv]')).toHaveText('Amina Diallo');
+    await expect(bar.locator('[data-part="languages"] [data-on-cv]')).toHaveText('English, French, Spanish');
     await expectNoAxeViolations(page);
 
     // A picked answer still shows where it goes.

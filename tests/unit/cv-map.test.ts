@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import en from '../../messages/en.json';
 import fr from '../../messages/fr.json';
 import { cvWords } from '@/content/generated/lists';
-import { cvParts, partOf, visitPart, type PartId } from '@/lib/cv/parts';
+import { cvParts, partOf, partSummary, visitPart, type PartId } from '@/lib/cv/parts';
 import { toCvView } from '@/lib/cv/view';
 import { current, timeline } from '@/lib/journey/engine';
 import { STAGES } from '@/lib/journey/steps';
@@ -31,6 +31,19 @@ describe('the CV map (R-79)', () => {
       expect(en.journey[`stage_${stage}`]).toBe(en.journey[`part_${id}`]);
       expect(fr.journey[`stage_${stage}`]).toBe(fr.journey[`part_${id}`]);
     }
+  });
+
+  it('says what is on the CV on one line, for the folded CV (R-86)', () => {
+    const s = full();
+    const say = (id: PartId, lang: 'en' | 'fr') => partSummary(id, toCvView(s, lang, 'CA'));
+    expect(say('contact', 'en')).toBe('Amina Diallo');
+    expect(say('work', 'en')).toBe('Barista');
+    expect(say('languages', 'en')).toBe('English, French, Spanish');
+    expect(say('languages', 'fr')).toBe('Anglais, Français, Espagnol');
+    // Skills without their label, a capital first in both languages.
+    expect(say('skills', 'en')).toMatch(/^Cash handling, /);
+    expect(say('skills', 'fr')).toMatch(/^\p{Lu}[^:]*$/u);
+    expect(partSummary('skills', toCvView(defaultState('en'), 'en', 'CA'))).toBe('');
   });
 
   it('shows all seven parts from the first question, with nothing lit yet', () => {

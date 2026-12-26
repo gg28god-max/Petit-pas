@@ -1,6 +1,7 @@
 'use client';
 
 import { PanelRightClose, PanelRightOpen } from 'lucide-react';
+import { useReducedMotionConfig } from 'motion/react';
 import { useLocale } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { type ComponentType, useEffect } from 'react';
@@ -132,6 +133,7 @@ export function Journey() {
   const { cvFolded, menuFolded } = state.settings;
   const setSetting = useStore((s) => s.setSetting);
   const foldLabel = t(cvFolded ? 'app.cv_unfold' : 'app.cv_fold');
+  const live = !(useReducedMotionConfig() ?? false) && !state.settings.calmMode;
   const openCv = () => setCvOpen(true);
   const openPart = (id: PartId) => {
     setCvOpen(false);
@@ -188,7 +190,7 @@ export function Journey() {
     <div
       className={cn(
         'mx-auto grid w-full grid-cols-[minmax(0,1fr)]',
-        cvFolded ? 'lg:grid-cols-[minmax(0,1fr)_8.5rem]' : 'lg:gap-10 lg:pr-4 xl:gap-12 xl:pr-6',
+        cvFolded ? 'lg:grid-cols-[minmax(0,1fr)_16rem]' : 'lg:gap-10 lg:pr-4 xl:gap-12 xl:pr-6',
         // A folded menu gives its room to the CV, so the page being built is easier to read (R-81).
         !cvFolded &&
           (menuFolded
@@ -212,10 +214,10 @@ export function Journey() {
         className={cn(
           'sticky top-0 hidden flex-col self-start lg:flex',
           // Folded, it is a full-height bar on the right edge, the twin of the left menu (R-86).
-          cvFolded ? 'h-dvh gap-3 bg-popover/45 px-2 py-4 short:gap-1 short:py-2' : '-ml-14 max-h-dvh pt-4 short:pt-0',
+          cvFolded ? 'h-dvh gap-3 bg-popover/45 px-2.5 py-6 short:gap-1 short:py-2' : '-ml-14 max-h-dvh pt-4 short:pt-0',
         )}
       >
-        <div className={cn('flex shrink-0 items-center justify-between', cvFolded ? 'pl-1' : 'pl-24')}>
+        <div className={cn('flex shrink-0 items-center justify-between', cvFolded ? 'pl-2.5' : 'pl-24')}>
           {/* Above the page, not on it: a real CV starts with the person's name. It stays put while the page scrolls. */}
           <p aria-hidden="true" data-cv-label className="whitespace-nowrap text-sm leading-5 font-semibold text-muted-foreground">
             {t('common.your_cv')}
@@ -232,7 +234,7 @@ export function Journey() {
           </button>
         </div>
         {cvFolded ? (
-          <CvRail parts={parts} onOpen={openPart} />
+          <CvRail view={view} parts={parts} live={live} onOpen={openPart} />
         ) : (
           <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="min-h-0 overflow-y-auto rounded-t-card pb-8 [scrollbar-width:none] short:pb-3">
             <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
