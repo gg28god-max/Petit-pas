@@ -1254,6 +1254,137 @@ const EXTRA_ROLES: CatalogRole[] = [
     kindHint: 'paid',
   },
 
+  // --- Urban planning and environment (role kit "city") ---
+  // "Urbaniste", "town planner" and "city planner" are reserved titles in Québec: people can search for them, never pick them.
+  {
+    id: 'urban-planning-assistant',
+    en: 'Urban planning assistant',
+    fr: {
+      f: 'Assistante en urbanisme',
+      m: 'Assistant en urbanisme',
+    },
+    gloss: { en: 'Help plan streets, parks and neighbourhoods', fr: 'Aider à planifier rues, parcs et quartiers' },
+    aliases: {
+      en: ['urban planner', 'city planner', 'town planner', 'urban planning', 'urban studies', 'human environment', 'urbanization', 'land use', 'zoning', 'municipality', 'city hall'],
+      fr: ['urbaniste', 'urbanisme', 'etudes urbaines', 'urbanisation', 'amenagement', 'zonage', 'municipalite', 'ville', 'permis'],
+    },
+    decks: ['office'],
+    skills: ['h.map-making', 'h.public-consultation', 'h.report-writing', 'h.field-work', 's.organization', 's.communication'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'gis-technician',
+    en: 'GIS technician',
+    fr: {
+      f: { CA: 'Technicienne en géomatique', FR: 'Technicienne SIG' },
+      m: { CA: 'Technicien en géomatique', FR: 'Technicien SIG' },
+    },
+    gloss: { en: 'Make digital maps and manage location data', fr: 'Créer des cartes numériques et gérer des données de lieux' },
+    aliases: {
+      en: ['gis', 'mapping', 'maps', 'cartography', 'geomatics', 'geography', 'arcgis', 'qgis', 'spatial data', 'urban studies', 'human environment'],
+      fr: ['sig', 'cartographie', 'cartes', 'cartographe', 'geomatique', 'geomaticien', 'geomaticienne', 'geographie'],
+    },
+    decks: ['office'],
+    skills: ['h.map-making', 'h.arcgis', 'h.qgis', 's.attention-to-detail', 's.problem-solving'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'environmental-assistant',
+    en: 'Environmental project assistant',
+    fr: {
+      f: 'Assistante de projet en environnement',
+      m: 'Assistant de projet en environnement',
+    },
+    gloss: { en: 'Help with field visits, data and green projects', fr: 'Aider aux visites de terrain, aux données et aux projets verts' },
+    aliases: {
+      en: ['environment', 'environmental technician', 'environmental consultant', 'human environment', 'ecology', 'conservation', 'field work', 'nature', 'impact assessment'],
+      fr: ['environnement', 'ecologie', 'conservation', 'terrain', 'nature', 'milieux naturels', 'biodiversite'],
+    },
+    decks: ['office'],
+    skills: ['h.field-work', 'h.report-writing', 'h.environmental-outreach', 's.attention-to-detail', 's.organization'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'sustainability-assistant',
+    en: 'Sustainability assistant',
+    fr: {
+      f: 'Assistante en développement durable',
+      m: 'Assistant en développement durable',
+    },
+    gloss: { en: 'Help an organization become greener', fr: 'Aider une organisation à devenir plus verte' },
+    aliases: {
+      en: ['sustainability', 'sustainable development', 'climate', 'green office', 'zero waste', 'human environment', 'esg', 'carbon'],
+      fr: ['developpement durable', 'climat', 'zero dechet', 'carbone', 'ecoresponsable', 'transition ecologique', 'rse'],
+    },
+    decks: ['office'],
+    skills: ['h.environmental-outreach', 'h.report-writing', 's.initiative', 's.communication', 's.organization'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'environmental-research',
+    en: 'Environmental research assistant',
+    fr: {
+      f: { CA: 'Auxiliaire de recherche en environnement', FR: 'Assistante de recherche en environnement' },
+      m: { CA: 'Auxiliaire de recherche en environnement', FR: 'Assistant de recherche en environnement' },
+    },
+    gloss: { en: 'Read, collect data and write for a study', fr: 'Lire, collecter des données et rédiger pour une étude' },
+    aliases: {
+      en: ['research assistant', 'urban research', 'university research', 'lab assistant', 'human environment', 'urban studies', 'interviews', 'field research'],
+      fr: ['assistante de recherche', 'assistant de recherche', 'recherche universitaire', 'etude', 'entrevues', 'laboratoire'],
+    },
+    decks: ['office'],
+    skills: ['h.field-work', 'h.report-writing', 'h.map-making', 's.attention-to-detail', 's.organization'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'community-engagement',
+    en: 'Community engagement assistant',
+    fr: {
+      f: { CA: 'Assistante en participation publique', FR: 'Assistante de concertation' },
+      m: { CA: 'Assistant en participation publique', FR: 'Assistant de concertation' },
+    },
+    gloss: { en: 'Help residents have a say in local projects', fr: 'Aider les gens à donner leur avis sur des projets locaux' },
+    aliases: {
+      en: ['public consultation', 'engagement', 'community outreach', 'community planning', 'resident', 'town hall', 'urban studies'],
+      fr: ['consultation publique', 'participation citoyenne', 'mobilisation', 'concertation', 'citoyens', 'table de quartier'],
+    },
+    decks: ['office', 'caring'],
+    skills: ['h.public-consultation', 'h.environmental-outreach', 's.active-listening', 's.communication', 's.empathy'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'environmental-educator',
+    en: 'Environmental educator',
+    fr: {
+      f: { CA: 'Agente de sensibilisation environnementale', FR: 'Animatrice nature et environnement' },
+      m: { CA: 'Agent de sensibilisation environnementale', FR: 'Animateur nature et environnement' },
+    },
+    gloss: { en: 'Teach people about nature, recycling and the city', fr: 'Parler de nature, de recyclage et de la ville' },
+    aliases: {
+      en: ['environment', 'green patrol', 'eco-quartier', 'recycling', 'compost', 'nature guide', 'community garden', 'urban agriculture', 'outreach'],
+      fr: ['environnement', 'patrouille verte', 'eco-quartier', 'recyclage', 'compostage', 'jardin communautaire', 'agriculture urbaine', 'animation nature'],
+    },
+    decks: ['school', 'office'],
+    skills: ['h.environmental-outreach', 'h.public-consultation', 's.communication', 's.initiative', 's.patience'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'transportation-assistant',
+    en: 'Transportation planning assistant',
+    fr: {
+      f: 'Assistante en planification des transports',
+      m: 'Assistant en planification des transports',
+    },
+    gloss: { en: 'Help people walk, bike and take transit', fr: 'Faciliter la marche, le vélo et le transport collectif' },
+    aliases: {
+      en: ['transportation planner', 'transit', 'mobility', 'cycling', 'bike lanes', 'traffic count', 'traffic', 'urban studies', 'sustainable transportation'],
+      fr: ['transport', 'mobilite', 'mobilite durable', 'velo', 'piste cyclable', 'comptage', 'circulation', 'transport collectif'],
+    },
+    decks: ['office'],
+    skills: ['h.field-work', 'h.map-making', 'h.report-writing', 's.attention-to-detail', 's.problem-solving'],
+    kindHint: 'paid',
+  },
+
   // --- Education, sports, events & community ---
   {
     id: 'teachers-aide',

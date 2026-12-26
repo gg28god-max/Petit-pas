@@ -159,6 +159,25 @@ describe('role kits (R-76)', () => {
     expect(introText(s, 'en', 'CA')).toContain('Administrative support experience');
   });
 
+  it('gives the urban planning and environment roles their own cards, topics, situations and intro', () => {
+    const own = ['UP1', 'UP2', 'UP3', 'UP4', 'UP5'];
+    const kit = kits.find((k) => k.id === 'city')!;
+    expect(kit.roles).toHaveLength(8);
+    for (const roleId of kit.roles)
+      for (const place of decks) {
+        const exp = { decks: [place.id], stuck: [], roleId };
+        expect(nextRound({ ...exp, cards: [], rounds: 1 })).toEqual(own);
+        expect(nextRound({ ...exp, cards: own.map((cardId) => ({ cardId })), rounds: 2 }).slice(0, 4)).toEqual(['UP6', 'UP7', 'UP8', 'T02']);
+      }
+    const s = support(Object.fromEntries(own.map((id) => [id, 'did' as const])), 'urban-planning-assistant');
+    expect(knowledgeOptions(s)).toEqual(kit.topics.flatMap((g) => g.skills));
+    expect(kit.scenarios).toEqual(['TS13', 'TS14']);
+    s.experiences[0]!.decks = ['office'];
+    s.profile.fields = ['city'];
+    expect(introText(s, 'en', 'CA')).toBe('Urban and environmental project experience for cities and communities.');
+    expect(introText(s, 'fr', 'CA')).toBe('Expérience en projets urbains et environnementaux au service des villes et des collectivités.');
+  });
+
   it('keeps the second round close to the role too', () => {
     const byId = new Map(cards.map((c) => [c.id, c]));
     for (const kit of kits)

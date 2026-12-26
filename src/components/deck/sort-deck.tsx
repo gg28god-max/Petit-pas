@@ -226,7 +226,7 @@ export function SortDeck({
 
       {/* Centered borderless 54px circular dock with "Did this" aligned directly under the card center */}
       <div className="relative mt-1 flex w-full max-w-[24rem] flex-col items-center gap-2 sm:flex-row sm:items-start sm:justify-center">
-        <div className="grid w-[258px] max-w-full grid-cols-3 items-start">
+        <div data-enough className="grid w-[258px] max-w-full grid-cols-3 items-start">
           <button type="button" className={ACTION_BUTTON_BASE} onClick={() => decide('not')} disabled={!current}>
             <span className={cn(ACTION_CIRCLE_BASE, 'bg-[#262c63] text-[#e2e8ff]')}>
               <X aria-hidden="true" className="size-5" strokeWidth={2.5} />

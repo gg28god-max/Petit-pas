@@ -2593,6 +2593,446 @@ export const kits: Kit[] = [
       "s.customer-service",
       "s.organization"
     ]
+  },
+  {
+    "id": "city",
+    "name": {
+      "en": "Urban planning and environment",
+      "fr": "Urbanisme et environnement"
+    },
+    "world": "office",
+    "roles": [
+      "urban-planning-assistant",
+      "gis-technician",
+      "environmental-assistant",
+      "sustainability-assistant",
+      "environmental-research",
+      "community-engagement",
+      "environmental-educator",
+      "transportation-assistant"
+    ],
+    "cards": [
+      "UP1",
+      "UP2",
+      "UP3",
+      "UP4",
+      "UP5"
+    ],
+    "more": [
+      "UP6",
+      "UP7",
+      "UP8",
+      "T02"
+    ],
+    "tools": [
+      {
+        "name": {
+          "en": "Maps and GIS",
+          "fr": "Cartes et SIG"
+        },
+        "skills": [
+          "h.arcgis",
+          "h.qgis",
+          "h.arcgis-online",
+          "h.storymaps",
+          "h.google-earth",
+          "h.google-my-maps",
+          "h.openstreetmap",
+          "h.mapbox"
+        ]
+      },
+      {
+        "name": {
+          "en": "Field data",
+          "fr": "Données de terrain"
+        },
+        "skills": [
+          "h.field-gps",
+          "h.field-maps",
+          "h.arcgis-survey",
+          "h.kobotoolbox",
+          "h.inaturalist"
+        ]
+      },
+      {
+        "name": {
+          "en": "Plans and visuals",
+          "fr": "Plans et visuels"
+        },
+        "skills": [
+          "h.autocad",
+          "h.sketchup",
+          "h.rhino",
+          "h.revit",
+          "h.illustrator",
+          "h.indesign",
+          "h.photoshop",
+          "h.canva"
+        ]
+      },
+      {
+        "name": {
+          "en": "Numbers and reports",
+          "fr": "Chiffres et rapports"
+        },
+        "skills": [
+          "h.ms-excel",
+          "h.google-sheets",
+          "h.power-bi",
+          "h.tableau",
+          "h.r",
+          "h.python",
+          "h.spss",
+          "h.stata"
+        ]
+      },
+      {
+        "name": {
+          "en": "Surveys and research",
+          "fr": "Sondages et recherche"
+        },
+        "skills": [
+          "h.google-forms",
+          "h.ms-forms",
+          "h.surveymonkey",
+          "h.qualtrics",
+          "h.nvivo",
+          "h.zotero"
+        ]
+      },
+      {
+        "name": {
+          "en": "Office and documents",
+          "fr": "Bureau et documents"
+        },
+        "skills": [
+          "h.ms-word",
+          "h.slides",
+          "h.google-workspace",
+          "h.ms-outlook",
+          "h.sharepoint",
+          "h.adobe-acrobat"
+        ]
+      },
+      {
+        "name": {
+          "en": "Workshops and teamwork",
+          "fr": "Ateliers et travail d’équipe"
+        },
+        "skills": [
+          "h.miro",
+          "h.mural",
+          "h.ms-teams",
+          "h.zoom",
+          "h.trello",
+          "h.notion",
+          "h.ms-project"
+        ]
+      },
+      {
+        "name": {
+          "en": "AI assistants",
+          "fr": "Assistants IA"
+        },
+        "skills": [
+          "h.chatgpt",
+          "h.claude",
+          "h.gemini",
+          "h.ms-copilot"
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "name": {
+          "en": "City planning",
+          "fr": "Aménagement urbain"
+        },
+        "skills": [
+          "k.urban-planning",
+          "k.land-use",
+          "k.zoning",
+          "k.public-spaces",
+          "k.sustainable-mobility",
+          "k.housing",
+          "k.heritage",
+          "k.universal-access"
+        ]
+      },
+      {
+        "name": {
+          "en": "Environment and climate",
+          "fr": "Environnement et climat"
+        },
+        "skills": [
+          "k.sustainability",
+          "k.climate-adaptation",
+          "k.impact-assessment",
+          "k.biodiversity",
+          "k.green-infrastructure",
+          "k.heat-islands",
+          "k.water",
+          "k.waste",
+          "k.urban-agriculture"
+        ]
+      },
+      {
+        "name": {
+          "en": "Maps and data",
+          "fr": "Cartes et données"
+        },
+        "skills": [
+          "k.gis",
+          "k.map-design",
+          "k.spatial-analysis",
+          "k.remote-sensing",
+          "k.census",
+          "k.statistics",
+          "k.data-quality"
+        ]
+      },
+      {
+        "name": {
+          "en": "People and communities",
+          "fr": "Gens et collectivités"
+        },
+        "skills": [
+          "k.public-participation",
+          "k.surveys",
+          "k.qualitative",
+          "k.sampling",
+          "k.research-ethics",
+          "k.stakeholders",
+          "k.environmental-justice"
+        ]
+      }
+    ],
+    "knowledge": [
+      {
+        "skill": "k.urban-planning",
+        "usedIn": [
+          "UP1",
+          "UP3",
+          "UP5"
+        ]
+      },
+      {
+        "skill": "k.land-use",
+        "usedIn": [
+          "UP1",
+          "UP2",
+          "UP3"
+        ]
+      },
+      {
+        "skill": "k.zoning",
+        "usedIn": [
+          "UP3"
+        ]
+      },
+      {
+        "skill": "k.public-spaces",
+        "usedIn": [
+          "UP1",
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.sustainable-mobility",
+        "usedIn": [
+          "UP1",
+          "UP2",
+          "UP3",
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.housing",
+        "usedIn": [
+          "UP3",
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.heritage",
+        "usedIn": [
+          "UP1",
+          "UP3"
+        ]
+      },
+      {
+        "skill": "k.universal-access",
+        "usedIn": [
+          "UP1",
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.sustainability",
+        "usedIn": [
+          "UP3",
+          "UP5"
+        ]
+      },
+      {
+        "skill": "k.climate-adaptation",
+        "usedIn": [
+          "UP3",
+          "UP5"
+        ]
+      },
+      {
+        "skill": "k.impact-assessment",
+        "usedIn": [
+          "UP3"
+        ]
+      },
+      {
+        "skill": "k.biodiversity",
+        "usedIn": [
+          "UP1",
+          "UP3"
+        ]
+      },
+      {
+        "skill": "k.green-infrastructure",
+        "usedIn": [
+          "UP1",
+          "UP3"
+        ]
+      },
+      {
+        "skill": "k.heat-islands",
+        "usedIn": [
+          "UP1",
+          "UP2"
+        ]
+      },
+      {
+        "skill": "k.water",
+        "usedIn": [
+          "UP1",
+          "UP3"
+        ]
+      },
+      {
+        "skill": "k.waste",
+        "usedIn": [
+          "UP3",
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.urban-agriculture",
+        "usedIn": [
+          "UP1",
+          "UP3",
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.gis",
+        "usedIn": [
+          "UP2"
+        ]
+      },
+      {
+        "skill": "k.map-design",
+        "usedIn": [
+          "UP2"
+        ]
+      },
+      {
+        "skill": "k.spatial-analysis",
+        "usedIn": [
+          "UP2"
+        ]
+      },
+      {
+        "skill": "k.remote-sensing",
+        "usedIn": [
+          "UP2"
+        ]
+      },
+      {
+        "skill": "k.census",
+        "usedIn": [
+          "UP2",
+          "UP3"
+        ]
+      },
+      {
+        "skill": "k.statistics",
+        "usedIn": [
+          "UP3",
+          "UP5"
+        ]
+      },
+      {
+        "skill": "k.data-quality",
+        "usedIn": [
+          "UP1",
+          "UP2"
+        ]
+      },
+      {
+        "skill": "k.public-participation",
+        "usedIn": [
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.surveys",
+        "usedIn": [
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.qualitative",
+        "usedIn": [
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.sampling",
+        "usedIn": [
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.research-ethics",
+        "usedIn": [
+          "UP3",
+          "UP4"
+        ]
+      },
+      {
+        "skill": "k.stakeholders",
+        "usedIn": [
+          "UP4",
+          "UP5"
+        ]
+      },
+      {
+        "skill": "k.environmental-justice",
+        "usedIn": [
+          "UP3",
+          "UP4"
+        ]
+      }
+    ],
+    "scenarios": [
+      "TS13",
+      "TS14"
+    ],
+    "strengths": [
+      "s.attention-to-detail",
+      "s.active-listening",
+      "s.communication",
+      "s.organization",
+      "s.initiative",
+      "s.teamwork"
+    ]
   }
 ];
 
@@ -2925,5 +3365,69 @@ export const canDo: CanDo[] = [
       "fr": "Je sais comparer mes résultats à un objectif"
     },
     "skill": "h.sales-tracking"
+  },
+  {
+    "card": "UP1",
+    "text": {
+      "en": "I can observe a place and take clear notes",
+      "fr": "Je sais observer un lieu et prendre des notes claires"
+    },
+    "skill": "h.field-work"
+  },
+  {
+    "card": "UP2",
+    "text": {
+      "en": "I can make or update a map",
+      "fr": "Je sais créer ou mettre à jour une carte"
+    },
+    "skill": "h.map-making"
+  },
+  {
+    "card": "UP3",
+    "text": {
+      "en": "I can read a long document and pull out the key points",
+      "fr": "Je sais lire un long document et en tirer l’essentiel"
+    },
+    "skill": "h.research"
+  },
+  {
+    "card": "UP4",
+    "text": {
+      "en": "I can ask people for their opinion on a project",
+      "fr": "Je sais demander aux gens leur avis sur un projet"
+    },
+    "skill": "h.public-consultation"
+  },
+  {
+    "card": "UP5",
+    "text": {
+      "en": "I can present results in a report or slides",
+      "fr": "Je sais présenter des résultats dans un rapport ou des diapositives"
+    },
+    "skill": "h.report-writing"
+  },
+  {
+    "card": "UP6",
+    "text": {
+      "en": "I can talk with people about the environment",
+      "fr": "Je sais parler d’environnement avec les gens"
+    },
+    "skill": "h.environmental-outreach"
+  },
+  {
+    "card": "UP7",
+    "text": {
+      "en": "I can count or measure things outside",
+      "fr": "Je sais faire des comptages ou des mesures à l’extérieur"
+    },
+    "skill": "h.field-work"
+  },
+  {
+    "card": "UP8",
+    "text": {
+      "en": "I can help run a cleanup or a garden",
+      "fr": "Je sais aider à organiser un nettoyage ou un jardin"
+    },
+    "skill": "h.event-planning"
   }
 ];

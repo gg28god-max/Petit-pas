@@ -49,6 +49,15 @@ export const SENTENCE_ICONS: Record<string, ClayIconName> = {
   SA6: 'clipboard',
   SA7: 'mail',
   SA8: 'chart',
+  // Urban planning and environment
+  UP1: 'magnifier',
+  UP2: 'map',
+  UP3: 'clipboard',
+  UP4: 'chat',
+  UP5: 'chart',
+  UP6: 'leaf',
+  UP7: 'calculator',
+  UP8: 'heart',
   // Cards several kits share
   T01: 'map',
   T02: 'people',

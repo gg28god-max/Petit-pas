@@ -78,6 +78,16 @@ const CARD_TO_SCENE: Record<string, CardSceneId> = {
   SA7: 'guide',
   SA8: 'charts',
 
+  // Urban planning and environment (UP1–UP8)
+  UP1: 'inspect',
+  UP2: 'design',
+  UP3: 'guide',
+  UP4: 'comms',
+  UP5: 'present',
+  UP6: 'train',
+  UP7: 'charts',
+  UP8: 'team',
+
   // Digital & tech kits (D01–D12, IT1–IT4, T01–T03, UX1–UX5, DV1–DV5, QA1–QA5, DA1–DA5, PC1–PC5)
   D01: 'design',
   D02: 'design',

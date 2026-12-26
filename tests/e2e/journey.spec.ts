@@ -173,6 +173,23 @@ test.describe('"More below" (R-82)', () => {
     await expect(page).toHaveURL(/#S2\.4b$/);
   });
 
+  test('never covers the answers under a card that are already in view', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Computer windows only.');
+    for (const height of [780, 810, 860]) {
+      await page.setViewportSize({ width: 1440, height });
+      await page.goto('/fr/about');
+      await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: itSupport('S2.5', BARISTA, (s) => { s.experiences[0]!.cards = []; s.experiences[0]!.sortDone = false; }), version: 1 }));
+      await open(page, '/fr/play');
+      const more = page.getByRole('button', { name: 'Voir plus bas' });
+      const label = page.getByRole('button', { name: 'Je l’ai fait' });
+      await expect(label).toBeVisible();
+      await settled(page);
+      if (!(await more.isVisible())) continue;
+      const [m, l] = [(await more.boundingBox())!, (await label.boundingBox())!];
+      expect(l.y + l.height, `${height} px high`).toBeLessThanOrEqual(m.y);
+    }
+  });
+
   test('stays away when everything is in view', async ({ page }) => {
     await seed(page, at('S1.2'));
     await open(page, '/en/play');
@@ -262,6 +279,7 @@ test.describe('role kits (R-76)', () => {
     ['qa-tester', 'QA1', 'Test cases and bugs', ['Jira', 'Microsoft Excel', 'Azure DevOps', 'TestRail']],
     ['data-analyst', 'DA1', 'Spreadsheets and lists', ['Microsoft Excel', 'Google Sheets', 'Power Query']],
     ['sales-rep', 'SA1', 'Client databases (CRM)', ['Customer databases (CRM)', 'Salesforce', 'HubSpot']],
+    ['urban-planning-assistant', 'UP1', 'Maps and GIS', ['ArcGIS', 'QGIS', 'ArcGIS Online', 'ArcGIS StoryMaps']],
     ['project-coordinator', 'PC1', 'Planning and tracking', ['Jira', 'Trello', 'Microsoft Project', 'Asana']],
   ] as const)
     test(`${roleId}: own tools, then knowledge, then two situations`, async ({ page }) => {
@@ -365,6 +383,31 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'I listen well' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.locator('[aria-roledescription="deck"]')).toContainText('You talked about price');
+  });
+
+  test('a student of human environment finds a role, and gets planning tools, topics and cards', async ({ page }) => {
+    await seed(page, at('S2.3', BARISTA, (s) => {
+      s.experiences = [{ ...s.experiences[0]!, decks: ['office'], worlds: ['office'], roleId: undefined, customTitle: undefined, nameLater: false, cards: [], sortDone: false, rounds: 1 }];
+      Object.assign(s, { toolPicks: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [] });
+    }));
+    await open(page, '/en/play');
+    await page.getByLabel('Find your role or type what you did').fill('human environment');
+    await page.getByRole('button', { name: /Urban planning assistant/ }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.4b$/);
+    await page.getByRole('button', { name: /^Maps and GIS/ }).click();
+    await page.getByRole('button', { name: 'QGIS', exact: true }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: /^City planning/ }).click();
+    await page.getByRole('button', { name: 'Land use' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'I can make or update a map' }).click();
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'I listen well' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.locator('[aria-roledescription="deck"]')).toContainText('You made a map');
   });
 
   test('your skills: "not sure" is always fine, with the keyboard too', async ({ page }) => {

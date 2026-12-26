@@ -328,6 +328,7 @@ The words are ours. We used Canada's job profiles (OaSIS 2025, called SIPeC in F
 | UX and UI | [21233 Web designers](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21233.00&version=2025.0) | Leading teams, building site features. This profile is close to UX, not identical |
 | Data analysis | **Partly checked:** [21211 Data scientists](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21211.00&version=2025.0) covers cleaning data and charts. [21223.01 Database analysts](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21223.01&version=2025.0) covers queries. No profile fits a junior data analyst exactly, and checking errors and explaining results are only touched on | Machine learning, designing databases |
 | Project coordination | **Partly checked:** [13100 Administrative officers](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=13100.00&version=2025.0) covers deadlines and coordinating people. [21221 Business systems specialists](https://noc.esdc.gc.ca/OaSIS/OaSISOccProfile?code=21221.00&version=2025.0) covers needs and work between teams. Neither names meeting notes or warning about delays | Budgets and contracts, supervising staff |
+| Urban planning and environment | **Partly checked** in search results on 26 Dec 2026, not read in full: 21202 Urban and land use planners (data, zoning, transportation, parks) and 22214 Technical occupations in geomatics (maps and geospatial data). Outreach tasks come from a Montréal green patrol job posting | Issuing permits, supervising technicians, land surveying, weather work |
 
 ---
 
@@ -335,4 +336,5 @@ The words are ours. We used Canada's job profiles (OaSIS 2025, called SIPeC in F
 
 1. A native French reader, for Québec and France wording (`reports/content-review.md`).
 2. Someone who does data analysis, and someone who coordinates projects, to read their kit: no official profile covers those two fully.
-3. Your own try of each kit.
+3. Someone who works in urban planning or the environment, to read that kit.
+4. Your own try of each kit.

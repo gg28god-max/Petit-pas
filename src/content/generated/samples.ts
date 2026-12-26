@@ -328,5 +328,83 @@ export const samples: Array<{ card: string; chips: string[]; en: string; frCA: s
     ],
     "en": "Tracked monthly sales against targets in Excel",
     "frCA": "Suivi des ventes mensuelles par rapport aux objectifs dans Excel"
+  },
+  {
+    "card": "UP1",
+    "chips": [],
+    "en": "Observed and documented site conditions",
+    "frCA": "Observation et documentation de l’état des lieux"
+  },
+  {
+    "card": "UP1",
+    "chips": [
+      "spaces",
+      "photos"
+    ],
+    "en": "Observed and documented parks and public spaces with photos and notes",
+    "frCA": "Observation et documentation de parcs et d’espaces publics avec des photos et des notes"
+  },
+  {
+    "card": "UP2",
+    "chips": [
+      "land",
+      "qgis"
+    ],
+    "en": "Created and updated maps of land use in QGIS",
+    "frCA": "Création et mise à jour de cartes de l’utilisation du sol dans QGIS",
+    "frFR": "Création et mise à jour de cartes de l’occupation des sols dans QGIS"
+  },
+  {
+    "card": "UP3",
+    "chips": [
+      "rules",
+      "university"
+    ],
+    "en": "Researched and summarized by-laws and zoning rules for a university research project",
+    "frCA": "Recherche et synthèse de règlements et de règles de zonage pour un projet de recherche universitaire"
+  },
+  {
+    "card": "UP4",
+    "chips": [
+      "park",
+      "booth",
+      "mid"
+    ],
+    "en": "Gathered community feedback on a park or public space at an information booth (20 to 100 people)",
+    "frCA": "Collecte de l’avis de la population sur un parc ou un espace public à un kiosque d’information (20 à 100 personnes)",
+    "frFR": "Collecte de l’avis de la population sur un parc ou un espace public sur un stand d’information (20 à 100 personnes)"
+  },
+  {
+    "card": "UP5",
+    "chips": [],
+    "en": "Prepared reports and presentations",
+    "frCA": "Préparation de rapports et de présentations"
+  },
+  {
+    "card": "UP6",
+    "chips": [
+      "waste",
+      "doors"
+    ],
+    "en": "Raised awareness of recycling and composting door to door",
+    "frCA": "Sensibilisation au recyclage et au compostage par du porte-à-porte"
+  },
+  {
+    "card": "UP7",
+    "chips": [
+      "trees",
+      "small"
+    ],
+    "en": "Collected data on trees and plants in a team of 2 to 5",
+    "frCA": "Collecte de données sur les arbres et les plantes, au sein d’une équipe de 2 à 5 personnes"
+  },
+  {
+    "card": "UP8",
+    "chips": [
+      "garden"
+    ],
+    "en": "Helped organize a community garden",
+    "frCA": "Participation à l’organisation d’un jardin communautaire",
+    "frFR": "Participation à l’organisation d’un jardin partagé"
   }
 ];

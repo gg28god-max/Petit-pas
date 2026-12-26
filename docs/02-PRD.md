@@ -159,7 +159,7 @@ This turns section 8 of the research report into rules.
 
 | ID | Rule |
 |---|---|
-| R-76 | Some roles have a kit: 5 task cards for the first round (instead of 6 from the deck), its own tools and topics in named groups, and 2 situations written for that role. In stage 3 the order is tools, how well, knowledge, situations, skill list. Later rounds stay close to the role: cards from the place that share no hands-on skill come last. **Only tools and topics that fit the person's jobs are listed**: a software developer never sees tills or food. A role without a kit gets the groups of its place. The search box finds any other tool. Knowledge is suggested only when the person says they used it **and** said yes to a task that uses it; items with no such task are not shown. The intro (S6.1) names the role's own field. Roles without a kit keep the usual journey. The seven kits: IT support, UX and UI design, web and software development, software testing, data analysis, project coordination, sales (sales representative, 24 Dec 2026) |
+| R-76 | Some roles have a kit: 5 task cards for the first round (instead of 6 from the deck), its own tools and topics in named groups, and 2 situations written for that role. In stage 3 the order is tools, how well, knowledge, situations, skill list. Later rounds stay close to the role: cards from the place that share no hands-on skill come last. **Only tools and topics that fit the person's jobs are listed**: a software developer never sees tills or food. A role without a kit gets the groups of its place. The search box finds any other tool. Knowledge is suggested only when the person says they used it **and** said yes to a task that uses it; items with no such task are not shown. The intro (S6.1) names the role's own field. Roles without a kit keep the usual journey. The eight kits: IT support, UX and UI design, web and software development, software testing, data analysis, project coordination, sales (sales representative, 24 Dec 2026), urban planning and environment (eight roles, 26 Dec 2026) |
 | R-77 | **Your skills** (the user's request, 24 Dec 2026). A role with a kit gets four short screens before the cards: tools, topics, plain "I can…" sentences, and up to 3 people skills. Tools and topics come in groups, all closed at first and one open at a time, with no limit on how many are picked (then R-78). The search box takes short forms ("k8s"), old names and small typing slips, and lets the person add a tool we don't have (kept as typed in both languages). Nothing is rated here. Tapping a sentence shows the name recruiters use. "None of these" or "I'm not sure" and "Skip for now" are always there. The cards then start with the ones that match the picks. Nothing is asked twice: stage 3 leaves out tools and knowledge once they are answered here, a second job with the same kit skips the first three screens, and a job never changes the tools of another, and people skills are asked once. No pick is lost: one with no example comes back at S3.6 for a yes or no (R-25). Not shown when the role is named after the cards |
 | R-78 | **Pick your best** (the user's request after a user test, 24 Dec 2026). Picking tools and topics has no limit. Right after, a separate screen shows only the person's own picks and asks for the best ones: up to 6 tools, then up to 3 topics, for the CV. With up to 3 people skills that makes the 12 the skills section holds. The hint gives a simple test ("the ones you could talk about in an interview") and "Suggest for me" fills the free places with a mix from each group, which can be changed. It never says a pick is good or bad. The chosen ones go on the CV and are the only ones asked about at S3.5. The others stay saved. Not shown when everything fits. Skipped, it comes back once in stage 3; skipped again, the suggested mix is used, and nothing goes on the CV until the person says how well they know it |
 
@@ -198,11 +198,11 @@ This turns section 8 of the research report into rules.
 |---|---|
 | Lessons | 8, with 3 items each |
 | Decks | 5 starter decks and 1 universal deck |
-| Task cards | 76 in decks, 32 in role kits |
-| Roles | 34 (each with feminine and masculine French forms) |
-| Skills | 24 soft, 342 tools and techniques (246 of them only in the role kits and the search box), 130 topics |
-| Superpower scenarios | 6 (3 shown, chosen by world), plus 10 written for role kits (2 shown for each) |
-| Role kits | 6, for 7 tech roles |
+| Task cards | 76 in decks, 48 in role kits |
+| Roles | 34 starter roles, and more in the search box (each with feminine and masculine French forms) |
+| Skills | 24 soft, 368 tools and techniques (267 of them only in the role kits and the search box), 156 topics |
+| Superpower scenarios | 6 (3 shown, chosen by world), plus 14 written for role kits (2 shown for each) |
+| Role kits | 8, for 16 roles |
 | School levels, languages, certificates | lists for each market |
 
 ---

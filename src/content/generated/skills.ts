@@ -1320,6 +1320,56 @@ export const skills: Skill[] = [
     "proper": false
   },
   {
+    "id": "h.field-work",
+    "group": "g11",
+    "name": {
+      "en": "Fieldwork and site visits",
+      "fr": "Travail de terrain et visites de sites"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.map-making",
+    "group": "g11",
+    "name": {
+      "en": "Map making",
+      "fr": "Cartographie"
+    },
+    "proper": false,
+    "also": [
+      "mapping",
+      "cartography",
+      "cartographie"
+    ]
+  },
+  {
+    "id": "h.public-consultation",
+    "group": "g11",
+    "name": {
+      "en": "Public consultation",
+      "fr": "Consultation publique"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.report-writing",
+    "group": "g11",
+    "name": {
+      "en": "Report writing",
+      "fr": "Rédaction de rapports"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.environmental-outreach",
+    "group": "g11",
+    "name": {
+      "en": "Environmental outreach",
+      "fr": "Sensibilisation à l’environnement"
+    },
+    "proper": false
+  },
+  {
     "id": "k.os",
     "name": {
       "en": "Windows and macOS systems",
@@ -2474,6 +2524,245 @@ export const skills: Skill[] = [
       "rgpd",
       "gdpr"
     ]
+  },
+  {
+    "id": "k.urban-planning",
+    "name": {
+      "en": "Urban planning basics",
+      "fr": "Notions d’urbanisme"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.land-use",
+    "name": {
+      "en": "Land use",
+      "fr": {
+        "CA": "Utilisation du sol",
+        "FR": "Occupation des sols"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.zoning",
+    "name": {
+      "en": "Zoning and by-laws",
+      "fr": "Zonage et règlements d’urbanisme"
+    },
+    "proper": false,
+    "also": [
+      "zonage",
+      "by-laws"
+    ]
+  },
+  {
+    "id": "k.public-spaces",
+    "name": {
+      "en": "Public space design",
+      "fr": "Aménagement d’espaces publics"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.sustainable-mobility",
+    "name": {
+      "en": "Sustainable transportation",
+      "fr": "Mobilité durable"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.housing",
+    "name": {
+      "en": "Housing",
+      "fr": {
+        "CA": "Habitation",
+        "FR": "Logement"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.heritage",
+    "name": {
+      "en": "Built heritage",
+      "fr": "Patrimoine bâti"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.universal-access",
+    "name": {
+      "en": "Universal accessibility of public places",
+      "fr": "Accessibilité universelle des lieux publics"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.sustainability",
+    "name": {
+      "en": "Sustainable development",
+      "fr": "Développement durable"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.climate-adaptation",
+    "name": {
+      "en": "Climate change adaptation",
+      "fr": {
+        "CA": "Adaptation aux changements climatiques",
+        "FR": "Adaptation au changement climatique"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.impact-assessment",
+    "name": {
+      "en": "Environmental impact assessment",
+      "fr": {
+        "CA": "Évaluation des impacts sur l’environnement",
+        "FR": "Évaluation environnementale"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.biodiversity",
+    "name": {
+      "en": "Biodiversity",
+      "fr": "Biodiversité"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.green-infrastructure",
+    "name": {
+      "en": "Green infrastructure",
+      "fr": "Infrastructures vertes"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.heat-islands",
+    "name": {
+      "en": "Urban heat islands",
+      "fr": "Îlots de chaleur urbains"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.water",
+    "name": {
+      "en": "Water and stormwater management",
+      "fr": "Gestion de l’eau et des eaux pluviales"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.waste",
+    "name": {
+      "en": "Waste reduction and recycling",
+      "fr": {
+        "CA": "Gestion des matières résiduelles",
+        "FR": "Gestion des déchets"
+      }
+    },
+    "proper": false,
+    "also": [
+      "recycling",
+      "recyclage",
+      "compost"
+    ]
+  },
+  {
+    "id": "k.urban-agriculture",
+    "name": {
+      "en": "Urban agriculture",
+      "fr": "Agriculture urbaine"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.gis",
+    "name": {
+      "en": "Geographic information systems (GIS)",
+      "fr": "Systèmes d’information géographique (SIG)"
+    },
+    "proper": false,
+    "also": [
+      "gis",
+      "sig"
+    ]
+  },
+  {
+    "id": "k.map-design",
+    "name": {
+      "en": "Map design",
+      "fr": "Conception de cartes"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.spatial-analysis",
+    "name": {
+      "en": "Spatial analysis",
+      "fr": "Analyse spatiale"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.remote-sensing",
+    "name": {
+      "en": "Remote sensing (satellite images)",
+      "fr": "Télédétection (images satellites)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.census",
+    "name": {
+      "en": "Census and population data",
+      "fr": "Données de recensement et de population"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.public-participation",
+    "name": {
+      "en": "Public participation",
+      "fr": {
+        "CA": "Participation publique",
+        "FR": "Participation citoyenne"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.qualitative",
+    "name": {
+      "en": "Qualitative research methods",
+      "fr": "Méthodes de recherche qualitative"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.research-ethics",
+    "name": {
+      "en": "Research ethics",
+      "fr": "Éthique de la recherche"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.environmental-justice",
+    "name": {
+      "en": "Environmental justice",
+      "fr": "Justice environnementale"
+    },
+    "proper": false
   },
   {
     "id": "h.typescript",
@@ -4718,6 +5007,195 @@ export const skills: Skill[] = [
       "fr": "Sage"
     },
     "proper": true
+  },
+  {
+    "id": "h.field-gps",
+    "name": {
+      "en": "GPS devices",
+      "fr": "Récepteurs GPS"
+    },
+    "proper": false,
+    "also": [
+      "gps",
+      "garmin"
+    ]
+  },
+  {
+    "id": "h.arcgis",
+    "name": {
+      "en": "ArcGIS",
+      "fr": "ArcGIS"
+    },
+    "proper": true,
+    "also": [
+      "arcgis pro",
+      "arcmap",
+      "esri",
+      "gis software"
+    ]
+  },
+  {
+    "id": "h.qgis",
+    "name": {
+      "en": "QGIS",
+      "fr": "QGIS"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.arcgis-online",
+    "name": {
+      "en": "ArcGIS Online",
+      "fr": "ArcGIS Online"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.storymaps",
+    "name": {
+      "en": "ArcGIS StoryMaps",
+      "fr": "ArcGIS StoryMaps"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.google-earth",
+    "name": {
+      "en": "Google Earth",
+      "fr": "Google Earth"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.google-my-maps",
+    "name": {
+      "en": "Google My Maps",
+      "fr": "Google My Maps"
+    },
+    "proper": true,
+    "also": [
+      "my maps"
+    ]
+  },
+  {
+    "id": "h.openstreetmap",
+    "name": {
+      "en": "OpenStreetMap",
+      "fr": "OpenStreetMap"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.mapbox",
+    "name": {
+      "en": "Mapbox",
+      "fr": "Mapbox"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.field-maps",
+    "name": {
+      "en": "ArcGIS Field Maps",
+      "fr": "ArcGIS Field Maps"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.arcgis-survey",
+    "name": {
+      "en": "ArcGIS Survey123",
+      "fr": "ArcGIS Survey123"
+    },
+    "proper": true,
+    "also": [
+      "survey 123",
+      "survey123"
+    ]
+  },
+  {
+    "id": "h.kobotoolbox",
+    "name": {
+      "en": "KoboToolbox",
+      "fr": "KoboToolbox"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.inaturalist",
+    "name": {
+      "en": "iNaturalist",
+      "fr": "iNaturalist"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.autocad",
+    "name": {
+      "en": "AutoCAD",
+      "fr": "AutoCAD"
+    },
+    "proper": true,
+    "also": [
+      "cad",
+      "dao"
+    ]
+  },
+  {
+    "id": "h.sketchup",
+    "name": {
+      "en": "SketchUp",
+      "fr": "SketchUp"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.rhino",
+    "name": {
+      "en": "Rhino",
+      "fr": "Rhino"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.revit",
+    "name": {
+      "en": "Revit",
+      "fr": "Revit"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.ms-forms",
+    "name": {
+      "en": "Microsoft Forms",
+      "fr": "Microsoft Forms"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.qualtrics",
+    "name": {
+      "en": "Qualtrics",
+      "fr": "Qualtrics"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.nvivo",
+    "name": {
+      "en": "NVivo",
+      "fr": "NVivo"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.zotero",
+    "name": {
+      "en": "Zotero",
+      "fr": "Zotero"
+    },
+    "proper": true
   }
 ];
 
@@ -4790,6 +5268,13 @@ export const skillGroups: SkillGroup[] = [
     "name": {
       "en": "Sales",
       "fr": "Vente"
+    }
+  },
+  {
+    "id": "g11",
+    "name": {
+      "en": "City and environment",
+      "fr": "Ville et environnement"
     }
   }
 ];
@@ -5577,6 +6062,88 @@ export const scenarios: Scenario[] = [
           "fr": "Demander à une ou un collègue ce qui fonctionne"
         },
         "skill": "s.learning-agility"
+      }
+    ]
+  },
+  {
+    "id": "TS13",
+    "prompt": {
+      "en": "Neighbours disagree about a new bike path. What do you do first?",
+      "fr": "Des gens du quartier ne s’entendent pas sur une nouvelle piste cyclable. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Listen to each point of view",
+          "fr": "Écouter chaque point de vue"
+        },
+        "skill": "s.active-listening"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Look for something they agree on",
+          "fr": "Chercher un point d’accord"
+        },
+        "skill": "s.conflict-resolution"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Explain the project in simple words",
+          "fr": "Expliquer le projet en mots simples"
+        },
+        "skill": "s.communication"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Imagine how it changes their day",
+          "fr": "Imaginer ce que ça change dans leur quotidien"
+        },
+        "skill": "s.empathy"
+      }
+    ]
+  },
+  {
+    "id": "TS14",
+    "prompt": {
+      "en": "You arrive on site. Nothing matches your map. What do you do first?",
+      "fr": "Vous arrivez sur place. Rien ne correspond à votre carte. Que faites-vous d’abord ?"
+    },
+    "options": [
+      {
+        "id": "o1",
+        "text": {
+          "en": "Write down every difference",
+          "fr": "Noter chaque différence"
+        },
+        "skill": "s.attention-to-detail"
+      },
+      {
+        "id": "o2",
+        "text": {
+          "en": "Look for the reason",
+          "fr": "Chercher la raison"
+        },
+        "skill": "s.problem-solving"
+      },
+      {
+        "id": "o3",
+        "text": {
+          "en": "Change my plan for the day",
+          "fr": "Changer mon plan de la journée"
+        },
+        "skill": "s.adaptability"
+      },
+      {
+        "id": "o4",
+        "text": {
+          "en": "Check with the team",
+          "fr": "Vérifier avec l’équipe"
+        },
+        "skill": "s.teamwork"
       }
     ]
   }

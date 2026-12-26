@@ -66,6 +66,23 @@ describe('synonym & bilingual role search', () => {
     for (const text of ['sales associate', 'store clerk', 'vendeur']) expect(searchRoles(text)[0]?.role.id, text).toBe('sales');
   });
 
+  it('finds urban planning and environment roles by a field of study, in both languages', () => {
+    for (const [text, id] of [
+      ['urban planner', 'urban-planning-assistant'], ['urbanisme', 'urban-planning-assistant'], ['urbanization', 'urban-planning-assistant'], ['zoning', 'urban-planning-assistant'],
+      ['GIS', 'gis-technician'], ['cartographie', 'gis-technician'], ['patrouille verte', 'environmental-educator'], ['éco-quartier', 'environmental-educator'],
+      ['sustainability', 'sustainability-assistant'], ['développement durable', 'sustainability-assistant'], ['consultation publique', 'community-engagement'],
+      ['research assistant', 'environmental-research'], ['mobilité durable', 'transportation-assistant'],
+    ] as const)
+      expect(searchRoles(text)[0]?.role.id, text).toBe(id);
+    for (const text of ['human environment', 'environment', 'urban studies', 'environnement'])
+      expect(searchRoles(text).filter((m) => /^(urban|gis|env|sust|comm.*eng|transp)/.test(m.role.id)).length, text).toBeGreaterThanOrEqual(3);
+    // Reserved titles in Québec: they can be searched for, never put on a CV by us.
+    for (const role of roleCatalog)
+      for (const title of [role.en, JSON.stringify(role.fr)]) expect(title).not.toMatch(/urbaniste|(town|city|urban) planner/i);
+    // A project coordinator is still found first by the general words.
+    expect(searchRoles('project manager')[0]?.role.id).toBe('project-coordinator');
+  });
+
   it('caps results to keep cognitive load low and detects exact canonical titles', () => {
     expect(searchRoles('clerk').length).toBeLessThanOrEqual(5);
     expect(searchRoles('a')).toEqual([]);

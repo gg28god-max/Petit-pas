@@ -992,6 +992,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | data | Data analysis / Analyse de données | data-analyst | DA1, DA2, DA3, DA4, DA5 | T01, T02, T03 | TS8, TS9 | digital |
 | pm | Project coordination / Coordination de projets | project-coordinator | PC1, PC2, PC3, PC4, PC5 | T01, T02, T03 | TS10, TS2 | digital |
 | sales | Sales / Vente | sales-rep | SA1, SA2, SA3, SA4, SA5 | SA6, SA7, SA8, T02 | TS11, TS12 | office |
+| city | Urban planning and environment / Urbanisme et environnement | urban-planning-assistant, gis-technician, environmental-assistant, sustainability-assistant, environmental-research, community-engagement, environmental-educator, transportation-assistant | UP1, UP2, UP3, UP4, UP5 | UP6, UP7, UP8, T02 | TS13, TS14 | office |
 
 **Kit cards** (`T` cards are written to fit any tech kit)
 
@@ -1037,6 +1038,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | SA6 | You wrote down each client conversation and the next step. / Vous notiez chaque échange avec la clientèle et la prochaine étape. | En: **Kept / Keep** · `client records up to date[ {SA6.tool}][ {often}]`<br>Fr: `Mise à jour des dossiers clients[ {SA6.tool}][, {often}]` | SA6.tool, often | h.crm, s.organization, s.attention-to-detail |
 | SA7 | You prepared quotes or proposals. / Vous prépariez des soumissions ou des propositions. · *France:* Vous prépariez des devis ou des propositions. | En: **Prepared / Prepare** · `{SA7.what\|quotes and proposals}[ {SA7.tool}][ {often}]`<br>Fr: `Préparation {SA7.what\|de soumissions et de propositions}[ {SA7.tool}][, {often}]` · *France:* `Préparation {SA7.what\|de devis et de propositions}[ {SA7.tool}][, {often}]` | SA7.what, SA7.tool, often | h.quotes, s.attention-to-detail |
 | SA8 | You compared your sales with a target. / Vous compariez vos ventes à un objectif. | En: **Tracked / Track** · `{SA8.what\|sales results} against targets[ {SA8.tool}][ {often}]`<br>Fr: `Suivi {SA8.what\|des résultats de vente} par rapport aux objectifs[ {SA8.tool}][, {often}]` | SA8.what, SA8.tool, often | h.sales-tracking, s.planning, s.responsibility |
+| UP1 | You went to a place, looked around and wrote down what you saw. / Vous alliez sur place pour observer et noter ce que vous voyiez. | En: **Observed and documented / Observe and document** · `{UP1.what\|site conditions}[ {UP1.how}][ {often}]`<br>Fr: `Observation et documentation {UP1.what\|de l'état des lieux}[ {UP1.how}][, {often}]` | UP1.what, UP1.how, often | h.field-work, s.attention-to-detail |
+| UP2 | You made a map, or added information to one. / Vous créiez une carte, ou y ajoutiez de l'information. | En: **Created and updated / Create and update** · `maps[ of {UP2.what}][ {UP2.tool}]`<br>Fr: `Création et mise à jour de cartes[ {UP2.what}][ {UP2.tool}]` | UP2.what, UP2.tool | h.map-making, s.attention-to-detail |
+| UP3 | You read long documents and pulled out the key points. / Vous lisiez de longs documents pour en tirer l'essentiel. | En: **Researched and summarized / Research and summarize** · `{UP3.what\|plans, studies and regulations}[ for {city.for}]`<br>Fr: `Recherche et synthèse {UP3.what\|de plans, d'études et de règlements}[ {city.for}]` | UP3.what, city.for | h.research, s.organization |
+| UP4 | You asked people what they thought about their neighbourhood or a project. / Vous demandiez aux gens leur avis sur leur quartier ou sur un projet. | En: **Gathered / Gather** · `community feedback[ on {UP4.topic}][ {UP4.how}][ ({UP4.size})]`<br>Fr: `Collecte de l'avis de la population[ {UP4.topic}][ {UP4.how}][ ({UP4.size})]` | UP4.topic, UP4.how, UP4.size | h.public-consultation, s.active-listening, s.communication |
+| UP5 | You turned what you found into a report, a poster or slides. / Vous présentiez vos résultats dans un rapport, une affiche ou des diapositives. | En: **Prepared / Prepare** · `{UP5.what\|reports and presentations}[ for {city.for}]`<br>Fr: `Préparation {UP5.what\|de rapports et de présentations}[ {city.for}]` | UP5.what, city.for | h.report-writing, s.communication |
+| UP6 | You talked with people about recycling, nature or getting around. / Vous parliez aux gens de recyclage, de nature ou de déplacements. | En: **Raised awareness / Raise awareness** · `of {UP6.topic\|environmental issues}[ {UP6.how}][ {often}]`<br>Fr: `Sensibilisation {UP6.topic\|aux enjeux environnementaux}[ {UP6.how}][, {often}]` | UP6.topic, UP6.how, often | h.environmental-outreach, s.communication, s.initiative |
+| UP7 | You counted or measured things outside. / Vous faisiez des comptages ou des mesures à l'extérieur. | En: **Collected / Collect** · `{UP7.what\|field data}[ {team}][ {often}]`<br>Fr: `Collecte {UP7.what\|de données sur le terrain}[, {team}][, {often}]` | UP7.what, team, often | h.field-work, s.reliability |
+| UP8 | You helped run a cleanup, a garden or a tree planting. / Vous aidiez à organiser un nettoyage, un jardin ou une plantation d'arbres. | En: **Helped organize / Help organize** · `{UP8.what\|local environmental activities}[ ({UP8.size})]`<br>Fr: `Participation à l'organisation {UP8.what\|d'activités environnementales locales}[ ({UP8.size})]` | UP8.what, UP8.size | h.event-planning, s.teamwork |
 
 **Kit rows**
 
@@ -1112,6 +1121,21 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | SA7.tool | Which tool? / Quel outil ? | word: in Word → dans Word · excel: in Excel → dans Excel · crm: in a customer database (CRM) → dans un logiciel de gestion de la clientèle (CRM) | Skills: word h.ms-word · excel h.ms-excel · crm h.crm |
 | SA8.what | What did you track? / Qu'est-ce que vous suiviez ? | monthly: monthly sales → des ventes mensuelles (label: Les ventes du mois) · calls: calls and meetings → des appels et des rencontres (label: Les appels et les rencontres) · *France:* des appels et des rendez-vous (label: Les appels et les rendez-vous) · pipeline: sales in progress → des ventes en cours (label: Les ventes en cours) | |
 | SA8.tool | Which tool? / Quel outil ? | excel: in Excel → dans Excel · sheets: in Google Sheets → dans Google Sheets · crm: in a customer database (CRM) → dans un logiciel de gestion de la clientèle (CRM) · powerbi: in Power BI → dans Power BI | Skills: excel h.ms-excel · sheets h.google-sheets · crm h.crm · powerbi h.power-bi |
+| city.for | For whom? / Pour qui ? | team: a project team → pour une équipe de projet (label: Une équipe de projet) · university: a university research project → pour un projet de recherche universitaire (label: Un projet de recherche universitaire) · city: a city or borough → pour une ville ou un arrondissement (label: Une ville ou un arrondissement) · group: a community group → pour un organisme communautaire (label: Un organisme communautaire) · *France:* pour une association (label: Une association) · residents: local residents → pour la population locale (label: La population locale) | |
+| UP1.what | What did you look at? / Qu'est-ce que vous observiez ? | spaces: parks and public spaces → de parcs et d'espaces publics (label: Des parcs et des espaces publics) · streets: streets and sidewalks → de rues et de trottoirs (label: Des rues et des trottoirs) · nature: trees, plants and waterways → d'arbres, de plantes et de cours d'eau (label: Des arbres, des plantes et des cours d'eau) · buildings: buildings and how they are used → de bâtiments et de leurs usages (label: Des bâtiments et leurs usages) | |
+| UP1.how | How? / Comment ? | photos: with photos and notes → avec des photos et des notes · form: with an observation form → avec une grille d'observation · app: with a mobile app → avec une application mobile · gps: with a GPS device → avec un récepteur GPS | Skills: gps h.field-gps |
+| UP2.what | A map of what? / Une carte de quoi ? | land: land use → de l'utilisation du sol (label: L'utilisation du sol) · *France:* de l'occupation des sols (label: L'occupation des sols) · routes: walking, cycling and transit routes → de trajets à pied, à vélo et en transport collectif (label: Des trajets à pied, à vélo et en transport collectif) · *France:* de trajets à pied, à vélo et en transports en commun (label: Des trajets à pied, à vélo et en transports en commun) · green: green spaces → d'espaces verts (label: Des espaces verts) · services: local services → de services de proximité (label: Des services de proximité) | |
+| UP2.tool | Which tool? / Quel outil ? | arcgis: in ArcGIS → dans ArcGIS · qgis: in QGIS → dans QGIS · mymaps: in Google My Maps → dans Google My Maps · illustrator: in Adobe Illustrator → dans Adobe Illustrator | Skills: arcgis h.arcgis · qgis h.qgis · mymaps h.google-my-maps · illustrator h.illustrator |
+| UP3.what | What did you read? / Qu'est-ce que vous lisiez ? | rules: by-laws and zoning rules → de règlements et de règles de zonage (label: Des règlements et des règles de zonage) · plans: city plans and policies → de plans et de politiques d'urbanisme (label: Des plans et des politiques d'urbanisme) · studies: scientific studies → d'études scientifiques (label: Des études scientifiques) · cases: examples from other cities → d'exemples d'autres villes (label: Des exemples d'autres villes) | |
+| UP4.topic | About what? / Sur quoi ? | park: a park or public space → sur un parc ou un espace public (label: Un parc ou un espace public) · street: a street project → sur l'aménagement d'une rue (label: L'aménagement d'une rue) · mobility: getting around the city → sur les déplacements en ville (label: Les déplacements en ville) · environment: an environmental project → sur un projet environnemental (label: Un projet environnemental) | |
+| UP4.how | How? / Comment ? | survey: through a survey → au moyen d'un sondage · interviews: through interviews → lors d'entrevues · *France:* lors d'entretiens · meetings: at public meetings → lors de rencontres publiques · *France:* lors de réunions publiques · booth: at an information booth → à un kiosque d'information · *France:* sur un stand d'information | |
+| UP4.size | About how many people? / Environ combien de personnes ? | few: fewer than 20 people → moins de 20 personnes · mid: 20 to 100 people → 20 à 100 personnes · many: more than 100 people → plus de 100 personnes | mid, many: proof (scale) |
+| UP5.what | What did you prepare? / Qu'est-ce que vous prépariez ? | reports: reports with recommendations → de rapports avec recommandations (label: Des rapports avec recommandations) · slides: presentations → de présentations (label: Des présentations) · posters: posters and displays → d'affiches et de panneaux (label: Des affiches et des panneaux) · notes: short summary notes → de courtes notes de synthèse (label: De courtes notes de synthèse) | Skills: slides h.slides |
+| UP6.topic | About what? / À quel sujet ? | waste: recycling and composting → au recyclage et au compostage (label: Le recyclage et le compostage) · nature: nature in the city → à la nature en ville (label: La nature en ville) · mobility: sustainable transportation (label: Walking, cycling and transit) → à la mobilité durable (label: La marche, le vélo et le transport collectif) · *France:* à la mobilité durable (label: La marche, le vélo et les transports en commun) · energy: saving water and energy → aux économies d'eau et d'énergie (label: Les économies d'eau et d'énergie) | |
+| UP6.how | How? / Comment ? | doors: door to door → par du porte-à-porte (label: En porte-à-porte) · booth: at an information booth → à un kiosque d'information · *France:* sur un stand d'information · workshops: through workshops → lors d'ateliers · social: on social media → dans les médias sociaux · *France:* sur les réseaux sociaux | Skills: social h.social-media |
+| UP7.what | What did you count or measure? / Qu'est-ce que vous comptiez ou mesuriez ? | trips: data on walking, cycling and car trips (label: Walking, cycling and car trips) → de données sur les déplacements à pied, à vélo et en voiture (label: Les déplacements à pied, à vélo et en voiture) · trees: data on trees and plants (label: Trees and plants) → de données sur les arbres et les plantes (label: Les arbres et les plantes) · samples: water and soil samples → d'échantillons d'eau et de sol (label: Des échantillons d'eau et de sol) · air: heat, noise and air quality data (label: Heat, noise or air quality) → de données sur la chaleur, le bruit et la qualité de l'air (label: La chaleur, le bruit ou la qualité de l'air) | |
+| UP8.what | What was it? / Qu'est-ce que c'était ? | cleanup: neighbourhood cleanups → de corvées de nettoyage de quartier (label: Des corvées de nettoyage) · *France:* de ramassages de déchets dans le quartier (label: Des ramassages de déchets) · garden: a community garden → d'un jardin communautaire (label: Un jardin communautaire) · *France:* d'un jardin partagé (label: Un jardin partagé) · trees: tree plantings → de plantations d'arbres (label: Des plantations d'arbres) · repair: repair and swap events → d'ateliers de réparation et d'échange (label: Des ateliers de réparation et d'échange) | |
+| UP8.size | For how many people? / Pour combien de personnes ? | few: fewer than 20 people → moins de 20 personnes · mid: 20 to 50 people → 20 à 50 personnes · many: more than 50 people → plus de 50 personnes | mid, many: proof (scale) |
 
 **Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. Every group starts closed. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
 
@@ -1171,6 +1195,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | sales | Numbers and reports / Chiffres et rapports | h.ms-excel, h.google-sheets, h.power-bi, h.tableau, h.data-studio |
 | sales | Office and email / Bureautique et courriel · *France:* Bureautique et messagerie | h.ms-suite, h.ms-outlook, h.google-workspace, h.sharepoint, h.onedrive |
 | sales | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.ms-copilot |
+| city | Maps and GIS / Cartes et SIG | h.arcgis, h.qgis, h.arcgis-online, h.storymaps, h.google-earth, h.google-my-maps, h.openstreetmap, h.mapbox |
+| city | Field data / Données de terrain | h.field-gps, h.field-maps, h.arcgis-survey, h.kobotoolbox, h.inaturalist |
+| city | Plans and visuals / Plans et visuels | h.autocad, h.sketchup, h.rhino, h.revit, h.illustrator, h.indesign, h.photoshop, h.canva |
+| city | Numbers and reports / Chiffres et rapports | h.ms-excel, h.google-sheets, h.power-bi, h.tableau, h.r, h.python, h.spss, h.stata |
+| city | Surveys and research / Sondages et recherche | h.google-forms, h.ms-forms, h.surveymonkey, h.qualtrics, h.nvivo, h.zotero |
+| city | Office and documents / Bureau et documents | h.ms-word, h.slides, h.google-workspace, h.ms-outlook, h.sharepoint, h.adobe-acrobat |
+| city | Workshops and teamwork / Ateliers et travail d'équipe | h.miro, h.mural, h.ms-teams, h.zoom, h.trello, h.notion, h.ms-project |
+| city | AI assistants / Assistants IA | h.chatgpt, h.claude, h.gemini, h.ms-copilot |
 
 **Topics** (S2.4e and S3.5b). What the person learned about. In brackets, the cards that use each topic.
 
@@ -1204,6 +1236,10 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | sales | Keeping clients / Fidélisation | k.retention (SA5), k.key-accounts (SA4 SA5), k.upselling (SA4 SA5), k.referrals (SA5), k.satisfaction (SA5) |
 | sales | Targets and forecasts / Objectifs et prévisions | k.sales-targets (SA4), k.pipeline (SA1 SA4), k.forecasting (SA4), k.kpis (SA1 SA4), k.pricing (SA4) |
 | sales | Rules and contracts / Règles et contrats | k.sales-contracts (SA4 SA5), k.consumer-rules (SA4), k.anti-spam (SA1), k.privacy (SA1 SA5) |
+| city | City planning / Aménagement urbain | k.urban-planning (UP1 UP3 UP5), k.land-use (UP1 UP2 UP3), k.zoning (UP3), k.public-spaces (UP1 UP4), k.sustainable-mobility (UP1 UP2 UP3 UP4), k.housing (UP3 UP4), k.heritage (UP1 UP3), k.universal-access (UP1 UP4) |
+| city | Environment and climate / Environnement et climat | k.sustainability (UP3 UP5), k.climate-adaptation (UP3 UP5), k.impact-assessment (UP3), k.biodiversity (UP1 UP3), k.green-infrastructure (UP1 UP3), k.heat-islands (UP1 UP2), k.water (UP1 UP3), k.waste (UP3 UP4), k.urban-agriculture (UP1 UP3 UP4) |
+| city | Maps and data / Cartes et données | k.gis (UP2), k.map-design (UP2), k.spatial-analysis (UP2), k.remote-sensing (UP2), k.census (UP2 UP3), k.statistics (UP3 UP5), k.data-quality (UP1 UP2) |
+| city | People and communities / Gens et collectivités | k.public-participation (UP4), k.surveys (UP4), k.qualitative (UP4), k.sampling (UP4), k.research-ethics (UP3 UP4), k.stakeholders (UP4 UP5), k.environmental-justice (UP3 UP4) |
 **What you can do** (S2.4c). One plain sentence for each kit card. When someone taps it, the skill's name shows under it. The card that goes with it comes first at S2.5. A kit shows its 5 first cards' sentences and one from its other cards; "Show me more" opens the rest.
 
 | Card | Sentence (En / Fr) | Skill |
@@ -1248,6 +1284,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | SA6 | I can keep client notes up to date / Je sais tenir à jour les notes sur la clientèle | h.crm |
 | SA7 | I can prepare a quote / Je sais préparer une soumission · *France:* Je sais préparer un devis | h.quotes |
 | SA8 | I can compare my results with a target / Je sais comparer mes résultats à un objectif | h.sales-tracking |
+| UP1 | I can observe a place and take clear notes / Je sais observer un lieu et prendre des notes claires | h.field-work |
+| UP2 | I can make or update a map / Je sais créer ou mettre à jour une carte | h.map-making |
+| UP3 | I can read a long document and pull out the key points / Je sais lire un long document et en tirer l'essentiel | h.research |
+| UP4 | I can ask people for their opinion on a project / Je sais demander aux gens leur avis sur un projet | h.public-consultation |
+| UP5 | I can present results in a report or slides / Je sais présenter des résultats dans un rapport ou des diapositives | h.report-writing |
+| UP6 | I can talk with people about the environment / Je sais parler d'environnement avec les gens | h.environmental-outreach |
+| UP7 | I can count or measure things outside / Je sais faire des comptages ou des mesures à l'extérieur | h.field-work |
+| UP8 | I can help run a cleanup or a garden / Je sais aider à organiser un nettoyage ou un jardin | h.event-planning |
 
 **What people count on you for** (S2.4d). The 6 people skills shown first for each kit. The sentences are in section 10.1. "Show me more" opens the others, 6 at a time.
 
@@ -1260,6 +1304,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | data | s.attention-to-detail, s.problem-solving, s.organization, s.communication, s.active-listening, s.teamwork |
 | pm | s.organization, s.communication, s.planning, s.leadership, s.responsibility, s.active-listening |
 | sales | s.communication, s.active-listening, s.initiative, s.adaptability, s.customer-service, s.organization |
+| city | s.attention-to-detail, s.active-listening, s.communication, s.organization, s.initiative, s.teamwork |
 
 **Sample lines**
 
@@ -1294,6 +1339,15 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 - SA6 + salesforce + daily → "Kept client records up to date in Salesforce daily" / « Mise à jour des dossiers clients dans Salesforce, au quotidien »
 - SA7 with no chip → "Prepared quotes and proposals" / « Préparation de soumissions et de propositions » · *France:* « Préparation de devis et de propositions »
 - SA8 + monthly + excel → "Tracked monthly sales against targets in Excel" / « Suivi des ventes mensuelles par rapport aux objectifs dans Excel »
+- UP1 with no chip → "Observed and documented site conditions" / « Observation et documentation de l'état des lieux »
+- UP1 + spaces + photos → "Observed and documented parks and public spaces with photos and notes" / « Observation et documentation de parcs et d'espaces publics avec des photos et des notes »
+- UP2 + land + qgis → "Created and updated maps of land use in QGIS" / « Création et mise à jour de cartes de l'utilisation du sol dans QGIS » · *France:* « Création et mise à jour de cartes de l'occupation des sols dans QGIS »
+- UP3 + rules + university → "Researched and summarized by-laws and zoning rules for a university research project" / « Recherche et synthèse de règlements et de règles de zonage pour un projet de recherche universitaire »
+- UP4 + park + booth + mid → "Gathered community feedback on a park or public space at an information booth (20 to 100 people)" / « Collecte de l'avis de la population sur un parc ou un espace public à un kiosque d'information (20 à 100 personnes) » · *France:* « Collecte de l'avis de la population sur un parc ou un espace public sur un stand d'information (20 à 100 personnes) »
+- UP5 with no chip → "Prepared reports and presentations" / « Préparation de rapports et de présentations »
+- UP6 + waste + doors → "Raised awareness of recycling and composting door to door" / « Sensibilisation au recyclage et au compostage par du porte-à-porte »
+- UP7 + trees + small → "Collected data on trees and plants in a team of 2 to 5" / « Collecte de données sur les arbres et les plantes, au sein d'une équipe de 2 à 5 personnes »
+- UP8 + garden → "Helped organize a community garden" / « Participation à l'organisation d'un jardin communautaire » · *France:* « Participation à l'organisation d'un jardin partagé »
 
 ---
 
@@ -1323,6 +1377,8 @@ Each screen says: "There's no wrong answer." / « Il n'y a pas de mauvaise répo
 | TS10 | The deadline is in two days. A key person is away. What do you do first? / L'échéance est dans deux jours. Une personne clé est absente. Que faites-vous d'abord ? | Redo the plan / Refaire le plan → s.planning · Take on part of the work myself / Prendre moi-même une partie du travail → s.initiative · Share out the tasks in the team / Répartir les tâches dans l'équipe → s.leadership · Warn whoever is waiting for the result / Prévenir les personnes qui attendent le résultat → s.responsibility |
 | TS11 | A client likes your offer but says the price is too high. What do you do first? / Une personne aime votre offre, mais trouve le prix trop élevé. Que faites-vous d'abord ? | Ask what matters most to them / Lui demander ce qui compte le plus → s.active-listening · Explain clearly what they get for the price / Expliquer clairement ce que le prix comprend → s.communication · Look for an option that fits their budget / Chercher une option qui convient à son budget → s.problem-solving · Leave them time to think / Lui laisser le temps d'y penser → s.patience |
 | TS12 | You've made calls all morning. Everyone said no. What do you do first? / Vous faites des appels depuis ce matin. Tout le monde a dit non. Que faites-vous d'abord ? | Change how I start the conversation / Changer ma façon de commencer la conversation → s.adaptability · Go on to the next call / Passer à l'appel suivant → s.initiative · Take a short break, then start again / Prendre une petite pause, puis recommencer → s.calm-under-pressure · Ask a teammate what works for them / Demander à une ou un collègue ce qui fonctionne → s.learning-agility |
+| TS13 | Neighbours disagree about a new bike path. What do you do first? / Des gens du quartier ne s'entendent pas sur une nouvelle piste cyclable. Que faites-vous d'abord ? | Listen to each point of view / Écouter chaque point de vue → s.active-listening · Look for something they agree on / Chercher un point d'accord → s.conflict-resolution · Explain the project in simple words / Expliquer le projet en mots simples → s.communication · Imagine how it changes their day / Imaginer ce que ça change dans leur quotidien → s.empathy |
+| TS14 | You arrive on site. Nothing matches your map. What do you do first? / Vous arrivez sur place. Rien ne correspond à votre carte. Que faites-vous d'abord ? | Write down every difference / Noter chaque différence → s.attention-to-detail · Look for the reason / Chercher la raison → s.problem-solving · Change my plan for the day / Changer mon plan de la journée → s.adaptability · Check with the team / Vérifier avec l'équipe → s.teamwork |
 
 Every scenario also has "I'm not sure" / « Je ne sais pas trop », which adds no signal.
 
@@ -1397,7 +1453,7 @@ The last column is what people tap at S2.4d.
 | s.teamwork | Teamwork | Travail d'équipe | I work well with others / Je travaille bien avec les autres |
 | s.time-management | Time management | Gestion du temps | I finish things on time / Je termine les choses à temps |
 
-### 10.2 Hard skills (96), by group for the S3.4 grid
+### 10.2 Hard skills (101), by group for the S3.4 grid
 
 | Group (En / Fr) | ID | En | Fr |
 |---|---|---|---|
@@ -1497,6 +1553,11 @@ The last column is what people tap at S2.4d.
 | | h.account-management | Client account management | Gestion de comptes clients · *France:* Gestion de portefeuille clients |
 | | h.quotes | Quotes and proposals | Soumissions et propositions commerciales · *France:* Devis et propositions commerciales |
 | | h.sales-tracking | Sales tracking | Suivi des ventes |
+| City and environment / Ville et environnement | h.field-work | Fieldwork and site visits | Travail de terrain et visites de sites |
+| | h.map-making | Map making | Cartographie |
+| | h.public-consultation | Public consultation | Consultation publique |
+| | h.report-writing | Report writing | Rédaction de rapports |
+| | h.environmental-outreach | Environmental outreach | Sensibilisation à l'environnement |
 
 **Groups shown at S3.4 for each world**, when the role has no kit. The search box finds the others.
 
@@ -1525,7 +1586,7 @@ The last column is what people tap at S2.4d.
 | Knowledge | Knowledge: | Connaissances : |
 | Soft skills | Personal strengths: | Qualités personnelles : |
 
-### 10.5 Knowledge (130)
+### 10.5 Knowledge (156)
 
 What someone knows, used by the role kits (section 8.7). It is suggested only when the person says they used it **and** said yes to a task that uses it.
 
@@ -1661,8 +1722,34 @@ What someone knows, used by the role kits (section 8.7). It is suggested only wh
 | k.sales-contracts | Sales contracts | Contrats de vente |
 | k.consumer-rules | Consumer protection rules | Droit de la consommation |
 | k.anti-spam | Email marketing rules (anti-spam) | Règles sur les courriels commerciaux (antipourriel) · *France:* Règles sur les e-mails commerciaux |
+| k.urban-planning | Urban planning basics | Notions d'urbanisme |
+| k.land-use | Land use | Utilisation du sol · *France:* Occupation des sols |
+| k.zoning | Zoning and by-laws | Zonage et règlements d'urbanisme |
+| k.public-spaces | Public space design | Aménagement d'espaces publics |
+| k.sustainable-mobility | Sustainable transportation | Mobilité durable |
+| k.housing | Housing | Habitation · *France:* Logement |
+| k.heritage | Built heritage | Patrimoine bâti |
+| k.universal-access | Universal accessibility of public places | Accessibilité universelle des lieux publics |
+| k.sustainability | Sustainable development | Développement durable |
+| k.climate-adaptation | Climate change adaptation | Adaptation aux changements climatiques · *France:* Adaptation au changement climatique |
+| k.impact-assessment | Environmental impact assessment | Évaluation des impacts sur l'environnement · *France:* Évaluation environnementale |
+| k.biodiversity | Biodiversity | Biodiversité |
+| k.green-infrastructure | Green infrastructure | Infrastructures vertes |
+| k.heat-islands | Urban heat islands | Îlots de chaleur urbains |
+| k.water | Water and stormwater management | Gestion de l'eau et des eaux pluviales |
+| k.waste | Waste reduction and recycling | Gestion des matières résiduelles · *France:* Gestion des déchets |
+| k.urban-agriculture | Urban agriculture | Agriculture urbaine |
+| k.gis | Geographic information systems (GIS) | Systèmes d'information géographique (SIG) |
+| k.map-design | Map design | Conception de cartes |
+| k.spatial-analysis | Spatial analysis | Analyse spatiale |
+| k.remote-sensing | Remote sensing (satellite images) | Télédétection (images satellites) |
+| k.census | Census and population data | Données de recensement et de population |
+| k.public-participation | Public participation | Participation publique · *France:* Participation citoyenne |
+| k.qualitative | Qualitative research methods | Méthodes de recherche qualitative |
+| k.research-ethics | Research ethics | Éthique de la recherche |
+| k.environmental-justice | Environmental justice | Justice environnementale |
 
-### 10.6 More tools for the role kits (246)
+### 10.6 More tools for the role kits (267)
 
 Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 groups of section 10.2.
 
@@ -1914,6 +2001,27 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.proposify ✱ | Proposify | Proposify |
 | h.quickbooks ✱ | QuickBooks | QuickBooks |
 | h.sage ✱ | Sage | Sage |
+| h.field-gps | GPS devices | Récepteurs GPS |
+| h.arcgis ✱ | ArcGIS | ArcGIS |
+| h.qgis ✱ | QGIS | QGIS |
+| h.arcgis-online ✱ | ArcGIS Online | ArcGIS Online |
+| h.storymaps ✱ | ArcGIS StoryMaps | ArcGIS StoryMaps |
+| h.google-earth ✱ | Google Earth | Google Earth |
+| h.google-my-maps ✱ | Google My Maps | Google My Maps |
+| h.openstreetmap ✱ | OpenStreetMap | OpenStreetMap |
+| h.mapbox ✱ | Mapbox | Mapbox |
+| h.field-maps ✱ | ArcGIS Field Maps | ArcGIS Field Maps |
+| h.arcgis-survey ✱ | ArcGIS Survey123 | ArcGIS Survey123 |
+| h.kobotoolbox ✱ | KoboToolbox | KoboToolbox |
+| h.inaturalist ✱ | iNaturalist | iNaturalist |
+| h.autocad ✱ | AutoCAD | AutoCAD |
+| h.sketchup ✱ | SketchUp | SketchUp |
+| h.rhino ✱ | Rhino | Rhino |
+| h.revit ✱ | Revit | Revit |
+| h.ms-forms ✱ | Microsoft Forms | Microsoft Forms |
+| h.qualtrics ✱ | Qualtrics | Qualtrics |
+| h.nvivo ✱ | NVivo | NVivo |
+| h.zotero ✱ | Zotero | Zotero |
 
 **Other names people type** in the search box. Never shown.
 
@@ -2028,6 +2136,15 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | k.tdd | tdd |
 | k.bdd | bdd |
 | k.machine-learning | ml, machine learning |
+| h.arcgis | arcgis pro, arcmap, esri, gis software |
+| h.field-gps | gps, garmin |
+| h.arcgis-survey | survey 123, survey123 |
+| h.google-my-maps | my maps |
+| h.autocad | cad, dao |
+| h.map-making | mapping, cartography, cartographie |
+| k.gis | gis, sig |
+| k.waste | recycling, recyclage, compost |
+| k.zoning | zonage, by-laws |
 
 ---
 
@@ -2129,6 +2246,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | data (role kit) | data analysis / with spreadsheets and charts | en analyse de données / avec des tableurs et des graphiques |
 | pm (role kit) | project coordination / from planning to follow-up | en coordination de projets / de la planification au suivi |
 | sales (role kit) | sales / with businesses and individuals | en vente / auprès d'entreprises et de particuliers |
+| city (role kit) | urban and environmental project / for cities and communities | en projets urbains et environnementaux / au service des villes et des collectivités |
 
 | Duration chip (label En / Fr) | En | Fr |
 |---|---|---|

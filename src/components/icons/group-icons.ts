@@ -82,6 +82,15 @@ export const GROUP_ICONS: Record<string, ClayIconName> = {
   'Keeping clients': 'heart',
   'Targets and forecasts': 'chart',
   'Rules and contracts': 'shield',
+  // Urban planning and environment
+  'Maps and GIS': 'map',
+  'Field data': 'phone',
+  'Plans and visuals': 'palette',
+  'Surveys and research': 'magnifier',
+  'City planning': 'home',
+  'Environment and climate': 'leaf',
+  'Maps and data': 'map',
+  'People and communities': 'people',
   // Every kit
   'AI assistants': 'robot',
   // Groups by place, for roles without a kit
@@ -95,4 +104,5 @@ export const GROUP_ICONS: Record<string, ClayIconName> = {
   'Computers and IT': 'monitor',
   'Data and projects': 'chart',
   Sales: 'coin',
+  'City and environment': 'leaf',
 };

@@ -768,6 +768,16 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "en": "with businesses and individuals",
       "fr": "auprès d’entreprises et de particuliers"
     }
+  },
+  "city": {
+    "field": {
+      "en": "urban and environmental project",
+      "fr": "en projets urbains et environnementaux"
+    },
+    "where": {
+      "en": "for cities and communities",
+      "fr": "au service des villes et des collectivités"
+    }
   }
 };
 

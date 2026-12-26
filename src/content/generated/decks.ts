@@ -6328,6 +6328,713 @@ export const rows: Record<string, ChipRow> = {
         ]
       }
     ]
+  },
+  "city.for": {
+    "id": "city.for",
+    "question": {
+      "en": "For whom?",
+      "fr": "Pour qui ?"
+    },
+    "chips": [
+      {
+        "id": "team",
+        "en": "a project team",
+        "fr": "pour une équipe de projet",
+        "skills": [],
+        "label": {
+          "en": "A project team",
+          "fr": "Une équipe de projet"
+        }
+      },
+      {
+        "id": "university",
+        "en": "a university research project",
+        "fr": "pour un projet de recherche universitaire",
+        "skills": [],
+        "label": {
+          "en": "A university research project",
+          "fr": "Un projet de recherche universitaire"
+        }
+      },
+      {
+        "id": "city",
+        "en": "a city or borough",
+        "fr": "pour une ville ou un arrondissement",
+        "skills": [],
+        "label": {
+          "en": "A city or borough",
+          "fr": "Une ville ou un arrondissement"
+        }
+      },
+      {
+        "id": "group",
+        "en": "a community group",
+        "fr": {
+          "CA": "pour un organisme communautaire",
+          "FR": "pour une association"
+        },
+        "skills": [],
+        "label": {
+          "en": "A community group",
+          "fr": {
+            "CA": "Un organisme communautaire",
+            "FR": "Une association"
+          }
+        }
+      },
+      {
+        "id": "residents",
+        "en": "local residents",
+        "fr": "pour la population locale",
+        "skills": [],
+        "label": {
+          "en": "Local residents",
+          "fr": "La population locale"
+        }
+      }
+    ]
+  },
+  "UP1.what": {
+    "id": "UP1.what",
+    "question": {
+      "en": "What did you look at?",
+      "fr": "Qu’est-ce que vous observiez ?"
+    },
+    "chips": [
+      {
+        "id": "spaces",
+        "en": "parks and public spaces",
+        "fr": "de parcs et d’espaces publics",
+        "skills": [],
+        "label": {
+          "en": "Parks and public spaces",
+          "fr": "Des parcs et des espaces publics"
+        }
+      },
+      {
+        "id": "streets",
+        "en": "streets and sidewalks",
+        "fr": "de rues et de trottoirs",
+        "skills": [],
+        "label": {
+          "en": "Streets and sidewalks",
+          "fr": "Des rues et des trottoirs"
+        }
+      },
+      {
+        "id": "nature",
+        "en": "trees, plants and waterways",
+        "fr": "d’arbres, de plantes et de cours d’eau",
+        "skills": [],
+        "label": {
+          "en": "Trees, plants and waterways",
+          "fr": "Des arbres, des plantes et des cours d’eau"
+        }
+      },
+      {
+        "id": "buildings",
+        "en": "buildings and how they are used",
+        "fr": "de bâtiments et de leurs usages",
+        "skills": [],
+        "label": {
+          "en": "Buildings and how they are used",
+          "fr": "Des bâtiments et leurs usages"
+        }
+      }
+    ]
+  },
+  "UP1.how": {
+    "id": "UP1.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "photos",
+        "en": "with photos and notes",
+        "fr": "avec des photos et des notes",
+        "skills": []
+      },
+      {
+        "id": "form",
+        "en": "with an observation form",
+        "fr": "avec une grille d’observation",
+        "skills": []
+      },
+      {
+        "id": "app",
+        "en": "with a mobile app",
+        "fr": "avec une application mobile",
+        "skills": []
+      },
+      {
+        "id": "gps",
+        "en": "with a GPS device",
+        "fr": "avec un récepteur GPS",
+        "skills": [
+          "h.field-gps"
+        ]
+      }
+    ]
+  },
+  "UP2.what": {
+    "id": "UP2.what",
+    "question": {
+      "en": "A map of what?",
+      "fr": "Une carte de quoi ?"
+    },
+    "chips": [
+      {
+        "id": "land",
+        "en": "land use",
+        "fr": {
+          "CA": "de l’utilisation du sol",
+          "FR": "de l’occupation des sols"
+        },
+        "skills": [],
+        "label": {
+          "en": "Land use",
+          "fr": {
+            "CA": "L’utilisation du sol",
+            "FR": "L’occupation des sols"
+          }
+        }
+      },
+      {
+        "id": "routes",
+        "en": "walking, cycling and transit routes",
+        "fr": {
+          "CA": "de trajets à pied, à vélo et en transport collectif",
+          "FR": "de trajets à pied, à vélo et en transports en commun"
+        },
+        "skills": [],
+        "label": {
+          "en": "Walking, cycling and transit routes",
+          "fr": {
+            "CA": "Des trajets à pied, à vélo et en transport collectif",
+            "FR": "Des trajets à pied, à vélo et en transports en commun"
+          }
+        }
+      },
+      {
+        "id": "green",
+        "en": "green spaces",
+        "fr": "d’espaces verts",
+        "skills": [],
+        "label": {
+          "en": "Green spaces",
+          "fr": "Des espaces verts"
+        }
+      },
+      {
+        "id": "services",
+        "en": "local services",
+        "fr": "de services de proximité",
+        "skills": [],
+        "label": {
+          "en": "Local services",
+          "fr": "Des services de proximité"
+        }
+      }
+    ]
+  },
+  "UP2.tool": {
+    "id": "UP2.tool",
+    "question": {
+      "en": "Which tool?",
+      "fr": "Quel outil ?"
+    },
+    "chips": [
+      {
+        "id": "arcgis",
+        "en": "in ArcGIS",
+        "fr": "dans ArcGIS",
+        "skills": [
+          "h.arcgis"
+        ]
+      },
+      {
+        "id": "qgis",
+        "en": "in QGIS",
+        "fr": "dans QGIS",
+        "skills": [
+          "h.qgis"
+        ]
+      },
+      {
+        "id": "mymaps",
+        "en": "in Google My Maps",
+        "fr": "dans Google My Maps",
+        "skills": [
+          "h.google-my-maps"
+        ]
+      },
+      {
+        "id": "illustrator",
+        "en": "in Adobe Illustrator",
+        "fr": "dans Adobe Illustrator",
+        "skills": [
+          "h.illustrator"
+        ]
+      }
+    ]
+  },
+  "UP3.what": {
+    "id": "UP3.what",
+    "question": {
+      "en": "What did you read?",
+      "fr": "Qu’est-ce que vous lisiez ?"
+    },
+    "chips": [
+      {
+        "id": "rules",
+        "en": "by-laws and zoning rules",
+        "fr": "de règlements et de règles de zonage",
+        "skills": [],
+        "label": {
+          "en": "By-laws and zoning rules",
+          "fr": "Des règlements et des règles de zonage"
+        }
+      },
+      {
+        "id": "plans",
+        "en": "city plans and policies",
+        "fr": "de plans et de politiques d’urbanisme",
+        "skills": [],
+        "label": {
+          "en": "City plans and policies",
+          "fr": "Des plans et des politiques d’urbanisme"
+        }
+      },
+      {
+        "id": "studies",
+        "en": "scientific studies",
+        "fr": "d’études scientifiques",
+        "skills": [],
+        "label": {
+          "en": "Scientific studies",
+          "fr": "Des études scientifiques"
+        }
+      },
+      {
+        "id": "cases",
+        "en": "examples from other cities",
+        "fr": "d’exemples d’autres villes",
+        "skills": [],
+        "label": {
+          "en": "Examples from other cities",
+          "fr": "Des exemples d’autres villes"
+        }
+      }
+    ]
+  },
+  "UP4.topic": {
+    "id": "UP4.topic",
+    "question": {
+      "en": "About what?",
+      "fr": "Sur quoi ?"
+    },
+    "chips": [
+      {
+        "id": "park",
+        "en": "a park or public space",
+        "fr": "sur un parc ou un espace public",
+        "skills": [],
+        "label": {
+          "en": "A park or public space",
+          "fr": "Un parc ou un espace public"
+        }
+      },
+      {
+        "id": "street",
+        "en": "a street project",
+        "fr": "sur l’aménagement d’une rue",
+        "skills": [],
+        "label": {
+          "en": "A street project",
+          "fr": "L’aménagement d’une rue"
+        }
+      },
+      {
+        "id": "mobility",
+        "en": "getting around the city",
+        "fr": "sur les déplacements en ville",
+        "skills": [],
+        "label": {
+          "en": "Getting around the city",
+          "fr": "Les déplacements en ville"
+        }
+      },
+      {
+        "id": "environment",
+        "en": "an environmental project",
+        "fr": "sur un projet environnemental",
+        "skills": [],
+        "label": {
+          "en": "An environmental project",
+          "fr": "Un projet environnemental"
+        }
+      }
+    ]
+  },
+  "UP4.how": {
+    "id": "UP4.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "survey",
+        "en": "through a survey",
+        "fr": "au moyen d’un sondage",
+        "skills": []
+      },
+      {
+        "id": "interviews",
+        "en": "through interviews",
+        "fr": {
+          "CA": "lors d’entrevues",
+          "FR": "lors d’entretiens"
+        },
+        "skills": []
+      },
+      {
+        "id": "meetings",
+        "en": "at public meetings",
+        "fr": {
+          "CA": "lors de rencontres publiques",
+          "FR": "lors de réunions publiques"
+        },
+        "skills": []
+      },
+      {
+        "id": "booth",
+        "en": "at an information booth",
+        "fr": {
+          "CA": "à un kiosque d’information",
+          "FR": "sur un stand d’information"
+        },
+        "skills": []
+      }
+    ]
+  },
+  "UP4.size": {
+    "id": "UP4.size",
+    "question": {
+      "en": "About how many people?",
+      "fr": "Environ combien de personnes ?"
+    },
+    "chips": [
+      {
+        "id": "few",
+        "en": "fewer than 20 people",
+        "fr": "moins de 20 personnes",
+        "skills": []
+      },
+      {
+        "id": "mid",
+        "en": "20 to 100 people",
+        "fr": "20 à 100 personnes",
+        "skills": [],
+        "proof": "scale"
+      },
+      {
+        "id": "many",
+        "en": "more than 100 people",
+        "fr": "plus de 100 personnes",
+        "skills": [],
+        "proof": "scale"
+      }
+    ]
+  },
+  "UP5.what": {
+    "id": "UP5.what",
+    "question": {
+      "en": "What did you prepare?",
+      "fr": "Qu’est-ce que vous prépariez ?"
+    },
+    "chips": [
+      {
+        "id": "reports",
+        "en": "reports with recommendations",
+        "fr": "de rapports avec recommandations",
+        "skills": [],
+        "label": {
+          "en": "Reports with recommendations",
+          "fr": "Des rapports avec recommandations"
+        }
+      },
+      {
+        "id": "slides",
+        "en": "presentations",
+        "fr": "de présentations",
+        "skills": [
+          "h.slides"
+        ],
+        "label": {
+          "en": "Presentations",
+          "fr": "Des présentations"
+        }
+      },
+      {
+        "id": "posters",
+        "en": "posters and displays",
+        "fr": "d’affiches et de panneaux",
+        "skills": [],
+        "label": {
+          "en": "Posters and displays",
+          "fr": "Des affiches et des panneaux"
+        }
+      },
+      {
+        "id": "notes",
+        "en": "short summary notes",
+        "fr": "de courtes notes de synthèse",
+        "skills": [],
+        "label": {
+          "en": "Short summary notes",
+          "fr": "De courtes notes de synthèse"
+        }
+      }
+    ]
+  },
+  "UP6.topic": {
+    "id": "UP6.topic",
+    "question": {
+      "en": "About what?",
+      "fr": "À quel sujet ?"
+    },
+    "chips": [
+      {
+        "id": "waste",
+        "en": "recycling and composting",
+        "fr": "au recyclage et au compostage",
+        "skills": [],
+        "label": {
+          "en": "Recycling and composting",
+          "fr": "Le recyclage et le compostage"
+        }
+      },
+      {
+        "id": "nature",
+        "en": "nature in the city",
+        "fr": "à la nature en ville",
+        "skills": [],
+        "label": {
+          "en": "Nature in the city",
+          "fr": "La nature en ville"
+        }
+      },
+      {
+        "id": "mobility",
+        "en": "sustainable transportation",
+        "fr": "à la mobilité durable",
+        "skills": [],
+        "label": {
+          "en": "Walking, cycling and transit",
+          "fr": {
+            "CA": "La marche, le vélo et le transport collectif",
+            "FR": "La marche, le vélo et les transports en commun"
+          }
+        }
+      },
+      {
+        "id": "energy",
+        "en": "saving water and energy",
+        "fr": "aux économies d’eau et d’énergie",
+        "skills": [],
+        "label": {
+          "en": "Saving water and energy",
+          "fr": "Les économies d’eau et d’énergie"
+        }
+      }
+    ]
+  },
+  "UP6.how": {
+    "id": "UP6.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "doors",
+        "en": "door to door",
+        "fr": "par du porte-à-porte",
+        "skills": [],
+        "label": {
+          "en": "Door to door",
+          "fr": "En porte-à-porte"
+        }
+      },
+      {
+        "id": "booth",
+        "en": "at an information booth",
+        "fr": {
+          "CA": "à un kiosque d’information",
+          "FR": "sur un stand d’information"
+        },
+        "skills": []
+      },
+      {
+        "id": "workshops",
+        "en": "through workshops",
+        "fr": "lors d’ateliers",
+        "skills": []
+      },
+      {
+        "id": "social",
+        "en": "on social media",
+        "fr": {
+          "CA": "dans les médias sociaux",
+          "FR": "sur les réseaux sociaux"
+        },
+        "skills": [
+          "h.social-media"
+        ]
+      }
+    ]
+  },
+  "UP7.what": {
+    "id": "UP7.what",
+    "question": {
+      "en": "What did you count or measure?",
+      "fr": "Qu’est-ce que vous comptiez ou mesuriez ?"
+    },
+    "chips": [
+      {
+        "id": "trips",
+        "en": "data on walking, cycling and car trips",
+        "fr": "de données sur les déplacements à pied, à vélo et en voiture",
+        "skills": [],
+        "label": {
+          "en": "Walking, cycling and car trips",
+          "fr": "Les déplacements à pied, à vélo et en voiture"
+        }
+      },
+      {
+        "id": "trees",
+        "en": "data on trees and plants",
+        "fr": "de données sur les arbres et les plantes",
+        "skills": [],
+        "label": {
+          "en": "Trees and plants",
+          "fr": "Les arbres et les plantes"
+        }
+      },
+      {
+        "id": "samples",
+        "en": "water and soil samples",
+        "fr": "d’échantillons d’eau et de sol",
+        "skills": [],
+        "label": {
+          "en": "Water and soil samples",
+          "fr": "Des échantillons d’eau et de sol"
+        }
+      },
+      {
+        "id": "air",
+        "en": "heat, noise and air quality data",
+        "fr": "de données sur la chaleur, le bruit et la qualité de l’air",
+        "skills": [],
+        "label": {
+          "en": "Heat, noise or air quality",
+          "fr": "La chaleur, le bruit ou la qualité de l’air"
+        }
+      }
+    ]
+  },
+  "UP8.what": {
+    "id": "UP8.what",
+    "question": {
+      "en": "What was it?",
+      "fr": "Qu’est-ce que c’était ?"
+    },
+    "chips": [
+      {
+        "id": "cleanup",
+        "en": "neighbourhood cleanups",
+        "fr": {
+          "CA": "de corvées de nettoyage de quartier",
+          "FR": "de ramassages de déchets dans le quartier"
+        },
+        "skills": [],
+        "label": {
+          "en": "Neighbourhood cleanups",
+          "fr": {
+            "CA": "Des corvées de nettoyage",
+            "FR": "Des ramassages de déchets"
+          }
+        }
+      },
+      {
+        "id": "garden",
+        "en": "a community garden",
+        "fr": {
+          "CA": "d’un jardin communautaire",
+          "FR": "d’un jardin partagé"
+        },
+        "skills": [],
+        "label": {
+          "en": "A community garden",
+          "fr": {
+            "CA": "Un jardin communautaire",
+            "FR": "Un jardin partagé"
+          }
+        }
+      },
+      {
+        "id": "trees",
+        "en": "tree plantings",
+        "fr": "de plantations d’arbres",
+        "skills": [],
+        "label": {
+          "en": "Tree plantings",
+          "fr": "Des plantations d’arbres"
+        }
+      },
+      {
+        "id": "repair",
+        "en": "repair and swap events",
+        "fr": "d’ateliers de réparation et d’échange",
+        "skills": [],
+        "label": {
+          "en": "Repair and swap events",
+          "fr": "Des ateliers de réparation et d’échange"
+        }
+      }
+    ]
+  },
+  "UP8.size": {
+    "id": "UP8.size",
+    "question": {
+      "en": "For how many people?",
+      "fr": "Pour combien de personnes ?"
+    },
+    "chips": [
+      {
+        "id": "few",
+        "en": "fewer than 20 people",
+        "fr": "moins de 20 personnes",
+        "skills": []
+      },
+      {
+        "id": "mid",
+        "en": "20 to 50 people",
+        "fr": "20 à 50 personnes",
+        "skills": [],
+        "proof": "scale"
+      },
+      {
+        "id": "many",
+        "en": "more than 50 people",
+        "fr": "plus de 50 personnes",
+        "skills": [],
+        "proof": "scale"
+      }
+    ]
   }
 };
 
@@ -9084,6 +9791,188 @@ export const cards: Card[] = [
       "h.sales-tracking",
       "s.planning",
       "s.responsibility"
+    ]
+  },
+  {
+    "id": "UP1",
+    "deck": "office",
+    "front": {
+      "en": "You went to a place, looked around and wrote down what you saw.",
+      "fr": "Vous alliez sur place pour observer et noter ce que vous voyiez."
+    },
+    "en": {
+      "past": "Observed and documented",
+      "present": "Observe and document",
+      "rest": "{UP1.what|site conditions}[ {UP1.how}][ {often}]"
+    },
+    "fr": "Observation et documentation {UP1.what|de l’état des lieux}[ {UP1.how}][, {often}]",
+    "rows": [
+      "UP1.what",
+      "UP1.how",
+      "often"
+    ],
+    "skills": [
+      "h.field-work",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "UP2",
+    "deck": "office",
+    "front": {
+      "en": "You made a map, or added information to one.",
+      "fr": "Vous créiez une carte, ou y ajoutiez de l’information."
+    },
+    "en": {
+      "past": "Created and updated",
+      "present": "Create and update",
+      "rest": "maps[ of {UP2.what}][ {UP2.tool}]"
+    },
+    "fr": "Création et mise à jour de cartes[ {UP2.what}][ {UP2.tool}]",
+    "rows": [
+      "UP2.what",
+      "UP2.tool"
+    ],
+    "skills": [
+      "h.map-making",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "UP3",
+    "deck": "office",
+    "front": {
+      "en": "You read long documents and pulled out the key points.",
+      "fr": "Vous lisiez de longs documents pour en tirer l’essentiel."
+    },
+    "en": {
+      "past": "Researched and summarized",
+      "present": "Research and summarize",
+      "rest": "{UP3.what|plans, studies and regulations}[ for {city.for}]"
+    },
+    "fr": "Recherche et synthèse {UP3.what|de plans, d’études et de règlements}[ {city.for}]",
+    "rows": [
+      "UP3.what",
+      "city.for"
+    ],
+    "skills": [
+      "h.research",
+      "s.organization"
+    ]
+  },
+  {
+    "id": "UP4",
+    "deck": "office",
+    "front": {
+      "en": "You asked people what they thought about their neighbourhood or a project.",
+      "fr": "Vous demandiez aux gens leur avis sur leur quartier ou sur un projet."
+    },
+    "en": {
+      "past": "Gathered",
+      "present": "Gather",
+      "rest": "community feedback[ on {UP4.topic}][ {UP4.how}][ ({UP4.size})]"
+    },
+    "fr": "Collecte de l’avis de la population[ {UP4.topic}][ {UP4.how}][ ({UP4.size})]",
+    "rows": [
+      "UP4.topic",
+      "UP4.how",
+      "UP4.size"
+    ],
+    "skills": [
+      "h.public-consultation",
+      "s.active-listening",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "UP5",
+    "deck": "office",
+    "front": {
+      "en": "You turned what you found into a report, a poster or slides.",
+      "fr": "Vous présentiez vos résultats dans un rapport, une affiche ou des diapositives."
+    },
+    "en": {
+      "past": "Prepared",
+      "present": "Prepare",
+      "rest": "{UP5.what|reports and presentations}[ for {city.for}]"
+    },
+    "fr": "Préparation {UP5.what|de rapports et de présentations}[ {city.for}]",
+    "rows": [
+      "UP5.what",
+      "city.for"
+    ],
+    "skills": [
+      "h.report-writing",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "UP6",
+    "deck": "office",
+    "front": {
+      "en": "You talked with people about recycling, nature or getting around.",
+      "fr": "Vous parliez aux gens de recyclage, de nature ou de déplacements."
+    },
+    "en": {
+      "past": "Raised awareness",
+      "present": "Raise awareness",
+      "rest": "of {UP6.topic|environmental issues}[ {UP6.how}][ {often}]"
+    },
+    "fr": "Sensibilisation {UP6.topic|aux enjeux environnementaux}[ {UP6.how}][, {often}]",
+    "rows": [
+      "UP6.topic",
+      "UP6.how",
+      "often"
+    ],
+    "skills": [
+      "h.environmental-outreach",
+      "s.communication",
+      "s.initiative"
+    ]
+  },
+  {
+    "id": "UP7",
+    "deck": "office",
+    "front": {
+      "en": "You counted or measured things outside.",
+      "fr": "Vous faisiez des comptages ou des mesures à l’extérieur."
+    },
+    "en": {
+      "past": "Collected",
+      "present": "Collect",
+      "rest": "{UP7.what|field data}[ {team}][ {often}]"
+    },
+    "fr": "Collecte {UP7.what|de données sur le terrain}[, {team}][, {often}]",
+    "rows": [
+      "UP7.what",
+      "team",
+      "often"
+    ],
+    "skills": [
+      "h.field-work",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "UP8",
+    "deck": "office",
+    "front": {
+      "en": "You helped run a cleanup, a garden or a tree planting.",
+      "fr": "Vous aidiez à organiser un nettoyage, un jardin ou une plantation d’arbres."
+    },
+    "en": {
+      "past": "Helped organize",
+      "present": "Help organize",
+      "rest": "{UP8.what|local environmental activities}[ ({UP8.size})]"
+    },
+    "fr": "Participation à l’organisation {UP8.what|d’activités environnementales locales}[ ({UP8.size})]",
+    "rows": [
+      "UP8.what",
+      "UP8.size"
+    ],
+    "skills": [
+      "h.event-planning",
+      "s.teamwork"
     ]
   }
 ];

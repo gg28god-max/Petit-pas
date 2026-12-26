@@ -11,6 +11,15 @@ const ENOUGH = 32;
 
 const hiddenBelow = () => document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
 
+/** A step can mark its answers with data-enough: once they are clear of the bar, what is left below is only a note. */
+const answersInView = (bar: Element | null | undefined) => {
+  const answers = document.querySelector('[data-enough]');
+  if (!answers || !bar) return false;
+  // The top of the bar is a see-through fade: its padding still shows what is behind.
+  const edge = bar.getBoundingClientRect().top + parseFloat(getComputedStyle(bar).paddingTop);
+  return answers.getBoundingClientRect().bottom <= edge;
+};
+
 /**
  * "More below" (R-82): floats above the bottom bar while part of a step is hidden under it.
  * A press moves down most of a screen. It goes away at the end, and never moves on its own.
@@ -23,7 +32,7 @@ export function MoreBelow() {
 
   useEffect(() => {
     const check = () => {
-      const next = hiddenBelow() > ENOUGH;
+      const next = hiddenBelow() > ENOUGH && !answersInView(ref.current?.parentElement);
       // About to go away: the keyboard moves on to the next button of the bar, not back to the top.
       if (!next && document.activeElement === ref.current) {
         ref.current?.parentElement?.querySelector<HTMLElement>('button:not([data-more])')?.focus({ preventScroll: true });

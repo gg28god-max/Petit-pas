@@ -22,9 +22,9 @@ const keys = (s: CvState) => timeline(s).map((e) => e.key);
 const picks = (s: CvState) => keys(s).filter((k) => /^S2\.4[bcde]/.test(k));
 
 describe('your skills (R-77)', () => {
-  it('comes right before the cards for the eight roles with a kit, and for nobody else yet', () => {
+  it('comes right before the cards for the sixteen roles with a kit, and for nobody else yet', () => {
     const roles = kits.flatMap((k) => k.roles);
-    expect(roles).toHaveLength(8);
+    expect(roles).toHaveLength(16);
     for (const role of roles) {
       const all = keys(person(job('a', role)));
       const i = all.indexOf('S2.4#a');
