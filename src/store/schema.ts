@@ -14,7 +14,7 @@ export const Settings = z.object({
   calmMode: z.boolean(),
   motion: z.enum(['system', 'reduced']),
   menuFolded: z.boolean().default(false), // R-81: the left menu shows icons only
-  cvFolded: z.boolean().default(false), // R-86: the CV beside the question is folded to a tiny page
+  cvFolded: z.boolean().default(false), // R-86: the CV beside the question is folded to a bar with its parts
 });
 export type Settings = z.infer<typeof Settings>;
 

@@ -4,7 +4,7 @@ import { at, expectNoAxeViolations, goTo, open, seed } from './helpers';
 test.describe('the CV beside the question folds (R-86)', () => {
   test.skip(({ isMobile }) => isMobile, 'Phones show the CV in a panel instead.');
 
-  test('hides, leaves a tiny CV that still catches answers, and stays hidden', async ({ page }) => {
+  test('folds to a full-height bar that names every part, still catches answers, and stays folded', async ({ page }) => {
     await seed(page, at('S2.1', 'fkhhbcuv'));
     await open(page, '/en/play');
     const cv = page.getByRole('article', { name: 'Your CV' });
@@ -19,7 +19,14 @@ test.describe('the CV beside the question folds (R-86)', () => {
     // The same button brings it back, so the keyboard stays where it was.
     await expect(show).toBeFocused();
     await expect(cv).toHaveCount(0);
-    await expect(show.locator('[data-cv-mini]')).toBeVisible();
+    // As tall as the window, on its right edge, with every part named and this question's part lit.
+    const bar = page.getByRole('complementary', { name: 'Your CV' });
+    const size = page.viewportSize()!;
+    const edge = (await bar.boundingBox())!;
+    expect(edge.height).toBe(size.height);
+    expect(Math.round(edge.x + edge.width)).toBe(size.width);
+    for (const name of ['Name and contact', 'Profile', 'Education', 'Skills', 'Languages', 'Certifications']) await expect(bar.getByText(name, { exact: true })).toBeVisible();
+    await expect(bar.locator('[aria-current="step"]')).toContainText('Work Experience');
     await expectNoAxeViolations(page);
 
     // A picked answer still shows where it goes.
@@ -37,6 +44,10 @@ test.describe('the CV beside the question folds (R-86)', () => {
     await expect(show).toBeVisible();
     await page.reload();
     await expect(show).toBeVisible();
+    // A part behind the person opens its questions, as on the open CV.
+    await bar.getByRole('button', { name: /^Name and contact/ }).click();
+    await expect(page).toHaveURL(/#S1\.1$/);
+    await expect(bar.locator('[aria-current="step"]')).toContainText('Name and contact');
     await show.click();
     await expect(hide).toBeFocused();
     await expect(cv).toBeVisible();

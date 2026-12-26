@@ -7,7 +7,7 @@ const FLIGHT = 650;
 const GLOW = 700;
 const EASE = 'cubic-bezier(0.45, 0, 0.25, 1)';
 
-/** The lit part of the CV beside the question, or the tiny CV when it is folded (R-86) or on a phone. Only when it can be seen. */
+/** The lit part of the CV beside the question, folded (R-86) or not, or the tiny CV above it on a phone. Only when it can be seen. */
 function landing(): HTMLElement | null {
   for (const el of document.querySelectorAll<HTMLElement>('aside [data-here="true"], [data-cv-mini]')) {
     const r = el.getBoundingClientRect();

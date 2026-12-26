@@ -4,7 +4,8 @@ import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { type ComponentType, useEffect } from 'react';
-import { CvMap, CvMini } from '@/components/cv/cv-map';
+import { CvMap } from '@/components/cv/cv-map';
+import { CvRail } from '@/components/cv/cv-rail';
 import { loadPdf } from '@/components/cv/download-panel';
 import { ContactStep, CvLangStep, MarketStep } from '@/components/steps/about-you';
 import { FlipStep, LevelUpStep, SortStep } from '@/components/steps/discover';
@@ -186,13 +187,13 @@ export function Journey() {
   return (
     <div
       className={cn(
-        'mx-auto grid w-full grid-cols-[minmax(0,1fr)] lg:gap-10 lg:pr-4 xl:gap-12 xl:pr-6',
+        'mx-auto grid w-full grid-cols-[minmax(0,1fr)]',
+        cvFolded ? 'lg:grid-cols-[minmax(0,1fr)_8.5rem]' : 'lg:gap-10 lg:pr-4 xl:gap-12 xl:pr-6',
         // A folded menu gives its room to the CV, so the page being built is easier to read (R-81).
-        cvFolded
-          ? 'max-w-6xl lg:grid-cols-[minmax(0,1fr)_5rem]'
-          : menuFolded
+        !cvFolded &&
+          (menuFolded
             ? 'max-w-7xl lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_30rem]'
-            : 'max-w-6xl lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_21rem]',
+            : 'max-w-6xl lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_21rem]'),
       )}
     >
       <main id="main" className={`stage-${stage} mx-auto w-full max-w-2xl min-w-0`}>
@@ -206,39 +207,33 @@ export function Journey() {
       </p>
 
       {/* On every computer-sized window, the CV map sits beside the question. The gap leaves air around the "You are here" tag. */}
-      <aside aria-label={t('common.your_cv')} className={cn('sticky top-0 hidden max-h-dvh flex-col self-start pt-4 short:pt-0 lg:flex', !cvFolded && '-ml-14')}>
-        <div className={cn('flex shrink-0 items-center', !cvFolded && 'justify-between pl-24')}>
+      <aside
+        aria-label={t('common.your_cv')}
+        className={cn(
+          'sticky top-0 hidden flex-col self-start lg:flex',
+          // Folded, it is a full-height bar on the right edge, the twin of the left menu (R-86).
+          cvFolded ? 'h-dvh gap-3 bg-popover/45 px-2 py-4 short:gap-1 short:py-2' : '-ml-14 max-h-dvh pt-4 short:pt-0',
+        )}
+      >
+        <div className={cn('flex shrink-0 items-center justify-between', cvFolded ? 'pl-1' : 'pl-24')}>
           {/* Above the page, not on it: a real CV starts with the person's name. It stays put while the page scrolls. */}
-          {cvFolded ? null : (
-            <p key="label" aria-hidden="true" data-cv-label className="text-sm leading-5 font-semibold text-muted-foreground">
-              {t('common.your_cv')}
-            </p>
-          )}
-          {/* The same button hides the CV and brings it back, so the keyboard stays where it was (R-86). */}
+          <p aria-hidden="true" data-cv-label className="whitespace-nowrap text-sm leading-5 font-semibold text-muted-foreground">
+            {t('common.your_cv')}
+          </p>
+          {/* The same button folds the CV and brings it back, so the keyboard stays where it was. */}
           <button
-            key="fold"
             type="button"
             aria-label={foldLabel}
             title={foldLabel}
             onClick={() => setSetting('cvFolded', !cvFolded)}
-            className={cn(
-              'flex cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground [&_svg]:size-5',
-              cvFolded ? 'w-full flex-col gap-3 px-1 pt-3.5 pb-3' : 'size-12',
-            )}
+            className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground [&_svg]:size-5"
           >
-            {cvFolded ? (
-              <>
-                <PanelRightOpen aria-hidden="true" />
-                {/* Still a picture of the CV, with this question's part lit. Picked answers land here. */}
-                <CvMini parts={parts} className="h-15 w-12 rounded-md px-1.5 py-2" />
-                <span className="text-sm leading-tight font-semibold">{t('common.your_cv')}</span>
-              </>
-            ) : (
-              <PanelRightClose aria-hidden="true" />
-            )}
+            {cvFolded ? <PanelRightOpen aria-hidden="true" /> : <PanelRightClose aria-hidden="true" />}
           </button>
         </div>
-        {cvFolded ? null : (
+        {cvFolded ? (
+          <CvRail parts={parts} onOpen={openPart} />
+        ) : (
           <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="min-h-0 overflow-y-auto rounded-t-card pb-8 [scrollbar-width:none] short:pb-3">
             <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
           </div>
