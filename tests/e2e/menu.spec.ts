@@ -35,7 +35,9 @@ test.describe('the CV beside the question folds (R-86)', () => {
       expect(r.height).toBeLessThanOrEqual(56);
       expect(icon.x + icon.width).toBeLessThanOrEqual(name.x);
     }
-    // The names of the parts and nothing else (the rest is for screen readers).
+    // Drawn lines where something is written or being written, and no words but the names of the parts.
+    await expect(bar.locator('[data-part="contact"] [data-lines]')).toBeVisible();
+    await expect(bar.locator('[data-part="work"] [data-lines]')).toBeVisible();
     await expect(bar.getByText('Optional')).toHaveCount(0);
     await expect(bar.getByText('Amina Diallo')).toHaveCount(0);
     await expectNoAxeViolations(page);
@@ -96,5 +98,27 @@ test.describe('the left menu folds (R-81)', () => {
     await unfold.click();
     await expect(fold).toBeVisible();
     expect((await nav.boundingBox())!.width).toBe(wide);
+  });
+});
+
+test.describe('the top of the question page (R-88)', () => {
+  test('starts on one left edge, with one piece of the bar for each small step', async ({ page, isMobile }) => {
+    await seed(page, at('S2.3', 'fkhhbcuv'));
+    await open(page, '/en/play');
+    // The arrow is drawn 4 px inside its 24 px picture.
+    const arrow = (await page.getByRole('button', { name: 'Back' }).locator('svg').boundingBox())!.x + 4;
+    const answers = (await page.getByRole('combobox').or(page.getByRole('searchbox')).or(page.getByRole('textbox')).first().locator('xpath=..').boundingBox())!.x;
+    expect(Math.abs(arrow - answers)).toBeLessThanOrEqual(1);
+    if (isMobile) return;
+
+    const bar = page.getByRole('progressbar', { name: 'Work Experience' });
+    expect(Math.abs((await bar.boundingBox())!.x - answers)).toBeLessThanOrEqual(1);
+    // "2 small steps left": two pieces are not full yet, the one being answered included.
+    await expect(page.locator('[data-section]')).toContainText('Work Experience');
+    await expect(page.locator('[data-section]')).toContainText('2 small steps left');
+    await expect(bar.locator('[data-piece="done"]')).toHaveCount(2);
+    await expect(bar.locator('[data-piece="here"]')).toHaveCount(1);
+    await expect(bar.locator('[data-piece="later"]')).toHaveCount(1);
+    await expectNoAxeViolations(page);
   });
 });

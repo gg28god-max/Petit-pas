@@ -255,7 +255,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       question={showDone ? t('folio.line_upgraded') : row ? say(row.question) : t('questions.S2_6')}
       hint={showDone ? undefined : cardIndex === 0 && rowIndex === 0 ? t('folio.level_up_start') : say(card.front)}
       mood={showDone ? 'happy' : 'thinking'}
-      top={topAt(cardIndex / targets.length)}
+      {...topAt(cardIndex / targets.length)}
       left={t('common.left_small', { n: targets.length - cardIndex })}
       onBack={upgraded || rowIndex > 0 || cardIndex > 0 ? stepBack : frame.onBack}
       ways={

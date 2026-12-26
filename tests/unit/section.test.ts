@@ -19,7 +19,10 @@ describe('what is left, and what comes next (R-80)', () => {
     expect(['S1.1', 'S1.2', 'S1.3', 'S1.4'].map((id) => sectionProgress(at(s, id)).left)).toEqual([4, 3, 2, 1]);
     expect(sectionProgress(at(s, 'S1.4')).next).toEqual({ stage: 2 });
     expect(sectionProgress(at(s, 'S5.3')).next).toEqual({ stage: 6 });
-    expect(sectionProgress(at(s, 'S7.2'))).toEqual({ left: 1, part: 1 });
+    expect(sectionProgress(at(s, 'S7.2'))).toEqual({ left: 1, part: 1, done: 2, total: 2 });
+    // One piece of the bar for each small step (R-88): the empty ones are the steps left.
+    expect(['S1.1', 'S1.2', 'S1.3', 'S1.4'].map((id) => sectionProgress(at(s, id)).done)).toEqual([0, 1, 2, 3]);
+    expect(sectionProgress(at(s, 'S1.1')).total).toBe(4);
   });
 
   it('splits Work Experience in short chunks', () => {

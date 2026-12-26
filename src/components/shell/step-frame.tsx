@@ -98,17 +98,19 @@ export function StepFrame({
   const hasWays = Boolean(onSkip || ways);
 
   return (
-    <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8 mid:pt-4 short:pt-2">
-      {/* One quiet row: back, how far you are. */}
-      <div className="flex min-h-12 items-center gap-3">
-        {onBack ? (
-          <Button variant="ghost" size="icon" aria-label={t('back')} title={t('back')} onClick={onBack} className="-ml-3">
-            <ArrowLeft aria-hidden="true" className="size-6" />
-          </Button>
-        ) : null}
-        {top}
+    <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8 mid:pt-5 short:pt-2 lg:short:pt-3.5">
+      {/* One quiet row: back, and how far you are or the name of the section. */}
+      <div className="lg:@container">
+        <div className="flex min-h-12 items-center gap-3 lg:gap-1.5">
+          {onBack ? (
+            <Button variant="ghost" size="icon" aria-label={t('back')} title={t('back')} onClick={onBack} className="-ml-4">
+              <ArrowLeft aria-hidden="true" className="size-6" />
+            </Button>
+          ) : null}
+          {top}
+        </div>
+        {place ? <div className="mt-1 min-w-0 text-sm font-semibold text-muted-foreground short:mt-0 lg:mt-2 lg:short:mt-1">{typeof place === 'string' ? <p>{place}</p> : place}</div> : null}
       </div>
-      {place ? <div className="mt-1 min-w-0 text-sm font-semibold text-muted-foreground short:mt-0">{typeof place === 'string' ? <p>{place}</p> : place}</div> : null}
       <p aria-live="polite" className="sr-only">
         {left}
       </p>
@@ -117,7 +119,7 @@ export function StepFrame({
         <motion.div
           key={stepKey}
           id="step"
-          className="mt-6 flex flex-1 flex-col gap-8 pb-6 sm:mt-8 mid:mt-3 short:mt-2 short:gap-4 short:pb-2"
+          className="mt-6 flex flex-1 flex-col gap-8 pb-6 sm:mt-8 mid:mt-5 short:mt-2 short:gap-4 lg:short:mt-6 short:pb-2"
           initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}
@@ -128,6 +130,7 @@ export function StepFrame({
           {/* The sizes follow the room there is, so it still fits when the menu and the CV are both beside it. */}
           <div className="@container">
             <div className="flex items-end gap-4 sm:@md:gap-6 short:gap-4">
+              {/* Folio's picture has a little air on its left. Moved by that much, it stands on the same edge as the rest (R-88). */}
               {coach ? (
                 <button
                   type="button"
@@ -136,7 +139,7 @@ export function StepFrame({
                   aria-label={coach.triggerLabel}
                   title={coach.title}
                   onClick={() => setOpenKey((cur) => (cur === stepKey ? null : stepKey))}
-                  className="group relative shrink-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="group relative shrink-0 -translate-x-[5%] cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
                   {/* Subtle hand-drawn pencil lightbulb floating above Folio's shoulder */}
@@ -148,7 +151,7 @@ export function StepFrame({
                     width={28}
                     height={28}
                     className={cn(
-                      'pointer-events-none absolute -top-1.5 -left-1 size-5 object-contain select-none transition-all duration-200 sm:@md:-top-1 sm:@md:-left-1.5 sm:@md:size-7',
+                      'pointer-events-none absolute -top-1.5 left-[5%] size-5 object-contain select-none transition-all duration-200 sm:@md:-top-1 sm:@md:size-7',
                       coachOpen
                         ? 'scale-110 -rotate-6 opacity-100'
                         : 'opacity-70 group-hover:scale-110 group-hover:-rotate-6 group-hover:opacity-100',
@@ -156,7 +159,7 @@ export function StepFrame({
                   />
                 </button>
               ) : (
-                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
+                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 -translate-x-[5%] sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
               )}
               <div className="bg-stage relative mb-2 flex min-w-0 flex-1 flex-col justify-center rounded-panel px-5 py-5 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
                 <h1 ref={questionRef} tabIndex={-1} className={cn(

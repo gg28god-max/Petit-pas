@@ -29,7 +29,7 @@ type StageBarProps = {
 };
 
 /**
- * Enhanced 8-stage progress bar, below 1024 px (from there, the CV map shows the whole and SectionBar the rest):
+ * Enhanced 8-stage progress bar, below 1024 px (from there, the CV map shows the whole and the section title and bar the rest):
  * - Completed sections show in Mint with a crisp checkmark (never color alone, R-73).
  * - The active section stands out with a highlighted Blurple fill tracking step-by-step progress.
  * - Upcoming sections stay quietly recessed so done vs not-done reads at a glance.
@@ -152,47 +152,56 @@ export function StageBar({ here, done, reached, part, onOpen }: StageBarProps) {
   );
 }
 
-/** From 1024 px, beside the CV map: one bar for the current section only, so it fills quickly (R-80). */
-export function SectionBar({ label, text, progress }: { label: string; text?: string; progress: SectionProgress }) {
-  const percent = Math.round(progress.part * 100);
+/**
+ * From 1024 px, beside the back arrow: the name of the section, big, so nobody has to remember what the question is
+ * about (R-84), and how many small steps are left (R-80). Where both don't fit, the steps go under the bar.
+ * Screen readers get the steps from the step frame.
+ */
+export function SectionTitle({ name, left }: { name: string; left?: string }) {
   return (
-    <div
-      role="progressbar"
-      aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={percent}
-      aria-valuetext={text}
-      className="hidden h-4 flex-1 overflow-hidden rounded-full bg-white/10 lg:block"
-    >
-      {/* A first sliver from the start, so it never looks untouched. */}
-      <span className="block h-full rounded-full bg-primary shadow-[inset_0_2px_0_rgb(255_255_255/0.28)] transition-[width] duration-500" style={{ width: `${Math.max(6, percent)}%` }} />
+    <div data-section className="hidden min-w-0 flex-1 items-center justify-between gap-4 lg:flex">
+      <p className="min-w-0 truncate py-0.5 font-heading text-[1.375rem] leading-tight font-bold text-foreground @xl:text-[1.75rem] mid:text-[1.375rem]! short:text-xl!">{name}</p>
+      {left ? (
+        <p aria-hidden="true" className="hidden shrink-0 text-base font-semibold text-foreground @lg:block">
+          {left}
+        </p>
+      ) : null}
     </div>
   );
 }
 
+type SectionBarProps = { label: string; progress: SectionProgress; inside: number; which?: string; left?: string; next?: string };
+
 /**
- * Under that bar: the name of the section, big, so nobody has to remember what the question is about (R-84).
- * Then, smaller, "3 small steps left · Next: Skills". Screen readers get that line from the step frame.
+ * Under them, one piece for each small step of the section (R-88), so the bar and "2 small steps left" say the same
+ * thing. The piece being answered fills as the person goes. Then, where there is room, which experience it is and
+ * what comes next. That line keeps its place when it is empty, so the question never jumps.
  */
-export function SectionLine({ name, which, left, next }: { name: string; which?: string; left?: string; next?: string }) {
+export function SectionBar({ label, progress, inside, which, left, next }: SectionBarProps) {
+  const { done, total, part } = progress;
   return (
-    <div data-section className="mt-1 hidden flex-col gap-0.5 lg:flex short:mt-0 short:flex-row short:flex-wrap short:items-baseline short:justify-between short:gap-x-4 short:gap-y-0">
-      <p className="min-w-0 truncate py-0.5 text-[1.375rem] leading-tight text-foreground xl:text-[1.75rem] mid:text-[1.375rem]! short:text-xl!">
-        <span className="font-heading font-bold">{name}</span>
-        {which ? <span className="text-lg font-medium text-muted-foreground short:hidden"> · {which}</span> : null}
-      </p>
-      {left ? (
-        <p aria-hidden="true" className="text-base leading-6 short:shrink-0">
-          <span className="font-semibold text-foreground">{left}</span>
-          {next ? (
-            <span className="font-medium text-muted-foreground short:hidden">
-              {' · '}
-              <span>{next}</span>
-            </span>
-          ) : null}
-        </p>
-      ) : null}
+    <div className="hidden lg:block">
+      <div
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(part * 100)}
+        aria-valuetext={[left, next].filter(Boolean).join(' · ') || undefined}
+        className="flex gap-1.5"
+      >
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} data-piece={i < done ? 'done' : i === done ? 'here' : 'later'} className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/13">
+            {/* The current piece has a first part from the start, so it never looks untouched. */}
+            <span className="block h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: i < done ? '100%' : i === done ? `${Math.round(35 + 65 * inside)}%` : '0%' }} />
+          </span>
+        ))}
+      </div>
+      <div aria-hidden="true" className="mt-2.5 flex min-h-6 items-baseline justify-between gap-4 text-base leading-6 font-medium text-muted-foreground mid:mt-2 short:mt-1.5 short:@lg:hidden">
+        <span className="shrink-0 font-semibold text-foreground @lg:hidden">{left}</span>
+        <span className="hidden min-w-0 truncate @lg:inline">{which}</span>
+        <span className="min-w-0 truncate short:hidden">{next}</span>
+      </div>
     </div>
   );
 }

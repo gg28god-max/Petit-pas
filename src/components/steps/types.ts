@@ -14,7 +14,7 @@ export type StepProps = {
   nav: Nav;
   frame: FrameBase;
   /** The progress bar part of the way through a step that asks one thing several times (0 to 1). */
-  topAt: (inside: number) => FrameBase['top'];
+  topAt: (inside: number) => Pick<FrameBase, 'top' | 'place'>;
   /** App language (screens) and CV language and market (CV lines). */
   ui: Lang;
   cv: Lang;

@@ -244,7 +244,7 @@ export function LanguageLadderStep({ state, nav, frame, topAt }: StepProps) {
       {...frame}
       stepKey={`${frame.stepKey}:${index}`}
       question={t('questions.S5_2')}
-      top={topAt(index / state.languages.length)}
+      {...topAt(index / state.languages.length)}
       left={t('common.left_small', { n: state.languages.length - index })}
       mood="happy"
       onBack={index > 0 ? () => setIndex(index - 1) : frame.onBack}

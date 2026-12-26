@@ -745,12 +745,13 @@ test.describe('what is left and what comes next (R-80)', () => {
     const main = page.getByRole('main');
     const bar = page.getByRole('progressbar');
     await expect(bar).toHaveCount(1);
-    await expect(main.getByText('2 small steps left', { exact: true })).toBeVisible();
+    // Beside the name, or under the bar where the question is narrow: one of the two shows.
+    await expect(main.getByText('2 small steps left', { exact: true }).filter({ visible: true })).toHaveCount(1);
     await expect(main.getByText('Next: Profile', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /^On your CV/ })).toBeHidden();
     const before = Number(await bar.getAttribute('aria-valuenow'));
     await page.getByRole('button', { name: 'Skip for now' }).click();
-    await expect(main.getByText('Last small step', { exact: true })).toBeVisible();
+    await expect(main.getByText('Last small step', { exact: true }).filter({ visible: true })).toHaveCount(1);
     await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow'))).toBeGreaterThan(before);
   });
 
@@ -760,7 +761,7 @@ test.describe('what is left and what comes next (R-80)', () => {
     await open(page, '/en/play');
     await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Step 6 of 8');
     await expect(page.getByRole('button', { name: /^On your CV Languages/ })).toBeVisible();
-    await expect(page.getByRole('main').getByText('2 small steps left', { exact: true })).toBeHidden();
+    await expect(page.getByRole('main').getByText('2 small steps left', { exact: true }).filter({ visible: true })).toHaveCount(0);
   });
 });
 

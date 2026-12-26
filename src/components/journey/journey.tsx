@@ -32,7 +32,7 @@ import { savedPart, useStore } from '@/store/store';
 import { cn } from '@/lib/utils';
 import { useUi } from '@/store/ui-store';
 import { GameLayer } from './game-layer';
-import { CvPlace, SectionBar, SectionLine, StageBar } from './stage-bar';
+import { CvPlace, SectionBar, SectionTitle, StageBar } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
 
 // Loaded only if a lesson is shown (they are off for now: LESSONS_ON in steps.ts).
@@ -159,12 +159,21 @@ export function Journey() {
   const next = left && nextName ? t('journey.next_up', { name: nextName }) : undefined;
   const leftText = [left, next].filter(Boolean).join(' · ') || undefined;
 
-  const topAt = (inside: number) => (
-    <>
-      <StageBar here={stage} done={(s) => stageDone(state, s)} reached={reached} part={part} onOpen={openCv} />
-      <SectionBar label={sectionName} text={leftText} progress={sectionProgress(state, inside)} />
-    </>
-  );
+  // `inside` is how far the person is within a step that asks one thing several times.
+  const topAt = (inside: number) => ({
+    top: (
+      <>
+        <StageBar here={stage} done={(s) => stageDone(state, s)} reached={reached} part={part} onOpen={openCv} />
+        <SectionTitle name={sectionName} left={left} />
+      </>
+    ),
+    place: (
+      <>
+        <CvPlace name={sectionName} which={which} onCv={Boolean(cvPart)} parts={parts} onOpen={openCv} />
+        <SectionBar label={sectionName} progress={sectionProgress(state, inside)} inside={inside} which={which} left={left} next={next} />
+      </>
+    ),
+  });
 
   const frame: FrameBase = {
     stepKey: entry.key,
@@ -174,13 +183,7 @@ export function Journey() {
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
     coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),
-    place: (
-      <>
-        <CvPlace name={sectionName} which={which} onCv={Boolean(cvPart)} parts={parts} onOpen={openCv} />
-        <SectionLine name={sectionName} which={which} left={left} next={next} />
-      </>
-    ),
-    top: topAt(0),
+    ...topAt(0),
   };
 
   const Body = BODY[entry.def.kind];
@@ -214,12 +217,12 @@ export function Journey() {
         className={cn(
           'sticky top-0 hidden flex-col self-start lg:flex',
           // Folded, it is a full-height bar on the right edge, the twin of the left menu (R-86).
-          cvFolded ? 'h-dvh gap-3 bg-popover/45 px-2.5 py-6 short:gap-1 short:py-2' : '-ml-14 max-h-dvh pt-4 short:pt-0',
+          cvFolded ? 'h-dvh gap-3 bg-popover/45 px-2 py-6 short:gap-1 short:py-2' : '-ml-14 max-h-dvh pt-4 short:pt-0',
         )}
       >
         <div className={cn('flex shrink-0 items-center justify-between', cvFolded ? 'pl-2.5' : 'pl-24')}>
           {/* Above the page, not on it: a real CV starts with the person's name. It stays put while the page scrolls. */}
-          <p aria-hidden="true" data-cv-label className="whitespace-nowrap text-sm leading-5 font-semibold text-muted-foreground">
+          <p aria-hidden="true" data-cv-label className="whitespace-nowrap text-base leading-5 font-bold text-foreground">
             {t('common.your_cv')}
           </p>
           {/* The same button folds the CV and brings it back, so the keyboard stays where it was. */}

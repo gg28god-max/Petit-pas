@@ -155,7 +155,7 @@ petit-pas/
    ├─ Notices (role="status"): storage problems, "updated from your other tab"
    └─ page
       ├─ play → Journey
-      │   ├─ StageBar: back arrow, one slim bar in eight parts, then CvPlace: a tiny picture of the CV and the part this question fills, which opens the CV map below 1024 px (R-79); from 1024 px, SectionBar and LeftLine instead: one bar for the section, and what is left and next (R-80). Stages are reopened from /path (R-13)
+      │   ├─ StageBar: back arrow, one slim bar in eight parts, then CvPlace: a tiny picture of the CV and the part this question fills, which opens the CV map below 1024 px (R-79); from 1024 px, SectionTitle beside the arrow (the section's name, the steps left) and SectionBar under it (one piece for each small step, what is next) instead (R-80, R-88). Stages are reopened from /path (R-13)
       │   ├─ StepFrame: Folio beside a speech bubble holding the question heading (gets focus) · step body
       │   │   · WaysOut: Skip for now · None of these / I'm not sure (R-03)
       │   │   └─ step body, by kind:
@@ -435,7 +435,7 @@ The order follows PRD section 5.2 exactly. When lessons are on:
 | `back(state)` | Goes to the previous shown step. Never loses answers |
 | `openStage(n)` | Opens a finished stage from the path (R-13). After its last step, returns to the cursor |
 | `remaining(state)` | Counts the steps left in the current stage. Never a total |
-| `sectionProgress(state, inside)` | In `section.ts`: steps left before the next section or chunk, how full the bar is, and what comes next (R-80). Steps that only join after an answer are counted from the start |
+| `sectionProgress(state, inside)` | In `section.ts`: steps left before the next section or chunk, how full the bar is, its pieces (R-88), and what comes next (R-80). Steps that only join after an answer are counted from the start |
 | `recap(state)` | Gives `{ lastDone, next }` for the return line (R-12) |
 | `canDownload(state)` | True when the CV has a name and one visible experience line (R-14) |
 
@@ -985,5 +985,6 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 5, 11 CV map | Friendly stage names ("What you've done"), a checklist of stages under the progress bar, and a CV that showed only filled sections | The CV's own headings everywhere, and one CV map in place of the checklist and the "Your CV" button (R-79) | The user's request on 25 Dec 2026: people did not know which part of the CV they were working on |
 | 5 Section name | From 1024 px, the CV map alone said which section a question fills | The name is back above every question, bigger, and two sections start with a short intro (R-83, R-84) | User tests on 26 Dec 2026: people look at the question, not at the CV beside it, and forgot what it was about |
 | 14 Picking | Answers only changed colour | A copy flies into the CV (R-85) | The user's request on 26 Dec 2026: show clearly that an answer belongs to Work Experience |
-| 5, 11 CV map | Always open beside the question from 1024 px | It can be folded to a full-height bar with a row for every part (R-86, `settings.cvFolded`, `cv-rail.tsx`). `CvMap` is not rendered while folded | The user's requests on 26 Dec 2026. A first version, a tiny CV in the corner, did not show the parts, and a second, icons above names, was too tall |
+| 5, 11 CV map | Always open beside the question from 1024 px | It can be folded to a full-height bar with a small paper CV, a row for every part (R-86, `settings.cvFolded`, `cv-rail.tsx`). `CvMap` is not rendered while folded | The user's requests on 26 Dec 2026. A first version, a tiny CV in the corner, did not show the parts, and a second, icons above names, was too tall |
 | 17 Step question | 26 px, and the section name could be larger | The largest text on the page, in a taller bubble (R-87). The sort card's height follows the window instead of two fixed sizes | The user's request on 26 Dec 2026 |
+| 5 Top of the page | The bar beside the arrow, then the section's name and the steps left under it | The name beside the arrow, then the bar in one piece for each small step (R-88, `SectionTitle` and `SectionBar` in `stage-bar.tsx`). `topAt` gives the frame both `top` and `place` | The user's request on 26 Dec 2026: more air, one left edge, and a clearer count |

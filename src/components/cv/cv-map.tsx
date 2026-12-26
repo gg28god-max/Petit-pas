@@ -30,21 +30,21 @@ const RING = 2 * Math.PI * 11;
 
 /**
  * How far a part is, as a circle like the ones on the answers: empty, filling up, then a green check.
- * On a part that can be opened, a pointer or keyboard focus turns it into a pencil. `dark` is the small one on the folded CV.
+ * On a part that can be opened, a pointer or keyboard focus turns it into a pencil. `small` is the one on the folded CV.
  */
-export function StatusCircle({ part, live, dark = false }: { part: CvPart; live: boolean; dark?: boolean }) {
+export function StatusCircle({ part, live, small = false }: { part: CvPart; live: boolean; small?: boolean }) {
   // The part being filled always shows a first sliver, so it never looks untouched.
   const share = part.here ? Math.max(0.08, part.progress) : part.progress;
   return (
-    <span aria-hidden="true" className={cn('relative grid shrink-0 place-items-center', dark ? 'size-5' : 'size-7')}>
+    <span aria-hidden="true" className={cn('relative grid shrink-0 place-items-center', small ? 'size-5' : 'size-7')}>
       {part.done ? (
         <span className={cn('grid size-full place-items-center rounded-full bg-mint text-ink', live && 'map-pop')}>
-          <Check className={cn(dark ? 'size-3' : 'size-4', part.canOpen && 'group-hover:hidden group-focus-visible:hidden group-has-focus-visible:hidden')} strokeWidth={4} />
-          {part.canOpen ? <Pencil className={cn('hidden group-hover:block group-focus-visible:block group-has-focus-visible:block', dark ? 'size-2.5' : 'size-3.5')} strokeWidth={3} /> : null}
+          <Check className={cn(small ? 'size-3' : 'size-4', part.canOpen && 'group-hover:hidden group-focus-visible:hidden group-has-focus-visible:hidden')} strokeWidth={4} />
+          {part.canOpen ? <Pencil className={cn('hidden group-hover:block group-focus-visible:block group-has-focus-visible:block', small ? 'size-2.5' : 'size-3.5')} strokeWidth={3} /> : null}
         </span>
       ) : (
         <svg viewBox="0 0 28 28" className="size-full -rotate-90">
-          <circle cx={14} cy={14} r={11} fill={part.here && !dark ? '#ffffff' : 'none'} strokeWidth={part.here ? 4 : 2.5} className={dark ? 'stroke-white/20' : part.here ? 'stroke-blurple/25' : 'stroke-line/55'} />
+          <circle cx={14} cy={14} r={11} fill={part.here ? '#ffffff' : 'none'} strokeWidth={part.here ? 4 : 2.5} className={part.here ? 'stroke-blurple/25' : 'stroke-line/55'} />
           {share > 0 ? (
             <circle
               cx={14}
@@ -55,7 +55,7 @@ export function StatusCircle({ part, live, dark = false }: { part: CvPart; live:
               strokeLinecap="round"
               strokeDasharray={RING}
               strokeDashoffset={RING * (1 - share)}
-              className={cn(dark ? 'stroke-white' : 'stroke-blurple', live && 'transition-[stroke-dashoffset] duration-500')}
+              className={cn('stroke-blurple', live && 'transition-[stroke-dashoffset] duration-500')}
             />
           ) : null}
         </svg>

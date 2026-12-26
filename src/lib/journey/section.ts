@@ -30,6 +30,9 @@ export type SectionProgress = {
   left: number;
   /** How full the bar is, 0 to 1. */
   part: number;
+  /** The bar is cut in one piece for each small step (R-88): how many are full, and how many there are. */
+  done: number;
+  total: number;
   /** What comes after. Left out when it isn't known yet, or when it is the part already lit on the map. */
   next?: NextUp;
 };
@@ -56,7 +59,8 @@ export function sectionProgress(s: CvState, inside = 0): SectionProgress {
   const left = rest.length + stillToCome(s, rest);
   // The end is close on the last check: half full, then full on the download.
   const part = here.def.kind === 'download' ? 1 : here.def.kind === 'checklist' ? 0.5 : (before + inside) / (before + left);
-  const progress: SectionProgress = { left, part };
+  const total = before + left;
+  const progress: SectionProgress = { left, part, done: here.def.kind === 'download' ? total : before, total };
 
   let after = list.slice(at).find((e) => !same(e));
   // An earlier stage opened again ends where the person came from (R-13).
