@@ -787,6 +787,20 @@ test.describe('the CV map (R-79)', () => {
     await expect(page.getByRole('button', { name: /^On your CV/ })).toBeVisible();
   });
 
+  test('the CV is named above the page, also when the page has scrolled', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'On phones, the panel has its own title.');
+    await page.setViewportSize({ width: 1067, height: 549 });
+    await seed(page, at('S5.2', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4'])));
+    await open(page, '/fr/play');
+    const label = page.locator('aside [data-cv-label]');
+    await expect(label).toHaveText('Votre CV');
+    await expect(label).toBeInViewport({ ratio: 1 });
+    const scroller = page.locator('aside [data-map-scroll]');
+    await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    const [name, view] = [(await label.boundingBox())!, (await scroller.boundingBox())!];
+    expect(name.y + name.height).toBeLessThanOrEqual(view.y + 1);
+  });
+
   test('folding the menu gives its room to the CV', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Phones have no left menu.');
     for (const width of [1067, 1440]) {

@@ -193,8 +193,14 @@ export function Journey() {
       </p>
 
       {/* On every computer-sized window, the CV map sits beside the question. The gap leaves air around the "You are here" tag. */}
-      <aside aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="sticky top-0 -ml-14 hidden max-h-dvh self-start overflow-y-auto py-8 short:py-3 [scrollbar-width:none] lg:block">
-        <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
+      <aside aria-label={t('common.your_cv')} className="sticky top-0 -ml-14 hidden max-h-dvh flex-col self-start pt-8 short:pt-3 lg:flex">
+        {/* Above the page, not on it: a real CV starts with the person's name. It stays put while the page scrolls. */}
+        <p aria-hidden="true" data-cv-label className="pb-2 pl-24 text-sm leading-5 font-semibold text-muted-foreground">
+          {t('common.your_cv')}
+        </p>
+        <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="min-h-0 overflow-y-auto rounded-t-card pb-8 [scrollbar-width:none] short:pb-3">
+          <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
+        </div>
       </aside>
 
       <Sheet open={cvOpen} onOpenChange={setCvOpen}>
