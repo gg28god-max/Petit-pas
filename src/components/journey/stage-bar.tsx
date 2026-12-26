@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { CvMini } from '@/components/cv/cv-map';
 import { ClayIcon } from '@/components/icons/clay-icon';
 import { STAGE_ICONS } from '@/components/icons/stage-icons';
-import type { CvPart, PartId } from '@/lib/cv/parts';
+import type { CvPart } from '@/lib/cv/parts';
 import type { SectionProgress } from '@/lib/journey/section';
 import { STAGES, type Stage } from '@/lib/journey/steps';
 import { cn } from '@/lib/utils';
@@ -171,25 +171,39 @@ export function SectionBar({ label, text, progress }: { label: string; text?: st
   );
 }
 
-/** Under that bar: "3 small steps left · Next: Skills". Screen readers get the same words from the step frame. */
-export function LeftLine({ left, next }: { left: string; next?: string }) {
+/**
+ * Under that bar: the name of the section, big, so nobody has to remember what the question is about (R-84).
+ * Then, smaller, "3 small steps left · Next: Skills". Screen readers get that line from the step frame.
+ */
+export function SectionLine({ name, which, left, next }: { name: string; which?: string; left?: string; next?: string }) {
   return (
-    <p aria-hidden="true" className="hidden min-h-8 py-1 text-base leading-6 lg:block">
-      <span className="font-bold text-foreground">{left}</span>
-      {next ? (
-        <>
-          <span className="text-muted-foreground">{' · '}</span>
-          <span className="font-medium text-muted-foreground">{next}</span>
-        </>
+    <div data-section className="mt-1 hidden flex-col gap-0.5 lg:flex short:mt-0 short:flex-row short:flex-wrap short:items-baseline short:justify-between short:gap-x-4 short:gap-y-0">
+      <p className="min-w-0 truncate py-0.5 text-3xl leading-tight text-foreground xl:[@media(min-height:861px)]:text-4xl short:text-2xl">
+        <span className="font-heading font-bold">{name}</span>
+        {which ? <span className="text-lg font-medium text-muted-foreground short:hidden"> · {which}</span> : null}
+      </p>
+      {left ? (
+        <p aria-hidden="true" className="text-base leading-6 short:shrink-0">
+          <span className="font-semibold text-foreground">{left}</span>
+          {next ? (
+            <span className="font-medium text-muted-foreground short:hidden">
+              {' · '}
+              <span>{next}</span>
+            </span>
+          ) : null}
+        </p>
       ) : null}
-    </p>
+    </div>
   );
 }
 
 type CvPlaceProps = {
-  here: Stage;
-  /** The part of the CV this question fills. None for the first two questions and the last check. */
-  part: PartId | null;
+  /** The name of the section this question belongs to. */
+  name: string;
+  /** Which experience, when there are several. */
+  which?: string;
+  /** It is a part of the CV. Not for the first two questions and the last check. */
+  onCv: boolean;
   parts: CvPart[];
   onOpen: () => void;
 };
@@ -198,7 +212,7 @@ type CvPlaceProps = {
  * Right under the progress bar: a tiny picture of the CV with the current part lit, and that part's name (R-79).
  * A press opens the CV map. Only below 1024 px: from there the map itself is beside the question.
  */
-export function CvPlace({ here, part, parts, onOpen }: CvPlaceProps) {
+export function CvPlace({ name, which, onCv, parts, onOpen }: CvPlaceProps) {
   const t = useTranslations('journey');
   return (
     <button
@@ -209,8 +223,8 @@ export function CvPlace({ here, part, parts, onOpen }: CvPlaceProps) {
     >
       <CvMini parts={parts} />
       <span className="min-w-0">
-        {part ? <span className="block leading-tight text-muted-foreground">{t('on_cv')} </span> : null}
-        <span className="block truncate text-base leading-tight font-bold text-foreground">{part ? t(`part_${part}`) : t(`stage_${here}`)}</span>
+        {onCv ? <span className="block truncate leading-tight text-muted-foreground">{t('on_cv')}{which ? ` · ${which}` : null} </span> : null}
+        <span className="block font-heading text-xl leading-tight font-bold text-foreground sm:text-2xl">{name}</span>
       </span>
       <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
     </button>

@@ -1,7 +1,7 @@
 import { cardLine } from '@/lib/cv/line';
 import { cards as allCards } from '@/content/generated/decks';
 import type { Cursor, CvState } from '@/store/schema';
-import { ALL_STEPS, NEW_ITEM, LESSONS_ON, STAGES, STEPS, type Stage, type StepDef } from './steps';
+import { asksNothing, ALL_STEPS, NEW_ITEM, LESSONS_ON, STAGES, STEPS, type Stage, type StepDef } from './steps';
 
 // Engine functions (SDD section 9.2). Pure: they read state and return answers.
 
@@ -99,7 +99,7 @@ export function remaining(s: CvState): number {
   const list = timeline(s);
   const i = cursorIndex(s, list);
   const stage = list[i]?.def.stage;
-  return list.slice(i).filter((e) => e.def.stage === stage && e.def.kind !== 'lesson').length;
+  return list.slice(i).filter((e) => e.def.stage === stage && !asksNothing(e.def)).length;
 }
 
 /** A stage is done when every step in it that isn't a lesson is done or was passed. */

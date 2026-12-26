@@ -40,7 +40,13 @@ test.describe('first steps (stages 0 and 1)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('textbox').fill('amina.diallo@example.com');
     await page.getByRole('button', { name: 'Continue' }).click();
+    // The next section introduces itself before its first question (R-83).
+    await expect(page).toHaveURL(/#S2\.0$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let’s start with one of your experiences.');
+    await page.getByRole('button', { name: 'I have one in mind' }).click();
     await expect(page).toHaveURL(/#S2\.1$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#S2\.0$/);
 
     // The browser's Back button goes to the previous step, and saved answers come back.
     await page.goBack();
@@ -874,6 +880,8 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
   const screens: [string, string, () => Seed][] = [
     ['welcome back', '/fr', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['roadmap', '/fr/path', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
+    ['work intro', '/fr/play', () => at('S2.0', undefined, (s) => void (s.experiences = []))],
+    ['skills intro', '/en/play', () => at('S3.0', undefined, (s) => void (s.progress.completed = []))],
     ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
     ['where did it happen', '/en/play', () => at('S2.2', BARISTA)],
     ['role picker', '/en/play', () => at('S2.3', BARISTA, (s) => { s.experiences[0]!.roleId = undefined; s.experiences[0]!.customTitle = { en: 'warehouse' }; })],
@@ -910,4 +918,75 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
       await expectNoAxeViolations(page);
     });
   }
+});
+
+test.describe('people know what each question is about (R-83 to R-85)', () => {
+  const job = (stepId: string, change: (s: Seed) => void = () => {}) =>
+    at(stepId, BARISTA, (s) => {
+      s.experiences = [{ ...s.experiences[0]!, cards: [], sortDone: false, rounds: 1 }];
+      change(s);
+    });
+
+  test('names the section above every question, in full', async ({ page, isMobile }) => {
+    for (const [width, height] of isMobile ? [[320, 568], [390, 760]] : [[1024, 600], [1280, 720], [1440, 900]]) {
+      await page.setViewportSize({ width: width!, height: height! });
+      await page.goto('/fr/about');
+      await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: job('S2.2'), version: 1 }));
+      await open(page, '/fr/play');
+      const name = page.getByRole('main').getByText('Expérience professionnelle', { exact: true }).locator('visible=true').first();
+      await expect(name).toBeVisible();
+      const [cut, size] = await name.evaluate((el) => {
+        const box = el.closest('p') ?? el;
+        return [box.scrollWidth - box.clientWidth, parseFloat(getComputedStyle(el).fontSize)] as const;
+      });
+      expect(cut, `${width} px wide`).toBeLessThanOrEqual(1);
+      expect(size).toBeGreaterThanOrEqual(20);
+    }
+  });
+
+  test('asks in the words of the first answer', async ({ page }) => {
+    await seed(page, job('S2.1', (s) => void (s.experiences[0]!.kind = undefined)));
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: 'Volunteering' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where did you volunteer?');
+    await page.getByRole('button', { name: 'Back' }).click();
+    await page.getByRole('button', { name: 'A paid job' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where did you work?');
+  });
+
+  test('a picked answer flies into its part of the CV, and only when movement is welcome', async ({ page }) => {
+    const watch = () =>
+      page.evaluate(() => {
+        const w = window as unknown as { flown: number };
+        w.flown = 0;
+        new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => (w.flown += n instanceof HTMLElement && 'flying' in n.dataset ? 1 : 0)))).observe(document.body, { childList: true });
+      });
+    const flown = () => page.evaluate(() => (window as unknown as { flown: number }).flown);
+    const show = async (change: (s: Seed) => void) => {
+      await page.goto('/en/about');
+      await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: job('S2.2', (s) => { s.experiences[0]!.worlds = []; s.experiences[0]!.decks = []; change(s); }), version: 1 }));
+      await open(page, '/en/play');
+      await watch();
+    };
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await show(() => {});
+    const tile = page.getByRole('button', { name: 'Office and admin' });
+    await tile.click();
+    await expect.poll(flown).toBe(1);
+    await expect(page.locator('[data-flying]')).toHaveCount(0); // it cleans up after itself
+    await expect(tile).toHaveAttribute('aria-pressed', 'true');
+    await tile.click(); // taking an answer back sends nothing
+    expect(await flown()).toBe(1);
+
+    await show((s) => void (s.settings.calmMode = true));
+    await tile.click();
+    expect(await flown()).toBe(0);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await show(() => {});
+    await tile.click();
+    await expect(tile).toHaveAttribute('aria-pressed', 'true');
+    expect(await flown()).toBe(0);
+  });
 });

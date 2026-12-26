@@ -12,6 +12,8 @@ export type StepKind =
   | 'market'
   | 'cvLang'
   | 'lesson'
+  | 'workIntro'
+  | 'skillsIntro'
   | 'name'
   | 'city'
   | 'phone'
@@ -85,6 +87,8 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S1.4', stage: 1, kind: 'email' },
   // 2 Work Experience: S2.1 to S2.8 repeat for each experience
   lesson('L3', 2),
+  // A short welcome to the two longest sections (R-83). Only before the first experience, so it never repeats.
+  { id: 'S2.0', stage: 2, kind: 'workIntro', when: (s) => s.experiences.length === 0 },
   { id: 'S2.1', stage: 2, kind: 'kind', per: 'experience' },
   { id: 'S2.2', stage: 2, kind: 'world', per: 'experience' },
   { id: 'S2.3', stage: 2, kind: 'role', per: 'experience' },
@@ -108,6 +112,7 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S2.8', stage: 2, kind: 'another', per: 'experience' },
   // 3 Skills
   lesson('L6', 3),
+  { id: 'S3.0', stage: 3, kind: 'skillsIntro', when: (s) => !s.progress.completed.includes('stage-3') },
   { id: 'S3.1', stage: 3, kind: 'scenario', scenario: 0, when: noKit },
   { id: 'S3.2', stage: 3, kind: 'scenario', scenario: 1, when: noKit },
   { id: 'S3.3', stage: 3, kind: 'scenario', scenario: 2, when: noKit },
@@ -142,6 +147,9 @@ export const ALL_STEPS: StepDef[] = [
 
 /** The steps the journey uses. */
 export const STEPS: StepDef[] = LESSONS_ON ? ALL_STEPS : ALL_STEPS.filter((s) => s.kind !== 'lesson');
+
+/** Screens that ask nothing: they are left out of "3 small steps left". */
+export const asksNothing = ({ kind }: StepDef) => kind === 'lesson' || kind === 'workIntro' || kind === 'skillsIntro';
 
 export const stepById = Object.fromEntries(STEPS.map((s) => [s.id, s])) as Record<string, StepDef>;
 

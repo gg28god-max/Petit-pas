@@ -662,6 +662,7 @@ Run on PDFs downloaded by Playwright, read back with `pdfjs-dist` (T-47):
 | Button press | Moves down 2 px as its 4 px edge shrinks, 80 ms | Same (tiny, not a movement effect) | tap |
 | Sort: dragging a card | Card follows the finger and tilts with it (x ÷ 20, at most ±12°). Pile labels with words and icons appear after 60 px | No drag. The three buttons only | — |
 | Sort: deciding | Decided past 120 px or faster than 600 px/s sideways. Up past 100 px, or faster than 600 px/s upward, means "a lot". The card flies to its pile in 300 ms and the next card grows from 96% | Fade out, fade in | notMe · did · lots |
+| Answer picked (R-85) | A copy flies to the lit part of the CV, 650 ms, then that part lights up, 700 ms (`src/components/cv/fly-to-cv.ts`, Web Animations, transform and opacity only). In the sort deck this replaces the pile for "did" and "lots" | The light only. Calm mode: nothing | — |
 | Undo | The card springs back from its pile | Fade in | undo |
 | Chip picked | Chip pops (scale 1 → 1.06 → 1, 160 ms). Its words travel into the line (shared `layoutId`), 280 ms spring | Colour change. Words fade into the line | chip1 · chip2 · chip3 |
 | Line lands in the CV | Amber highlight fades over 1.2 s. The preview scrolls to the line | Highlight only, no scroll animation | lineLands |
@@ -982,3 +983,5 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9.5 Tools and topics | The first group starts open | Every group starts closed | Reported by the user on 24 Dec 2026: with a group open, a person did not see that more groups were below |
 | 9.5 Tools and topics | At most 12 tools and 8 topics | No limit, then "Pick your best" (R-78): 6 tools and 3 topics for the CV | A user test on 24 Dec 2026: people want to pick everything they know, then choose |
 | 5, 11 CV map | Friendly stage names ("What you've done"), a checklist of stages under the progress bar, and a CV that showed only filled sections | The CV's own headings everywhere, and one CV map in place of the checklist and the "Your CV" button (R-79) | The user's request on 25 Dec 2026: people did not know which part of the CV they were working on |
+| 5 Section name | From 1024 px, the CV map alone said which section a question fills | The name is back above every question, bigger, and two sections start with a short intro (R-83, R-84) | User tests on 26 Dec 2026: people look at the question, not at the CV beside it, and forgot what it was about |
+| 14 Picking | Answers only changed colour | A copy flies into the CV (R-85) | The user's request on 26 Dec 2026: show clearly that an answer belongs to Work Experience |

@@ -104,6 +104,9 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-80 | **What is left, and what comes next** (the user's request, 25 Dec 2026). Beside the CV map, the progress bar shows the current section only, and one short line says "3 small steps left · Next: Skills". Work Experience counts in three short chunks: the job, your skills, what you did there. The number stays small and is planned so it doesn't go up. "Next" is left out when it isn't known yet or is already lit on the map. No time, no percentage. Smaller screens keep the eight-part bar and the CV button; screen readers hear the line everywhere |
 | R-81 | **A menu that folds** (the user's request, 25 Dec 2026). From 1024 px, a button beside the logo makes the left menu smaller: icons only, and the CV beside the question gets wider. The same button brings the names back. The choice is remembered. Every icon keeps its name for screen readers and when pointed at. Phones keep the top bar |
 | R-82 | **More below** (the user's request, 25 Dec 2026). When part of a question is hidden under the bottom bar, a "More below" button floats above the bar, on every screen size. A press moves down most of a screen; it goes away at the end. It doesn't move or count on its own |
+| R-83 | **Two short intros** (user tests, 26 Dec 2026: people forgot what the questions were about). Work Experience and Skills, the two longest sections, each start with one screen: what comes next, and a drawing. It asks nothing, gives no points and isn't counted in "small steps left". The first shows only before the first experience, the second until Skills is done |
+| R-84 | **Every question makes sense on its own** (user tests, 26 Dec 2026). The section's name is above every question, big, on every screen size. With several experiences it also says which one, where there is room. Questions follow the first answer: "Where did you work?", "Where did you volunteer?" |
+| R-85 | **Answers fly into the CV** (the user's request, 26 Dec 2026). A picked answer sends a small copy into the lit part of the CV, which then lights up once. On phones it goes to the tiny CV above the question. Once per pick, under a second, and nothing waits for it. With reduced motion only the light shows; in calm mode, neither |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -115,15 +118,15 @@ The lessons in this table are not shown for now (see above). Step and lesson IDs
 |---|---|---|
 | **0 Start** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
 | **1 Name and contact** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. **Milestone 1** when the name appears |
-| **2 Work Experience** (coral) | Lesson L3 · then for each experience: S2.1 Kind (paid, volunteering, something else) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · with a role kit, "Your skills" (R-77): S2.4b Tools, S2.4e Topics, S2.4f and S2.4g Your best ones (R-78), S2.4c What you can do, S2.4d What people count on you for · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
-| **3 Skills** (mint) | Lesson L6 · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.4b Your best tools (R-78), S3.5, S3.5b What you needed to know, S3.5e Your best topics (R-78), S3.5c–S3.5d two situations, S3.6. S3.4 is left out when S2.4b was answered, S3.5b when S2.4e was | Skills. **Milestone 3** at the end |
+| **2 Work Experience** (coral) | Lesson L3 · S2.0 Short intro (R-83) · then for each experience: S2.1 Kind (paid, volunteering, something else) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · with a role kit, "Your skills" (R-77): S2.4b Tools, S2.4e Topics, S2.4f and S2.4g Your best ones (R-78), S2.4c What you can do, S2.4d What people count on you for · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
+| **3 Skills** (mint) | Lesson L6 · S3.0 Short intro (R-83) · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.4b Your best tools (R-78), S3.5, S3.5b What you needed to know, S3.5e Your best topics (R-78), S3.5c–S3.5d two situations, S3.6. S3.4 is left out when S2.4b was answered, S3.5b when S2.4e was | Skills. **Milestone 3** at the end |
 | **4 Education** (sunny) | S4.1 Level reached · S4.2 School and program · S4.3 Status and year · S4.4 Another? | Education |
 | **5 Languages and Certifications** (lilac) | S5.1 Languages · S5.2 How well? (a deck) · S5.3 Certificates | Languages, certifications |
 | **6 Profile** (peach) | Lesson L8 · S6.1 Sentence 1 · S6.2 Sentence 2 · S6.3 Review | Profile |
 | **7 Download** (mint tint) | Lesson L7 · S7.1 Friendly checklist · S7.2 Download, copy, save | **Milestone 4.** Confetti, once |
 
 - **Milestone 2** comes when stage 1 is finished.
-- **Size:** 33 steps (plus 8 lessons when they are on) for a CV with one experience. Each extra experience adds about 8 steps. At 30 to 60 seconds a step, that is 25 to 40 minutes over one to five sittings. This is a design goal to test.
+- **Size:** 33 steps (plus 2 short intros, and 8 lessons when they are on) for a CV with one experience. Each extra experience adds about 8 steps. At 30 to 60 seconds a step, that is 25 to 40 minutes over one to five sittings. This is a design goal to test.
 
 ---
 
@@ -350,7 +353,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-82 |
+| Journey | R-13 to R-17, R-79 to R-85 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

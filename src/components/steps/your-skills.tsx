@@ -90,6 +90,7 @@ function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]
             <ChoiceCard
               key={line.id}
               selected={on}
+              toCv
               disabled={full && !on}
               icon={<ClayIcon name={icon} className="size-11" />}
               badge={on ? say(skillById.get(line.skill)!.name) : undefined}

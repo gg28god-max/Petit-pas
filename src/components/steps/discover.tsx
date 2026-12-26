@@ -2,6 +2,7 @@
 
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
+import { flyToCv } from '@/components/cv/fly-to-cv';
 import { type SortDecision, SortDeck } from '@/components/deck/sort-deck';
 import { FlipCard } from '@/components/flip/flip-card';
 import { StepFrame } from '@/components/shell/step-frame';
@@ -21,7 +22,7 @@ import { kitForRole } from '@/lib/kits';
 import { useSound } from '@/lib/sound/use-sound';
 import { frScreen } from '@/lib/typography';
 import type { CvState } from '@/store/schema';
-import { expOf } from './experience';
+import { expOf, kindSuffix } from './experience';
 import { PaperSnippet } from './paper-snippet';
 import { useSay } from './say';
 import type { StepProps } from './types';
@@ -101,7 +102,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   return (
     <StepFrame
       {...frame}
-      question={roundDone ? t('folio.end_of_a_round') : t('questions.S2_5')}
+      question={roundDone ? t('folio.end_of_a_round') : t(`questions.S2_5${kindSuffix(exp)}`)}
       hint={roundDone ? undefined : followsPicks ? t('journey.pick_real_hint') : t(intro)}
       mood={roundDone ? 'happy' : 'thinking'}
       left={undefined}
@@ -134,7 +135,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
           ) : null}
         </div>
       ) : (
-        <SortDeck cards={deckCards} decisions={decisions} onChange={onChange} />
+        <SortDeck cards={deckCards} decisions={decisions} onChange={onChange} onKeep={flyToCv} />
       )}
     </StepFrame>
   );

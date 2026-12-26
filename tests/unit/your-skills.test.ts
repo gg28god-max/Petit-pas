@@ -41,7 +41,7 @@ describe('your skills (R-77)', () => {
 
     const s = person(job('a', 'support', { cards: [did('IT1')] }));
     const stage3 = () => timeline(s).filter((e) => e.def.stage === 3).map((e) => e.def.id);
-    expect(stage3()).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
+    expect(stage3()).toEqual(['S3.0', 'S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
     s.progress.cursor = { stepId: 'S2.4b', itemId: 'a' };
     const skipped = structuredClone(s);
     skip(skipped);
@@ -51,7 +51,7 @@ describe('your skills (R-77)', () => {
     finish(s);
     expect(s.progress.cursor).toEqual({ stepId: 'S2.4e', itemId: 'a' });
     finish(s);
-    expect(stage3()).toEqual(['S3.5', 'S3.5c', 'S3.5d', 'S3.6']);
+    expect(stage3()).toEqual(['S3.0', 'S3.5', 'S3.5c', 'S3.5d', 'S3.6']);
   });
 
   it('puts the cards for the picks first, and leaves none out', () => {

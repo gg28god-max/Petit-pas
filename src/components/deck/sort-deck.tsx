@@ -10,7 +10,7 @@ import {
   useTransform,
 } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { type KeyboardEvent, useState } from 'react';
+import { type KeyboardEvent, useRef, useState } from 'react';
 import type { Cue } from '@/lib/sound/cues';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
@@ -37,7 +37,11 @@ export function decideFromDrag(offset: { x: number; y: number }, velocity: { x: 
   return null;
 }
 
-const exitFor = (sort: Sort | undefined, reduce: boolean) => {
+/** "flown": a copy of the card is on its way to the CV, so the card itself just goes. */
+type Exit = Sort | 'flown' | undefined;
+
+const exitFor = (sort: Exit, reduce: boolean) => {
+  if (sort === 'flown') return { opacity: 0, transition: { duration: 0 } };
   if (reduce || !sort) return { opacity: 0, transition: { duration: 0.15 } };
   return {
     x: sort === 'did' ? 480 : sort === 'not' ? -480 : 0,
@@ -71,6 +75,7 @@ function TopCard({
 
   return (
     <motion.div
+      data-card={card.id}
       className={cn(
         'absolute inset-0 flex touch-none flex-col items-center justify-between overflow-hidden rounded-card bg-gradient-to-b from-[#252b66] to-[#1d2254] px-5 pt-3.5 pb-5 short:pt-2 short:pb-3 shadow-[0_16px_32px_rgba(4,6,22,0.55)] select-none',
         !reduce && 'cursor-grab active:cursor-grabbing',
@@ -150,17 +155,22 @@ export function SortDeck({
   cards,
   decisions,
   onChange,
+  onKeep,
   className,
 }: {
   cards: DeckCard[];
   decisions: SortDecision[];
   onChange: (decisions: SortDecision[]) => void;
+  /** Called with the card when the answer is yes. Returns true when it takes over how the card leaves. */
+  onKeep?: (card: HTMLElement | null) => boolean;
   className?: string;
 }) {
   const t = useTranslations('common');
   const play = useSound();
   const reduce = useReducedMotionConfig() ?? false;
-  const [lastSort, setLastSort] = useState<Sort | undefined>(undefined);
+  const [lastSort, setLastSort] = useState<Exit>(undefined);
+
+  const deck = useRef<HTMLDivElement>(null);
 
   const index = decisions.length;
   const current = cards[index];
@@ -169,7 +179,8 @@ export function SortDeck({
 
   const decide = (sort: Sort) => {
     if (!current) return;
-    setLastSort(sort);
+    const card = deck.current?.querySelector<HTMLElement>(`[data-card="${current.id}"]`) ?? null;
+    setLastSort(sort !== 'not' && onKeep?.(card) ? 'flown' : sort);
     play(CUE[sort]);
     onChange([...decisions, { id: current.id, sort }]);
   };
@@ -199,6 +210,7 @@ export function SortDeck({
   return (
     <div className={cn('flex flex-col items-center gap-4 short:gap-3', className)}>
       <div
+        ref={deck}
         role="group"
         aria-roledescription="deck"
         aria-label={current?.text}
@@ -211,7 +223,7 @@ export function SortDeck({
         ) : null}
         <AnimatePresence initial={false} custom={lastSort}>
           {current ? (
-            <motion.div key={current.id} className="absolute inset-0" custom={lastSort} exit="exit" variants={{ exit: (s: Sort | undefined) => exitFor(s, reduce) }}>
+            <motion.div key={current.id} className="absolute inset-0" custom={lastSort} exit="exit" variants={{ exit: (s: Exit) => exitFor(s, reduce) }}>
               <TopCard
                 card={current}
                 position={Math.min(index + 1, cards.length)}

@@ -1,7 +1,7 @@
 import type { CvState, Education, Experience } from '@/store/schema';
 import { back, current, firstOfStage, next, timeline } from './engine';
 import { milestoneForStage, onMilestone, onStep, XP, type Gain } from './economy';
-import { NEW_ITEM, type Stage } from './steps';
+import { asksNothing, NEW_ITEM, type Stage } from './steps';
 
 // Journey actions. Each one changes a draft of the saved state (see useStore.apply) and
 // returns what happened, so the screen can celebrate. Pure apart from the time and new IDs.
@@ -53,7 +53,7 @@ export function finish(draft: CvState, now = Date.now()): Outcome {
   const firstTime = !p.completed.includes(here.key);
   if (firstTime) p.completed.push(here.key);
   if (isLesson && here.def.lesson && !p.lessonsDone.includes(here.def.lesson)) p.lessonsDone.push(here.def.lesson);
-  const gain: Outcome = firstTime ? onStep(p, now, isLesson ? XP.lesson : XP.step) : { xp: 0 };
+  const gain: Outcome = firstTime ? onStep(p, now, isLesson ? XP.lesson : asksNothing(here.def) ? 0 : XP.step) : { xp: 0 };
 
   // Did this end the stage for the first time?
   const list = timeline(draft);

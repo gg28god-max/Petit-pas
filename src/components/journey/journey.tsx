@@ -12,14 +12,15 @@ import { ChecklistStep, DownloadStep } from '@/components/steps/finish';
 import { Intro1Step, Intro2Step, IntroReviewStep } from '@/components/steps/intro';
 import { CertificatesStep, EduAnotherStep, EduLevelStep, EduSchoolStep, EduStatusStep, LanguageLadderStep, LanguagesStep } from '@/components/steps/learned';
 import { KnowledgeStep, PickCanStep, PickStrongStep, PickToolsStep, PickTopicsStep, ToolGridStep } from '@/components/steps/your-skills';
+import { SectionIntroStep } from '@/components/steps/section-intro';
 import { ScenarioStep, SkillListStep, ToolLadderStep } from '@/components/steps/strengths';
 import type { FrameBase, StepProps } from '@/components/steps/types';
 import { BestToolsStep, BestTopicsStep } from '@/components/steps/pick-best';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { cvParts, partOf, visitPart, type PartId } from '@/lib/cv/parts';
-import { toCvView } from '@/lib/cv/view';
+import { cvParts, PART_STAGE, partOf, visitPart, type PartId } from '@/lib/cv/parts';
+import { experienceEntry, toCvView } from '@/lib/cv/view';
 import { back, current, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
 import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { sectionProgress } from '@/lib/journey/section';
@@ -28,7 +29,7 @@ import { savedPart, useStore } from '@/store/store';
 import { cn } from '@/lib/utils';
 import { useUi } from '@/store/ui-store';
 import { GameLayer } from './game-layer';
-import { CvPlace, LeftLine, SectionBar, StageBar } from './stage-bar';
+import { CvPlace, SectionBar, SectionLine, StageBar } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
 
 // Loaded only if a lesson is shown (they are off for now: LESSONS_ON in steps.ts).
@@ -42,6 +43,8 @@ const BODY: Record<StepKind, ComponentType<StepProps>> = {
   city: ContactStep,
   phone: ContactStep,
   email: ContactStep,
+  workIntro: SectionIntroStep,
+  skillsIntro: SectionIntroStep,
   kind: KindStep,
   world: WorldStep,
   role: RoleStep,
@@ -120,6 +123,10 @@ export function Journey() {
   const view = toCvView(state, state.settings.cvLocale, state.settings.market);
   const parts = cvParts(state, view, entry);
   const cvPart = partOf(state, entry);
+  // The name of the section, big, above every question (R-84). With several experiences, it also says which one.
+  const sectionName = cvPart ? t(`journey.part_${cvPart}`) : t(`journey.stage_${stage}`);
+  const exp = state.experiences.length > 1 && cvPart && PART_STAGE[cvPart] === 2 ? state.experiences.find((e) => e.id === entry.itemId) : undefined;
+  const which = exp ? experienceEntry(exp, ui, state.settings.market).title : undefined;
   const openCv = () => setCvOpen(true);
   const openPart = (id: PartId) => {
     setCvOpen(false);
@@ -148,7 +155,7 @@ export function Journey() {
   const topAt = (inside: number) => (
     <>
       <StageBar here={stage} done={(s) => stageDone(state, s)} reached={reached} part={part} onOpen={openCv} />
-      <SectionBar label={cvPart ? t(`journey.part_${cvPart}`) : t(`journey.stage_${stage}`)} text={leftText} progress={sectionProgress(state, inside)} />
+      <SectionBar label={sectionName} text={leftText} progress={sectionProgress(state, inside)} />
     </>
   );
 
@@ -162,8 +169,8 @@ export function Journey() {
     coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),
     place: (
       <>
-        <CvPlace here={stage} part={cvPart} parts={parts} onOpen={openCv} />
-        {left ? <LeftLine left={left} next={next} /> : null}
+        <CvPlace name={sectionName} which={which} onCv={Boolean(cvPart)} parts={parts} onOpen={openCv} />
+        <SectionLine name={sectionName} which={which} left={left} next={next} />
       </>
     ),
     top: topAt(0),

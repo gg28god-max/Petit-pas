@@ -2,7 +2,7 @@ import { bestOf } from '@/lib/skills/best';
 import { PART_STAGE, partOf } from '@/lib/cv/parts';
 import type { CvState } from '@/store/schema';
 import { current, cursorIndex, timeline, type Entry } from './engine';
-import type { Stage, StepKind } from './steps';
+import { asksNothing, type Stage, type StepKind } from './steps';
 
 // The short line and bar beside the CV map (R-80): how many small steps are left before the next thing, and what it is.
 
@@ -44,8 +44,11 @@ function stillToCome(s: CvState, rest: Entry[]): number {
 
 /** `inside` is how far the person is within the current step, 0 to 1, when it asks one thing several times. */
 export function sectionProgress(s: CvState, inside = 0): SectionProgress {
-  const list = timeline(s).filter((e) => e.def.kind !== 'lesson');
-  const at = Math.max(0, list.findIndex((e) => e.key === (timeline(s)[cursorIndex(s)] as Entry).key));
+  const all = timeline(s);
+  const list = all.filter((e) => !asksNothing(e.def));
+  // On a screen that asks nothing, count from the first question after it.
+  const now = all.slice(cursorIndex(s, all)).find((e) => !asksNothing(e.def));
+  const at = Math.max(0, list.findIndex((e) => e.key === now?.key));
   const here = list[at] as Entry;
   const same = (e: Entry) => groupOf(e) === groupOf(here);
   const before = list.slice(0, at).filter(same).length;

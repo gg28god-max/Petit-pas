@@ -167,6 +167,8 @@ export function sceneForCard(cardId: string): CardSceneId {
   return CARD_TO_SCENE[cardId] ?? 'guide';
 }
 
+export const cardSceneUrl = (scene: CardSceneId) => `/cards/pencil/${scene}.webp`;
+
 export function cardSceneSrc(cardId: string): string {
-  return `/cards/pencil/${sceneForCard(cardId)}.webp`;
+  return cardSceneUrl(sceneForCard(cardId));
 }

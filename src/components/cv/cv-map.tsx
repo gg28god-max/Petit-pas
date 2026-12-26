@@ -15,7 +15,7 @@ import { Example, SectionBody, useMeaningOf } from './cv-preview';
 /** The CV as a tiny page: one bar for each part, the current one lit. A picture only: the words are beside it. */
 export function CvMini({ parts, className }: { parts: CvPart[]; className?: string }) {
   return (
-    <span aria-hidden="true" className={cn('on-light flex h-10 w-8 shrink-0 flex-col justify-between rounded-[4px] bg-card px-1 py-1.5 shadow-raise', className)}>
+    <span aria-hidden="true" data-cv-mini className={cn('on-light flex h-10 w-8 shrink-0 flex-col justify-between rounded-[4px] bg-card px-1 py-1.5 shadow-raise', className)}>
       {parts.map((p) => (
         <span
           key={p.id}

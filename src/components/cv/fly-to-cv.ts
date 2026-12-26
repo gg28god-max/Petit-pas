@@ -1,0 +1,84 @@
+import { useStore } from '@/store/store';
+
+// A picked answer flies into the part of the CV it belongs to (R-85), so people see where it goes.
+// Only a copy moves, on top of the page: the answer itself stays, and nothing waits for the flight.
+
+const FLIGHT = 650;
+const GLOW = 700;
+const EASE = 'cubic-bezier(0.45, 0, 0.25, 1)';
+
+/** The lit part of the CV beside the question, or the tiny CV above it on a phone. Only when it can be seen. */
+function landing(): HTMLElement | null {
+  for (const el of document.querySelectorAll<HTMLElement>('aside [data-here="true"], [data-cv-mini]')) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.bottom > 0 && r.top < window.innerHeight) return el;
+  }
+  return null;
+}
+
+/** The part lights up once. Colour only, so it is also what people see with reduced motion. */
+function glow(el: HTMLElement) {
+  const light = 'color-mix(in srgb, var(--color-blurple) 38%, transparent)';
+  el.animate([{ backgroundColor: light }, { backgroundColor: 'transparent' }], { duration: GLOW, easing: 'ease-out' });
+}
+
+/** Sends a copy of `from` into the CV. Call it before the answer is saved. Returns true when the copy flies. */
+export function flyToCv(from: Element | null): boolean {
+  const { calmMode, motion } = useStore.getState().settings;
+  if (calmMode || !(from instanceof HTMLElement) || typeof from.animate !== 'function' || !landing()) return false;
+  const reduce = motion === 'reduced' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const box = from.getBoundingClientRect();
+  const copy = reduce ? null : (from.cloneNode(true) as HTMLElement);
+  if (copy) {
+    copy.dataset.flying = '';
+    copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
+    copy.classList.replace('bg-card', 'bg-primary');
+    Object.assign(copy.style, {
+      position: 'fixed',
+      inset: 'auto',
+      left: `${box.left}px`,
+      top: `${box.top}px`,
+      width: `${box.width}px`,
+      height: `${box.height}px`,
+      margin: '0',
+      transform: 'none',
+      transition: 'none',
+      pointerEvents: 'none',
+      zIndex: '60',
+    });
+    document.body.append(copy);
+  }
+
+  // The answer may light another part ("Volunteering"), so look for the landing place once the page has changed.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const to = landing();
+      if (!to || !copy) {
+        copy?.remove();
+        if (to) glow(to);
+        return;
+      }
+      const end = to.getBoundingClientRect();
+      const x = end.left + end.width / 2 - (box.left + box.width / 2);
+      const y = end.top + end.height / 2 - (box.top + box.height / 2);
+      const small = Math.min(1, (end.width * 0.45) / box.width, (end.height * 0.8) / box.height);
+      const flight = copy.animate(
+        [
+          { transform: 'none', opacity: 1 },
+          { transform: `translate(${x * 0.45}px, ${y * 0.45 - 36}px) scale(${(1 + small) / 2})`, opacity: 1, offset: 0.5 },
+          { transform: `translate(${x}px, ${y}px) scale(${small})`, opacity: 0.9, offset: 0.92 },
+          { transform: `translate(${x}px, ${y}px) scale(${small * 0.9})`, opacity: 0 },
+        ],
+        { duration: FLIGHT, easing: EASE, fill: 'forwards' },
+      );
+      flight.onfinish = () => {
+        copy.remove();
+        glow(to);
+      };
+      flight.oncancel = () => copy.remove();
+    }),
+  );
+  return !reduce;
+}

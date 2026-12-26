@@ -66,15 +66,15 @@ describe('role kits (R-76)', () => {
     const s = support({ UX1: 'did', UX3: 'did' }, 'ux-designer');
     expect(knowledgeOptions(s)).toEqual(expect.arrayContaining(['k.usability', 'k.accessibility', 'k.visual', 'k.responsive', 'k.interviews']));
     expect(knowledgeOptions(s)).not.toContain('k.typography'); // goes with UX4, not done
-    expect(steps(s, 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
+    expect(steps(s, 3)).toEqual(['S3.0', 'S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
     s.profile.fields = ['ux'];
     expect(introText(s, 'en', 'CA')).toBe('UX and UI design experience for websites and apps.');
     expect(introText(s, 'fr', 'CA')).toBe('Expérience en design UX et UI pour des sites et des applications.');
   });
 
   it('asks tools, then knowledge, then the two kit situations', () => {
-    expect(steps(support({ IT1: 'did' }), 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
-    expect(steps(support({}, 'barista'), 3)).toEqual(['S3.1', 'S3.2', 'S3.3', 'S3.4', 'S3.6']);
+    expect(steps(support({ IT1: 'did' }), 3)).toEqual(['S3.0', 'S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
+    expect(steps(support({}, 'barista'), 3)).toEqual(['S3.0', 'S3.1', 'S3.2', 'S3.3', 'S3.4', 'S3.6']);
   });
 
   it('only asks about knowledge linked to a task they did', () => {
@@ -132,7 +132,7 @@ describe('role kits (R-76)', () => {
     // All five cards done: every topic of the kit can count.
     expect(knowledgeOptions(s)).toEqual(kits.find((k) => k.roles.includes(roleId))!.topics.flatMap((g) => g.skills));
     expect(kits.find((k) => k.roles.includes(roleId))!.scenarios).toEqual(situations);
-    expect(steps(s, 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
+    expect(steps(s, 3)).toEqual(['S3.0', 'S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
     s.profile.fields = ['digital'];
     expect(introText(s, 'en', 'CA')).toBe(en);
     expect(introText(s, 'fr', 'CA')).toBe(fr);

@@ -2,11 +2,12 @@
 
 import { Check } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
+import { flyToCv } from '@/components/cv/fly-to-cv';
 import { Chip } from '@/components/ui/chip';
 import { cn } from '@/lib/utils';
 
 /**
- * Shared spacious 2-column tile card (used for multi-select grids like "Where did it happen?",
+ * Shared spacious 2-column tile card (used for multi-select grids like "Where did you work?",
  * "What can you do?", and "What do people count on you for?"):
  * framed icon well on the top-left, pinned circular check slot on the top-right (zero text crowding),
  * full-width bold label, and optional dark-blurple skill pill when selected.
@@ -19,6 +20,7 @@ export function ChoiceCard({
   children,
   badge,
   lang,
+  toCv,
 }: {
   selected?: boolean;
   disabled?: boolean;
@@ -27,6 +29,8 @@ export function ChoiceCard({
   children: ReactNode;
   badge?: ReactNode;
   lang?: string;
+  /** Picking it sends a copy into the CV beside the question (R-85). */
+  toCv?: boolean;
 }) {
   return (
     <button
@@ -34,7 +38,10 @@ export function ChoiceCard({
       disabled={disabled}
       lang={lang}
       aria-pressed={selected}
-      onClick={onClick}
+      onClick={(e) => {
+        if (toCv && !selected) flyToCv(e.currentTarget);
+        onClick();
+      }}
       className={cn(
         'edge group relative flex min-h-[8.25rem] w-full cursor-pointer flex-col justify-start gap-3.5 rounded-card bg-card p-5 text-left transition-[background-color,transform,opacity] duration-150 select-none',
         'hover:bg-accent active:translate-y-px',
@@ -90,6 +97,7 @@ export function ChoiceButton({
   icon,
   compact,
   disabled,
+  toCv,
 }: {
   selected?: boolean;
   onClick: () => void;
@@ -101,6 +109,8 @@ export function ChoiceButton({
   /** For lists where several can be picked: smaller text, and room for the hint so nothing jumps. */
   compact?: boolean;
   disabled?: boolean;
+  /** Picking it sends a copy into the CV beside the question (R-85). */
+  toCv?: boolean;
 }) {
   return (
     <button
@@ -108,7 +118,10 @@ export function ChoiceButton({
       disabled={disabled}
       lang={lang}
       aria-pressed={selected}
-      onClick={onClick}
+      onClick={(e) => {
+        if (toCv) flyToCv(e.currentTarget);
+        onClick();
+      }}
       className={cn(
         'edge group flex min-h-[4.75rem] w-full cursor-pointer items-center gap-4 rounded-card bg-card px-5 py-4 text-left text-lg font-bold transition-[background-color,transform,opacity] duration-150 select-none',
         'hover:bg-accent active:translate-y-px',
@@ -166,6 +179,7 @@ export function ChipGroup<T extends string>({
   label,
   max,
   full: isFull,
+  toCv,
 }: {
   items: Array<{ id: T; label: string }>;
   selected: readonly T[];
@@ -174,6 +188,8 @@ export function ChipGroup<T extends string>({
   max?: number;
   /** No more can be picked, when the limit is counted across several groups. */
   full?: boolean;
+  /** Picking one sends a copy into the CV beside the question (R-85). */
+  toCv?: boolean;
 }) {
   const full = isFull || (max !== undefined && selected.length >= max);
   return (
@@ -181,7 +197,7 @@ export function ChipGroup<T extends string>({
       {items.map((item) => {
         const on = selected.includes(item.id);
         return (
-          <Chip key={item.id} selected={on} disabled={!on && full} onSelectedChange={() => onToggle(item.id)}>
+          <Chip key={item.id} selected={on} disabled={!on && full} onClick={(e) => void (toCv && !on && flyToCv(e.currentTarget))} onSelectedChange={() => onToggle(item.id)}>
             {item.label}
           </Chip>
         );

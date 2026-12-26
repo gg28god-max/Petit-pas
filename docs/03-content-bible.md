@@ -225,6 +225,11 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | on_cv_part | On your CV: {part} | Sur votre CV : {part} |
 | steps_left | {n, plural, one {Last small step} other {# small steps left}} | {n, plural, one {Dernier petit pas} other {Encore # petits pas}} |
 | next_up | Next: {name} | Ensuite : {name} |
+| intro_work | Think of a job, some volunteering or a school project. We'll add it to your CV together. | Pensez à un emploi, à du bénévolat ou à un projet scolaire. On l'ajoute ensemble à votre CV. |
+| intro_work_go | I have one in mind | J'en ai une en tête |
+| intro_skills | Your tools, what you know and your strengths. A few quick taps. | Vos outils, vos connaissances et vos atouts. Quelques petits gestes suffisent. |
+| world_hint | Pick one or two. | Choisissez-en un ou deux. |
+| both_optional | Both are optional. | Les deux sont facultatifs. |
 | next_skills | Your skills | Vos compétences |
 | next_did | What you did there | Ce que vous y avez fait |
 | map_here | You are here | Vous êtes ici |
@@ -476,17 +481,26 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
-| S2.1 | What kind of experience is this? / De quel genre d'expérience s'agit-il ? | A paid job / Un emploi payé · Volunteering / Du bénévolat · Something else: school, a team, family, a personal project / Autre chose : école, équipe, famille, projet personnel |
-| S2.2 | Where did it happen? Pick one or two. / Où ça se passait ? Choisissez-en un ou deux. | The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
-| S2.3 | What was your role? / Quel était votre rôle ? | Role chips from the deck (section 8). "Something else" opens a typed field. In a French CV, a small choice follows: "On your CV: {feminine} · {masculine}" / « Sur votre CV : {féminin} · {masculin} » |
-| S2.4 | Where and when? Both are optional. / Où et quand ? Les deux sont facultatifs. | Place (typed). Start and end: month and year buttons. "I still do this" / « J'y suis encore ». "I don't remember the month" / « Je ne me souviens plus du mois » |
+| S2.0 | Let's start with one of your experiences. / Commençons par une de vos expériences. | A short intro, only before the first experience, with a drawing. Hint: `intro_work`. "I have one in mind" / « J'en ai une en tête » · "I'm not sure" / « Je ne sais pas trop » |
+| S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | A paid job / Un emploi payé · Volunteering / Du bénévolat · Something else: school, a team, family, a personal project / Autre chose : école, équipe, famille, projet personnel |
+| S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
+| S2.2v | Where did you volunteer? / Où avez-vous fait du bénévolat ? | The same question, for volunteering |
+| S2.2o | Where did you do this activity? / Où avez-vous fait cette activité ? | The same question, for something else or "I'm not sure" |
+| S2.3 | What was your job title? / Quel était votre poste ? | Role chips from the deck (section 8). "Something else" opens a typed field. In a French CV, a small choice follows: "On your CV: {feminine} · {masculine}" / « Sur votre CV : {féminin} · {masculin} » |
+| S2.3v | What was your role as a volunteer? / Quel était votre rôle comme bénévole ? | The same question, for volunteering |
+| S2.3o | What was your role in this activity? / Quel était votre rôle dans cette activité ? | The same question, for something else |
+| S2.4 | Where and when did you have this job? / Où et quand avez-vous occupé cet emploi ? | Hint: `both_optional`. Place (typed). Start and end: month and year buttons. "I still do this" / « J'y suis encore ». "I don't remember the month" / « Je ne me souviens plus du mois » |
+| S2.4v | Where and when did you volunteer? / Où et quand avez-vous fait ce bénévolat ? | The same question, for volunteering |
+| S2.4o | Where and when did you do this activity? / Où et quand avez-vous fait cette activité ? | The same question, for something else |
 | S2.4b | Which tools have you used? / Quels outils avez-vous déjà utilisés ? | Only with a role kit: the kit's tool groups (section 8.7), one open at a time, as many as they like. The search box finds every tool in sections 10.2 and 10.6, and takes a tool we don't have |
 | S2.4e | What have you learned about? / Quels sujets connaissez-vous un peu ? | Only with a role kit: the kit's topic groups (section 8.7), as many as they like. Comes right after S2.4b |
 | S2.4f | Which tools are your best? / Quels sont vos meilleurs outils ? | Only with more than 6 tools picked: those tools, up to 6 for the CV, and "Suggest for me". Also asked at S3.4b |
 | S2.4g | Which topics do you know best? / Quels sujets connaissez-vous le mieux ? | Only with more than 3 topics picked: those topics, up to 3 for the CV, and "Suggest for me". Also asked at S3.5e |
 | S2.4c | What can you do, even a little? / Que savez-vous faire, même un peu ? | Only with a role kit: the sentences in section 8.7, plus "I'm not sure" |
 | S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
-| S2.5 | Tap what's true for you. / Touchez ce qui est vrai pour vous. | Sort deck |
+| S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck |
+| S2.5v | Did you do this as a volunteer? / Avez-vous fait cela comme bénévole ? | The same question, for volunteering |
+| S2.5o | Did you do this during this activity? / Avez-vous fait cela pendant cette activité ? | The same question, for something else |
 | S2.6 | Add one or two details. / Ajoutez un ou deux détails. | Chip rows |
 | S2.7 | Here's what recruiters would call it. / Voici comment on appelle ça en recrutement. | Flip. Each skill: Add to my CV · Not now · Not sure it counts |
 | S2.8 | Want to add another experience? / Voulez-vous ajouter une autre expérience ? | Yes, another one / Oui, une autre · Not now / Pas maintenant |
@@ -1399,6 +1413,7 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 
 | Step | Folio asks (En / Fr) | Answers |
 |---|---|---|
+| S3.0 | Let's show what you're good at. / Montrons ce que vous savez bien faire. | A short intro with a drawing. Hint: `intro_skills` |
 | S3.4 | Tap anything you've used, even once. / Touchez tout ce que vous avez déjà utilisé, même une fois. | The tool groups of the person's roles (section 8.7) and worlds (section 10.2), one open at a time, with the search box |
 | S3.5 | How well do you know each one? / Jusqu'où connaissez-vous chacun ? | A deck, one tool at a time: I've tried it with help / J'ai essayé avec de l'aide · I can do it on my own / Je me débrouille sans aide · I've shown someone else how / J'ai montré à quelqu'un comment faire |
 | S3.5b | What did you need to know for this work? / Que fallait-il savoir pour faire ce travail ? | Only with a role kit: the kit's topics (section 8.7) linked to a task they did, plus "None of these" / « Rien de tout ça » |

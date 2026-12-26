@@ -84,7 +84,7 @@ export function StepFrame({
   const hasWays = Boolean(onSkip || ways);
 
   return (
-    <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8 short:pt-2">
+    <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8 lg:[@media(max-height:860px)]:pt-4 short:pt-2!">
       {/* One quiet row: back, how far you are. */}
       <div className="flex min-h-12 items-center gap-3">
         {onBack ? (
@@ -94,7 +94,7 @@ export function StepFrame({
         ) : null}
         {top}
       </div>
-      {place ? <div className="mt-1 min-w-0 text-sm font-semibold text-muted-foreground">{typeof place === 'string' ? <p>{place}</p> : place}</div> : null}
+      {place ? <div className="mt-1 min-w-0 text-sm font-semibold text-muted-foreground short:mt-0">{typeof place === 'string' ? <p>{place}</p> : place}</div> : null}
       <p aria-live="polite" className="sr-only">
         {left}
       </p>
@@ -103,7 +103,7 @@ export function StepFrame({
         <motion.div
           key={stepKey}
           id="step"
-          className="mt-6 flex flex-1 flex-col gap-8 pb-6 sm:mt-10 short:mt-2 short:gap-4 short:pb-2"
+          className="mt-6 flex flex-1 flex-col gap-8 pb-6 sm:mt-8 lg:[@media(max-height:860px)]:mt-3 short:mt-2! short:gap-4 short:pb-2"
           initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}

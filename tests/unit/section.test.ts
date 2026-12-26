@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { timeline } from '@/lib/journey/engine';
+import { asksNothing } from '@/lib/journey/steps';
 import { sectionProgress } from '@/lib/journey/section';
 import { CvState, defaultState, Experience } from '@/store/schema';
 import walkthrough from '../fixtures/walkthrough.json';
@@ -48,11 +49,26 @@ describe('what is left, and what comes next (R-80)', () => {
     expect(sectionProgress(s).next).toEqual({ stage: 5 });
   });
 
+  it('counts from the first question while a section is being introduced (R-83)', () => {
+    const s = defaultState('en');
+    expect(sectionProgress(at(s, 'S2.0'))).toEqual(sectionProgress(at(s, 'S2.1', 'new')));
+    expect(sectionProgress(at(s, 'S3.0'))).toEqual(sectionProgress(at(s, 'S3.1')));
+  });
+
+  it('introduces Work Experience once, and Skills until it is done (R-83)', () => {
+    const ids = (s: CvState) => timeline(s).map((e) => e.def.id);
+    expect(ids(defaultState('en'))).toEqual(expect.arrayContaining(['S2.0', 'S3.0']));
+    expect(ids(job())).not.toContain('S2.0');
+    const done = job();
+    done.progress.completed = ['stage-3'];
+    expect(ids(done)).not.toContain('S3.0');
+  });
+
   it('stays small, and goes down by one at every step', () => {
     const dev = job({ roleId: 'software-dev', decks: ['digital'] });
     dev.education = full().education;
     for (const s of [full(), dev]) {
-      const steps = timeline(s).map((e) => sectionProgress(at(s, e.def.id, e.itemId)));
+      const steps = timeline(s).filter((e) => !asksNothing(e.def)).map((e) => sectionProgress(at(s, e.def.id, e.itemId)));
       steps.forEach((p, i) => {
         expect(p.left).toBeLessThanOrEqual(7);
         expect(p.part).toBeLessThanOrEqual(1);

@@ -2,6 +2,7 @@
 
 import { YearPicker } from '@/components/ui/year-picker';
 import { useState } from 'react';
+import { flyToCv } from '@/components/cv/fly-to-cv';
 import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
@@ -21,6 +22,9 @@ import { useSay } from './say';
 import type { StepProps } from './types';
 
 export const expOf = (state: StepProps['state'], itemId?: string): Experience | undefined => state.experiences.find((e) => e.id === itemId);
+
+/** The same question in the words of the answer to S2.1, so it makes sense on its own (R-84): "Where did you volunteer?" */
+export const kindSuffix = (exp?: Experience) => (exp?.kind === 'paid' ? '' : exp?.kind === 'volunteer' ? 'v' : 'o');
 
 /** S2.1: paid job, volunteering or something else. Decides the CV section (PRD 6.2). */
 export function KindStep({ entry, state, nav, frame }: StepProps) {
@@ -47,6 +51,7 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
             key={k.id}
             icon={<ClayIcon name={k.icon} className="size-11" />}
             selected={exp?.kind === k.id}
+            toCv
             onClick={() =>
               nav.finish((d) => {
                 experienceHere(d).kind = k.id;
@@ -110,7 +115,8 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
   return (
     <StepFrame
       {...frame}
-      question={t('questions.S2_2')}
+      question={t(`questions.S2_2${kindSuffix(exp)}`)}
+      hint={t('journey.world_hint')}
       ways={
         <Button variant="ghost" size="sm" onClick={() => save([])}>
           {t('common.not_sure')}
@@ -119,13 +125,14 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(chosen)}
       continueDisabled={chosen.length === 0}
     >
-      <div role="group" aria-label={t('questions.S2_2')} className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
+      <div role="group" aria-label={t(`questions.S2_2${kindSuffix(exp)}`)} className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
         {WORLD_OPTIONS.map((w) => {
           const on = chosen.includes(w.id);
           return (
             <ChoiceCard
               key={w.id}
               selected={on}
+              toCv
               disabled={!on && chosen.length >= 2}
               icon={<ClayIcon name={w.icon} className="size-11" />}
               onClick={() => toggle(w.id)}
@@ -150,10 +157,12 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
   const [form, setForm] = useState<'f' | 'm'>(exp?.titleForm ?? 'f');
 
   const canSave = Boolean(roleId || customText.trim());
-  const question = afterTasks ? t('journey.role_after_question') : t('questions.S2_3');
+  const question = afterTasks ? t('journey.role_after_question') : t(`questions.S2_3${kindSuffix(exp)}`);
 
   const save = () => {
     if (!canSave) return;
+    // The title lands in the CV now, so this is when it flies there.
+    flyToCv(document.querySelector('#step [data-title-pick]'));
     const resolvedId = roleId ?? findExactRole(customText)?.id;
     nav.finish((d) => {
       const e = experienceHere(d);
@@ -307,7 +316,8 @@ export function PlaceDatesStep({ entry, state, nav, frame, ui }: StepProps) {
   return (
     <StepFrame
       {...frame}
-      question={t('questions.S2_4')}
+      question={t(`questions.S2_4${kindSuffix(exp)}`)}
+      hint={t('journey.both_optional')}
       onContinue={() =>
         nav.finish((d) => {
           const e = experienceHere(d);

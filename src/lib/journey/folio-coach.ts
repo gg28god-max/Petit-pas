@@ -103,6 +103,20 @@ const TIPS: Record<StepKind, TipEntry> = {
       fr: 'amina.diallo@example.com',
     },
   },
+  workIntro: {
+    sketch: 'lightbulb',
+    tip: {
+      en: 'Paid or not, big or small, it counts. Start with the one you remember best.',
+      fr: 'Payée ou non, grande ou petite, elle compte. Commencez par celle dont vous vous souvenez le mieux.',
+    },
+  },
+  skillsIntro: {
+    sketch: 'magnifier',
+    tip: {
+      en: 'Recruiters look for a few clear skills. Pick what you have really used, even once.',
+      fr: 'En recrutement, on cherche quelques compétences claires. Choisissez ce que vous avez vraiment utilisé, même une seule fois.',
+    },
+  },
   kind: {
     sketch: 'lightbulb',
     tip: {
