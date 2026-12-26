@@ -113,7 +113,7 @@ function TopCard({
           draggable={false}
           decoding="async"
           fetchPriority="high"
-          className="pointer-events-none relative h-[6.5rem] w-[9.5rem] object-contain select-none sm:h-[7.75rem] sm:w-[11.5rem] sm:[@media(max-height:820px)]:h-[5.25rem] sm:[@media(max-height:820px)]:w-[7.75rem] short:h-full! short:max-h-[5.25rem]"
+          className="pointer-events-none relative h-full max-h-[6.5rem] w-[9.5rem] object-contain select-none sm:max-h-[7.75rem] sm:w-[11.5rem] short:max-h-[5.25rem]"
         />
       </div>
 
@@ -216,7 +216,7 @@ export function SortDeck({
         aria-label={current?.text}
         tabIndex={0}
         onKeyDown={onKeyDown}
-        className="relative mx-auto h-[16.5rem] w-full max-w-[24rem] rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-[18.25rem] sm:[@media(max-height:820px)]:h-[14.25rem] short:h-[clamp(8.5rem,100dvh_-_26rem,14.25rem)]! short:max-w-[30rem]"
+        className="relative mx-auto h-[clamp(12.5rem,100dvh_-_34.5rem,16.5rem)] w-full max-w-[24rem] rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-[clamp(11.5rem,100dvh_-_42rem,18.25rem)] mid:h-[clamp(11.5rem,100dvh_-_38rem,18.25rem)] short:h-[clamp(8.5rem,100dvh_-_27rem,14.25rem)] short:max-w-[30rem]"
       >
         {next ? (
           <div aria-hidden="true" className="absolute inset-x-3 -bottom-2 h-full rounded-card bg-[#242a62]/55" />

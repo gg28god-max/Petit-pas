@@ -3,7 +3,10 @@
 @import "shadcn/tailwind.css";
 
 /* Short computer windows (under 760 px high): less air and a smaller question, so the answers are in view. */
+/* Laptop windows with a little less height than the design wants. Before "short", which goes further. */
+@custom-variant mid (@media (min-width: 64rem) and (max-height: 53.75rem));
 @custom-variant short (@media (min-width: 40rem) and (max-height: 47.5rem));
+@custom-variant tiny (@media (min-width: 40rem) and (max-height: 40rem));
 
 /*
  * Petit Pas design tokens (SDD section 17). Dark "night sky" theme after Discord's site (changed

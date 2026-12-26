@@ -808,7 +808,7 @@ A unit test recomputes these from the CSS file, for both scopes, so a token chan
 | Item | Value |
 |---|---|
 | Body text | 18 px, line height 1.5 |
-| Step question | 26 px, semibold |
+| Step question | 36 px where there is room, 32 px in a narrower column, 30 px on windows under 860 px high (`mid`), 24 px under 760 px (`short`) and on phones, 20 px under 640 px high (`tiny`) or on the narrowest phones. Over 60 characters: 30 px at most. The section name above it is always smaller |
 | Small text | 15 px, never smaller |
 | Buttons | No outline, radius 12 px, 48 px tall at least (56 px for main buttons). Main: Blurple with a glow, white text. Secondary: white, dark text. "Outline" variant: a raised night-blue surface |
 | Cards | Night-blue surface (card), radius 16 px, soft shadow, no outline. Feature panels 24 px |
@@ -986,3 +986,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 5 Section name | From 1024 px, the CV map alone said which section a question fills | The name is back above every question, bigger, and two sections start with a short intro (R-83, R-84) | User tests on 26 Dec 2026: people look at the question, not at the CV beside it, and forgot what it was about |
 | 14 Picking | Answers only changed colour | A copy flies into the CV (R-85) | The user's request on 26 Dec 2026: show clearly that an answer belongs to Work Experience |
 | 5, 11 CV map | Always open beside the question from 1024 px | It can be folded to a tiny CV (R-86, `settings.cvFolded`). `CvMap` is not rendered while folded | The user's request on 26 Dec 2026 |
+| 17 Step question | 26 px, and the section name could be larger | The largest text on the page, in a taller bubble (R-87). The sort card's height follows the window instead of two fixed sizes | The user's request on 26 Dec 2026 |

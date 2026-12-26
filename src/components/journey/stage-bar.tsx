@@ -178,7 +178,7 @@ export function SectionBar({ label, text, progress }: { label: string; text?: st
 export function SectionLine({ name, which, left, next }: { name: string; which?: string; left?: string; next?: string }) {
   return (
     <div data-section className="mt-1 hidden flex-col gap-0.5 lg:flex short:mt-0 short:flex-row short:flex-wrap short:items-baseline short:justify-between short:gap-x-4 short:gap-y-0">
-      <p className="min-w-0 truncate py-0.5 text-3xl leading-tight text-foreground xl:[@media(min-height:861px)]:text-4xl short:text-2xl">
+      <p className="min-w-0 truncate py-0.5 text-[1.375rem] leading-tight text-foreground xl:text-[1.75rem] mid:text-[1.375rem]! short:text-xl!">
         <span className="font-heading font-bold">{name}</span>
         {which ? <span className="text-lg font-medium text-muted-foreground short:hidden"> · {which}</span> : null}
       </p>

@@ -42,7 +42,10 @@ export async function expectNoAxeViolations(page: Page) {
   // "More below" floats over the answers, so one halfway under it looks too small to the scan. A scroll shows it whole.
   // The button is scanned by itself in the "More below" test.
   const more = await page.addStyleTag({ content: '[data-more] { display: none !important; }' });
+  // A button half behind the bottom bar is only a matter of scrolling: the bar joins the page for the scan, and is scanned too.
+  const bar = await page.addStyleTag({ content: '#main .sticky.bottom-0 { position: static !important; }' });
   const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  await bar.evaluate((el) => (el as Element).remove());
   await more.evaluate((el) => (el as Element).remove());
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 }

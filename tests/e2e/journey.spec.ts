@@ -181,7 +181,7 @@ test.describe('"More below" (R-82)', () => {
 
   test('never covers the answers under a card that are already in view', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Computer windows only.');
-    for (const height of [780, 810, 860]) {
+    for (const height of [780, 810, 860, 900]) {
       await page.setViewportSize({ width: 1440, height });
       await page.goto('/fr/about');
       await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: itSupport('S2.5', BARISTA, (s) => { s.experiences[0]!.cards = []; s.experiences[0]!.sortDone = false; }), version: 1 }));
@@ -941,6 +941,28 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
       });
       expect(cut, `${width} px wide`).toBeLessThanOrEqual(1);
       expect(size).toBeGreaterThanOrEqual(20);
+    }
+  });
+
+  test('the question is the largest text on the page, and nothing in it is cut (R-87)', async ({ page, isMobile }) => {
+    for (const [width, height] of isMobile ? [[320, 568], [390, 760]] : [[1024, 768], [1024, 900], [1067, 549], [1280, 720], [1440, 780], [1440, 900]]) {
+      for (const stepId of ['S2.2', 'S2.4b', 'S2.5', 'S3.6']) {
+        await page.setViewportSize({ width: width!, height: height! });
+        await page.goto('/fr/about');
+        await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: job(stepId, (s) => void (s.experiences[0]!.roleId = 'webdev')), version: 1 }));
+        await open(page, '/fr/play');
+        await settled(page);
+        const { question, next, cut } = await page.evaluate(() => {
+          const h1 = document.querySelector('#step h1')!;
+          const size = (el: Element) => parseFloat(getComputedStyle(el).fontSize);
+          const others = [...document.querySelectorAll('main *')].filter((el) => !h1.contains(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) && el.getBoundingClientRect().width > 1);
+          return { question: size(h1), next: Math.max(...others.map(size)), cut: h1.scrollWidth - h1.clientWidth };
+        });
+        const where = `${stepId} at ${width} x ${height}`;
+        expect(cut, where).toBeLessThanOrEqual(1);
+        if (width! >= 360 && height! > 640) expect(question, where).toBeGreaterThan(next);
+        else expect(question, where).toBeGreaterThanOrEqual(next);
+      }
     }
   });
 

@@ -45,6 +45,20 @@ type StepFrameProps = {
  * then the ways out and Continue. A new step slides 24 px and fades in over 200 ms, or just fades
  * with reduced motion. Focus moves to the question, so keyboard and screen reader users follow.
  */
+const LONG = 60;
+
+/** « voulez-vous » stays on one line where there is room: a break after the hyphen is hard to read in big letters. */
+const keepTogether = (text: string) =>
+  text.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="@md:whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
 export function StepFrame({
   stepKey,
   question,
@@ -84,7 +98,7 @@ export function StepFrame({
   const hasWays = Boolean(onSkip || ways);
 
   return (
-    <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8 lg:[@media(max-height:860px)]:pt-4 short:pt-2!">
+    <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8 mid:pt-4 short:pt-2">
       {/* One quiet row: back, how far you are. */}
       <div className="flex min-h-12 items-center gap-3">
         {onBack ? (
@@ -103,14 +117,14 @@ export function StepFrame({
         <motion.div
           key={stepKey}
           id="step"
-          className="mt-6 flex flex-1 flex-col gap-8 pb-6 sm:mt-8 lg:[@media(max-height:860px)]:mt-3 short:mt-2! short:gap-4 short:pb-2"
+          className="mt-6 flex flex-1 flex-col gap-8 pb-6 sm:mt-8 mid:mt-3 short:mt-2 short:gap-4 short:pb-2"
           initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}
           transition={{ duration: reduce ? 0.15 : 0.2, ease: [0.2, 0.8, 0.2, 1] }}
         >
           {/* Folio asks the question: the character on the left, the words in a bubble on the stage's own
-              gradient. It is the one bright thing above the answers. White text: 4.5:1 or more. */}
+              gradient. It is the one bright thing above the answers, and its words are the largest on the page (R-87). White text: 4.5:1 or more. */}
           {/* The sizes follow the room there is, so it still fits when the menu and the CV are both beside it. */}
           <div className="@container">
             <div className="flex items-end gap-4 sm:@md:gap-6 short:gap-4">
@@ -124,7 +138,7 @@ export function StepFrame({
                   onClick={() => setOpenKey((cur) => (cur === stepKey ? null : stepKey))}
                   className="group relative shrink-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-28 short:size-16" />
+                  <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
                   {/* Subtle hand-drawn pencil lightbulb floating above Folio's shoulder */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -142,13 +156,18 @@ export function StepFrame({
                   />
                 </button>
               ) : (
-                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-28 short:size-16" />
+                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
               )}
-              <div className="bg-stage relative mb-2 min-w-0 flex-1 rounded-panel px-5 py-4 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:px-7 sm:@md:py-6 short:mb-1 short:px-5 short:py-3">
-                <h1 ref={questionRef} tabIndex={-1} className="text-xl leading-snug outline-none sm:@md:text-question short:text-lg">
-                  {question}
+              <div className="bg-stage relative mb-2 flex min-w-0 flex-1 flex-col justify-center rounded-panel px-5 py-5 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
+                <h1 ref={questionRef} tabIndex={-1} className={cn(
+                    'text-xl leading-tight text-balance outline-none @xs:text-2xl short:text-2xl! tiny:text-xl!',
+                    // A long question goes one size down, so it never pushes the answers away.
+                    typeof question === 'string' && question.length > LONG ? 'sm:@md:text-3xl mid:@md:text-[1.625rem]' : 'sm:@md:text-[2rem] sm:@xl:text-4xl mid:@md:text-[1.875rem]',
+                  )}
+                >
+                  {typeof question === 'string' ? keepTogether(question) : question}
                 </h1>
-                {hint ? <div className="mt-1.5 text-base font-medium text-white">{hint}</div> : null}
+                {hint ? <div className="mt-2 text-base font-medium text-pretty text-white sm:@md:text-xl mid:text-base! short:mt-1">{hint}</div> : null}
               </div>
             </div>
           </div>
