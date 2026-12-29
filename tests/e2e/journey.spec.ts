@@ -324,7 +324,7 @@ test.describe('role kits (R-76)', () => {
     await expect(page.locator('main h2 button[aria-expanded="true"]')).toHaveCount(0);
     // What job ads ask for most stands first, in sight, and is not repeated in its group (R-101).
     const ads = page.getByRole('group', { name: 'Often in job ads' });
-    expect(await ads.getByRole('button').allTextContents()).toEqual(['Figma', 'HTML and CSS', 'JavaScript', 'Adobe Photoshop', 'Adobe Illustrator', 'Adobe XD']);
+    expect(await ads.getByRole('button').allTextContents()).toEqual(['Figma', 'HTML and CSS', 'JavaScript', 'Adobe XD', 'Adobe Photoshop', 'Adobe Illustrator']);
     await ads.getByRole('button', { name: 'Figma', exact: true }).click();
     await page.getByRole('button', { name: /^Design and prototypes/ }).click();
     await expect(page.getByRole('button', { name: 'Figma', exact: true })).toHaveCount(1);

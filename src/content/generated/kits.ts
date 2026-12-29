@@ -493,9 +493,9 @@ export const kits: Kit[] = [
       "h.figma",
       "h.html-css",
       "h.javascript",
+      "h.adobe-xd",
       "h.photoshop",
-      "h.illustrator",
-      "h.adobe-xd"
+      "h.illustrator"
     ],
     "topics": [
       {

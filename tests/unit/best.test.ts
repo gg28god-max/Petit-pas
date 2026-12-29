@@ -81,7 +81,7 @@ describe('pick your best (R-78)', () => {
     // Only what the person picked: never a tool they did not say they used.
     s.toolPicks = s.toolPicks.filter((id) => id !== 'h.figma' && id !== 'h.javascript');
     const mix = suggestBest(s, 'tools');
-    expect(mix.slice(0, 4)).toEqual(['h.html-css', 'h.photoshop', 'h.illustrator', 'h.adobe-xd']);
+    expect(mix.slice(0, 4)).toEqual(['h.html-css', 'h.adobe-xd', 'h.photoshop', 'h.illustrator']);
     expect(mix).toHaveLength(6);
     expect(mix).not.toContain('h.figma');
     expect(suggestBest(s, 'tools', ['h.miro'])[0]).toBe('h.miro');

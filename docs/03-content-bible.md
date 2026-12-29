@@ -1267,7 +1267,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 
 | Kit | In job ads | Where it comes from |
 |---|---|---|
-| ux | h.figma, h.html-css, h.javascript, h.photoshop, h.illustrator, h.adobe-xd | O*NET OnLine, "In Demand" list for 15-1255.00 Web and Digital Interface Designers, United States, seen 29 Dec 2026. Share of job ads: Figma 35%, CSS 21%, JavaScript 20%, HTML 19%, Photoshop 8%, Illustrator 7%, Adobe XD 7%. Left out because the kit doesn't have them: React 10%, Creative Cloud 9%, Angular 7%, InVision 5% (closed) |
+| ux | h.figma, h.html-css, h.javascript, h.adobe-xd, h.photoshop, h.illustrator | [O*NET OnLine](https://www.onetonline.org/link/demand/15-1255.00), "In Demand" skills for 15-1255.00 Web and Digital Interface Designers, read 29 Dec 2026. Lightcast job postings, United States, July 2025 to June 2026. Share of postings: Figma 40%, CSS 19%, JavaScript 17%, HTML 16%, Adobe XD 7%, Photoshop 6%, Illustrator 5%. Not in the kit, so left out: React 11%, Creative Cloud 8%, Angular 6%, TypeScript 5%. Jira (5%) is listed but not marked "In Demand" |
 
 **Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. Every group starts closed. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
 

@@ -332,6 +332,10 @@ The words are ours. We used Canada's job profiles (OaSIS 2025, called SIPeC in F
 
 ---
 
+### What job ads ask for (R-101)
+
+UX and UI design has a short group, "Often in job ads". The order comes from the share of job postings that name each tool: [O*NET, "In Demand" skills for Web and Digital Interface Designers](https://www.onetonline.org/link/demand/15-1255.00) (United States, July 2025 to June 2026). Limits: the list mixes web and UX designers, it is not Canadian or French, and it covers software only, so topics have no such group.
+
 ## 8. Still to do
 
 1. A native French reader, for Québec and France wording (`reports/content-review.md`).
