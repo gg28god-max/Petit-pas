@@ -268,7 +268,7 @@ export function SortDeck({
           disabled={decisions.length === 0}
           aria-label={t('undo')}
           title={t('undo')}
-          className="inline-flex size-10 items-center justify-center rounded-full bg-[#23285c] text-[#d4dcff] shadow-[0_5px_12px_rgba(4,6,22,0.42)] transition hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-30 sm:absolute sm:top-2 sm:left-1"
+          className="-my-1 inline-flex size-12 items-center justify-center rounded-full bg-[#23285c] text-[#d4dcff] shadow-[0_5px_12px_rgba(4,6,22,0.42)] transition hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-30 sm:absolute sm:top-2 sm:left-0"
         >
           <Undo2 aria-hidden="true" className="size-4" strokeWidth={2.1} />
         </button>

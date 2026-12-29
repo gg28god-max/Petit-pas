@@ -63,7 +63,7 @@ export function MoreBelow() {
       data-more
       onClick={go}
       className={cn(
-        'edge absolute right-4 bottom-[calc(100%-0.75rem)] inline-flex min-h-12 items-center gap-2 rounded-pill bg-secondary px-5 text-sm sm:right-auto sm:bottom-[calc(100%-0.25rem)] sm:left-1/2 sm:-translate-x-1/2 font-bold whitespace-nowrap text-secondary-foreground shadow-float transition-opacity duration-150 hover:bg-fog',
+        'edge flat:hidden absolute right-4 bottom-[calc(100%-0.75rem)] inline-flex min-h-12 items-center gap-2 rounded-pill bg-secondary px-5 text-sm sm:right-auto sm:bottom-[calc(100%-0.25rem)] sm:left-1/2 sm:-translate-x-1/2 font-bold whitespace-nowrap text-secondary-foreground shadow-float transition-opacity duration-150 hover:bg-fog',
         !more && 'invisible opacity-0',
       )}
     >

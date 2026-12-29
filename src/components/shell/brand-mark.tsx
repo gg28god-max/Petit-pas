@@ -11,6 +11,7 @@ export function BrandMark({ className, compact = false }: { className?: string; 
       href="/"
       className={cn(
         'group inline-flex items-center gap-2 whitespace-nowrap text-foreground transition-opacity hover:opacity-95 max-[22rem]:gap-1',
+        compact && 'min-h-12',
         className,
       )}
     >

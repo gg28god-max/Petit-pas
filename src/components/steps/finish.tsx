@@ -76,7 +76,7 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
                 {say(item.text)}
               </span>
               {!ok ? (
-                <span className="flex gap-2">
+                <span className="flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" onClick={() => fix(item.opens)}>
                     {t('journey.fix_this')}
                   </Button>

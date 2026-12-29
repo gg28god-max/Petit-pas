@@ -41,3 +41,37 @@ for (const width of [320, 375]) {
     });
   }
 }
+
+// A phone held sideways has room for about five lines, so nothing may stay stuck over the question.
+test('held sideways, the bars scroll with the page and never cover the question', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 340 });
+  await seed(page, at('S2.2', 'fkhhbcuv'));
+  await open(page, '/en/play');
+  await expect(page.getByRole('button', { name: 'More below' })).toBeHidden();
+  const question = page.locator('#step h1');
+  await question.scrollIntoViewIfNeeded();
+  const onTop = await question.evaluate((h) => {
+    const r = h.getBoundingClientRect();
+    return h.contains(document.elementFromPoint(r.left + 20, r.top + r.height / 2));
+  });
+  expect(onTop).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.getByRole('button', { name: 'Skip for now' })).toBeInViewport({ ratio: 1 });
+});
+
+// Folio stands still nearly all the time: one small picture. The big strips are only for a win.
+test('a first visit fetches the still Folio, not the whole animation', async ({ page }) => {
+  const pictures: string[] = [];
+  page.on('request', (r) => r.url().includes('/folio/pencil/') && pictures.push(new URL(r.url()).pathname));
+  await open(page, '/en');
+  await expect.poll(() => pictures).toContain('/folio/pencil/still/cheerful-wave.webp');
+  expect(pictures.filter((p) => !p.includes('/still/') && !p.includes('brand-mark'))).toEqual([]);
+});
+
+test('the last check fits a narrow phone in French', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await seed(page, at('S7.1', 'fkhhbcuv', (s) => void (s.contact.phone = '')));
+  await open(page, '/fr/play');
+  await expect(page.getByRole('button', { name: 'C’est bon pour l’instant' }).first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

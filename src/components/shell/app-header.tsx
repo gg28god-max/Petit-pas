@@ -31,7 +31,7 @@ export function AppHeader({
   return (
     <>
       {bare ? null : <SkipLink />}
-      <header className="sticky top-0 z-40 bg-background/80 shadow-[0_12px_24px_-14px_rgb(0_0_0/0.9)] backdrop-blur-md">
+      <header className="sticky top-0 z-40 flat:relative bg-background/80 shadow-[0_12px_24px_-14px_rgb(0_0_0/0.9)] backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2 sm:px-4">
           <BrandMark compact />
           <div className="flex items-center gap-2 max-[22rem]:gap-1.5">

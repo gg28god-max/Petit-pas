@@ -2,20 +2,20 @@ import { Architects_Daughter, Archivo, Atkinson_Hyperlegible_Next, Figtree, Fred
 
 // next/font downloads the files at build time and serves them from our own site,
 // so visitors never contact Google (PRD R-62). Only the fonts the app uses are preloaded.
+// `subsets` is what loads up front: 'latin' has every French letter. Other letters (ł, ő) still come, when a page needs them.
 
 // Discord look (22 Dec 2026). Discord's own fonts (ABC Ginto Nord, gg sans) are not free to use, so:
-// Archivo at its widest (wdth 125), extra bold and italic stands in for Ginto Nord in titles,
+// Archivo at its widest (wdth 125) and extra bold stands in for Ginto Nord in titles,
 // and Figtree stands in for gg sans in text.
 export const archivo = Archivo({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-archivo',
-  style: ['normal', 'italic'],
   axes: ['wdth'],
   display: 'swap',
 });
 
 export const figtree = Figtree({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-figtree',
   display: 'swap',
 });

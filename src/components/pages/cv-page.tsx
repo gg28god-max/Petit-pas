@@ -121,7 +121,7 @@ export function CvPage() {
       </div>
       <aside className="flex flex-col gap-4 xl:sticky xl:top-8 xl:self-start">
         <DownloadPanel state={state} />
-        <Link href="/path" className="text-center font-bold underline underline-offset-4 hover:no-underline">
+        <Link href="/path" className="inline-flex min-h-12 items-center justify-center font-bold underline underline-offset-4 hover:no-underline">
           {t('journey.back_to_path')}
         </Link>
       </aside>

@@ -7,6 +7,8 @@
 @custom-variant mid (@media (min-width: 64rem) and (max-height: 53.75rem));
 @custom-variant short (@media (min-width: 40rem) and (max-height: 47.5rem));
 @custom-variant tiny (@media (min-width: 40rem) and (max-height: 40rem));
+/* A phone held sideways: bars stuck to the top and bottom would cover the question, so they scroll with the page. */
+@custom-variant flat (@media (max-height: 27rem));
 
 /*
  * Petit Pas design tokens (SDD section 17). Dark "night sky" theme after Discord's site (changed

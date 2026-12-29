@@ -94,7 +94,7 @@ export function Welcome() {
                   router.replace(pathname, { locale: code });
                 }}
                 className={cn(
-                  'group relative inline-flex min-h-11 min-w-[8.25rem] cursor-pointer items-center justify-center gap-2 rounded-pill px-4 text-sm transition-colors duration-150 select-none sm:min-w-[8.75rem] sm:px-5',
+                  'group relative inline-flex min-h-12 min-w-[8.25rem] cursor-pointer items-center justify-center gap-2 rounded-pill px-4 text-sm transition-colors duration-150 select-none sm:min-w-[8.75rem] sm:px-5',
                   selected ? 'font-bold text-foreground' : 'font-semibold text-muted-foreground hover:text-foreground',
                 )}
               >

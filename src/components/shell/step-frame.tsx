@@ -164,11 +164,11 @@ export function StepFrame({
               ) : (
                 <Folio mood={cheer ? 'happy' : mood} folds={folds} bird={bird} celebrate={achieved || cheer} size={96} className="size-16 -translate-x-[5%] sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
               )}
-              <div className="bubble-stage mb-2 flex min-w-0 flex-1 flex-col justify-center px-5 py-5 text-white shadow-float sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
+              <div className="bubble-stage mb-2 flex min-w-0 flex-1 flex-col justify-center px-5 py-5 text-white shadow-float sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! flat:min-h-0! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
                 <h1 ref={questionRef} tabIndex={-1} aria-describedby={about ? aboutId : undefined} className={cn(
-                    'text-xl leading-tight text-balance outline-none @xs:text-2xl short:text-2xl! tiny:text-xl!',
+                    'text-xl leading-tight text-balance outline-none short:text-2xl! tiny:text-xl!',
                     // A long question goes one size down, so it never pushes the answers away.
-                    typeof question === 'string' && question.length > LONG ? 'sm:@md:text-3xl mid:@md:text-[1.625rem]' : 'sm:@md:text-[2rem] sm:@xl:text-4xl mid:@md:text-[1.875rem]',
+                    typeof question === 'string' && question.length > LONG ? 'max-sm:@xs:text-[1.375rem] sm:@xs:text-2xl sm:@md:text-3xl mid:@md:text-[1.625rem]' : '@xs:text-2xl sm:@md:text-[2rem] sm:@xl:text-4xl mid:@md:text-[1.875rem]',
                   )}
                 >
                   {typeof question === 'string' ? keepTogether(question) : question}
@@ -191,9 +191,9 @@ export function StepFrame({
 
       {/* Other ways out on the left, the main action on the right (under each other on phones). */}
       {hasWays || onContinue ? (
-        <div className="under-bar sticky bottom-0 z-20 -mx-4 flex flex-col gap-1 bg-linear-to-t from-background from-75% to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 lg:pb-8 short:pt-2 short:pb-2">
+        <div className="under-bar sticky bottom-0 z-20 flat:static -mx-4 flex flex-col gap-1 bg-linear-to-t from-background from-75% to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 lg:pb-8 short:pt-2 short:pb-2">
           <MoreBelow />
-          <div className="flex flex-wrap items-center justify-center gap-x-1 sm:-ml-4 sm:justify-start">
+          <div className="flex flex-wrap items-center justify-center gap-x-1 max-sm:[&>button]:px-3 sm:-ml-4 sm:justify-start">
             {ways}
             {onSkip ? (
               <Button variant="ghost" size="sm" onClick={onSkip}>

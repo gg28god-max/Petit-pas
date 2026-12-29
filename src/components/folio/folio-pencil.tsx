@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { FolioPose } from './folio';
 
 type FrameStep = {
@@ -13,7 +13,6 @@ type FrameStep = {
 };
 
 type PoseStripConfig = {
-  src: string;
   frameCount: number;
   /** The frame Folio rests on. Folio stands still, except for a moment when the person achieves something (R-96). */
   stillFrame: number;
@@ -22,7 +21,6 @@ type PoseStripConfig = {
 
 const POSE_STRIPS: Record<FolioPose, PoseStripConfig> = {
   'cheerful-wave': {
-    src: '/folio/pencil/cheerful-wave.webp',
     frameCount: 8,
     stillFrame: 2,
     sequence: [
@@ -39,7 +37,6 @@ const POSE_STRIPS: Record<FolioPose, PoseStripConfig> = {
     ],
   },
   'proud-smile': {
-    src: '/folio/pencil/proud-smile.webp',
     frameCount: 8,
     stillFrame: 0,
     sequence: [
@@ -55,7 +52,6 @@ const POSE_STRIPS: Record<FolioPose, PoseStripConfig> = {
     ],
   },
   'eager-ready': {
-    src: '/folio/pencil/eager-ready.webp',
     frameCount: 8,
     stillFrame: 0,
     sequence: [
@@ -70,7 +66,6 @@ const POSE_STRIPS: Record<FolioPose, PoseStripConfig> = {
     ],
   },
   thrilled: {
-    src: '/folio/pencil/thrilled.webp',
     frameCount: 6,
     stillFrame: 2,
     sequence: [
@@ -83,7 +78,6 @@ const POSE_STRIPS: Record<FolioPose, PoseStripConfig> = {
     ],
   },
   blissful: {
-    src: '/folio/pencil/blissful.webp',
     frameCount: 4,
     stillFrame: 0,
     sequence: [
@@ -94,7 +88,6 @@ const POSE_STRIPS: Record<FolioPose, PoseStripConfig> = {
     ],
   },
   'victory-jump': {
-    src: '/folio/pencil/victory-jump.webp',
     frameCount: 6,
     stillFrame: 2,
     sequence: [
@@ -123,11 +116,17 @@ type FolioPencilProps = {
 
 /**
  * Hand-drawn pencil-test sprite player for Folio: transparent WebP strips with frame stepping
- * and uneven timing ("on 2s" holds, anticipation, stretch, and blinks).
+ * and uneven timing ("on 2s" holds, anticipation, stretch, and blinks). Standing still, it is one small picture of
+ * about 20 KB. The strip, up to 280 KB, is fetched only for a win, and the still picture stays until it is ready.
  */
 export function FolioPencil({ pose, playing, priority = false, onShadow, onDone }: FolioPencilProps) {
-  const { src, frameCount, stillFrame, sequence } = POSE_STRIPS[pose];
+  const { frameCount, stillFrame, sequence } = POSE_STRIPS[pose];
   const [stepIndex, setStepIndex] = useState(0);
+  const [ready, setReady] = useState(false);
+  // From the cache, a picture can be complete before React listens for it.
+  const strip = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete) setReady(true);
+  }, []);
   const rounds = Math.max(1, Math.round(WIN_MS / sequence.reduce((ms, s) => ms + s.ms, 0)));
   const step = playing && stepIndex < rounds * sequence.length ? sequence[stepIndex % sequence.length] : undefined;
 
@@ -137,27 +136,46 @@ export function FolioPencil({ pose, playing, priority = false, onShadow, onDone 
       if (playing) onDone?.();
       return;
     }
+    if (!ready) return;
     const id = window.setTimeout(() => setStepIndex((i) => i + 1), step.ms);
     return () => window.clearTimeout(id);
-  }, [step, stepIndex, playing, onShadow, onDone]);
+  }, [step, stepIndex, ready, playing, onShadow, onDone]);
 
   const shiftPercent = ((step?.frame ?? stillFrame) / frameCount) * 100;
 
   return (
     <span className="relative block size-full overflow-hidden">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt=""
-        draggable={false}
-        decoding="async"
-        fetchPriority={priority ? 'high' : 'auto'}
-        className="pointer-events-none block h-full max-w-none select-none"
-        style={{
-          width: `${frameCount * 100}%`,
-          transform: `translate3d(-${shiftPercent}%, 0, 0)`,
-        }}
-      />
+      {step ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          ref={strip}
+          src={`/folio/pencil/${pose}.webp`}
+          alt=""
+          draggable={false}
+          decoding="async"
+          onLoad={() => setReady(true)}
+          onError={onDone}
+          className="pointer-events-none block h-full max-w-none select-none"
+          style={{
+            width: `${frameCount * 100}%`,
+            transform: `translate3d(-${shiftPercent}%, 0, 0)`,
+            visibility: ready ? undefined : 'hidden',
+          }}
+        />
+      ) : null}
+      {step && ready ? null : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`/folio/pencil/still/${pose}.webp`}
+          alt=""
+          width={440}
+          height={440}
+          draggable={false}
+          decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
+          className="pointer-events-none absolute inset-0 size-full max-w-none select-none"
+        />
+      )}
     </span>
   );
 }
