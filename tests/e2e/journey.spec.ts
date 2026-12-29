@@ -1007,38 +1007,33 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
   }
 });
 
-test.describe('three ideas on cards that flip (R-93)', () => {
+test.describe('three ideas on one sheet (R-93)', () => {
   const work = () => at('S2.0', undefined, (s) => void (s.experiences = []));
   const skills = () => at('S3.0', undefined, (s) => void (s.progress.completed = []));
 
-  test('a tap or a key turns a card, and nobody has to', async ({ page }) => {
+  test('shows a real example with a note for each part, and nothing to tap but Continue', async ({ page }) => {
     await seed(page, work());
     await open(page, '/en/play');
-    const cards = page.locator('#step ul button');
-    await expect(cards).toHaveCount(3);
-    await expect(cards.nth(1)).toHaveAccessibleName('Where and when');
-    await cards.nth(1).click();
-    await expect(cards.nth(1)).toHaveAttribute('aria-pressed', 'true');
-    await expect(cards.nth(1)).toHaveAccessibleName(/Example.*Local family, 2023 – 2025/);
-    await cards.nth(2).focus();
-    await page.keyboard.press('Enter');
-    await expect(cards.nth(2)).toHaveAccessibleName(/Cared for 2 or 3 children/);
-    await cards.nth(1).click();
-    await expect(cards.nth(1)).toHaveAccessibleName('Where and when');
+    const sheet = page.locator('[data-sheet]');
+    await expect(sheet.locator('dt')).toHaveText(['Something you’ve done', 'Where and when', 'What you did there']);
+    await expect(sheet.locator('dd')).toHaveText(['Babysitter', 'Local family, 2023 – 2025', 'Cared for 2 or 3 children, including meals and homework']);
+    await expect(sheet.getByRole('button')).toHaveCount(0);
+    // It fits on a common phone, so nothing covers the example.
+    await expect(page.getByRole('button', { name: 'More below' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.1$/);
   });
 
-  test('the words of each card fit, on small and large screens', async ({ page, isMobile }) => {
+  test('the words of the sheet fit, on small and large screens', async ({ page, isMobile }) => {
     for (const make of [work, skills])
       for (const [width, height] of isMobile ? [[320, 568], [390, 760]] : [[1024, 600], [1280, 720], [1440, 900]]) {
         await page.setViewportSize({ width: width!, height: height! });
         await page.goto('/fr/about');
         await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: make(), version: 1 }));
         await open(page, '/fr/play');
-        const cards = page.locator('#step ul button');
+        const cards = page.locator('[data-sheet] > div');
         await expect(cards).toHaveCount(3);
-        for (const face of await cards.locator('> span > span').all()) {
+        for (const face of await cards.locator('dt, dd').all()) {
           const over = await face.evaluate((el) => [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight]);
           expect(Math.max(...over), `${width} x ${height}`).toBeLessThanOrEqual(1);
         }

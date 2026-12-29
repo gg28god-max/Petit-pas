@@ -223,8 +223,8 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | on_cv_part | On your CV: {part} | Sur votre CV : {part} |
 | steps_left | {n, plural, one {Last small step} other {# small steps left}} | {n, plural, one {Dernier petit pas} other {Encore # petits pas}} |
 | next_up | Next: {name} | Ensuite : {name} |
-| intro_cards | Tap a card. | Touchez une carte. |
-| intro_skills | Three kinds of skills. Tap a card. | Trois types de compétences. Touchez une carte. |
+| intro_work | Here's an example. | Voici un exemple. |
+| intro_skills | There are three kinds of skills. | Il y a trois types de compétences. |
 | world_hint | Pick one or two. | Choisissez-en un ou deux. |
 | both_optional | Both are optional. | Les deux sont facultatifs. |
 | next_skills | Your skills | Vos compétences |
@@ -563,7 +563,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
-| S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Only before the first experience, before S2.1. Three cards that flip (R-93): `s2_1` to `s2_3`. Hint: `intro_cards` |
+| S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Only before the first experience, before S2.1. One sheet with three notes (R-93): `s2_1` to `s2_3`. Hint: `intro_work` |
 | S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project` |
 | S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | Where did you volunteer? / Où avez-vous fait du bénévolat ? | The same question, for volunteering |
@@ -1521,7 +1521,7 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 
 | Step | Folio asks (En / Fr) | Answers |
 |---|---|---|
-| S3.0 | Let's show what you're good at. / Montrons ce que vous savez bien faire. | Three cards that flip (R-93): `s3_1` to `s3_3`. Hint: `intro_skills` |
+| S3.0 | Let's show what you're good at. / Montrons ce que vous savez bien faire. | One sheet with three notes (R-93): `s3_1` to `s3_3`. Hint: `intro_skills` |
 | S3.4 | Tap anything you've used, even once. / Touchez tout ce que vous avez déjà utilisé, même une fois. | The tool groups of the person's roles (section 8.7) and worlds (section 10.2), one open at a time, with the search box |
 | S3.5 | How well do you know each one? / Jusqu'où connaissez-vous chacun ? | A deck, one tool at a time: I've tried it with help / J'ai essayé avec de l'aide · I can do it on my own / Je me débrouille sans aide · I've shown someone else how / J'ai montré à quelqu'un comment faire |
 | S3.5b | What did you need to know for this work? / Que fallait-il savoir pour faire ce travail ? | Only with a role kit: the kit's topics (section 8.7) linked to a task they did, plus "None of these" / « Rien de tout ça » |
