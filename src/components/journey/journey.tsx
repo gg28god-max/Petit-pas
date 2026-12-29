@@ -47,6 +47,9 @@ import { useLanded } from './use-landed';
 // Loaded only if a lesson is shown (they are off for now: LESSONS_ON in steps.ts).
 const LessonStep = dynamic<StepProps>(() => import('@/components/steps/lesson-player').then((m) => m.LessonStep));
 
+/** On phones, the picks of these questions land above them, so that place stays in sight while the page scrolls (R-110). */
+const STICK: ReadonlySet<StepKind> = new Set(['kind', 'world', 'sort']);
+
 const BODY: Record<StepKind, ComponentType<StepProps>> = {
   market: MarketStep,
   cvLang: CvLangStep,
@@ -226,7 +229,7 @@ export function Journey() {
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
     noteBeside: Boolean(job) && !cvFolded && panelView === 'job',
-    stick: entry.def.kind === 'kind' || entry.def.kind === 'world',
+    stick: STICK.has(entry.def.kind),
     coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),
     ...topAt(0),
   };
