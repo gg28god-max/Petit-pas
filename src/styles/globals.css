@@ -226,6 +226,15 @@
     color: var(--color-foreground);
   }
 
+  /* A search field: lighter than the page, with a clear outline, so it reads as the place to type. */
+  .field-search {
+    background-color: var(--color-card);
+    border: 2px solid var(--color-muted-foreground);
+    box-shadow: none;
+    transition: border-color 150ms;
+  }
+  .field-search:hover, .field-search:focus { border-color: var(--color-foreground); }
+
   /* Hand-lettered notebook brand wordmark ("Petit Pas"), matching Folio's 2B pencil sketch style. */
   .display {
     font-family: var(--font-brand), var(--font-app), ui-rounded, system-ui, sans-serif;

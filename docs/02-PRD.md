@@ -121,6 +121,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-97 | **A party for each finished section** (the user's requests, 29 Dec 2026). When a section from 1 to 7 is finished for the first time, the question area clears for under three seconds: a big Folio jumps three times, with a turn in the air, among pencil stars and bits of paper. Under Folio: a check and the section's name, no other words. It is part of the page: no card, nothing to close. A tap or any key skips it, and the next question is already there with the focus in it. Reduced motion: a still, happy Folio for a second and a half. Calm mode: nothing. When the CV gets its name, only the small Folio moves. After every step, the focus moves on by itself: on computers, a step that is one typed field has the cursor in it. On phones the keyboard doesn't open by itself. A pop-up, then a line above the question, were tried and dropped |
 | R-98 | **The three types of skills, drawn** (the user's requests, 29 Dec 2026). Each type has a small flat drawing: a toolbox for Practical skills, a book for Knowledge, a heart for Personal skills. One quiet line above every question about one type (R-89), in Work Experience and in Skills, shows the type asked about in colour with its name, and the two others as small grey drawings. It is a sign, not buttons. The same drawings stand beside the three groups on the skill list. A first version, with big characters, coloured bars and "What I can do", was too distracting |
 | R-99 | **A calm first screen** (the user's requests, 29 Dec 2026). On a first visit, the left menu and the CV beside the question are both folded, so the question comes first. One press opens each, and the choice is remembered: people who already have a saved CV keep what they had. In the folded menu, the button that opens it stands where the logo was; the logo comes back with the names. The button of the CV is on the left of "Your CV" |
+| R-100 | **One clear place to type** (the user's request, 29 Dec 2026). The job title question has one short line, "Not sure? Type what you did.", and the search field right under it, with a clear outline and two examples: a title and a task. No second title above the field; screen readers still get its name. The way out says "Help me name it later" |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -368,7 +369,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-99 |
+| Journey | R-13 to R-17, R-79 to R-100 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

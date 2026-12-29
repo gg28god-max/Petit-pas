@@ -126,15 +126,15 @@ test.describe('discovery (stage 2)', () => {
       }),
     );
     await open(page, '/en/play');
-    await page.getByLabel('Find your role or type what you did').fill('drove a van');
+    await page.getByLabel('Your role, or what you did').fill('drove a van');
     await expect(page.getByText('Recruiters often search for:')).toBeVisible();
     await page.getByRole('button', { name: /Delivery driver/ }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.4$/);
 
-    // Go back and pick "Name it after picking what I did" to verify the tasks-first reverse lookup.
+    // Go back and pick "Help me name it later" to verify the tasks-first reverse lookup.
     await page.getByRole('button', { name: 'Back' }).click();
-    await page.getByRole('button', { name: 'Name it after picking what I did' }).click();
+    await page.getByRole('button', { name: 'Help me name it later' }).click();
     await expect(page).toHaveURL(/#S2\.4$/);
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.5$/);
@@ -375,7 +375,7 @@ test.describe('role kits (R-76)', () => {
       Object.assign(s, { toolPicks: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [] });
     }));
     await open(page, '/en/play');
-    await page.getByLabel('Find your role or type what you did').fill('sales rep');
+    await page.getByLabel('Your role, or what you did').fill('sales rep');
     await page.getByRole('button', { name: /Sales representative/ }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
@@ -400,7 +400,7 @@ test.describe('role kits (R-76)', () => {
       Object.assign(s, { toolPicks: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [] });
     }));
     await open(page, '/en/play');
-    await page.getByLabel('Find your role or type what you did').fill('human environment');
+    await page.getByLabel('Your role, or what you did').fill('human environment');
     await page.getByRole('button', { name: /Urban planning assistant/ }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
@@ -1063,6 +1063,7 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
         await page.goto('/fr/about');
         await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: job(stepId, (s) => void (s.experiences[0]!.roleId = 'webdev')), version: 1 }));
         await open(page, '/fr/play');
+        await page.locator('#step h1').waitFor(); // the page is ready a moment before the question is on it
         await settled(page);
         const { question, next, cut } = await page.evaluate(() => {
           const h1 = document.querySelector('#step h1')!;

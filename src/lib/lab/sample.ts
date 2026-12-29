@@ -17,6 +17,14 @@ export function sampleAt(stepId: string, job?: string): State | null {
     s.toolPicks = [];
     s.scenarioAnswers = [];
   }
+  // The first questions about a job open with nothing answered, as they do for a person: no example already picked.
+  const early = ['S2.1', 'S2.2', 'S2.3'].indexOf(stepId);
+  if (early !== -1) {
+    const job = s.experiences[0]!;
+    Object.assign(job, { roleId: undefined, customTitle: undefined, place: '', start: undefined, end: undefined, current: false, cards: [], stuck: [], rounds: 1, sortDone: false });
+    if (early < 2) Object.assign(job, { worlds: undefined, decks: [] });
+    if (early < 1) Object.assign(job, { choice: undefined, kind: undefined });
+  }
   const itemId = def.per === 'experience' ? first.id : def.per === 'education' ? s.education[0]?.id : undefined;
   s.progress.cursor = itemId ? { stepId, itemId } : { stepId };
   s.progress.returnTo = undefined;

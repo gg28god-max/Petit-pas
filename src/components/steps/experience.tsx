@@ -186,7 +186,7 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
     <StepFrame
       {...frame}
       question={question}
-      hint={afterTasks ? t('journey.role_after_hint') : undefined}
+      hint={t(afterTasks ? 'journey.role_after_hint' : 'journey.role_search_hint')}
       ways={
         !afterTasks ? (
           <Button variant="ghost" size="sm" onClick={deferRole}>

@@ -194,7 +194,7 @@ function SkillSearch({
           {t('journey.pick_search_label')}
         </label>
         <div className="relative flex items-center">
-          <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 size-5 text-muted-foreground" />
+          <Search aria-hidden="true" className="pointer-events-none absolute left-4 size-6 text-foreground" />
           <input
             id={inputId}
             type="text"
@@ -213,7 +213,7 @@ function SkillSearch({
               if (exact) choose(() => onPick(ids[0]!));
               else if (canAdd && ids.length === 0) choose(() => onOwn(text));
             }}
-            className="field min-h-14 w-full rounded-control pr-12 pl-11 text-lg placeholder:text-muted-foreground"
+            className={cn('field field-search min-h-16 w-full rounded-card pl-13 text-lg placeholder:text-base placeholder:text-muted-foreground', query ? 'pr-14' : 'pr-4')}
           />
           {query ? (
             <button
@@ -223,7 +223,7 @@ function SkillSearch({
                 setQuery('');
                 document.getElementById(inputId)?.focus();
               }}
-              className="absolute right-1 grid size-12 place-items-center rounded-control text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="absolute right-2 grid size-12 place-items-center rounded-control text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <X aria-hidden="true" className="size-5" />
             </button>

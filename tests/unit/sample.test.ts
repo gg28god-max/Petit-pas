@@ -9,6 +9,13 @@ describe('review links (/see)', () => {
     for (const id of ['S2.4b', 'S2.4e', 'S2.4c', 'S2.4d']) expect(current(sampleAt(id, 'support')!).def.id).toBe(id);
   });
 
+  it('open the first questions about a job with nothing picked', () => {
+    const job = sampleAt('S2.3')!.experiences[0]!;
+    expect([job.roleId, job.customTitle, job.cards.length]).toEqual([undefined, undefined, 0]);
+    expect(sampleAt('S2.2')!.experiences[0]!.worlds).toBeUndefined();
+    expect(sampleAt('S2.1')!.experiences[0]!.choice).toBeUndefined();
+  });
+
   it('say no to a step that does not exist', () => {
     expect(sampleAt('S9.9')).toBeNull();
     expect(STEPS.length).toBeGreaterThan(0);

@@ -290,13 +290,14 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | world_other | Something else | Autre chose |
 | role_other | Something else | Autre chose |
 | role_typed | Your role, in your own words | Votre rôle, dans vos mots |
-| role_search_label | Find your role or type what you did | Trouvez votre rôle ou écrivez ce que vous faisiez |
-| role_search_placeholder | e.g. warehouse, delivery, receptionist, dishes | ex. entrepôt, livraison, accueil, vaisselle |
+| role_search_label | Your role, or what you did | Votre rôle, ou ce que vous faisiez |
+| role_search_hint | Not sure? Type what you did. | Vous hésitez ? Écrivez vos tâches. |
+| role_search_placeholder | e.g. cashier, washed dishes | ex. vaisselle, livraison |
 | role_matches_label | Suggested roles | Rôles suggérés |
 | role_matches_count | {n, plural, =0 {No matching roles yet. You can use your own words.} one {1 matching role.} other {# matching roles.}} | {n, plural, =0 {Aucun rôle trouvé. Vous pouvez garder vos propres mots.} one {1 rôle trouvé.} other {# rôles trouvés.}} |
 | role_use_custom | Use "{text}" as my role | Garder « {text} » comme rôle |
 | role_recruiter_hint | Recruiters often search for: | En recrutement, on cherche souvent : |
-| role_name_later | Name it after picking what I did | Nommer après avoir choisi mes tâches |
+| role_name_later | Help me name it later | M'aider à le nommer plus tard |
 | role_after_question | Based on what you did, which role fits best? | Selon ce que vous avez fait, quel rôle correspond le mieux ? |
 | role_after_hint | Pick one, search another, or use your own words. | Choisissez-en un, cherchez-en un autre ou écrivez le vôtre. |
 | role_picked_other_lang | Will appear on your CV as typed. You can add the other language on the CV page. | S'affichera tel quel sur votre CV. Vous pourrez ajouter l'autre langue sur la page CV. |
