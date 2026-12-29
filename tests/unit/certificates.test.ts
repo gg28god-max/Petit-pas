@@ -15,6 +15,7 @@ describe('certificates for the job (R-103)', () => {
     expect(ids(offer(['barista']).first)).toContain('ca.food');
     expect(ids(offer(['forklift'], 'FR').first)).toContain('fr.caces');
     expect(ids(offer(['security-guard'], 'OTHER').first)).toContain('ot.security');
+    expect(ids(offer(['construction'], 'US').first)).toContain('us.osha10');
   });
 
   it('are the ones for everyone when the role is not known, or has too few', () => {
@@ -31,7 +32,7 @@ describe('certificates for the job (R-103)', () => {
   });
 
   it('never lose a chosen one, and "Show me more" has all the others of the country', () => {
-    for (const market of ['CA', 'FR', 'OTHER'] as const) {
+    for (const market of ['CA', 'US', 'FR', 'OTHER'] as const) {
       const { first, more } = offer(['ux-designer'], market, ['in.pet']);
       expect(ids(first)).toContain('in.pet');
       const here = certificates.filter((c) => c.market === market || c.market === 'ALL');

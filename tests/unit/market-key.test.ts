@@ -14,6 +14,12 @@ describe('pickMarketKey (France wording)', () => {
     expect(pickMarketKey('folio.deck_intro_shops', 'en', 'FR', has)).toBe('folio.deck_intro_shops');
   });
 
+  it('uses the __US key in both languages in the United States, and never the France one (R-105)', () => {
+    const us = (key: string) => key === 'journey.example_city__US' || has(key);
+    for (const lang of ['en', 'fr']) expect(pickMarketKey('journey.example_city', lang, 'US', us)).toBe('journey.example_city__US');
+    expect(pickMarketKey('folio.deck_intro_shops', 'fr', 'US', us)).toBe('folio.deck_intro_shops');
+  });
+
   it('falls back when no variant exists', () => {
     expect(pickMarketKey('folio.first_hello', 'fr', 'FR', has)).toBe('folio.first_hello');
   });

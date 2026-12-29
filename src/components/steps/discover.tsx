@@ -8,7 +8,7 @@ import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { decks, rows } from '@/content/generated/decks';
-import { pickFr } from '@/content/pick';
+import { pickEn, pickFr } from '@/content/pick';
 import type { Chip as ChipT, Lang, Market } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor } from '@/lib/cards';
@@ -142,7 +142,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
 
 const chipLabel = (chip: ChipT, ui: Lang, market: Market, say: (t: { en: string; fr: string | { CA: string; FR: string } }) => string) => {
   if (chip.label) return say(chip.label);
-  const text = ui === 'en' ? chip.en : frScreen(pickFr(chip.fr, market));
+  const text = ui === 'en' ? pickEn(chip.en, market) : frScreen(pickFr(chip.fr, market));
   return text.charAt(0).toLocaleUpperCase(ui) + text.slice(1);
 };
 

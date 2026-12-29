@@ -50,6 +50,8 @@
 
 ## 3. What Petit Pas does today
 
+> **Update, 29 December 2026:** the United States is now a choice in the app (rule R-105). The six US gaps below are closed. The names of the US certificates come from search extracts of the official sites, so an American recruiter should still read the lists. The app says "CV" everywhere, though the US and Canada say "resume": that is still open.
+
 **Already right in all four places:** one column, one-page goal, recent first, no photo, age, marital status or references, volunteering included, real text in the PDF, French dates in France's format.
 
 | Gap | Who it affects | Proof |

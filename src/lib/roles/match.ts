@@ -1,5 +1,5 @@
 import { cards as allCards, decks as allDecks, rows as allRows } from '@/content/generated/decks';
-import { pickFr } from '@/content/pick';
+import { pickEn, pickFr } from '@/content/pick';
 import { catalogRoleById, roleCatalog, UNIVERSAL_STARTERS, type CatalogRole } from '@/content/roles';
 import type { DeckId, Fr, Lang, Market } from '@/content/types';
 import type { Experience } from '@/store/schema';
@@ -250,7 +250,7 @@ export function starterRolesFor(deckIds: DeckId[], kind?: Experience['kind']): C
 
 /** Display title of a role in a given language and market. */
 export function roleLabel(role: CatalogRole, lang: Lang, market: Market, form?: 'f' | 'm'): string {
-  if (lang === 'en') return role.en;
+  if (lang === 'en') return pickEn(role.en, market);
   if (form) return pickFr(role.fr[form], market);
   const f = pickFr(role.fr.f, market);
   const m = pickFr(role.fr.m, market);

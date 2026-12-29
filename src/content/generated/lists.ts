@@ -75,6 +75,70 @@ export const education: MarketItem[] = [
     }
   },
   {
+    "id": "us.hs",
+    "market": "US",
+    "name": {
+      "en": "High school diploma",
+      "fr": "Diplôme d’études secondaires"
+    }
+  },
+  {
+    "id": "us.ged",
+    "market": "US",
+    "name": {
+      "en": "GED (high school equivalency)",
+      "fr": "GED (équivalence d’études secondaires)"
+    }
+  },
+  {
+    "id": "us.trade",
+    "market": "US",
+    "name": {
+      "en": "Trade or apprenticeship certificate",
+      "fr": "Certificat de métier ou d’apprentissage"
+    }
+  },
+  {
+    "id": "us.ccert",
+    "market": "US",
+    "name": {
+      "en": "College certificate",
+      "fr": "Certificat d’études collégiales ou universitaires"
+    }
+  },
+  {
+    "id": "us.associate",
+    "market": "US",
+    "name": {
+      "en": "Associate degree",
+      "fr": "Associate degree (2 ans d’études supérieures)"
+    }
+  },
+  {
+    "id": "us.bachelor",
+    "market": "US",
+    "name": {
+      "en": "Bachelor’s degree",
+      "fr": "Baccalauréat (bachelor’s degree)"
+    }
+  },
+  {
+    "id": "us.master",
+    "market": "US",
+    "name": {
+      "en": "Master’s degree",
+      "fr": "Maîtrise (master’s degree)"
+    }
+  },
+  {
+    "id": "us.foreign",
+    "market": "US",
+    "name": {
+      "en": "Diploma from another country",
+      "fr": "Diplôme obtenu à l’étranger"
+    }
+  },
+  {
     "id": "fr.brevet",
     "market": "FR",
     "name": {
@@ -646,6 +710,407 @@ export const certificates: Certificate[] = [
     "name": {
       "en": "Driver’s licence (Class 5)",
       "fr": "Permis de conduire (classe 5)"
+    },
+    "basic": true,
+    "roles": [
+      "delivery-driver",
+      "mover",
+      "sales-rep",
+      "landscaper",
+      "home-aide",
+      "community-worker",
+      "construction",
+      "mechanic-helper",
+      "electrician-apprentice",
+      "plumber-apprentice",
+      "painter",
+      "maintenance",
+      "petsitter",
+      "event-staff",
+      "family-helper"
+    ]
+  },
+  {
+    "id": "us.food",
+    "market": "US",
+    "name": {
+      "en": "Food handler card",
+      "fr": "Carte d’hygiène alimentaire (food handler card)"
+    },
+    "basic": true,
+    "roles": [
+      "server",
+      "barista",
+      "cook",
+      "kitchen",
+      "host",
+      "dishwasher",
+      "busser",
+      "prepcook",
+      "baker",
+      "counter-clerk",
+      "bartender",
+      "grocery-clerk",
+      "food-bank"
+    ]
+  },
+  {
+    "id": "us.servsafe",
+    "market": "US",
+    "name": {
+      "en": "ServSafe Manager",
+      "fr": "ServSafe Manager"
+    },
+    "basic": false,
+    "roles": [
+      "cook",
+      "kitchen",
+      "prepcook",
+      "baker",
+      "barista"
+    ]
+  },
+  {
+    "id": "us.alcohol",
+    "market": "US",
+    "name": {
+      "en": "Responsible alcohol service (TIPS or ServSafe Alcohol)",
+      "fr": "Service responsable de l’alcool (TIPS ou ServSafe Alcohol)"
+    },
+    "basic": false,
+    "roles": [
+      "server",
+      "bartender",
+      "host",
+      "busser",
+      "event-staff"
+    ]
+  },
+  {
+    "id": "us.osha10",
+    "market": "US",
+    "name": {
+      "en": "OSHA 10-hour card",
+      "fr": "Carte OSHA 10 heures"
+    },
+    "basic": false,
+    "roles": [
+      "construction",
+      "labourer",
+      "painter",
+      "electrician-apprentice",
+      "plumber-apprentice",
+      "maintenance",
+      "production-worker",
+      "warehouse-clerk",
+      "forklift",
+      "mechanic-helper"
+    ]
+  },
+  {
+    "id": "us.forklift",
+    "market": "US",
+    "name": {
+      "en": "Forklift operator certification",
+      "fr": "Attestation de cariste"
+    },
+    "basic": false,
+    "roles": [
+      "forklift",
+      "warehouse-clerk",
+      "order-picker",
+      "shipping-clerk",
+      "stock",
+      "production-worker",
+      "labourer",
+      "mover"
+    ]
+  },
+  {
+    "id": "us.ase",
+    "market": "US",
+    "name": {
+      "en": "ASE Entry-Level Certification",
+      "fr": "ASE Entry-Level Certification"
+    },
+    "basic": false,
+    "roles": [
+      "mechanic-helper"
+    ]
+  },
+  {
+    "id": "us.cdl",
+    "market": "US",
+    "name": {
+      "en": "Commercial driver’s license (CDL)",
+      "fr": "Permis de conduire commercial (CDL)"
+    },
+    "basic": false,
+    "roles": [
+      "truck-driver"
+    ]
+  },
+  {
+    "id": "us.hazmat",
+    "market": "US",
+    "name": {
+      "en": "Hazardous materials endorsement (CDL)",
+      "fr": "Mention matières dangereuses (CDL)"
+    },
+    "basic": false,
+    "roles": [
+      "truck-driver"
+    ]
+  },
+  {
+    "id": "us.security",
+    "market": "US",
+    "name": {
+      "en": "Security guard license (guard card)",
+      "fr": "Permis d’agent de sécurité (guard card)"
+    },
+    "basic": false,
+    "roles": [
+      "security-guard",
+      "event-staff"
+    ]
+  },
+  {
+    "id": "us.cna",
+    "market": "US",
+    "name": {
+      "en": "Certified Nursing Assistant (CNA)",
+      "fr": "Certified Nursing Assistant (CNA)"
+    },
+    "basic": false,
+    "roles": [
+      "psw",
+      "nurse",
+      "home-aide",
+      "caregiver"
+    ]
+  },
+  {
+    "id": "us.hha",
+    "market": "US",
+    "name": {
+      "en": "Home Health Aide certificate (HHA)",
+      "fr": "Certificat Home Health Aide (HHA)"
+    },
+    "basic": false,
+    "roles": [
+      "home-aide",
+      "psw",
+      "caregiver"
+    ]
+  },
+  {
+    "id": "us.pharmacy",
+    "market": "US",
+    "name": {
+      "en": "Certified Pharmacy Technician (CPhT)",
+      "fr": "Certified Pharmacy Technician (CPhT)"
+    },
+    "basic": false,
+    "roles": [
+      "pharmacy-tech"
+    ]
+  },
+  {
+    "id": "us.dental",
+    "market": "US",
+    "name": {
+      "en": "Certified Dental Assistant (CDA)",
+      "fr": "Certified Dental Assistant (CDA)"
+    },
+    "basic": false,
+    "roles": [
+      "dental-assistant"
+    ]
+  },
+  {
+    "id": "us.child",
+    "market": "US",
+    "name": {
+      "en": "Child Development Associate (CDA)",
+      "fr": "Child Development Associate (CDA)"
+    },
+    "basic": false,
+    "roles": [
+      "daycare-educator",
+      "teachers-aide"
+    ]
+  },
+  {
+    "id": "us.coach",
+    "market": "US",
+    "name": {
+      "en": "Coaching certification",
+      "fr": "Certification d’entraînement sportif"
+    },
+    "basic": false,
+    "roles": [
+      "coach",
+      "team"
+    ]
+  },
+  {
+    "id": "us.lifeguard",
+    "market": "US",
+    "name": {
+      "en": "Lifeguard certification",
+      "fr": "Certification de sauvetage aquatique"
+    },
+    "basic": false,
+    "roles": [
+      "lifeguard",
+      "camp"
+    ]
+  },
+  {
+    "id": "us.babysitter",
+    "market": "US",
+    "name": {
+      "en": "Babysitting certification",
+      "fr": "Certification en garde d’enfants"
+    },
+    "basic": false,
+    "roles": [
+      "babysitter",
+      "camp",
+      "daycare-educator",
+      "family-helper"
+    ]
+  },
+  {
+    "id": "us.firstaid",
+    "market": "US",
+    "name": {
+      "en": "First aid and CPR",
+      "fr": "Secourisme et RCR"
+    },
+    "basic": true,
+    "roles": [
+      "babysitter",
+      "caregiver",
+      "psw",
+      "home-aide",
+      "nurse",
+      "daycare-educator",
+      "youth-worker",
+      "camp",
+      "coach",
+      "lifeguard",
+      "teachers-aide",
+      "security-guard",
+      "family-helper",
+      "household-manager",
+      "volunteer",
+      "community-volunteer",
+      "community-worker",
+      "shelter-volunteer",
+      "dental-assistant",
+      "tour-guide",
+      "event-staff",
+      "event-organizer",
+      "referee",
+      "team",
+      "hotel-desk",
+      "construction",
+      "labourer",
+      "environmental-educator",
+      "seasonal"
+    ]
+  },
+  {
+    "id": "us.mind",
+    "market": "US",
+    "name": {
+      "en": "Mental Health First Aid",
+      "fr": "Premiers soins en santé mentale"
+    },
+    "basic": false,
+    "roles": [
+      "youth-worker",
+      "community-worker",
+      "shelter-volunteer",
+      "peer-mentor",
+      "hr-assistant",
+      "teachers-aide",
+      "community-volunteer",
+      "community-engagement"
+    ]
+  },
+  {
+    "id": "us.sie",
+    "market": "US",
+    "name": {
+      "en": "Securities Industry Essentials (SIE) exam",
+      "fr": "Examen Securities Industry Essentials (SIE)"
+    },
+    "basic": false,
+    "roles": [
+      "bank-teller"
+    ]
+  },
+  {
+    "id": "us.notary",
+    "market": "US",
+    "name": {
+      "en": "Notary public",
+      "fr": "Notary public"
+    },
+    "basic": false,
+    "roles": [
+      "legal-assistant",
+      "bank-teller"
+    ]
+  },
+  {
+    "id": "us.translator",
+    "market": "US",
+    "name": {
+      "en": "ATA-certified translator title",
+      "fr": "Titre de traduction certifiée (ATA)"
+    },
+    "basic": false,
+    "roles": [
+      "translator"
+    ]
+  },
+  {
+    "id": "us.drone",
+    "market": "US",
+    "name": {
+      "en": "Drone pilot certificate (FAA Part 107)",
+      "fr": "Certificat de pilote de drone (FAA Part 107)"
+    },
+    "basic": false,
+    "roles": [
+      "photographer",
+      "video",
+      "gis-technician"
+    ]
+  },
+  {
+    "id": "us.pesticide",
+    "market": "US",
+    "name": {
+      "en": "Pesticide applicator certification",
+      "fr": "Certification pour l’application de pesticides"
+    },
+    "basic": false,
+    "roles": [
+      "landscaper",
+      "farm-worker"
+    ]
+  },
+  {
+    "id": "us.license",
+    "market": "US",
+    "name": {
+      "en": "Driver’s license",
+      "fr": "Permis de conduire"
     },
     "basic": true,
     "roles": [

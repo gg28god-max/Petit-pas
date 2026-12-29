@@ -139,7 +139,11 @@ for (const source of SOURCES) {
       enText = both.slice(0, cut);
       frCell = both.slice(cut + 3);
     }
-    const [frCa, frFr] = frCell.split(' · *France:* ');
+    // A text can have its own American version, in either language (R-105).
+    const [enBase, enUs] = enText.split(' · *United States:* ');
+    const [frBase, frUs] = frCell.split(' · *United States:* ');
+    enText = enBase;
+    const [frCa, frFr] = frBase.split(' · *France:* ');
     if (!key || !enText || !frCa) {
       problems.push(`${source.ns}.${key}: missing English or French`);
       continue;
@@ -149,7 +153,12 @@ for (const source of SOURCES) {
     en[source.ns][key] = polish(enText);
     fr[source.ns][key] = frenchScreen(polish(frCa));
     if (frFr) fr[source.ns][`${key}__FR`] = frenchScreen(polish(frFr));
-    for (const variant of [frCa, frFr].filter(Boolean)) {
+    // Both languages have the key, so a missing half falls back to the usual text.
+    if (enUs || frUs) {
+      en[source.ns][`${key}__US`] = polish(enUs ?? enText);
+      fr[source.ns][`${key}__US`] = frenchScreen(polish(frUs ?? frCa));
+    }
+    for (const variant of [frCa, frFr, enUs, frUs].filter(Boolean)) {
       if (placeholders(enText) !== placeholders(variant)) {
         problems.push(`${source.ns}.${key}: placeholders differ between English and French`);
       }
@@ -176,4 +185,4 @@ writeFileSync(
 );
 
 const count = (o) => Object.values(o).reduce((n, group) => n + Object.keys(group).length, 0);
-console.log(`messages: ${count(en)} English, ${count(fr)} French (including France variants)`);
+console.log(`messages: ${count(en)} English, ${count(fr)} French (including France and US variants)`);

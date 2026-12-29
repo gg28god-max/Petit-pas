@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ClayIcon } from '@/components/icons/clay-icon';
-import { Flag, languageFlag } from '@/components/icons/flag';
+import { Flag, type FlagName, languageFlag } from '@/components/icons/flag';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { useMarketT } from '@/i18n/use-market-t';
@@ -11,13 +11,14 @@ import type { Market } from '@/store/schema';
 import { ChoiceButton, ChoiceList, TextField, Tip } from './parts';
 import { questionKey, type StepProps } from './types';
 
-const MARKETS: Array<{ id: Market; key: 'journey.market_ca' | 'journey.market_fr' | 'journey.market_other' }> = [
-  { id: 'CA', key: 'journey.market_ca' },
-  { id: 'FR', key: 'journey.market_fr' },
+const MARKETS: Array<{ id: Market; key: 'journey.market_ca' | 'journey.market_us' | 'journey.market_fr' | 'journey.market_other'; flag?: FlagName }> = [
+  { id: 'CA', key: 'journey.market_ca', flag: 'ca' },
+  { id: 'US', key: 'journey.market_us', flag: 'us' },
+  { id: 'FR', key: 'journey.market_fr', flag: 'fr' },
   { id: 'OTHER', key: 'journey.market_other' },
 ];
 
-/** S0.2: where the person is applying. Sets paper size and the France wording (R-32, R-54). */
+/** S0.2: where the person is applying. Sets paper size, wording and lists (R-32, R-54, R-105). */
 export function MarketStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const answered = state.progress.completed.includes(entry.key);
@@ -37,7 +38,7 @@ export function MarketStep({ entry, state, nav, frame }: StepProps) {
         {MARKETS.map((m) => (
           <ChoiceButton
             key={m.id}
-            icon={m.id === 'OTHER' ? <ClayIcon name="globe" className="size-11" /> : <Flag name={m.id === 'CA' ? 'ca' : 'fr'} className="h-9" />}
+            icon={m.flag ? <Flag name={m.flag} className="h-9" /> : <ClayIcon name="globe" className="size-11" />}
             selected={answered && state.settings.market === m.id}
             onClick={() =>
               nav.finish((d) => {
@@ -87,7 +88,7 @@ export function ContactStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const field = FIELD[entry.def.id] ?? 'name';
   const [value, setValue] = useState(state.contact[field]);
-  const sin = looksLikeInsuranceNumber(value);
+  const sin = looksLikeInsuranceNumber(value, state.settings.market);
   const playful = field === 'email' && looksPlayfulEmail(value) && !state.progress.noticesSeen.includes('email_tip');
 
   const save = () =>

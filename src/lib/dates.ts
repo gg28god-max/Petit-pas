@@ -1,4 +1,4 @@
-import { pick } from '@/content/pick';
+import { inNorthAmerica, pick } from '@/content/pick';
 import { cvWords } from '@/content/generated/lists';
 import type { Lang, Market } from '@/content/types';
 
@@ -34,7 +34,7 @@ export function formatRange(
   lang: Lang,
   market: Market,
 ): string {
-  const franceStyle = lang === 'fr' && market !== 'CA';
+  const franceStyle = lang === 'fr' && !inNorthAmerica(market);
   const s = start && oneDate(start, lang, market);
   if (current && s) return capital(word('current', lang, market).replace('{start}', s));
   let e = end && oneDate(end, lang, market);

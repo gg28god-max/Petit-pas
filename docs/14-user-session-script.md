@@ -24,7 +24,7 @@ First-time job seekers, or people with little experience. One person can fit mor
 
 Can't find all five? Start with whoever you can reach. Note who is missing.
 
-**In the US:** the app has no US choice yet. Don't warn them. Write down what they pick and what they say.
+**In the US:** put the United States choice live first (it is on the preview since 29 December 2026). Check that they pick it by themselves. Write down what they say about the word "CV": people there say "resume".
 
 ## Before the session
 

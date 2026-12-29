@@ -1,4 +1,4 @@
-import { pickFr } from '@/content/pick';
+import { pick } from '@/content/pick';
 import type { Lang, Market, T } from '@/content/types';
 import { stageDone } from '@/lib/journey/engine';
 import type { StepKind } from '@/lib/journey/steps';
@@ -374,8 +374,7 @@ const TIPS: Record<StepKind, TipEntry> = {
 };
 
 function pickText(t: T, ui: Lang, market: Market): string {
-  if (ui === 'en') return t.en;
-  return frScreen(pickFr(t.fr, market));
+  return ui === 'en' ? pick(t, 'en', market) : frScreen(pick(t, 'fr', market));
 }
 
 function buildCheer(state: CvState, ui: Lang, market: Market): string {

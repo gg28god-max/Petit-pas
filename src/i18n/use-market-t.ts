@@ -3,19 +3,17 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback } from 'react';
 import type en from '../../messages/en.json';
+import { inNorthAmerica } from '@/content/pick';
 import type { Market } from '@/store/schema';
 import { useStore } from '@/store/store';
 
 /**
- * Which message key to use. In French, outside Canada (France and "somewhere else"), a sibling key
- * ending in __FR holds the France wording when it differs (SDD section 6.2).
+ * Which message key to use. A sibling key ending in __US holds the American wording, in both languages (R-105).
+ * In French, for France and "somewhere else", one ending in __FR holds the France wording (SDD section 6.2).
  */
 export function pickMarketKey(key: string, locale: string, market: Market, has: (key: string) => boolean): string {
-  if (locale === 'fr' && market !== 'CA') {
-    const variant = `${key}__FR`;
-    if (has(variant)) return variant;
-  }
-  return key;
+  const variant = market === 'US' ? `${key}__US` : locale === 'fr' && !inNorthAmerica(market) ? `${key}__FR` : null;
+  return variant && has(variant) ? variant : key;
 }
 
 /** Any message key, checked against messages/en.json. */
@@ -26,7 +24,7 @@ export type MessageKey = Leaves<typeof en>;
 type Values = Record<string, string | number | Date>;
 type LooseT = { (key: string, values?: Values): string; has(key: string): boolean };
 
-/** Like useTranslations(), but uses the France wording when the market calls for it. */
+/** Like useTranslations(), but uses the France or American wording when the market calls for it. */
 export function useMarketT() {
   const t = useTranslations() as unknown as LooseT;
   const locale = useLocale();

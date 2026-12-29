@@ -29,7 +29,7 @@ The app is a **static website that runs fully in the browser**. There is no serv
 3. **The journey is data.** Steps are a list of objects. A small engine decides what comes next.
 4. **One CV model.** `toCvView()` feeds the preview, the PDF and the plain text.
 5. **Plan for data loss.** Versioned saving, safe loading, "Save a copy", and friendly notices (R-61 to R-67).
-6. **Three separate settings.** App language, CV language and market (Canada, France, somewhere else) never depend on each other (R-32).
+6. **Three separate settings.** App language, CV language and market (Canada, United States, France, somewhere else) never depend on each other (R-32).
 
 ---
 
@@ -179,12 +179,12 @@ All words come from the content bible. Structured content lives in typed files i
 
 ```ts
 type Lang = 'en' | 'fr'
-type Market = 'CA' | 'FR' | 'OTHER'
+type Market = 'CA' | 'US' | 'FR' | 'OTHER'
 // French text: one string, or a Québec version and a France version (R-37)
 const Fr = z.union([z.string().min(1), z.object({ CA: z.string().min(1), FR: z.string().min(1) })])
 const T  = z.object({ en: z.string().min(1), fr: Fr })
 
-// pick(t, lang, market): 'en' → t.en; 'fr' → the string, or CA for Canada and FR for France and OTHER
+// pick(t, lang, market): 'en' → t.en; 'fr' → the string, or CA for Canada and US, and FR for France and OTHER. US English: pickEn (R-105)
 const Chip = z.object({
   id: z.string(),
   en: z.string(), enNow: z.string().optional(),     // present form for chips with a verb
@@ -392,7 +392,7 @@ All these checks are gentle hints. They never block the user.
 
 | Check | How | Shows |
 |---|---|---|
-| Looks like an insurance number (R-59) | Canada: 9 digits, in groups of 3 or not, passing the Luhn check digit test. France: 15 digits starting with 1 or 2 | `sin_warning` |
+| Looks like an insurance number (R-59) | Canada: 9 digits, in groups of 3 or not, passing the Luhn check digit test. France: 15 digits starting with 1 or 2. United States: grouped 3-2-4, or 9 digits in a row when applying there | `sin_warning` |
 | Playful email | The part before "@" is split into words. A short list of words (kept in content, reviewed by people) is matched as whole words only, so "hotmail" or "photo" never match | The tip at S1.4, once |
 | Typed in the other language (R-39) | Only for typed job titles. A small list of common words and accents for each language. Marked only when the signal is clear: at least 2 hits for the other language and none for the CV language. When unsure, it does not mark | `typed_other_lang` in the CV view |
 | Spelling (R-104) | `spelling.ts`, with lists made by `npm run spelling` (run it again when roles, skills or `spell_en` / `spell_fr` change). `known`: words of the app. `fine`: real words that look like a known one, worked out from the dictionaries, which are development tools only. A word of 5 letters or more, in neither list, and 1 slip away from a known word (2 from 9 letters) gets a suggestion. In a French CV a missing accent counts too. Loaded only where it is shown | One row for each word, at S7.1 and on the full CV |
@@ -537,7 +537,7 @@ It returns plain data that the preview, the PDF and the plain text all read (R-6
 
 ```ts
 type CvView = {
-  lang: 'en' | 'fr'; langTag: 'en-CA' | 'fr-CA' | 'fr-FR'; paper: 'LETTER' | 'A4'   // R-54
+  lang: 'en' | 'fr'; langTag: 'en-CA' | 'en-US' | 'fr-CA' | 'fr-FR'; paper: 'LETTER' | 'A4'   // R-54
   name: string; contactLine: string                                              // "Montréal, QC | 514-… | …"
   sections: Array<{ id: SectionId; heading: string; entries: Entry[] }>          // only those with content
   outline: Array<{ id: SectionId; heading: string }>                              // all of them, in order, for the CV map
@@ -595,7 +595,7 @@ When the CV language differs from the app language, each line in the preview sho
 
 | Part | Style |
 |---|---|
-| Page | Letter (612 × 792 pt) for Canada; A4 (595 × 842 pt) for France and elsewhere. Margins 54 pt (0.75 in) |
+| Page | Letter (612 × 792 pt) for Canada and the United States; A4 (595 × 842 pt) for France and elsewhere. Margins 54 pt (0.75 in) |
 | Name | 22 pt, SemiBold |
 | Contact line | 10 pt, muted ink |
 | Section heading | 13 pt, SemiBold, 0.75 pt rule under it, 14 pt space above |
@@ -799,7 +799,7 @@ A unit test recomputes these from the CSS file, for both scopes, so a token chan
 
 **The roadmap (added 22 Dec 2026, redrawn the same day after the user's Brilliant reference):** its own screen (`/path`) shows the eight stages as round 3D platforms in two tidy columns, names on the right, no line between them (`roadmap.tsx`). Every stop uses the same fixed box, so platforms and icons line up; sizes follow the width of the road (`cqw`). Done: Blurple with a tick. Here: a white platform, its icon floating in a beam of light. Ahead: dim. Every stop can be tapped: it gets a ring, its icon hops, and a panel opens right under it (`StopPanel`, R-91): what the stage is (`about_0` to `about_7`), then two to four small steps, each an icon and a name (messages `road`, `ROAD_ICONS`). A small step is a button that shows one example on a piece of paper (`SmallStep`, R-92, messages `road_more`). `tests/unit/road.test.ts` checks that the example is what the app writes. A finished stage adds "Look again" (R-13), one already reached "Open this step". One stop is open at a time, and tapping it again closes it. The stop stays under the finger when another panel closes above it. The bar at the foot (`NextStepBar`) always leads to the next step. The page opens with the next step open and in view. No movement with reduced motion or calm mode. During questions the small path stays, with a "Your path" button back to the roadmap. No leaderboard, hearts or timers.
 
-**Icons and flags (added 22 Dec 2026):** `components/icons/clay-icon.tsx` holds small clay icons drawn in code like Folio: one per stage (`stage-icons.ts`), plus experience kinds and work worlds. `flag.tsx` holds four flags. All are decoration (`aria-hidden`), always beside a word, and never on the CV (R-52). A flag stands for a place, not a language, so: English = United Kingdom; French = Québec, or France when the person applies in France or somewhere else (the same rule as the wording). The "languages you speak" step has no flags: many languages belong to several countries, and some to none.
+**Icons and flags (added 22 Dec 2026):** `components/icons/clay-icon.tsx` holds small clay icons drawn in code like Folio: one per stage (`stage-icons.ts`), plus experience kinds and work worlds. `flag.tsx` holds five flags. All are decoration (`aria-hidden`), always beside a word, and never on the CV (R-52). A flag stands for a place, not a language, so: English = United Kingdom; French = Québec, or France when the person applies in France or somewhere else (the same rule as the wording). The "languages you speak" step has no flags: many languages belong to several countries, and some to none.
 
 **Background:** a fixed Blurple glow at the top of the page, drawn with a CSS gradient. Nothing moves. Calm mode (R-47) removes it. The few dots for stars were removed on 29 Dec 2026 at the user's request (R-96).
 
@@ -1005,3 +1005,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 14, 16 CV lines and skill list | Up and down buttons only. "A lot" lines stay first, so some arrows were off in the middle of the list | `swap-list.tsx` with Motion's `Reorder`, used by `line-list.tsx` and S3.6: drag, or the same buttons, with a slide of the cards. `arranged` on the experience says the person's own order is used (`orderedCards` in `src/lib/cards.ts`). Older CVs have no `arranged` and look the same | The user's request on 29 Dec 2026 |
 | 13 Certificates | The same 7 for everyone in a country | `certificateChoices` in `src/lib/certificates.ts` picks by role. The bible table has a "For" column, and an "Every country" group (`market: 'ALL'`). IDs already saved have not changed | R-103, the user's request on 29 Dec 2026 |
 | 8.8 Checks on typed text | Insurance number, email, language | Also spelling, on the last checklist and the full CV. The lists are committed (58 KB zipped, loaded on demand), so the app ships no dictionary | R-104, the user's request on 29 Dec 2026 |
+| 6.1, 6.2 Content and messages | English is one text for every country | `pickEn` in `src/content/pick.ts` swaps the words of bible 0.4 (`generated/us-words.ts`) in our own English. `inNorthAmerica` decides paper, French wording, dates and spacing. Messages can have a `__US` version in both languages, and a content text a `us` one. `tests/unit/united-states.test.ts` checks every English word against an American dictionary | R-105, the user's request on 29 Dec 2026 |

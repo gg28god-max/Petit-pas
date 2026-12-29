@@ -8,6 +8,7 @@ import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { lessonById } from '@/content/lessons';
 import type { LessonItem, T } from '@/content/types';
+import { inNorthAmerica } from '@/content/pick';
 import { useMarketT } from '@/i18n/use-market-t';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
@@ -96,7 +97,7 @@ function ItemView({ item, answer, setAnswer }: { item: LessonItem; answer: Answe
 
   // The reason shown after a choice: France and "somewhere else" may have their own (L2).
   const reasonFor = (it: { reason: T; reasonElsewhere?: T }) => (
-    <Reason text={say(it.reasonElsewhere && market !== 'CA' ? it.reasonElsewhere : it.reason)} right={answer === 'right'} />
+    <Reason text={say(it.reasonElsewhere && !inNorthAmerica(market) ? it.reasonElsewhere : it.reason)} right={answer === 'right'} />
   );
 
   if (item.type === 'sort2' || item.type === 'trueFalse') {

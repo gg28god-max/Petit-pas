@@ -105,7 +105,7 @@ it('writes the sample PDFs', async () => {
   const { CvState } = await import('@/store/schema');
   const state = CvState.parse(JSON.parse(readFileSync('tests/fixtures/walkthrough.json', 'utf8')));
   mkdirSync('reports/samples', { recursive: true });
-  for (const [lang, market] of [['en', 'CA'], ['fr', 'CA'], ['fr', 'FR']] as const) {
+  for (const [lang, market] of [['en', 'CA'], ['en', 'US'], ['fr', 'CA'], ['fr', 'US'], ['fr', 'FR']] as const) {
     const { blob, pages } = await makePdf(toCvView(state, lang, market), `${process.cwd()}/public`);
     writeFileSync(`reports/samples/sample-${lang}-${market}.pdf`, new Uint8Array(await blob.arrayBuffer()));
     if (pages !== 1) throw new Error(`sample ${lang}-${market} has ${pages} pages`);

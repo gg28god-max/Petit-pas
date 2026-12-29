@@ -11,8 +11,9 @@ This file holds every word the app shows or writes, in English and French. Code 
 
 ### 0.1 Language and market marks
 
-- French text is Québec French by default. Where France says it differently, the France version follows: « tablettes » · *France:* « rayons ». "Somewhere else" uses the France version (R-37).
-- English is the same everywhere. Where spelling differs, we use Canadian spelling and avoid the word if we can.
+- French text is Québec French by default. Where France says it differently, the France version follows: « tablettes » · *France:* « rayons ». "Somewhere else" uses the France version, and the United States uses the Québec version (R-37).
+- English is the same everywhere, with Canadian spelling. For the United States, the words of section 0.4 are swapped for the American ones, on the screen and on the CV (R-105).
+- A few texts change more than one word in the United States. The American version follows, in either language: "514-555-0123" · *United States:* "312-555-0123".
 - `Fr` means the French version. `En` means the English version.
 
 ### 0.2 How a CV line is written
@@ -39,6 +40,30 @@ Each task card has a line pattern in each language. When the user taps chips, th
 ### 0.3 IDs
 
 Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U01`, `R01` (shops), `O01`, `D01`, `S01`, `C01`. Role kits (section 8.7): `it`, with cards `IT1`, and `T01` for cards several kits share. Soft skills start with `s.`, hard skills with `h.`, knowledge with `k.`. Steps are `S0.1` and so on (PRD section 5.2). Lessons are `L1` to `L8`.
+
+### 0.4 American words (R-105)
+
+Used in English when the person is applying in the United States. Whole words only, capitals kept. Only our own words: what the person typed is never changed.
+
+| Here | United States |
+|---|---|
+| behaviour | behavior |
+| centre | center |
+| colour | color |
+| colours | colors |
+| counsellor | counselor |
+| labourer | laborer |
+| licence | license |
+| licences | licenses |
+| modelling | modeling |
+| neighbour | neighbor |
+| neighbours | neighbors |
+| neighbourhood | neighborhood |
+| neighbourhoods | neighborhoods |
+| parcels | packages |
+| practising | practicing |
+| tills | registers |
+| washrooms | restrooms |
 
 ---
 
@@ -153,7 +178,7 @@ Folio never addresses the user with an adjective.
 | erase_confirm | This erases your CV and progress from this device. It can't be undone. Save a copy first? | Cela efface votre CV et votre progression sur cet appareil. C'est définitif. Enregistrer une copie d'abord ? |
 | erase_yes | Erase everything | Tout effacer |
 | open_replace | This replaces what's on this device with the copy. Continue? | La copie va remplacer ce qui est sur cet appareil. Continuer ? |
-| sin_warning | This looks like a social insurance number. Never put it on a CV. | Cela ressemble à un numéro d'assurance sociale. Ne le mettez jamais sur un CV. · *France:* Cela ressemble à un numéro de sécurité sociale. Ne le mettez jamais sur un CV. |
+| sin_warning | This looks like a social insurance number. Never put it on a CV. · *United States:* This looks like a Social Security number. Never put it on a CV. | Cela ressemble à un numéro d'assurance sociale. Ne le mettez jamais sur un CV. · *France:* Cela ressemble à un numéro de sécurité sociale. Ne le mettez jamais sur un CV. · *United States:* Cela ressemble à un numéro de sécurité sociale. Ne le mettez jamais sur un CV. |
 | typed_other_lang | Written in {lang}. Add a {cvLang} version? | Écrit en {lang}. Ajouter une version en {cvLang} ? |
 | page_count_over | Your CV is {n} pages. One page is easier to read. Try hiding a line or two. | Votre CV fait {n} pages. Une page se lit plus facilement. Essayez de masquer une ligne ou deux. |
 
@@ -246,14 +271,15 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | part_help_education | School and courses | Études et formations |
 | part_help_skills | What you can do, what you know, how you work | Ce que vous savez faire, ce que vous connaissez, votre façon de travailler |
 | part_help_languages | The languages you speak | Les langues que vous parlez |
-| part_help_certs | First aid, licences and more | Secourisme, permis et autres |
+| part_help_certs | First aid, licences and more · *United States:* First aid, licenses and more | Secourisme, permis et autres |
 | market_ca | Canada † | Canada |
+| market_us | United States † | États-Unis |
 | market_fr | France † | France |
 | market_other | Somewhere else † | Ailleurs |
 | example_name | Amina Diallo † | Amina Diallo |
-| example_city | Montréal, QC † | Montréal, QC · *France:* Lyon |
+| example_city | Montréal, QC † · *United States:* Chicago, IL | Montréal, QC · *France:* Lyon · *United States:* Chicago, IL |
 | city_help | City is enough. No full address needed. † | La ville suffit. Pas besoin d'adresse complète. |
-| example_phone | 514-555-0123 † | 514-555-0123 · *France:* 06 12 34 56 78 |
+| example_phone | 514-555-0123 † · *United States:* 312-555-0123 | 514-555-0123 · *France:* 06 12 34 56 78 · *United States:* 312-555-0123 |
 | example_email | amina.diallo@example.com | amina.diallo@example.com |
 | email_tip | Tip: firstname.lastname@… looks more professional. Keep yours if you like it. † | Astuce : prenom.nom@… fait plus professionnel. Gardez la vôtre si elle vous plaît. |
 | kind_paid | A paid job † | Un emploi payé |
@@ -298,7 +324,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | role_clear_search | Clear search | Effacer la recherche |
 | title_form | On your CV: | Sur votre CV : |
 | place_label | Place (optional) | Lieu (facultatif) |
-| place_example | Café du Coin, Montréal | Café du Coin, Montréal · *France:* Café du Coin, Lyon |
+| place_example | Café du Coin, Montréal · *United States:* Corner Café, Chicago | Café du Coin, Montréal · *France:* Café du Coin, Lyon · *United States:* Corner Café, Chicago |
 | start_label | Started | Début |
 | end_label | Ended | Fin |
 | month | Month | Mois |
@@ -424,11 +450,11 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | Key | English | Français |
 |---|---|---|
 | example | Example | Exemple |
-| s0_1_cv | Canada | Canada · *France:* France |
+| s0_1_cv | Canada · *United States:* United States | Canada · *France:* France · *United States:* États-Unis |
 | s0_2_cv | English | Français |
 | s1_1_cv | Amina Diallo | Amina Diallo |
-| s1_2_cv | Montréal, QC | Montréal, QC · *France:* Lyon |
-| s1_3_cv | 514-555-0123 \| amina.diallo@example.com | 514-555-0123 \| amina.diallo@example.com · *France:* 06 12 34 56 78 \| amina.diallo@example.com |
+| s1_2_cv | Montréal, QC · *United States:* Chicago, IL | Montréal, QC · *France:* Lyon · *United States:* Chicago, IL |
+| s1_3_cv | 514-555-0123 \| amina.diallo@example.com · *United States:* 312-555-0123 \| amina.diallo@example.com | 514-555-0123 \| amina.diallo@example.com · *France:* 06 12 34 56 78 \| amina.diallo@example.com · *United States:* 312-555-0123 \| amina.diallo@example.com |
 | s2_1_cv | Babysitter | Gardienne d'enfants ou Gardien d'enfants · *France:* Baby-sitter |
 | s2_2_cv | Local family, 2023 – 2025 | Famille du quartier, 2023 à 2025 · *France:* Famille du quartier, 2023 – 2025 |
 | s2_3_cv | Cared for 2 or 3 children, including meals and homework | Garde de 2 ou 3 enfants : repas et devoirs |
@@ -437,12 +463,12 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | s3_2_cv | Protecting personal information | Protection des renseignements personnels · *France:* Protection des données personnelles |
 | s3_3_cv | Calm under pressure | Sang-froid |
 | s3_4_cv | Childcare, Homework help | Garde d'enfants, aide aux devoirs |
-| s4_1_cv | High school diploma | Diplôme d'études secondaires (DES) · *France:* Baccalauréat |
+| s4_1_cv | High school diploma | Diplôme d'études secondaires (DES) · *France:* Baccalauréat · *United States:* Diplôme d'études secondaires |
 | s4_2_cv | Maple High School | École des Érables · *France:* Lycée des Tilleuls |
 | s4_3_cv | 2023 | 2023 |
 | s5_1_cv | English, Spanish | Français, Espagnol |
 | s5_2_cv | Spanish: Intermediate | Espagnol : intermédiaire |
-| s5_3_cv | Babysitting course | Cours de gardiens avertis · *France:* PSC1 (prévention et secours civiques) |
+| s5_3_cv | Babysitting course · *United States:* Babysitting certification | Cours de gardiens avertis · *France:* PSC1 (prévention et secours civiques) · *United States:* Certification en garde d'enfants |
 | s6_1_cv | 1 to 2 years of childcare experience… | 1 à 2 ans d'expérience en garde d'enfants… |
 | s6_2_cv | Strengths: reliability and calm under pressure | Atouts : fiabilité et sang-froid |
 | s6_3_cv | Looking for a part-time job | À la recherche d'un emploi à temps partiel |
@@ -458,7 +484,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
 | S0.1 | The first hello (section 2) | Start screen: tagline, "Let's start", buttons "English" / « Français » for the app. Then Folio's hello on its own screen, with the privacy line |
-| S0.2 | Where are you applying? / Où allez-vous postuler ? | Canada · France · Somewhere else / Ailleurs |
+| S0.2 | Where are you applying? / Où allez-vous postuler ? | Canada · United States / États-Unis · France · Somewhere else / Ailleurs |
 | S0.3 | Which language for your CV? You can switch later. / Dans quelle langue sera votre CV ? Vous pourrez changer plus tard. | English · Français. The default matches the app language |
 | S1.1 | What's your name, as you want it on your CV? / Quel nom voulez-vous sur votre CV ? | Typed. Example: "Amina Diallo" |
 | S1.2 | Which city do you live in? / Dans quelle ville habitez-vous ? | Typed. Example: "Montréal, QC" · *France:* « Lyon ». Help: "City is enough. No full address needed." / « La ville suffit. Pas besoin d'adresse complète. » |
@@ -490,7 +516,7 @@ Two-way sort. Buttons: Keep / Cut · On garde / On enlève.
 |---|---|---|---|
 | 1 | Your city / Votre ville | Keep | Recruiters like to know where you are. City is enough. / On aime savoir où vous êtes. La ville suffit. |
 | 2 | Your photo / Votre photo | Cut | Canada: Photos aren't expected here, and they can invite bias. France: It's optional. We leave it out to keep things fair and simple. / Canada : Ce n'est pas l'usage ici, et cela peut créer des biais. France : C'est facultatif. On la laisse de côté pour rester simple et équitable. |
-| 3 | Your social insurance number / Votre numéro d'assurance sociale · *France:* Votre numéro de sécurité sociale | Cut | Never on a CV. Keep it private. / Jamais sur un CV. Gardez-le pour vous. |
+| 3 | Your social insurance number / Votre numéro d'assurance sociale · *France:* Votre numéro de sécurité sociale · *United States:* Your Social Security number / Votre numéro de sécurité sociale | Cut | Never on a CV. Keep it private. / Jamais sur un CV. Gardez-le pour vous. |
 | Outro | | | You just sorted like a recruiter. / Vous venez de trier comme une recruteuse ou un recruteur. |
 
 ### L3. Your life counts · Votre vécu compte
@@ -2300,6 +2326,14 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | | ca.bachelor | Bachelor's degree | Baccalauréat |
 | | ca.master | Master's degree | Maîtrise |
 | | ca.foreign | Diploma from another country | Diplôme obtenu à l'étranger |
+| United States | us.hs | High school diploma | Diplôme d'études secondaires |
+| | us.ged | GED (high school equivalency) | GED (équivalence d'études secondaires) |
+| | us.trade | Trade or apprenticeship certificate | Certificat de métier ou d'apprentissage |
+| | us.ccert | College certificate | Certificat d'études collégiales ou universitaires |
+| | us.associate | Associate degree | Associate degree (2 ans d'études supérieures) |
+| | us.bachelor | Bachelor's degree | Baccalauréat (bachelor's degree) |
+| | us.master | Master's degree | Maîtrise (master's degree) |
+| | us.foreign | Diploma from another country | Diplôme obtenu à l'étranger |
 | France | fr.brevet | Brevet (lower secondary) | Diplôme national du brevet |
 | | fr.cap | CAP (vocational certificate) | CAP |
 | | fr.bac | Baccalauréat (high school diploma) | Baccalauréat |
@@ -2316,7 +2350,7 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | | ot.master | Master's degree | Master ou maîtrise |
 | | ot.other | Other diploma | Autre diplôme |
 
-The English CV keeps the French acronyms (DEC, BTS) because employers search for them.
+The English CV keeps the French acronyms (DEC, BTS) because employers search for them. For the same reason, the French CV keeps the American names (GED, associate degree). The American levels follow the list of the US Census Bureau (looked up on 29 Dec 2026).
 
 ---
 
@@ -2339,7 +2373,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 
 ## 13. Certificates
 
-**For:** the role IDs a certificate goes with (R-103). "basic" is for everyone: it is shown when the role is not known, or has fewer than 3 of its own. The order here is the order on the screen. "Every country" comes after the country's own. Looked up on 29 Dec 2026: Smart Serve, ProServe, Serving It Right, ASP Construction, the Québec security licence, PDSP, DAFA, CNAPS, SSIAP 1, CACES R489, PRAP 2S, CompTIA A+ and Network+, AWS Cloud Practitioner, QuickBooks and the Google Career Certificates. The other names still need a check, and so does the French. The choice of roles is ours, not a count of job ads.
+**For:** the role IDs a certificate goes with (R-103). "basic" is for everyone: it is shown when the role is not known, or has fewer than 3 of its own. The order here is the order on the screen. "Every country" comes after the country's own. Looked up on 29 Dec 2026: Smart Serve, ProServe, Serving It Right, ASP Construction, the Québec security licence, PDSP, DAFA, CNAPS, SSIAP 1, CACES R489, PRAP 2S, CompTIA A+ and Network+, AWS Cloud Practitioner, QuickBooks and the Google Career Certificates. **United States** (same day): ServSafe, TIPS, OSHA 10, the forklift rule, ASE Entry-Level, CDL and its hazmat endorsement, the California guard card, CNA, CPhT, the dental CDA, the child care CDA, Red Cross lifeguarding, babysitting and CPR, Mental Health First Aid, SIE, FAA Part 107 and pesticide applicators. They were checked in search extracts from the official sites, not on the full pages. Many of these rules change by state, so the names are general. The other names still need a check, and so does the French. The choice of roles is ours, not a count of job ads.
 
 | Market | ID | En | Fr | For |
 |---|---|---|---|---|
@@ -2370,6 +2404,31 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | ca.pesticide | Pesticide certificate | Certificat pour l'application de pesticides | landscaper, farm-worker |
 | | ca.whmis | WHMIS | SIMDUT | basic, cleaner, housekeeper, janitor, maintenance, production-worker, warehouse-clerk, order-picker, shipping-clerk, forklift, stock, construction, labourer, painter, electrician-apprentice, plumber-apprentice, mechanic-helper, landscaper, farm-worker, kitchen, dishwasher, cook, grocery-clerk, salon-assistant, vet-assistant, dental-assistant, psw, environmental-assistant, environmental-research |
 | | ca.licence | Driver's licence (Class 5) | Permis de conduire (classe 5) | basic, delivery-driver, mover, sales-rep, landscaper, home-aide, community-worker, construction, mechanic-helper, electrician-apprentice, plumber-apprentice, painter, maintenance, petsitter, event-staff, family-helper |
+| United States | us.food | Food handler card | Carte d'hygiène alimentaire (food handler card) | basic, server, barista, cook, kitchen, host, dishwasher, busser, prepcook, baker, counter-clerk, bartender, grocery-clerk, food-bank |
+| | us.servsafe | ServSafe Manager | ServSafe Manager | cook, kitchen, prepcook, baker, barista |
+| | us.alcohol | Responsible alcohol service (TIPS or ServSafe Alcohol) | Service responsable de l'alcool (TIPS ou ServSafe Alcohol) | server, bartender, host, busser, event-staff |
+| | us.osha10 | OSHA 10-hour card | Carte OSHA 10 heures | construction, labourer, painter, electrician-apprentice, plumber-apprentice, maintenance, production-worker, warehouse-clerk, forklift, mechanic-helper |
+| | us.forklift | Forklift operator certification | Attestation de cariste | forklift, warehouse-clerk, order-picker, shipping-clerk, stock, production-worker, labourer, mover |
+| | us.ase | ASE Entry-Level Certification | ASE Entry-Level Certification | mechanic-helper |
+| | us.cdl | Commercial driver's license (CDL) | Permis de conduire commercial (CDL) | truck-driver |
+| | us.hazmat | Hazardous materials endorsement (CDL) | Mention matières dangereuses (CDL) | truck-driver |
+| | us.security | Security guard license (guard card) | Permis d'agent de sécurité (guard card) | security-guard, event-staff |
+| | us.cna | Certified Nursing Assistant (CNA) | Certified Nursing Assistant (CNA) | psw, nurse, home-aide, caregiver |
+| | us.hha | Home Health Aide certificate (HHA) | Certificat Home Health Aide (HHA) | home-aide, psw, caregiver |
+| | us.pharmacy | Certified Pharmacy Technician (CPhT) | Certified Pharmacy Technician (CPhT) | pharmacy-tech |
+| | us.dental | Certified Dental Assistant (CDA) | Certified Dental Assistant (CDA) | dental-assistant |
+| | us.child | Child Development Associate (CDA) | Child Development Associate (CDA) | daycare-educator, teachers-aide |
+| | us.coach | Coaching certification | Certification d'entraînement sportif | coach, team |
+| | us.lifeguard | Lifeguard certification | Certification de sauvetage aquatique | lifeguard, camp |
+| | us.babysitter | Babysitting certification | Certification en garde d'enfants | babysitter, camp, daycare-educator, family-helper |
+| | us.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | us.mind | Mental Health First Aid | Premiers soins en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
+| | us.sie | Securities Industry Essentials (SIE) exam | Examen Securities Industry Essentials (SIE) | bank-teller |
+| | us.notary | Notary public | Notary public | legal-assistant, bank-teller |
+| | us.translator | ATA-certified translator title | Titre de traduction certifiée (ATA) | translator |
+| | us.drone | Drone pilot certificate (FAA Part 107) | Certificat de pilote de drone (FAA Part 107) | photographer, video, gis-technician |
+| | us.pesticide | Pesticide applicator certification | Certification pour l'application de pesticides | landscaper, farm-worker |
+| | us.license | Driver's license | Permis de conduire | basic, delivery-driver, mover, sales-rep, landscaper, home-aide, community-worker, construction, mechanic-helper, electrician-apprentice, plumber-apprentice, painter, maintenance, petsitter, event-staff, family-helper |
 | France | fr.haccp | Food hygiene training (HACCP) | Formation en hygiène alimentaire (HACCP) | basic, server, barista, cook, kitchen, host, dishwasher, busser, prepcook, baker, counter-clerk, bartender, grocery-clerk, food-bank |
 | | fr.caces | Forklift certificate (CACES) | CACES | forklift, warehouse-clerk, order-picker, shipping-clerk, stock, production-worker, labourer, mover |
 | | fr.nacelle | Aerial platform certificate (CACES R486) | CACES nacelle (R486) | construction, painter, electrician-apprentice, maintenance |

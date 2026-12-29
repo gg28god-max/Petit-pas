@@ -24,7 +24,7 @@ export function useSpelling(state: CvState): { typed: boolean; slips: Slip[] } {
       live = false;
     };
   }, [any]);
-  const slips = useMemo(() => check?.findSlips(typed, state.keptWords) ?? [], [check, typed, state.keptWords]);
+  const slips = useMemo(() => check?.findSlips(typed, state.keptWords, state.settings.market) ?? [], [check, typed, state.keptWords, state.settings.market]);
   return { typed: any && check !== null, slips };
 }
 

@@ -4,7 +4,7 @@ import { cardFor, orderedCards } from '@/lib/cards';
 import { roleById } from '@/content/roles';
 import { certificates, cvWords, education as educationLevels, introDurations, introFields, introGoals, introPatterns, languageLadder, languages as languageNames } from '@/content/generated/lists';
 import { skillLabels } from '@/content/generated/skills';
-import { pick, pickFr } from '@/content/pick';
+import { inNorthAmerica, pick, pickEn, pickFr } from '@/content/pick';
 import type { Lang, Market } from '@/content/types';
 import { formatRange } from '@/lib/dates';
 import { visibleCards } from '@/lib/journey/engine';
@@ -31,7 +31,7 @@ export type CvEntry = {
 export type CvSection = { id: SectionId; heading: string; entries: CvEntry[]; lines: CvLine[] };
 export type CvView = {
   lang: Lang;
-  langTag: 'en-CA' | 'fr-CA' | 'fr-FR';
+  langTag: 'en-CA' | 'en-US' | 'fr-CA' | 'fr-FR';
   paper: 'LETTER' | 'A4';
   name: string;
   contactLine: string;
@@ -53,7 +53,7 @@ const typo = (text: string, lang: Lang, market: Market) => (lang === 'fr' ? frTy
 function roleTitle(exp: Experience, lang: Lang, market: Market): { title: string; otherLang?: boolean } {
   if (exp.roleId) {
     const role = roleById(exp.roleId, exp.decks);
-    if (role) return { title: lang === 'en' ? role.en : pickFr(role.fr[exp.titleForm], market) };
+    if (role) return { title: lang === 'en' ? pickEn(role.en, market) : pickFr(role.fr[exp.titleForm], market) };
   }
   const typed = exp.customTitle;
   if (typed?.[lang]?.trim()) return { title: typed[lang].trim() };
@@ -208,8 +208,8 @@ export function toCvView(state: CvState, lang: Lang, market: Market, withHidden 
   const c = state.contact;
   return {
     lang,
-    langTag: lang === 'en' ? 'en-CA' : market === 'CA' ? 'fr-CA' : 'fr-FR',
-    paper: market === 'CA' ? 'LETTER' : 'A4',
+    langTag: lang === 'en' ? (market === 'US' ? 'en-US' : 'en-CA') : inNorthAmerica(market) ? 'fr-CA' : 'fr-FR',
+    paper: inNorthAmerica(market) ? 'LETTER' : 'A4',
     name: c.name.trim(),
     contactLine: [c.city, c.phone, c.email].map((x) => x.trim()).filter(Boolean).join(' | '),
     sections,

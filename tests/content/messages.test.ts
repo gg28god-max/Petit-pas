@@ -41,6 +41,12 @@ describe('messages parity', () => {
     }
   });
 
+  it('only adds American variants for keys that exist (R-105)', () => {
+    const us = [...enMap.keys()].filter((key) => key.endsWith('__US'));
+    expect(us.length).toBeGreaterThan(0);
+    for (const key of us) expect(enMap.has(key.slice(0, -4)), key).toBe(true);
+  });
+
   it.each([...frMap.keys()])('%s uses the same placeholders as English', (key) => {
     const english = enMap.get(key.replace(/__FR$/, '')) ?? '';
     expect(args(frMap.get(key) ?? '')).toEqual(args(english));

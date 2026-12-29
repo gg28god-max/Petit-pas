@@ -1,4 +1,5 @@
 import { skills as allSkills } from '@/content/generated/skills';
+import { pickEn } from '@/content/pick';
 import type { Lang, Skill } from '@/content/types';
 import { normalizeText, withinOneEdit } from '@/lib/roles/match';
 import type { CvState } from '@/store/schema';
@@ -12,7 +13,7 @@ export const OWN_MAX = 40;
 /** "Node.js", "node js" and "NodeJS" are the same word here. "C", "C#" and "C++" are not. */
 const squash = (text: string) => normalizeText(text).replace(/ /g, '');
 
-const namesOf = (s: Skill, lang: Lang): string[] => [...(lang === 'en' ? [s.name.en] : typeof s.name.fr === 'string' ? [s.name.fr] : Object.values(s.name.fr)), ...(s.also ?? [])];
+const namesOf = (s: Skill, lang: Lang): string[] => [...(lang === 'en' ? [s.name.en, pickEn(s.name.en, 'US')] : typeof s.name.fr === 'string' ? [s.name.fr] : Object.values(s.name.fr)), ...(s.also ?? [])];
 
 const indexOf = (lang: Lang) =>
   allSkills

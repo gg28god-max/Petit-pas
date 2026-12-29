@@ -1,3 +1,4 @@
+import { inNorthAmerica } from '@/content/pick';
 import type { Market } from '@/content/types';
 
 export const NBSP = '\u00A0';
@@ -5,15 +6,15 @@ export const NNBSP = '\u202F';
 
 /**
  * French typography by market (SDD section 11.3). Content is written with ordinary spaces.
- * Canada: no-break space before ":" and inside « », no space before ; ! ?
+ * Canada and the United States: no-break space before ":" and inside « », no space before ; ! ?
  * France: no-break space before ":", narrow no-break space before ; ! ? and inside « ».
  * Thousands ("1 000") take a no-break space (Canada) or a narrow one (France).
  */
 export function frTypography(text: string, market: Market): string {
-  const thin = market === 'CA' ? NBSP : NNBSP;
+  const thin = inNorthAmerica(market) ? NBSP : NNBSP;
   return text
     .replace(/[ \u00A0\u202F]+:/g, `${NBSP}:`)
-    .replace(/[ \u00A0\u202F]*([;!?])/g, market === 'CA' ? '$1' : `${NNBSP}$1`)
+    .replace(/[ \u00A0\u202F]*([;!?])/g, inNorthAmerica(market) ? '$1' : `${NNBSP}$1`)
     .replace(/«[ \u00A0\u202F]*/g, `«${thin}`)
     .replace(/[ \u00A0\u202F]*»/g, `${thin}»`)
     .replace(/(\d)[ \u00A0\u202F](\d{3})(?!\d)/g, `$1${thin}$2`);

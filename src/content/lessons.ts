@@ -76,6 +76,7 @@ export const lessons: Lesson[] = [
         text: {
           en: 'Your social insurance number',
           fr: { CA: 'Votre numéro d’assurance sociale', FR: 'Votre numéro de sécurité sociale' },
+          us: { en: 'Your Social Security number', fr: 'Votre numéro de sécurité sociale' },
         },
         buttons: [keep, cut],
         answer: 1,

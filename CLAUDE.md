@@ -38,7 +38,7 @@ If documents disagree: PRD wins on *what*, the content bible on *words*, the SDD
 ## Always
 
 - **English and French together.** Every content item and message key exists in both, or the build fails (`npm run content:check`).
-- French: Québec wording by default, France variant where it differs (France and "somewhere else" use it). « vous », gender-neutral wording, CV lines start with a noun of action.
+- French: Québec wording by default, France variant where it differs (France and "somewhere else" use it; the United States uses Québec wording). English: Canadian spelling; American words for the United States are in bible 0.4. « vous », gender-neutral wording, CV lines start with a noun of action.
 - **Store choices, not sentences.** Card and chip IDs in the store; lines are rebuilt from content.
 - Content lives in `src/content/` and `messages/`, copied from the content bible. Don't invent user-facing text in components. `messages/*.json` are generated: edit the bible, then run `npm run messages`.
 - Sound is **off** at first visit. Respect reduced motion (`MotionConfig reducedMotion`) and calm mode.
@@ -49,6 +49,6 @@ If documents disagree: PRD wins on *what*, the content bible on *words*, the SDD
 
 - Check library facts marked "Check at T-xx" in the SDD against the official docs before relying on them.
 - If a tool or connection fails, say so straight away. Don't guess around it.
-- When you give the user a link to check a change, open it exactly where the change is: `<preview>/en/see?at=<step>` (add `&job=support` for the skill questions inside a job, `&page=/path` or `&page=/cv` for other pages, and `&show=lines-1` to scroll to a part of it by its id). Several changed screens: one link each. Previews only, never the live site.
+- When you give the user a link to check a change, open it exactly where the change is: `<preview>/en/see?at=<step>` (add `&job=support` for the skill questions inside a job, `&page=/path` or `&page=/cv` for other pages, `&market=US`, `FR` or `OTHER` for another country, and `&show=lines-1` to scroll to a part of it by its id). Several changed screens: one link each. Previews only, never the live site.
 - Commit or push only when asked. Commit messages end with the co-author line given in the session.
 - Before finishing a task: `npm run typecheck`, `npm run lint`, `npm run test`; before a checkpoint: `npm run verify`.

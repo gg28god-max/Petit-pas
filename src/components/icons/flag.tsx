@@ -2,7 +2,7 @@ import { useId } from 'react';
 import type { Lang } from '@/content/types';
 import { cn } from '@/lib/utils';
 
-export type FlagName = 'ca' | 'qc' | 'fr' | 'uk';
+export type FlagName = 'ca' | 'us' | 'qc' | 'fr' | 'uk';
 
 /**
  * The flag beside a language. A flag stands for a place, not a language, so the language name is always
@@ -47,6 +47,16 @@ export function Flag({ name, className }: { name: FlagName; className?: string }
             <rect x={5.5} y={5.5} width={9.5} height={27} fill={RED} />
             <rect x={33} y={5.5} width={9.5} height={27} fill={RED} />
             <path d={MAPLE} transform="translate(24 19)" fill={RED} />
+          </>
+        ) : name === 'us' ? (
+          <>
+            <rect x={5.5} y={5.5} width={37} height={27} fill={PAPER} />
+            {/* Seven stripes and nine stars: at this size, thirteen and fifty are a blur. */}
+            {[0, 2, 4, 6].map((n) => (
+              <rect key={n} x={5.5} y={5.5 + (n * 27) / 7} width={37} height={27 / 7} fill={RED} />
+            ))}
+            <rect x={5.5} y={5.5} width={17} height={(27 / 7) * 4} fill={UK_BLUE} />
+            {[9.6, 13.2, 16.8].flatMap((y) => [10, 14.2, 18.4].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r={0.95} fill={PAPER} />))}
           </>
         ) : name === 'fr' ? (
           <>

@@ -1,4 +1,4 @@
-import { pickFr } from '@/content/pick';
+import { pickEn, pickFr } from '@/content/pick';
 import { rows as allRows } from '@/content/generated/decks';
 import type { Card, ChipRow, Lang, Market } from '@/content/types';
 import { type FilledPart, fillPattern, fillPatternParts, type Picks } from '@/lib/pattern/fill';
@@ -26,7 +26,7 @@ export function cardLine(card: Card, o: LineOptions): string {
   const fill = { lang: o.lang, market: o.market, picks: o.picks, rows: o.rows ?? allRows, present: o.present };
   if (o.lang === 'en') {
     const verb = o.present ? card.en.present : card.en.past;
-    return fillPattern(`${verb} ${card.en.rest}`, fill);
+    return pickEn(fillPattern(`${verb} ${card.en.rest}`, fill), o.market);
   }
   return frTypography(fillPattern(pickFr(card.fr, o.market), fill), o.market);
 }
@@ -48,7 +48,7 @@ export function cardLineParts(card: Card, o: LinePartsOptions): FilledPart[] {
   };
   const pattern = o.lang === 'en' ? `${o.present ? card.en.present : card.en.past} ${card.en.rest}` : pickFr(card.fr, o.market);
   const parts = fillPatternParts(pattern, fill);
-  if (o.lang === 'en') return parts;
+  if (o.lang === 'en') return parts.map((p) => (p.text ? { ...p, text: pickEn(p.text, o.market) } : p));
   return parts.map((p) => {
     if (p.kind === 'slot') return p.text ? { ...p, text: frTypography(p.text, o.market) } : p;
     // Preserve intentional boundary spaces while applying French typography (including NBSP before : ; ? !)

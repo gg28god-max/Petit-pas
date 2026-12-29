@@ -1,5 +1,5 @@
 import { checkWords } from '@/content/generated/lists';
-import type { Lang } from '@/content/types';
+import type { Lang, Market } from '@/content/types';
 
 // Gentle checks on typed text (SDD section 8.8). Hints only: they never block anyone.
 
@@ -16,8 +16,13 @@ function luhn(digits: string): boolean {
   return sum % 10 === 0;
 }
 
-/** Canada: 9 digits (grouped by 3 or not) passing Luhn. France: 15 digits starting with 1 or 2 (R-59). */
-export function looksLikeInsuranceNumber(text: string): boolean {
+/**
+ * Canada: 9 digits (grouped by 3 or not) passing Luhn. France: 15 digits starting with 1 or 2 (R-59).
+ * United States: grouped 3-2-4, wherever the person applies, as no phone number looks like that. Nine digits in a row only count
+ * when applying there. Numbers never given out are left alone: 000, 666 or 9xx, then 00, then 0000. */
+export function looksLikeInsuranceNumber(text: string, market: Market = 'CA'): boolean {
+  if (/(?<![\d-])(?!000|666|9)\d{3}([ -])(?!00)\d{2}\1(?!0000)\d{4}(?![\d-])/.test(text)) return true;
+  if (market === 'US' && /(?<![\d-])(?!000|666|9)\d{3}(?!00)\d{2}(?!0000)\d{4}(?![\d-])/.test(text)) return true;
   for (const m of text.matchAll(/\b\d{3}[ -]?\d{3}[ -]?\d{3}\b/g)) {
     const digits = m[0].replace(/\D/g, '');
     if (digits.length === 9 && luhn(digits)) return true;

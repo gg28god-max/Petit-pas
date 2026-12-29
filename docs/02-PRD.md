@@ -55,7 +55,7 @@
 | Same test: "Every line is true for me" | At least 5 say yes | Before launch |
 | Same test: "I felt judged at some point" | Nobody says yes | Before launch |
 | English/French parity | 100% of content in both languages | Checkpoint 4 |
-| PDF text check | All test CVs pass in 2 languages and 3 markets | Checkpoint 4 |
+| PDF text check | All test CVs pass in 2 languages and 4 markets | Checkpoint 4 |
 | Accessibility | Keyboard-only journey passes. No serious automated issues. Lighthouse accessibility 95 or more | Checkpoint 4 |
 | Speed | Lighthouse performance 90 or more on mobile, for the journey page | Checkpoint 4 |
 
@@ -126,6 +126,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-102 | **The skills you showed** (the user's request, 29 Dec 2026: the flip and the page after it confused people). One screen replaces both. It asks "Which skills do you want on your CV?", says "We found these in your answers", then lists up to 6. (The first title, "What you did shows these skills", was not clear: it told, but didn't ask.) Each row has the skill's name and, under it, the person's own answer that shows it. One tap adds it to the CV, another takes it off. Nothing is ticked in advance. A skill left without a tick is not lost: it comes back on the skill list, which has the same rows. There, the skills on the CV are put in order like the lines (R-23): grab a card, or use the arrows |
 | R-103 | **Certificates for your job** (the user's request, 29 Dec 2026). S5.3 first offers up to 8 certificates that go with the roles the person picked, each job in turn. A role with fewer than 3 of its own also gets the ones for everyone, such as first aid; with no known role, only those. "Show me more" adds the others, 10 at a time. Certificates already chosen always show. The lists are ours (bible 13), and are never called "required" or "most asked for" |
 | R-104 | **A gentle spelling check** (the user's request, 29 Dec 2026; research in `10-why-cvs-are-hard.md`). It looks only at what the person typed: job titles, places, schools, programs, tools and languages. Never their name, city or contact details. It asks about a word only when it is not a real English or French word and is very close to one we know. It shows on the last checklist (S7.1) and on the full CV, one row for each word: "Change to …" or "Keep it as is". A kept word is never asked about again. Nothing is changed without a tap, and nothing blocks the download. It works on the device: no request, no AI |
+| R-105 | **The United States** (the user's request, 29 Dec 2026; research in `13-cv-rules-by-country.md`). A fourth choice at S0.2. It sets Letter paper, American spelling for everything we write in English, American diplomas and certificates, American examples, and the Social Security number warning. A French CV for the United States uses Québec wording. What the person typed is never respelled. The app still says "CV", not "resume", in every country |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -135,7 +136,7 @@ The lessons in this table are not shown for now (see above). Step and lesson IDs
 
 | Stage | Steps | What lands on the CV |
 |---|---|---|
-| **0 Start** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
+| **0 Start** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / United States / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
 | **1 Name and contact** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. Folio moves when the name appears |
 | **2 Work Experience** (coral) | Lesson L3 · S2.0 Short intro (R-93), off for now · then for each experience: S2.1 Kind (eight choices, R-94) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · with a role kit, "Your skills" (R-77): S2.4b Tools, S2.4e Topics, S2.4c What you can do, S2.4d What people count on you for · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 The skills this experience shows (R-102) · S2.8 Another experience? | Experience entries and lines. Skills found |
 | **3 Skills** (mint) | Lesson L6 · S3.0 Short intro (R-93), off for now · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.4b Your best tools (R-78), S3.5, S3.5b What you needed to know, S3.5e Your best topics (R-78), S3.5c–S3.5d two situations, S3.6. S3.4 is left out when S2.4b was answered, S3.5b when S2.4e was | Skills |
@@ -197,7 +198,7 @@ This turns section 8 of the research report into rules.
 
 ## 7. Bilingual content structure
 
-**Three separate settings:** app language (EN or FR), CV language (EN or FR), and market (Canada, France, or somewhere else). The market sets paper size, French vocabulary, date style and the keep-or-cut rules.
+**Three separate settings:** app language (EN or FR), CV language (EN or FR), and market (Canada, the United States, France, or somewhere else). The market sets paper size, French vocabulary, date style and the keep-or-cut rules.
 
 **What is bilingual:** every screen, button, mascot line, lesson, question, card, chip, skill, role, school level, language name, certificate, PDF heading and notice.
 
@@ -208,7 +209,7 @@ This turns section 8 of the research report into rules.
 | R-34 | Every content item exists in English and French. The build fails otherwise |
 | R-35 | French is written whole by people. The app joins pieces only at the points a writer marked and a test checked. It never joins words like « de » and « le » by itself |
 | R-36 | French CV lines start with a noun of action, never « je ». People are named with gender-neutral wording. Skills are nouns |
-| R-37 | French uses Québec wording for Canada, and France wording for France and "somewhere else", where words differ |
+| R-37 | French uses Québec wording for Canada and the United States, and France wording for France and "somewhere else", where words differ |
 | R-38 | French punctuation spacing follows the market (non-breaking spaces before « : » and the like) |
 | R-39 | Text the user types stays as typed. If its language differs from the CV language, the CV view marks it and offers to add a second version |
 | R-40 | French job titles: the user picks the feminine or masculine form, once per experience, shown with their real title ("caissière / caissier") |
@@ -295,12 +296,12 @@ Inside each section: most recent first.
 |---|---|
 | R-52 | One column. No tables, text boxes, icons, photos, skill bars or stars. Contact details in the page body, never in a header or footer |
 | R-53 | The PDF has real, selectable text, made with `@react-pdf/renderer`. Never a screenshot (no `html2canvas`). Word splitting at line ends is off. The font is embedded. The document title, author and language are set |
-| R-54 | Paper size follows the market: Letter for Canada, A4 for France and elsewhere |
-| R-55 | Dates follow language and market: "January 2024 – December 2025" · « Janvier 2024 à décembre 2025 » (Québec) · « Janvier 2024 – Décembre 2025 » (France) |
+| R-54 | Paper size follows the market: Letter for Canada and the United States, A4 for France and elsewhere |
+| R-55 | Dates follow language and market: "January 2024 – December 2025" · « Janvier 2024 à décembre 2025 » (Québec, and French in the United States) · « Janvier 2024 – Décembre 2025 » (France) |
 | R-56 | The file name is safe: `Amina-Diallo-CV-FR.pdf`, with no accents or spaces |
 | R-57 | We aim for one page. The preview shows the page count and a kind tip if it is over. Download is never blocked |
 | R-58 | "Copy as plain text" gives the same content, for job forms |
-| R-59 | We never ask for a photo, age, birth date, marital status, religion or social insurance number. A typed field that looks like a social insurance number gets a gentle warning |
+| R-59 | We never ask for a photo, age, birth date, marital status, religion or social insurance number. A typed field that looks like a social insurance number (Canada), a Social Security number (United States) or a « numéro de sécurité sociale » (France) gets a gentle warning |
 | R-60 | The live preview, the PDF and the plain text all come from the same CV model |
 
 ---
@@ -345,7 +346,7 @@ Inside each section: most recent first.
 | Sound, calm mode, reduce-motion switch | Accounts and sync | Leaderboards |
 | Live preview, one CV layout, PDF, plain-text copy | Interests section | |
 | Save a copy, open a copy, erase | More languages and countries | |
-| Canada and France presets, plus "somewhere else" | Reminders, if users ask for them | |
+| Canada, United States and France presets, plus "somewhere else" | Reminders, if users ask for them | |
 | Credits page for the data sources (R-75) | | |
 
 | ID | Rule |

@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect } from 'react';
+import { Market } from '@/content/types';
 import { useRouter } from '@/i18n/navigation';
 import { sampleAt } from '@/lib/lab/sample';
 import { useStore } from '@/store/store';
 
 const PAGES = ['/play', '/path', '/cv'] as const;
 
-/** Reads ?at=S2.4b&job=support&page=/play, loads the sample CV and goes there. &show=lines-1 scrolls to that part of the page. */
+/** Reads ?at=S2.4b&job=support&page=/play&market=US, loads the sample CV and goes there. &show=lines-1 scrolls to that part of the page. */
 export function SeeStep() {
   const router = useRouter();
   const hydrated = useStore((s) => s.hydrated);
@@ -17,7 +18,8 @@ export function SeeStep() {
     const sample = sampleAt(q.get('at') ?? 'S2.1', q.get('job') ?? undefined, Number(q.get('jobs') ?? 1));
     if (sample) {
       const { settings } = useStore.getState();
-      useStore.getState().replace({ ...sample, settings });
+      const market = Market.safeParse(q.get('market')).data ?? settings.market;
+      useStore.getState().replace({ ...sample, settings: { ...settings, market } });
     }
     const page = PAGES.find((p) => p === q.get('page')) ?? '/play';
     router.replace(page);

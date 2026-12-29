@@ -15,6 +15,7 @@ import { combos } from './combos';
 const variants = [
   { lang: 'en', market: 'CA', present: false },
   { lang: 'en', market: 'CA', present: true },
+  { lang: 'en', market: 'US', present: false },
   { lang: 'fr', market: 'CA', present: false },
   { lang: 'fr', market: 'FR', present: false },
 ] as const;

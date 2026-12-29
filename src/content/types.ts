@@ -5,13 +5,14 @@ import { z } from 'zod';
 
 export const Lang = z.enum(['en', 'fr']);
 export type Lang = z.infer<typeof Lang>;
-export const Market = z.enum(['CA', 'FR', 'OTHER']);
+export const Market = z.enum(['CA', 'US', 'FR', 'OTHER']);
 export type Market = z.infer<typeof Market>;
 
 const text = z.string().min(1);
 export const Fr = z.union([text, z.object({ CA: text, FR: text })]);
 export type Fr = z.infer<typeof Fr>;
-export const T = z.object({ en: text, fr: Fr });
+/** us: only when the American text changes more than single words (R-105). */
+export const T = z.object({ en: text, fr: Fr, us: z.object({ en: text, fr: text }).optional() });
 export type T = z.infer<typeof T>;
 
 export const DeckId = z.enum(['universal', 'shops', 'office', 'digital', 'school', 'caring']);

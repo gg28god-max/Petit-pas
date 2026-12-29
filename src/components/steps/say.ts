@@ -11,5 +11,5 @@ import { useStore } from '@/store/store';
 export function useSay() {
   const ui = useLocale() as Lang;
   const market = useStore((s) => s.settings.market);
-  return useCallback((t: T) => (ui === 'fr' ? frScreen(pick(t, 'fr', market)) : t.en), [ui, market]);
+  return useCallback((t: T) => (ui === 'fr' ? frScreen(pick(t, 'fr', market)) : pick(t, 'en', market)), [ui, market]);
 }
