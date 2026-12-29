@@ -391,6 +391,8 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | s2_2_more | Rough dates are fine. | Des dates approximatives suffisent. |
 | s2_3 | What you did there | Ce que vous y avez fait |
 | s2_3_more | Tap what's true for you. We write the lines. | Touchez ce qui est vrai pour vous. On écrit les lignes. |
+| s2_4 | Your skills get a name | Vos compétences ont un nom |
+| s2_4_more | You choose the ones to keep. | Vous choisissez celles à garder. |
 | s3_1 | Practical skills | Compétences pratiques |
 | s3_1_more | What I can do, like making a schedule. | Ce que je sais faire, comme préparer un horaire. · *France:* Ce que je sais faire, comme préparer un planning. |
 | s3_2 | Knowledge | Connaissances |
@@ -421,6 +423,27 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | s7_2_more | Ready to send. | Prêt à envoyer. |
 | s7_3 | Plain text | Texte brut |
 | s7_3_more | To paste into online forms. | À coller dans les formulaires en ligne. |
+
+**Roadmap, one level deeper** (opens under a small step, PRD R-92: what we ask, an example, what it becomes on the CV. One example person, a babysitter, for every stage. The `_cv` words are exactly what the app writes: `tests/unit/road.test.ts` checks them)
+
+| Key | English | Français |
+|---|---|---|
+| ask | What we ask | Ce qu'on vous demande |
+| example | Example | Exemple |
+| on_cv | On your CV | Sur votre CV |
+| s2_1_ask | What kind of experience is it? What was your role? | Quel genre d'expérience est-ce ? Quel était votre rôle ? |
+| s2_1_example | A paid job, looking after children. | Un emploi payé, en garde d'enfants. · *France:* Un emploi rémunéré, en garde d'enfants. |
+| s2_1_cv | Babysitter | Gardienne d'enfants ou Gardien d'enfants · *France:* Baby-sitter |
+| s2_2_ask | Where was it? When did it start and end? | C'était où ? Quand est-ce que ça a commencé et fini ? |
+| s2_2_example | For a local family, from 2023 to 2025. | Pour une famille du quartier, de 2023 à 2025. |
+| s2_2_cv | Local family, 2023 – 2025 | Famille du quartier, 2023 à 2025 · *France:* Famille du quartier, 2023 – 2025 |
+| s2_3_ask | Did you do this? Then one or two details. | Avez-vous fait ceci ? Puis un ou deux détails. |
+| s2_3_example | Yes, I looked after children: 2 or 3, with meals and homework. | Oui, je gardais des enfants : 2 ou 3, avec les repas et les devoirs. |
+| s2_3_cv | Cared for 2 or 3 children, including meals and homework | Garde de 2 ou 3 enfants : repas et devoirs |
+| s2_4_ask | We name a skill you showed. Do you want it on your CV? | On nomme une compétence que vous avez montrée. La voulez-vous sur votre CV ? |
+| s2_4_example | Yes, keep it. | Oui, je la garde. |
+| s2_4_cv | Childcare | Garde d'enfants |
+| s2_end | Then add another experience, or move on. | Ensuite, ajoutez une autre expérience ou passez à la suite. |
 
 
 ---

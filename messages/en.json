@@ -308,6 +308,8 @@
     "s2_2_more": "Rough dates are fine.",
     "s2_3": "What you did there",
     "s2_3_more": "Tap what’s true for you. We write the lines.",
+    "s2_4": "Your skills get a name",
+    "s2_4_more": "You choose the ones to keep.",
     "s3_1": "Practical skills",
     "s3_1_more": "What I can do, like making a schedule.",
     "s3_2": "Knowledge",
@@ -338,6 +340,24 @@
     "s7_2_more": "Ready to send.",
     "s7_3": "Plain text",
     "s7_3_more": "To paste into online forms."
+  },
+  "road_more": {
+    "ask": "What we ask",
+    "example": "Example",
+    "on_cv": "On your CV",
+    "s2_1_ask": "What kind of experience is it? What was your role?",
+    "s2_1_example": "A paid job, looking after children.",
+    "s2_1_cv": "Babysitter",
+    "s2_2_ask": "Where was it? When did it start and end?",
+    "s2_2_example": "For a local family, from 2023 to 2025.",
+    "s2_2_cv": "Local family, 2023 – 2025",
+    "s2_3_ask": "Did you do this? Then one or two details.",
+    "s2_3_example": "Yes, I looked after children: 2 or 3, with meals and homework.",
+    "s2_3_cv": "Cared for 2 or 3 children, including meals and homework",
+    "s2_4_ask": "We name a skill you showed. Do you want it on your CV?",
+    "s2_4_example": "Yes, keep it.",
+    "s2_4_cv": "Childcare",
+    "s2_end": "Then add another experience, or move on."
   },
   "questions": {
     "S0_2": "Where are you applying?",

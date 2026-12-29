@@ -13,11 +13,11 @@ export const STAGE_ICONS: Record<Stage, ClayIconName> = {
   7: 'plane',
 };
 
-/** One icon for each of the three small steps a stop opens on the roadmap (R-91). */
-export const ROAD_ICONS: Record<Stage, [ClayIconName, ClayIconName, ClayIconName]> = {
+/** One icon for each of the small steps a stop opens on the roadmap (R-91). */
+export const ROAD_ICONS: Record<Stage, ClayIconName[]> = {
   0: ['map', 'globe', 'shield'],
   1: ['badge', 'home', 'phone'],
-  2: ['briefcase', 'calendar', 'clipboard'],
+  2: ['briefcase', 'calendar', 'clipboard', 'star'],
   3: ['wrench', 'bulb', 'heart'],
   4: ['cap', 'backpack', 'calendar'],
   5: ['globe', 'chart', 'medical'],

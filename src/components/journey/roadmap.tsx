@@ -2,9 +2,9 @@
 
 import { Check, ChevronDown } from 'lucide-react';
 import { useReducedMotionConfig } from 'motion/react';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { ClayIcon } from '@/components/icons/clay-icon';
+import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { ROAD_ICONS, STAGE_ICONS } from '@/components/icons/stage-icons';
 import { Button } from '@/components/ui/button';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -82,26 +82,96 @@ export function showStop(stop: Element | null | undefined, smooth = false) {
   stop.scrollIntoView({ block: tall ? 'start' : smooth ? 'nearest' : 'center', behavior: smooth ? 'smooth' : 'auto' });
 }
 
-/** What a stage is about, right under its stop (R-91): one sentence, then three small steps with a drawing each. */
+/** Opens or closes something without moving the button that was tapped, then brings `whole` into view. */
+function useSteadyToggle() {
+  const still = useReducedMotionConfig() ?? false;
+  const calm = useStore((s) => s.settings.calmMode);
+  return (button: HTMLElement, change: () => void, whole?: Element | null) => {
+    const before = button.getBoundingClientRect().top;
+    flushSync(change);
+    // A panel that closes above would pull this button away from the finger: keep it where it was.
+    window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
+    showStop(whole, !still && !calm);
+  };
+}
+
+/** Stages whose small steps open one level deeper (R-92). The other stages follow once this one is approved. */
+const DEEPER = 2;
+
+/** One small step: a drawing, its name and a few words. */
+function StepText({ stage, n, icon }: { stage: Stage; n: 1 | 2 | 3; icon: ClayIconName }) {
+  const t = useMarketT();
+  const key = `road.s${stage}_${n}` as const;
+  return (
+    <>
+      <ClayIcon name={icon} className="size-12" />
+      <span className="min-w-0 flex-1">
+        <span className="block leading-snug font-bold">{t(key)}</span>
+        <span className="block leading-snug text-muted-foreground">{t(`${key}_more`)}</span>
+      </span>
+    </>
+  );
+}
+
+/** A small step that opens (R-92): what we ask, an example, and what it becomes on the CV. */
+function DeepStep({ n, icon, open, onToggle }: { n: 1 | 2 | 3 | 4; icon: ClayIconName; open: boolean; onToggle: () => void }) {
+  const t = useMarketT();
+  const toggle = useSteadyToggle();
+  const id = useId();
+  const key = `road_more.s${DEEPER}_${n}` as const;
+  return (
+    <li>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        onClick={(e) => toggle(e.currentTarget, onToggle, open ? null : e.currentTarget.parentElement)}
+        className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-control p-2 text-left hover:bg-accent"
+      >
+        {/* Only stage 2 has a fourth step, so its key is named as if it were one of the first three. */}
+        <StepText stage={DEEPER} n={n as 3} icon={icon} />
+        <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 text-muted-foreground', open && 'rotate-180')} />
+      </button>
+      {open ? (
+        <dl id={id} className="road-card mt-1 mb-2 flex flex-col gap-3 sm:pl-16">
+          <div>
+            <dt className="text-sm font-semibold text-muted-foreground">{t('road_more.ask')}</dt>
+            <dd className="leading-snug">{t(`${key}_ask`)}</dd>
+          </div>
+          <div>
+            <dt className="text-sm font-semibold text-muted-foreground">{t('road_more.example')}</dt>
+            <dd className="leading-snug">{t(`${key}_example`)}</dd>
+          </div>
+          {/* A little piece of the CV paper: what the answer turns into. */}
+          <div className="on-light rounded-control bg-paper px-4 py-3 text-ink">
+            <dt className="text-sm font-semibold text-muted-foreground">{t('road_more.on_cv')}</dt>
+            <dd className="leading-snug font-bold">{t(`${key}_cv`)}</dd>
+          </div>
+        </dl>
+      ) : null}
+    </li>
+  );
+}
+
+/** What a stage is about, right under its stop (R-91): one sentence, then its small steps with a drawing each. */
 function StopPanel({ stage, look, id, onOpen }: { stage: Stage; look: Look; id: string; onOpen: () => void }) {
   const t = useMarketT();
+  const [step, setStep] = useState<number | null>(null);
   return (
     <div id={id} className="road-card mt-2 mb-6 rounded-panel bg-card p-4 shadow-raise sm:p-5">
       <p className="font-semibold text-balance">{t(`journey.about_${stage}`)}</p>
-      <ul className="mt-3 flex flex-col gap-3 sm:mt-4 sm:gap-4">
-        {ROAD_ICONS[stage].map((icon, i) => {
-          const key = `road.s${stage}_${(i + 1) as 1 | 2 | 3}` as const;
-          return (
-            <li key={key} className="flex items-center gap-4">
-              <ClayIcon name={icon} className="size-12" />
-              <div className="min-w-0">
-                <p className="leading-snug font-bold">{t(key)}</p>
-                <p className="leading-snug text-muted-foreground">{t(`${key}_more`)}</p>
-              </div>
+      <ul className={cn('mt-3 flex flex-col sm:mt-4', stage === DEEPER ? 'gap-1' : 'gap-3 sm:gap-4')}>
+        {ROAD_ICONS[stage].map((icon, i) =>
+          stage === DEEPER ? (
+            <DeepStep key={i} n={(i + 1) as 1 | 2 | 3 | 4} icon={icon} open={step === i} onToggle={() => setStep(step === i ? null : i)} />
+          ) : (
+            <li key={i} className="flex items-center gap-4">
+              <StepText stage={stage} n={(i + 1) as 1 | 2 | 3} icon={icon} />
             </li>
-          );
-        })}
+          ),
+        )}
       </ul>
+      {stage === DEEPER ? <p className="mt-3 text-muted-foreground">{t('road_more.s2_end')}</p> : null}
       {/* The next step has the main button at the foot of the page. */}
       {look === 'done' || look === 'open' ? (
         <Button variant="outline" className="mt-4 w-full bg-accent hover:bg-accent/80" onClick={onOpen}>
@@ -121,18 +191,13 @@ function StopPanel({ stage, look, id, onOpen }: { stage: Stage; look: Look; id: 
 export function Roadmap({ picked, onPick }: { picked: Stage | null; onPick: (stage: Stage | null) => void }) {
   const t = useMarketT();
   const { look, open } = useRoad();
-  const still = useReducedMotionConfig() ?? false;
-  const calm = useStore((s) => s.settings.calmMode);
+  const steady = useSteadyToggle();
   const id = useId();
   const WORDS = { here: 'journey.path_next', done: 'journey.path_done', later: 'journey.path_later' } as const;
 
   const toggle = (stage: Stage, stop: HTMLElement) => {
-    const before = stop.getBoundingClientRect().top;
     const opens = picked !== stage;
-    flushSync(() => onPick(opens ? stage : null));
-    // A panel that closes above would pull this stop away from the finger: keep it where it was.
-    window.scrollBy({ top: stop.getBoundingClientRect().top - before, behavior: 'instant' });
-    if (opens) showStop(stop.closest('li'), !still && !calm);
+    steady(stop, () => onPick(opens ? stage : null), opens ? stop.closest('li') : null);
   };
 
   return (

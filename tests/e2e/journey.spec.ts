@@ -771,6 +771,30 @@ test.describe('roadmap (R-13)', () => {
   });
 });
 
+test.describe('roadmap, one level deeper (R-92)', () => {
+  test('a small step of Work Experience opens to a question, an example and the CV line', async ({ page }) => {
+    await seed(page, at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2'])));
+    await open(page, '/en/path');
+    const road = page.getByRole('navigation', { name: 'Your path' });
+    await road.getByRole('button', { name: /^Work Experience/ }).click();
+    const did = road.getByRole('button', { name: /^What you did there/ });
+    const name = road.getByRole('button', { name: /^Your skills get a name/ });
+    await expect(did).toHaveAttribute('aria-expanded', 'false');
+    await did.focus();
+    await page.keyboard.press('Enter');
+    await expect(road.getByText('Cared for 2 or 3 children, including meals and homework')).toBeVisible();
+    await expect(road.getByRole('term')).toHaveText(['What we ask', 'Example', 'On your CV']);
+    await expectNoAxeViolations(page);
+    // One at a time, and a second tap closes it.
+    await name.click();
+    await expect(did).toHaveAttribute('aria-expanded', 'false');
+    await expect(road.getByText('Childcare', { exact: true })).toBeVisible();
+    await name.click();
+    await expect(road.getByRole('term')).toHaveCount(0);
+    await expect(page).toHaveURL(/\/en\/path$/);
+  });
+});
+
 test.describe('what is left and what comes next (R-80)', () => {
   test('beside the CV map: one bar and one short line that count down', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
