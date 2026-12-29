@@ -521,8 +521,8 @@ suggest(skill) = signals(skill) >= 2 && actions(skill) >= 1      // basics never
 
 ### 10.3 Where suggestions appear
 
-- **Flip (S2.7).** Skills from this experience's cards and chips that pass the rule, using all signals so far. At most 6, most signals first. Skills already decided don't show again. If none pass: `flip_empty`.
-- **Each skill** has "Add to my CV", "Not now" and "Not sure it counts", all the same size (R-25). "Not sure" shows Folio's question, then "Yes, fair" or "Leave it out" (R-26).
+- **Skills found (S2.7).** `foundSkills`: skills from this experience's cards and chips that pass the rule, using all signals so far. At most 6, most signals first. One already added stays, ticked, unless an earlier experience showed it. If none pass: `no_skill_yet`.
+- **Each skill** is one row with a tick (`skill-ticks.tsx`, R-102). Under the name stands a reason from `skillReasons`: the CV line of a card that shows the skill, in the app language, or else the person's answer to a situation, a tool level or a sentence they picked. Two skills get different reasons when they can. No tick saves nothing, so the skill comes back at S3.6.
 - **Skill list (S3.6).** Added skills, passing skills not yet decided, and directly claimed tools. The user keeps up to 12 and orders them with "Move up" and "Move down".
 - **Intro strengths (stage 6)** start with the two added soft skills that have the most signals. The user can swap them.
 
@@ -998,3 +998,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 7, 10 Cards | One front and one line for each card | Eight caring cards have a second front, line and rows, `outsideFamily`, chosen by `cardFor` in `src/lib/cards.ts` from the kind of experience and the role (R-90). Saved answers don't change: the line is rebuilt with the new words | Found on 29 Dec 2026: a personal support worker's CV said "Supported an older relative" |
 | 7 Role kits, 9.5 | A kit's tools in groups only. "Suggest for me" takes one pick from each group in turn | A kit can also have `inAds`: up to 6 of its tools for each role, since a web developer's ads differ from a software developer's. They stand above the groups (`skill-picker.tsx`), and `suggestBest` takes them first (R-101). `toolGroups` doesn't change. UX designer, software developer and web developer for now | The user's request on 29 Dec 2026: show what recruiters ask for, with real numbers |
 | 17 Bottom bars | The bar's own colour stops at `bottom: 0` | `.under-bar` in `globals.css` carries the colour on below the bar, with shadows, so the page never gets longer | Seen on the user's iPhone on 29 Dec 2026: Safari draws the page behind its floating bar, and answers showed under the buttons |
+| 10.3, 14 Flip | The experience card flips to skill names, then each skill has three buttons | One screen of rows with the reason and one tap (R-102). The flip card stays for the lessons only. `leftOut` is no longer saved, but older CVs that have it still open | The user's request on 29 Dec 2026: the two screens confused people |

@@ -20,8 +20,6 @@ export const folioMoods = {
   "end_of_a_round": "happy",
   "level_up_start": "thinking",
   "line_upgraded": "happy",
-  "before_the_flip": "thinking",
-  "not_sure_it_counts": "thinking",
   "not_quite_lessons": "thinking",
   "stopping": "cosy",
   "calm_mode_on": "cosy"

@@ -5,7 +5,7 @@ import { pick } from '@/content/pick';
 import type { Lang, Market } from '@/content/types';
 import { experienceEntry, introText, pdfFileName, toCvView, toPlainText } from '@/lib/cv/view';
 import { kits } from '@/content/generated/kits';
-import { flipSuggestions, pendingSuggestions, skillById } from '@/lib/skills/infer';
+import { foundSkills, pendingSuggestions, skillById } from '@/lib/skills/infer';
 import { type CvState, defaultState, Experience } from '@/store/schema';
 
 const said = (key: string, lang: Lang, market: Market) => {
@@ -32,7 +32,7 @@ describe('the example on the roadmap is what the app really writes', () => {
       expect(said('s2_2_cv', lang, market)).toBe(entry.subtitle.replace(' | ', ', '));
       const curly = (s: string) => s.replace(/'/g, '\u2019').replace(/\u00a0| (?=:)/g, '\u00a0');
       expect(curly(said('s2_3_cv', lang, market))).toBe(curly(entry.bullets[0]!.text));
-      const skills = flipSuggestions({ ...defaultState(), experiences: [exp] }, 'a').map((id) => curly(pick(skillById.get(id)!.name, lang, market)));
+      const skills = foundSkills({ ...defaultState(), experiences: [exp] }, 'a').map((id) => curly(pick(skillById.get(id)!.name, lang, market)));
       expect(skills).toContain(said('s2_4_cv', lang, market));
     });
 

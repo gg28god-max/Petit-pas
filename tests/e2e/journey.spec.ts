@@ -108,14 +108,30 @@ test.describe('discovery (stage 2)', () => {
     }
   });
 
-  test('the flip suggests skills, and a choice is saved', async ({ page }) => {
+  test('the skills found: the reason under each, one tap to add, and nothing lost (R-102)', async ({ page }) => {
     await seed(page, at('S2.7', BARISTA, (s) => (s.skills = [])));
     await open(page, '/en/play');
-    await page.getByRole('button', { name: 'Flip the card' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Here’s what recruiters would call it.');
-    const service = page.getByRole('group', { name: 'Customer service' });
-    await service.getByRole('button', { name: 'Add to my CV' }).click();
-    await expect(service.getByRole('button', { name: 'Add to my CV' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What you did shows these skills.');
+    const rows = page.getByRole('list', { name: 'What you did shows these skills.' }).getByRole('button');
+    const service = page.getByRole('button', { name: /^Customer service/ });
+    await expect(service).toHaveAccessibleName('Customer service Serve 50 to 100 customers a day in English and French');
+    // Nothing is ticked for them.
+    for (const row of await rows.all()) await expect(row).toHaveAttribute('aria-pressed', 'false');
+    await expectNoAxeViolations(page);
+    await service.press('Enter');
+    await expect(service).toHaveAttribute('aria-pressed', 'true');
+    await rows.nth(1).click();
+    await rows.nth(1).click();
+    await expect(rows.nth(1)).toHaveAttribute('aria-pressed', 'false');
+    await expectNoAxeViolations(page);
+    const order = await rows.allTextContents();
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state.skills);
+    expect(await saved()).toEqual([{ skillId: 's.customer-service', status: 'added', order: 0 }]);
+    // The same screen after coming back.
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(service).toHaveAttribute('aria-pressed', 'true');
+    expect(await rows.allTextContents()).toEqual(order);
   });
 
   test('finds a recruiter-ready role from everyday words and supports naming after sorting tasks', async ({ page }) => {
@@ -554,8 +570,7 @@ test.describe('role kits (R-76)', () => {
     }));
     await open(page, '/en/play');
     await expect(page.getByRole('heading', { level: 2, name: 'You also picked these' })).toBeVisible();
-    const skill = page.getByRole('group', { name: 'Computer and phone setup' });
-    await expect(skill.getByRole('button', { name: 'Add to my CV' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('button', { name: /^Computer and phone setup/ })).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('writes an IT support intro', async ({ page }) => {
@@ -600,9 +615,9 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Not yet' }).click();
     await expect(page).toHaveURL(/#S3\.6$/);
     for (const name of ['Practical skills', 'Knowledge', 'Personal skills']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
-    await page.getByRole('group', { name: 'Network and Wi-Fi basics' }).getByRole('button', { name: 'Add to my CV' }).click();
+    await page.getByRole('button', { name: /^Network and Wi-Fi basics/ }).click();
     // One situation that never happened is not enough to name a skill (R-24).
-    await expect(page.getByRole('group', { name: 'Time management' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Time management/ })).toHaveCount(0);
     await open(page, '/en/cv');
     await expect(page.getByRole('article', { name: 'Your CV' }).getByText('Knowledge: Network and Wi-Fi basics')).toBeVisible();
   });
@@ -659,12 +674,13 @@ test('the name of the type fits in French, on small and large screens (R-98)', a
 test.describe('reduced motion (R-70)', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('the flip shows both faces at once', async ({ page }) => {
+  test('a skill can still be added, without a flight', async ({ page }) => {
     await seed(page, at('S2.7', BARISTA, (s) => (s.skills = [])));
     await open(page, '/en/play');
-    await page.getByRole('button', { name: 'Flip the card' }).click();
-    await expect(page.getByText('Serve 50 to 100 customers a day in English and French').first()).toBeVisible();
-    await expect(page.getByText('Customer service', { exact: true }).first()).toBeVisible();
+    const service = page.getByRole('button', { name: /^Customer service/ });
+    await service.click();
+    await expect(service).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-flying]')).toHaveCount(0);
   });
 });
 

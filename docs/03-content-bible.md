@@ -80,13 +80,11 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | End of a round | happy | That's a round. More cards, or that's enough? | Une ronde de faite. D'autres cartes, ou ça suffit ? · *France:* Une manche de faite. D'autres cartes, ou ça suffit ? |
 | Level up start | thinking | Add one or two details. Watch what happens. | Ajoutez un ou deux détails. Regardez ce qui se passe. |
 | Line upgraded | happy | Look at that line. That's you. | Regardez cette ligne. C'est vous, ça. |
-| Before the flip | thinking | Ready? Here's what recruiters would call it. | Prêt ou prête ? Voici comment on appelle ça en recrutement. |
-| "Not sure it counts" | thinking | Imagine someone else did exactly this. Would you call it a skill? | Imaginez qu'une autre personne ait fait exactement ça. Diriez-vous que c'est une compétence ? |
 | Not quite (lessons) | thinking | Close! Here's the trick. | Presque ! Voici l'astuce. |
 | Stopping | cosy | That's plenty for today. All saved. | C'est très bien pour aujourd'hui. Tout est enregistré. |
 | Calm mode on | cosy | Calm mode is on. Same steps, less noise. | Mode calme activé. Mêmes étapes, moins de bruit. |
 
-"Prêt ou prête ?" is the only place Folio addresses the user with an adjective. If a French reader prefers, replace it with « On y va ? ».
+Folio never addresses the user with an adjective.
 
 ---
 
@@ -110,11 +108,7 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | sort_lots | Did this a lot! | Souvent ! |
 | add_to_cv | Add to my CV | Ajouter à mon CV |
 | not_now | Not now | Pas maintenant |
-| not_sure_counts | Not sure it counts | Ça compte vraiment ? |
-| yes_fair | Yes, fair | Oui, c'est juste |
-| leave_out | Leave it out | Laisser de côté |
 | flip | Flip the card | Retourner la carte |
-| flip_empty | Not enough to name a skill yet. A detail or another card will help. | Pas encore assez pour nommer une compétence. Un détail ou une autre carte aidera. |
 | im_stuck | I'm stuck | Je bloque |
 | know_this | I know this, skip | Je connais, je passe |
 | try_again | Try again | Réessayer |
@@ -356,6 +350,8 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | skills_count | {n} of 12 chosen | {n} sur 12 choisies |
 | level_line | Your line | Votre ligne |
 | no_skill_yet | No skills from this one yet. That's fine. | Pas de compétence pour celle-ci. Aucun souci. |
+| skills_tap | Tap the ones you want on your CV. | Touchez celles que vous voulez sur votre CV. |
+| skills_later | A detail or another card can help. | Un détail ou une autre carte peut aider. |
 | know_hint | Tap only what you really used. | Touchez seulement ce que vous avez vraiment utilisé. |
 | know_none | None of these | Rien de tout ça |
 | pick_search_label | Find a tool | Chercher un outil |
@@ -599,7 +595,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.5h | Did you do this for your family? / Avez-vous fait cela pour votre famille ? | The same question, for helping family |
 | S2.5o | Did you do this during this activity? / Avez-vous fait cela pendant cette activité ? | The same question, for something else |
 | S2.6 | Add one or two details. / Ajoutez un ou deux détails. | Chip rows |
-| S2.7 | Here's what recruiters would call it. / Voici comment on appelle ça en recrutement. | Flip. Each skill: Add to my CV · Not now · Not sure it counts |
+| S2.7 | What you did shows these skills. / Ce que vous avez fait montre ces compétences. | One row for each skill: its name, and under it the person's own answer that shows it. One tap adds it, another takes it off (R-102) |
 | S2.8 | Want to add another experience? / Voulez-vous ajouter une autre expérience ? | Yes, another one / Oui, une autre · Not now / Pas maintenant |
 
 ---
@@ -1537,7 +1533,7 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 | S3.4 | Tap anything you've used, even once. / Touchez tout ce que vous avez déjà utilisé, même une fois. | The tool groups of the person's roles (section 8.7) and worlds (section 10.2), one open at a time, with the search box |
 | S3.5 | How well do you know each one? / Jusqu'où connaissez-vous chacun ? | A deck, one tool at a time: I've tried it with help / J'ai essayé avec de l'aide · I can do it on my own / Je me débrouille sans aide · I've shown someone else how / J'ai montré à quelqu'un comment faire |
 | S3.5b | What did you need to know for this work? / Que fallait-il savoir pour faire ce travail ? | Only with a role kit: the kit's topics (section 8.7) linked to a task they did, plus "None of these" / « Rien de tout ça » |
-| S3.6 | Here's your skill list. Pick the ones you want on your CV. / Voici votre liste de compétences. Choisissez celles que vous voulez sur votre CV. | Suggested skills to confirm (flip style), then up to 12 chosen, with Move up / Move down |
+| S3.6 | Here's your skill list. Pick the ones you want on your CV. / Voici votre liste de compétences. Choisissez celles que vous voulez sur votre CV. | Skills found, as at S2.7, then up to 12 chosen, with Move up / Move down |
 | S4.1 | What's the highest level you've reached, or are working on? / Quel est le niveau le plus élevé que vous avez atteint, ou que vous visez en ce moment ? | Section 11, by market |
 | S4.2 | Which school, and which program? The program is optional. / Quel établissement, et quel programme ? Le programme est facultatif. | Two typed fields |
 | S4.3 | Where are you with it? / Où en êtes-vous ? | Finished / Terminé · Still studying / En cours · I took some courses / J'ai suivi une partie du programme. Then a year picker |

@@ -83,14 +83,19 @@ export const passes = (s: Signals | undefined) => Boolean(s && s.total >= 2 && s
 
 const decided = (state: CvState) => new Set(state.skills.map((s) => s.skillId));
 
-/** Flip suggestions for one experience (SDD 10.3): its skills that pass, using all signals. At most 6. */
-export function flipSuggestions(state: CvState, experienceId: string): string[] {
+/**
+ * The skills one experience shows (S2.7, SDD 10.3): those that pass, using all signals. At most 6.
+ * One already on the CV stays, ticked, so the screen is the same after Back. Not when an earlier experience showed it.
+ */
+export function foundSkills(state: CvState, experienceId: string): string[] {
   const exp = state.experiences.find((e) => e.id === experienceId);
   if (!exp) return [];
   const own: Tally = new Map();
   experienceSignals(own, exp);
   const all = signals(state);
-  const done = decided(state);
+  const before: Tally = new Map();
+  for (const e of state.experiences.slice(0, state.experiences.indexOf(exp))) experienceSignals(before, e);
+  const done = new Set(state.skills.filter((s) => s.status !== 'added' || before.has(s.skillId)).map((s) => s.skillId));
   return [...own.keys()]
     .filter((id) => passes(all.get(id)) && !done.has(id) && skillOf(state, id))
     .sort((a, b) => (all.get(b)?.total ?? 0) - (all.get(a)?.total ?? 0))

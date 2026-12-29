@@ -4,7 +4,6 @@ import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { flyToCv } from '@/components/cv/fly-to-cv';
 import { type SortDecision, SortDeck } from '@/components/deck/sort-deck';
-import { FlipCard } from '@/components/flip/flip-card';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
@@ -15,17 +14,17 @@ import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor } from '@/lib/cards';
 import { cardLine, cardLineParts } from '@/lib/cv/line';
 import { experienceEntry } from '@/lib/cv/view';
-import { experienceLines } from '@/lib/journey/engine';
 import { experienceHere } from '@/lib/journey/actions';
 import { levelUpCards, MAX_CHIPS, nextRound, remaining, worldsFor } from '@/lib/journey/rounds';
-import { flipSuggestions, skillOf } from '@/lib/skills/infer';
+import { foundSkills } from '@/lib/skills/infer';
+import { skillReasons } from '@/lib/skills/reasons';
 import { kitForRole } from '@/lib/kits';
 import { useSound } from '@/lib/sound/use-sound';
 import { frScreen } from '@/lib/typography';
-import type { CvState } from '@/store/schema';
 import { expOf, kindSuffix } from './experience';
 import { PaperSnippet } from './paper-snippet';
 import { useSay } from './say';
+import { SkillTicks } from './skill-ticks';
 import type { StepProps } from './types';
 
 /** One CV line, with its meaning in the app language under it when the CV is in the other language (R-31). */
@@ -318,126 +317,22 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   );
 }
 
-function decide(d: CvState, skillId: string, status: 'added' | 'notNow' | 'leftOut') {
-  const found = d.skills.find((s) => s.skillId === skillId);
-  if (found) found.status = status;
-  else d.skills.push({ skillId, status, order: d.skills.length });
-}
-
-/** Three equal buttons per skill (R-25). "Not sure it counts" asks Folio's question first (R-26). */
-export function SkillDecision({ skillId, state, nav }: { skillId: string; state: CvState; nav: StepProps['nav'] }) {
+/** S2.7: the skills this experience shows, each with the answer behind it. One tap adds it (R-102). */
+export function FoundSkillsStep({ entry, state, nav, frame, ui }: StepProps) {
   const t = useMarketT();
-  const say = useSay();
-  const play = useSound();
-  const [unsure, setUnsure] = useState(false);
-  const skill = skillOf(state, skillId);
-  const status = state.skills.find((s) => s.skillId === skillId)?.status;
-  if (!skill) return null;
-  const set = (s: 'added' | 'notNow' | 'leftOut') => {
-    play(s === 'added' ? 'did' : 'tap');
-    setUnsure(false);
-    nav.apply((d) => decide(d, skillId, s));
-  };
-  return (
-    <li className="flex flex-col gap-2 rounded-card bg-card p-3 shadow-raise">
-      <p className="text-lg font-bold">{say(skill.name)}</p>
-      {unsure ? (
-        <div className="flex flex-col gap-2 on-light rounded-control bg-amber p-3">
-          <p>{t('folio.not_sure_it_counts')}</p>
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="outline" onClick={() => set('added')}>
-              {t('common.yes_fair')}
-            </Button>
-            <Button variant="outline" onClick={() => set('leftOut')}>
-              {t('common.leave_out')}
-            </Button>
-          </div>
-        </div>
-      ) : (
-        <div role="group" aria-label={say(skill.name)} className="grid grid-cols-3 gap-2">
-          {(
-            [
-              ['added', 'common.add_to_cv', () => set('added')],
-              ['notNow', 'common.not_now', () => set('notNow')],
-              ['leftOut', 'common.not_sure_counts', () => setUnsure(true)],
-            ] as const
-          ).map(([value, label, onClick]) => (
-            <Button
-              key={value}
-              variant={status === value && value === 'added' ? 'default' : 'outline'}
-              aria-pressed={status === value}
-              className={`h-auto min-h-12 px-2 py-2 text-sm leading-tight whitespace-normal ${status === value && value !== 'added' ? 'bg-accent' : ''}`}
-              onClick={onClick}
-            >
-              {t(label)}
-            </Button>
-          ))}
-        </div>
-      )}
-    </li>
-  );
-}
-
-/** S2.7: the flip. What you did on the front, what recruiters call it on the back (SDD 10.3). */
-export function FlipStep({ entry, state, nav, frame, cv, market }: StepProps) {
-  const t = useMarketT();
-  const say = useSay();
-  const play = useSound();
-  const exp = expOf(state, entry.itemId);
-  const [flipped, setFlipped] = useState(false);
-  const [skills] = useState(() => (exp ? flipSuggestions(state, exp.id) : []));
-  const lines = exp ? experienceLines(exp, cv, market) : [];
+  // Set when the screen opens, so nothing moves or changes under a tap.
+  const [skills] = useState(() => foundSkills(state, entry.itemId ?? ''));
+  const [reasons] = useState(() => skillReasons(state, skills, ui, entry.itemId));
+  const found = skills.length > 0;
   return (
     <StepFrame
       {...frame}
-      question={flipped ? t('questions.S2_7') : t('folio.before_the_flip')}
-      mood={flipped ? 'proud' : 'thinking'}
-      achieved={flipped}
-      onContinue={flipped ? () => nav.finish() : undefined}
+      question={found ? t('questions.S2_7') : t('journey.no_skill_yet')}
+      hint={found ? t('journey.skills_tap') : t('journey.skills_later')}
+      mood={found ? 'proud' : 'thinking'}
+      onContinue={() => nav.finish()}
     >
-      <FlipCard
-        flipped={flipped}
-        onFlip={() => {
-          play('flip');
-          setFlipped(true);
-        }}
-        front={
-          lines.length ? (
-            <ul lang={cv} className="flex list-disc flex-col gap-2 pl-5 text-lg">
-              {lines.map((l) => (
-                <li key={l.answer.cardId}>{l.text}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-lg">{t('common.flip_empty')}</p>
-          )
-        }
-        back={
-          skills.length ? (
-            <ul className="flex flex-wrap gap-2">
-              {skills.map((id) => {
-                const s = skillOf(state, id);
-                return s ? (
-                  <li key={id} className="rounded-pill bg-card px-3.5 py-1.5 text-base font-bold text-card-foreground shadow-raise">
-                    {say(s.name)}
-                  </li>
-                ) : null;
-              })}
-            </ul>
-          ) : (
-            <p className="text-lg">{t('common.flip_empty')}</p>
-          )
-        }
-      />
-      {flipped && skills.length ? (
-        <ul className="flex flex-col gap-3">
-          {skills.map((id) => (
-            <SkillDecision key={id} skillId={id} state={state} nav={nav} />
-          ))}
-        </ul>
-      ) : null}
+      {found ? <SkillTicks ids={skills} reasons={reasons} state={state} nav={nav} label={t('questions.S2_7')} /> : null}
     </StepFrame>
   );
 }
-
-export { decide };

@@ -10,14 +10,16 @@ import { scenarios, scenariosByDeck, toolLadder } from '@/content/generated/skil
 import { useMarketT } from '@/i18n/use-market-t';
 import { kitOf } from '@/lib/kits';
 import { bestOf } from '@/lib/skills/best';
+import { decide } from '@/lib/skills/decide';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillOf } from '@/lib/skills/infer';
 import { SkillArt } from '@/components/icons/skill-art';
+import { skillReasons } from '@/lib/skills/reasons';
 import { SKILL_TYPES, typeOfSkill, type SkillType } from '@/lib/skills/types';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
-import { SkillDecision, decide } from './discover';
 import { ChoiceButton, ChoiceList } from './parts';
 import { useSay } from './say';
+import { SkillTicks } from './skill-ticks';
 import type { StepProps } from './types';
 
 /** The scenarios for this person: the two of their role kit (R-76), or three from their first world (bible 9.1). */
@@ -155,8 +157,8 @@ function TypeHeading({ type, as: Tag }: { type: SkillType; as: 'h2' | 'h3' }) {
   );
 }
 
-/** S3.6: the skill list. Confirm suggestions (flip style), then keep up to 12 and order them. */
-export function SkillListStep({ state, nav, frame }: StepProps) {
+/** S3.6: the skill list. Tick the skills found (R-102), then keep up to 12 and order them. */
+export function SkillListStep({ state, nav, frame, ui }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const [pending] = useState(() => {
@@ -165,6 +167,7 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
   });
   const groups = SKILL_TYPES.map((type) => ({ type, ids: pending.filter((id) => typeOfSkill(id) === type) })).filter((g) => g.ids.length > 0);
   const [picked] = useState(() => pickedWithoutExample(state).filter((id) => !pending.includes(id)));
+  const [reasons] = useState(() => skillReasons(state, [...pending, ...picked], ui));
   const [pickedShown, setPickedShown] = useState(4);
   const added = state.skills.filter((s) => s.status === 'added').sort((a, b) => a.order - b.order);
   const addedByType = SKILL_TYPES.map((type) => ({ type, list: added.filter((s) => typeOfSkill(s.skillId) === type) })).filter((g) => g.list.length > 0);
@@ -186,11 +189,7 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
       {groups.map((g) => (
         <section key={g.type} className="flex flex-col gap-3">
           <TypeHeading type={g.type} as="h2" />
-          <ul className="flex flex-col gap-3">
-            {g.ids.map((id) => (
-              <SkillDecision key={id} skillId={id} state={state} nav={nav} />
-            ))}
-          </ul>
+          <SkillTicks ids={g.ids} reasons={reasons} state={state} nav={nav} label={t(`journey.type_${g.type}`)} />
         </section>
       ))}
       {picked.length ? (
@@ -199,11 +198,7 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
             <h2 className="font-heading text-lg font-semibold">{t('journey.pick_left')}</h2>
             <p className="text-sm text-muted-foreground">{t('journey.pick_left_hint')}</p>
           </div>
-          <ul className="flex flex-col gap-3">
-            {picked.slice(0, pickedShown).map((id) => (
-              <SkillDecision key={id} skillId={id} state={state} nav={nav} />
-            ))}
-          </ul>
+          <SkillTicks ids={picked.slice(0, pickedShown)} reasons={reasons} state={state} nav={nav} label={t('journey.pick_left')} />
           {pickedShown < picked.length ? (
             <Button variant="outline" className="self-start" onClick={() => setPickedShown(picked.length)}>
               {t('common.show_more')}
