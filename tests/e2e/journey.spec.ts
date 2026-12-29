@@ -1082,13 +1082,13 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     await seed(page, job('S2.1', (s) => void (s.experiences[0]!.kind = undefined)));
     await open(page, '/en/play');
     await page.getByRole('button', { name: 'Volunteering' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where did you volunteer?');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What type of volunteer work was it?');
     await page.getByRole('button', { name: 'Back' }).click();
     await page.getByRole('button', { name: 'A paid job' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where did you work?');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What type of work was it?');
     await page.getByRole('button', { name: 'Back' }).click();
     await page.getByRole('button', { name: 'An internship or placement' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where did you do your internship?');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What type of work did you do in your internship?');
   });
 
   test('eight kinds of experience, and no question about a place the answer already says (R-94)', async ({ page }) => {

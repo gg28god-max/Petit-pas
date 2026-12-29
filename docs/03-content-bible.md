@@ -225,7 +225,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | next_up | Next: {name} | Ensuite : {name} |
 | intro_work | Here's an example. | Voici un exemple. |
 | intro_skills | There are three kinds of skills. | Il y a trois types de compétences. |
-| world_hint | Pick one or two. | Choisissez-en un ou deux. |
+| world_hint | Pick the closest one, or two. | Choisissez le plus proche, ou deux. |
 | both_optional | Both are optional. | Les deux sont facultatifs. |
 | next_skills | Your skills | Vos compétences |
 | next_did | What you did there | Ce que vous y avez fait |
@@ -275,15 +275,15 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | world_office | Office and admin | Bureau et administration |
 | world_tech | Computers and technology | Informatique et technologie |
 | world_digital | Art, design and media | Art, design et médias |
-| world_teaching | Schools, camps and tutoring | Écoles, camps et tutorat · *France:* Écoles, centres de loisirs et soutien scolaire |
+| world_teaching | Teaching, camps and tutoring | Enseignement, camps et tutorat · *France:* Enseignement, centres de loisirs et soutien scolaire |
 | world_childcare | Childcare | Garde d'enfants |
 | world_health | Health and personal care | Santé et services à la personne |
 | world_warehouse | Warehouses and factories | Entrepôts et usines |
 | world_driving | Driving and delivery | Conduite et livraison |
 | world_trades | Trades and construction | Métiers et construction · *France:* Artisanat et bâtiment |
 | world_cleaning | Cleaning and maintenance | Nettoyage et entretien |
-| world_nature | Farms, gardens and outdoors | Fermes, jardins et plein air |
-| world_animals | Animals | Animaux |
+| world_nature | Farming, gardening and outdoors | Agriculture, jardinage et plein air |
+| world_animals | Animal care | Soins aux animaux |
 | world_beauty | Hair, beauty and wellness | Coiffure, beauté et bien-être |
 | world_security | Security and public safety | Sécurité et protection du public |
 | world_events | Events, sports and community | Événements, sport et communautaire |
@@ -565,11 +565,11 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 |---|---|---|
 | S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Off for now (29 Dec 2026). Only before the first experience, before S2.1. One sheet with three notes (R-93): `s2_1` to `s2_3`. Hint: `intro_work` |
 | S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project` |
-| S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
-| S2.2v | Where did you volunteer? / Où avez-vous fait du bénévolat ? | The same question, for volunteering |
-| S2.2i | Where did you do your internship? / Où avez-vous fait votre stage ? | The same question, for an internship |
+| S2.2 | What type of work was it? / Dans quel domaine avez-vous travaillé ? | A paid job. It asks for the kind of work, not the employer: "Where did you work?" confused people. Hint: `world_hint`. The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
+| S2.2v | What type of volunteer work was it? / Dans quel domaine avez-vous fait du bénévolat ? | The same question, for volunteering |
+| S2.2i | What type of work did you do in your internship? / Dans quel domaine avez-vous fait votre stage ? | The same question, for an internship |
 | S2.2p | What was your project about? / Sur quoi portait votre projet ? | The same question, for a personal project |
-| S2.2o | Where did you do this activity? / Où avez-vous fait cette activité ? | The same question, for "I'm not sure". Not asked for family, school or a team: the answer already says it (R-94) |
+| S2.2o | What type of activity was it? / Dans quel domaine était cette activité ? | The same question, for "I'm not sure". Not asked for family, school or a team: the answer already says it (R-94) |
 | S2.3 | What was your job title? / Quel était votre poste ? | Role chips from the deck (section 8). "Something else" opens a typed field. In a French CV, a small choice follows: "On your CV: {feminine} · {masculine}" / « Sur votre CV : {féminin} · {masculin} » |
 | S2.3v | What was your role as a volunteer? / Quel était votre rôle comme bénévole ? | The same question, for volunteering |
 | S2.3i | What was your role during your internship? / Quel était votre rôle pendant votre stage ? | The same question, for an internship |

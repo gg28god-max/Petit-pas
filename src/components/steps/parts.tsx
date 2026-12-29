@@ -7,7 +7,7 @@ import { Chip } from '@/components/ui/chip';
 import { cn } from '@/lib/utils';
 
 /**
- * Shared spacious 2-column tile card (used for multi-select grids like "Where did you work?",
+ * Shared spacious 2-column tile card (used for multi-select grids like "What type of work was it?",
  * "What can you do?", and "What do people count on you for?"):
  * framed icon well on the top-left, pinned circular check slot on the top-right (zero text crowding),
  * full-width bold label, and optional dark-blurple skill pill when selected.

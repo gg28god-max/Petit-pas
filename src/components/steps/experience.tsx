@@ -22,7 +22,7 @@ import type { StepProps } from './types';
 
 export const expOf = (state: StepProps['state'], itemId?: string): Experience | undefined => state.experiences.find((e) => e.id === itemId);
 
-/** The same question in the words of the answer to S2.1, so it makes sense on its own (R-84): "Where did you volunteer?" */
+/** The same question in the words of the answer to S2.1, so it makes sense on its own (R-84): "What type of volunteer work was it?" */
 export const kindSuffix = (exp?: Experience) =>
   exp?.choice === 'internship' ? 'i' : exp?.choice === 'family' ? 'h' : exp?.choice === 'project' || exp?.choice === 'school' ? 'p' : exp?.kind === 'paid' ? '' : exp?.kind === 'volunteer' ? 'v' : 'o';
 
@@ -92,7 +92,7 @@ export const WORLD_ICONS: Record<WorldId, ClayIconName> = {
   other: 'puzzle',
 };
 
-/** S2.2: pick one or two places (R-95). "Not sure" uses the universal deck. */
+/** S2.2: the type of work, one or two (R-95). "Not sure" uses the universal deck. */
 export function WorldStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const exp = expOf(state, entry.itemId);
