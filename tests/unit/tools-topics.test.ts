@@ -130,8 +130,8 @@ describe('a tool we do not have', () => {
     s.toolPicks = ['h.python', 'h.own-a'];
     s.tools = [{ skillId: 'h.own-a', ladder: 'own' }];
     s.skills = ['h.python', 'h.own-a'].map((skillId, order) => ({ skillId, status: 'added' as const, order }));
-    expect(toPlainText(toCvView(s, 'en', 'CA'))).toContain('Tools and techniques: Python, Perl');
-    expect(toPlainText(toCvView(s, 'fr', 'CA')).replace(/\u00A0/g, ' ')).toContain('Outils et techniques : Python, Perl');
+    expect(toPlainText(toCvView(s, 'en', 'CA'))).toContain('Tools and practical skills: Python, Perl');
+    expect(toPlainText(toCvView(s, 'fr', 'CA')).replace(/\u00A0/g, ' ')).toContain('Outils et compétences pratiques : Python, Perl');
     expect(CvState.parse(JSON.parse(JSON.stringify(savedPart(s)))).ownTools).toEqual(s.ownTools);
     const old: Record<string, unknown> = { ...savedPart(s) };
     delete old.ownTools;

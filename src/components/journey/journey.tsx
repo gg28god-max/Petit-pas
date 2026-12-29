@@ -28,6 +28,7 @@ import { back, current, stageDone, stagePart, stageReached } from '@/lib/journey
 import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { sectionProgress } from '@/lib/journey/section';
 import type { StepKind } from '@/lib/journey/steps';
+import { STEP_TYPE } from '@/lib/skills/types';
 import { savedPart, useStore } from '@/store/store';
 import { cn } from '@/lib/utils';
 import { useUi } from '@/store/ui-store';
@@ -175,11 +176,13 @@ export function Journey() {
     ),
   });
 
+  const skillType = STEP_TYPE[entry.def.kind];
   const frame: FrameBase = {
     stepKey: entry.key,
     folds,
     bird: stage === 7,
     left: leftText,
+    about: skillType ? { name: t(`journey.type_${skillType}`), means: t(`journey.type_${skillType}_is`) } : undefined,
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
     coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),

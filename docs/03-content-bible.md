@@ -227,9 +227,9 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | on_cv_part | On your CV: {part} | Sur votre CV : {part} |
 | steps_left | {n, plural, one {Last small step} other {# small steps left}} | {n, plural, one {Dernier petit pas} other {Encore # petits pas}} |
 | next_up | Next: {name} | Ensuite : {name} |
-| intro_work | Think of a job, some volunteering or a school project. We'll add it to your CV together. | Pensez à un emploi, à du bénévolat ou à un projet scolaire. On l'ajoute ensemble à votre CV. |
+| intro_work | A job, volunteering, school or family: paid or not, it counts. We'll add it to your CV together. | Emploi, bénévolat, école ou famille : payé ou non, ça compte. On l'ajoute ensemble à votre CV. |
 | intro_work_go | I have one in mind | J'en ai une en tête |
-| intro_skills | Your tools, what you know and your strengths. A few quick taps. | Vos outils, vos connaissances et vos atouts. Quelques petits gestes suffisent. |
+| intro_skills | Practical skills, knowledge and personal skills. A few quick taps. | Compétences pratiques, connaissances et compétences personnelles. Quelques petits gestes suffisent. |
 | world_hint | Pick one or two. | Choisissez-en un ou deux. |
 | both_optional | Both are optional. | Les deux sont facultatifs. |
 | next_skills | Your skills | Vos compétences |
@@ -254,7 +254,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | part_help_volunteer | Your volunteer work | Vos activités bénévoles |
 | part_help_other | School, clubs, family and projects | École, clubs, famille et projets |
 | part_help_education | School and courses | Études et formations |
-| part_help_skills | Tools, knowledge and strengths | Outils, connaissances et atouts |
+| part_help_skills | What you can do, what you know, how you work | Ce que vous savez faire, ce que vous connaissez, votre façon de travailler |
 | part_help_languages | The languages you speak | Les langues que vous parlez |
 | part_help_certs | First aid, licences and more | Secourisme, permis et autres |
 | market_ca | Canada † | Canada |
@@ -313,7 +313,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | year_expected | Which year do you expect to finish? | En quelle année pensez-vous terminer ? |
 | other_language | Another language | Une autre langue |
 | no_certs | None for now † | Aucun pour l'instant |
-| strengths | Your two strengths | Vos deux atouts |
+| strengths | Your two personal skills | Vos deux compétences personnelles |
 | goal | What you're looking for | Ce que vous cherchez |
 | fix_this | Fix this † | Corriger |
 | basics | (basics) † | (notions) |
@@ -357,13 +357,16 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | pick_topics_hint | Pick as many as you like. The basics count. | Choisissez-en autant que vous voulez. Les bases comptent. |
 | pick_used_hint | Pick as many as you like. Once is enough. | Choisissez-en autant que vous voulez. Même une seule fois, ça compte. |
 | pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
-| pick_strong_hint | Pick up to 3. | Choisissez-en jusqu'à 3. |
+| pick_strong_hint | Pick up to 3. Job ads often call these "soft skills". | Choisissez-en jusqu'à 3. Les offres d'emploi parlent souvent de « savoir-être ». |
 | pick_real_hint | Did you do this here? | L'avez-vous fait ici ? |
 | pick_left | You also picked these | Vous avez aussi choisi |
 | pick_left_hint | Add one only if you have an example in mind. | Ajoutez-en seulement si vous avez un exemple en tête. |
-| skills_can | What you can do | Ce que vous savez faire |
-| skills_know | What you know | Ce que vous savez |
-| skills_how | How you work | Votre façon de travailler |
+| type_practical | Practical skills | Compétences pratiques |
+| type_practical_is | What I can do | Ce que je sais faire |
+| type_knowledge | Knowledge | Connaissances |
+| type_knowledge_is | What I know | Ce que je connais |
+| type_personal | Personal skills | Compétences personnelles |
+| type_personal_is | How I work | Ma façon de travailler |
 | milestone | Milestone | Étape clé |
 
 
@@ -483,7 +486,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
-| S2.0 | Let's start with one of your experiences. / Commençons par une de vos expériences. | A short intro, only before the first experience, with a drawing. Hint: `intro_work`. "I have one in mind" / « J'en ai une en tête » · "I'm not sure" / « Je ne sais pas trop » |
+| S2.0 | Let's start with something you've done. / Commençons par quelque chose que vous avez fait. | A short intro, only before the first experience, with a drawing. Hint: `intro_work`. "I have one in mind" / « J'en ai une en tête » · "I'm not sure" / « Je ne sais pas trop » |
 | S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | A paid job / Un emploi payé · Volunteering / Du bénévolat · Something else: school, a team, family, a personal project / Autre chose : école, équipe, famille, projet personnel |
 | S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | Where did you volunteer? / Où avez-vous fait du bénévolat ? | The same question, for volunteering |
@@ -1428,7 +1431,7 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 | S5.2 | How well? / À quel niveau ? | A deck, one language at a time (section 12) |
 | S5.3 | Any certificates? / Avez-vous des certificats ? | Section 13, by market, plus "None for now" / « Aucun pour l'instant ». Optional year |
 | S6.1 | How would you sum up your experience? / Comment résumeriez-vous votre expérience ? | Section 14 |
-| S6.2 | Pick two strengths and what you're looking for. / Choisissez deux atouts et ce que vous cherchez. | Section 14 |
+| S6.2 | Pick two personal skills and what you're looking for. / Choisissez deux compétences personnelles et ce que vous cherchez. | Section 14 |
 | S6.3 | Here's your intro. / Voici votre profil. | Good for now · Try another wording |
 | S7.1 | Let's check a few things. / On vérifie quelques points. | Section 15 |
 | S7.2 | Your CV is ready. / Votre CV est prêt. | Download PDF · Copy as plain text · Save a copy |
@@ -1597,11 +1600,13 @@ The last column is what people tap at S2.4d.
 
 ### 10.4 Skills line labels on the CV
 
+The app and the CV use the same three names (PRD R-89). In the app, the `type_` words in section 3 name them, each with its meaning.
+
 | Group | En | Fr |
 |---|---|---|
-| Hard skills | Tools and techniques: | Outils et techniques : |
+| Hard skills | Tools and practical skills: | Outils et compétences pratiques : |
 | Knowledge | Knowledge: | Connaissances : |
-| Soft skills | Personal strengths: | Qualités personnelles : |
+| Soft skills | Personal skills: | Compétences personnelles : |
 
 ### 10.5 Knowledge (156)
 

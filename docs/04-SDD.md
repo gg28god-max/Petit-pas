@@ -547,7 +547,7 @@ type Entry = { title: string; subtitle: string; bullets: string[] }   // subtitl
 - **Inside a section:** most recent first. Current experiences come first.
 - **Experience lines:** cards sorted "Did this" or "a lot", not hidden, "a lot" first, then the user's order. At most 4 per experience (R-23).
 - **Title:** the role in the CV language, in the chosen French form (R-40), or the typed title. A typed title with no version in the CV language shows a soft marker in the preview and the offer `typed_other_lang` (R-39). It is never marked in the PDF.
-- **Skills:** up to three lines, "Tools and techniques:", "Knowledge:" (role kits only) and "Personal strengths:" (bible 10.4). In French, skill names start in lowercase inside the line unless they are proper names.
+- **Skills:** up to three lines, "Tools and practical skills:", "Knowledge:" (role kits only) and "Personal skills:" (bible 10.4, R-89). In French, skill names start in lowercase inside the line unless they are proper names.
 - **Languages:** shown when there is more than one. **Certifications:** shown when there is any.
 - **Empty CV:** the preview shows soft grey example lines where content will go (R-07). They never reach the PDF or the plain text.
 
@@ -988,3 +988,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 5, 11 CV map | Always open beside the question from 1024 px | It can be folded to a full-height bar with a small paper CV, a row for every part (R-86, `settings.cvFolded`, `cv-rail.tsx`). `CvMap` is not rendered while folded | The user's requests on 26 Dec 2026. A first version, a tiny CV in the corner, did not show the parts, and a second, icons above names, was too tall |
 | 17 Step question | 26 px, and the section name could be larger | The largest text on the page, in a taller bubble (R-87). The sort card's height follows the window instead of two fixed sizes | The user's request on 26 Dec 2026 |
 | 5 Top of the page | The bar beside the arrow, then the section's name and the steps left under it | The name beside the arrow, then the bar in one piece for each small step (R-88, `SectionTitle` and `SectionBar` in `stage-bar.tsx`). `topAt` gives the frame both `top` and `place` | The user's request on 26 Dec 2026: more air, one left edge, and a clearer count |
+| 9.5 Skill types | "What you can do / know / How you work" as headings on the skill list, only with a role kit | "Practical skills", "Knowledge" and "Personal skills" for everyone: a small line above the question (`about` in `step-frame.tsx`), and headings on the skill list, where a skill now moves among its own type (R-89, `src/lib/skills/types.ts`) | The user's decision on 29 Dec 2026: people need one short name to remember for each type |

@@ -11,6 +11,7 @@ import { useMarketT } from '@/i18n/use-market-t';
 import { kitOf } from '@/lib/kits';
 import { bestOf } from '@/lib/skills/best';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillOf } from '@/lib/skills/infer';
+import { SKILL_TYPES, typeOfSkill, type SkillType } from '@/lib/skills/types';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
 import { SkillDecision, decide } from './discover';
@@ -142,12 +143,16 @@ export function ToolLadderStep({ state, nav, frame, topAt }: StepProps) {
   );
 }
 
-/** With a role kit, suggestions are grouped in three kinds: can do, know, how you work. */
-const KINDS = [
-  { prefix: 'h.', label: 'journey.skills_can' },
-  { prefix: 'k.', label: 'journey.skills_know' },
-  { prefix: 's.', label: 'journey.skills_how' },
-] as const;
+/** "Practical skills" and, beside it, "What I can do" (R-89). */
+function TypeHeading({ type, as: Tag }: { type: SkillType; as: 'h2' | 'h3' }) {
+  const t = useMarketT();
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-2">
+      <Tag className="font-heading text-lg font-semibold">{t(`journey.type_${type}`)}</Tag>
+      <p className="text-sm text-muted-foreground">{t(`journey.type_${type}_is`)}</p>
+    </div>
+  );
+}
 
 /** S3.6: the skill list. Confirm suggestions (flip style), then keep up to 12 and order them. */
 export function SkillListStep({ state, nav, frame }: StepProps) {
@@ -157,17 +162,17 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
     const basics = state.tools.filter((x) => x.ladder === 'help' && !state.skills.some((s) => s.skillId === x.skillId)).map((x) => x.skillId);
     return [...pendingSuggestions(state), ...basics];
   });
-  const groups = (kitOf(state) ? KINDS.map((k) => ({ label: k.label, ids: pending.filter((id) => id.startsWith(k.prefix)) })) : [{ label: undefined, ids: pending }]).filter(
-    (g) => g.ids.length > 0,
-  );
+  const groups = SKILL_TYPES.map((type) => ({ type, ids: pending.filter((id) => typeOfSkill(id) === type) })).filter((g) => g.ids.length > 0);
   const [picked] = useState(() => pickedWithoutExample(state).filter((id) => !pending.includes(id)));
   const [pickedShown, setPickedShown] = useState(4);
   const added = state.skills.filter((s) => s.status === 'added').sort((a, b) => a.order - b.order);
+  const addedByType = SKILL_TYPES.map((type) => ({ type, list: added.filter((s) => typeOfSkill(s.skillId) === type) })).filter((g) => g.list.length > 0);
   const chosen = chosenSkills(state);
 
+  // The CV has one line for each type, so a skill moves among its own type.
   const move = (skillId: string, by: -1 | 1) =>
     nav.apply((d) => {
-      const list = d.skills.filter((s) => s.status === 'added').sort((a, b) => a.order - b.order);
+      const list = d.skills.filter((s) => s.status === 'added' && typeOfSkill(s.skillId) === typeOfSkill(skillId)).sort((a, b) => a.order - b.order);
       const i = list.findIndex((s) => s.skillId === skillId);
       const j = i + by;
       if (i < 0 || j < 0 || j >= list.length) return;
@@ -178,8 +183,8 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
   return (
     <StepFrame {...frame} question={t('questions.S3_6')} mood="proud" onContinue={() => nav.finish()}>
       {groups.map((g) => (
-        <section key={g.label ?? 'all'} className="flex flex-col gap-3">
-          {g.label ? <h2 className="font-heading text-lg font-semibold">{t(g.label)}</h2> : null}
+        <section key={g.type} className="flex flex-col gap-3">
+          <TypeHeading type={g.type} as="h2" />
           <ul className="flex flex-col gap-3">
             {g.ids.map((id) => (
               <SkillDecision key={id} skillId={id} state={state} nav={nav} />
@@ -209,25 +214,30 @@ export function SkillListStep({ state, nav, frame }: StepProps) {
         <section className="flex flex-col gap-2">
           <h2 className="font-heading text-lg font-semibold">{t('common.your_cv')}</h2>
           <p className="text-sm text-muted-foreground">{t('journey.skills_count', { n: Math.min(12, chosen.length) })}</p>
-          <ol className="flex flex-col gap-2">
-            {added.map((s, i) => {
-              const name = skillOf(state, s.skillId);
-              return (
-                <li key={s.skillId} className="flex items-center gap-2 rounded-control bg-card py-1 pr-1 pl-3 shadow-raise">
-                  <span className={`min-w-0 flex-1 font-semibold break-words ${i >= 12 ? 'text-muted-foreground' : ''}`}>{name ? say(name.name) : s.skillId}</span>
-                  <Button variant="ghost" size="icon" aria-label={`${t('common.move_up')}: ${name ? say(name.name) : ''}`} disabled={i === 0} onClick={() => move(s.skillId, -1)}>
-                    <ArrowUp aria-hidden="true" />
-                  </Button>
-                  <Button variant="ghost" size="icon" aria-label={`${t('common.move_down')}: ${name ? say(name.name) : ''}`} disabled={i === added.length - 1} onClick={() => move(s.skillId, 1)}>
-                    <ArrowDown aria-hidden="true" />
-                  </Button>
-                  <Button variant="ghost" size="icon" aria-label={`${t('common.not_now')}: ${name ? say(name.name) : ''}`} onClick={() => nav.apply((d) => decide(d, s.skillId, 'notNow'))}>
-                    <X aria-hidden="true" />
-                  </Button>
-                </li>
-              );
-            })}
-          </ol>
+          {addedByType.map(({ type, list }) => (
+            <div key={type} className="mt-2 flex flex-col gap-2">
+              <TypeHeading type={type} as="h3" />
+              <ol className="flex flex-col gap-2">
+                {list.map((s, i) => {
+                  const name = skillOf(state, s.skillId);
+                  return (
+                    <li key={s.skillId} className="flex items-center gap-2 rounded-control bg-card py-1 pr-1 pl-3 shadow-raise">
+                      <span className={`min-w-0 flex-1 font-semibold break-words ${added.indexOf(s) >= 12 ? 'text-muted-foreground' : ''}`}>{name ? say(name.name) : s.skillId}</span>
+                      <Button variant="ghost" size="icon" aria-label={`${t('common.move_up')}: ${name ? say(name.name) : ''}`} disabled={i === 0} onClick={() => move(s.skillId, -1)}>
+                        <ArrowUp aria-hidden="true" />
+                      </Button>
+                      <Button variant="ghost" size="icon" aria-label={`${t('common.move_down')}: ${name ? say(name.name) : ''}`} disabled={i === list.length - 1} onClick={() => move(s.skillId, 1)}>
+                        <ArrowDown aria-hidden="true" />
+                      </Button>
+                      <Button variant="ghost" size="icon" aria-label={`${t('common.not_now')}: ${name ? say(name.name) : ''}`} onClick={() => nav.apply((d) => decide(d, s.skillId, 'notNow'))}>
+                        <X aria-hidden="true" />
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
         </section>
       ) : null}
     </StepFrame>

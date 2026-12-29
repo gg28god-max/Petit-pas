@@ -110,6 +110,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-86 | **A CV that folds** (the user's requests, 26 Dec 2026). From 1024 px, a button above the CV folds it into a bar on the right edge, as tall as the window, like the left menu. In the bar, the CV is a small sheet of white paper with one short row for each part: an icon, the name, and drawn lines once something is written there, so it is clear that this is the person's CV being built. No other words. This question's part is lit and shows how far it is, finished parts have a green check, and parts already reached open with a press. Picked answers still fly to the lit part. The same button brings the CV back. The choice is remembered. The CV shows by default. Phones keep the panel |
 | R-87 | **The question comes first** (the user's request, 26 Dec 2026). It is the most important thing to read, so its words are the largest on the page and its bubble is tall, on every screen size. When a window is short, the pictures get smaller before the question does |
 | R-88 | **A clear top of the page** (the user's request, 26 Dec 2026). From 1024 px, the section's name stands beside the back arrow, with "2 small steps left" on the right. The bar under them has one piece for each small step of the section, so the empty pieces and the words say the same thing. "Next" goes under the bar, where there is room, and its line keeps its place so the question never jumps. The arrow, the bar, Folio and the answers start on the same left edge, on every screen size |
+| R-89 | **Three types of skills** (the user's decision, 29 Dec 2026). Practical skills (what I can do), Knowledge (what I know) and Personal skills (how I work). The same names stand above every question about one type, on the skill list for everyone, and on the CV, where the first is "Tools and practical skills". "Soft skills" is explained once, because job ads use it |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -348,6 +349,7 @@ Inside each section: most recent first.
 | 4 | Real-world timings | The 2-minute and 25-to-40-minute targets are estimates until the user test |
 | 5 | Real ATS behaviour | We test text extraction, not a commercial ATS. A test upload to a free ATS trial is a later option |
 | 6 | GitHub access | `gh` is not installed. Before Checkpoint 3, install it and sign in, or create an empty repository on github.com |
+| 7 | Other ways into the journey | Not decided. The two opening questions, the four paths and the help for each case are ideas to test: `docs/07-paths-to-test.md` |
 
 ---
 
@@ -356,7 +358,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-88 |
+| Journey | R-13 to R-17, R-79 to R-89 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

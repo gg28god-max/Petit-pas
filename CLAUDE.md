@@ -11,6 +11,7 @@ A playful, bilingual (English and French) web app that helps people build a recr
 | How it is built | `docs/04-SDD.md` |
 | What to build next (tasks `T-xx`) | `docs/05-build-checklist.md` |
 | Why (research) | `docs/01-research-and-analysis.md` |
+| Ideas to test, not decided yet | `docs/07-paths-to-test.md` |
 
 If documents disagree: PRD wins on *what*, the content bible on *words*, the SDD on *how*. Say so instead of guessing.
 

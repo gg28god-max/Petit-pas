@@ -6208,15 +6208,15 @@ export const toolLadder: Array<{ choice: T; onCv: string }> = [
 
 export const skillLabels: Record<'hard' | 'knowledge' | 'soft', T> = {
   "hard": {
-    "en": "Tools and techniques:",
-    "fr": "Outils et techniques :"
+    "en": "Tools and practical skills:",
+    "fr": "Outils et compétences pratiques :"
   },
   "knowledge": {
     "en": "Knowledge:",
     "fr": "Connaissances :"
   },
   "soft": {
-    "en": "Personal strengths:",
-    "fr": "Qualités personnelles :"
+    "en": "Personal skills:",
+    "fr": "Compétences personnelles :"
   }
 };

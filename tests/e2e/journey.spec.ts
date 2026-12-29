@@ -42,7 +42,7 @@ test.describe('first steps (stages 0 and 1)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
     // The next section introduces itself before its first question (R-83).
     await expect(page).toHaveURL(/#S2\.0$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let’s start with one of your experiences.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let’s start with something you’ve done.');
     await page.getByRole('button', { name: 'I have one in mind' }).click();
     await expect(page).toHaveURL(/#S2\.1$/);
     await page.goBack();
@@ -588,13 +588,39 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Sort them by what blocks people most' }).click();
     await page.getByRole('button', { name: 'Not yet' }).click();
     await expect(page).toHaveURL(/#S3\.6$/);
-    for (const name of ['What you can do', 'What you know', 'How you work']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+    for (const name of ['Practical skills', 'Knowledge', 'Personal skills']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
     await page.getByRole('group', { name: 'Network and Wi-Fi basics' }).getByRole('button', { name: 'Add to my CV' }).click();
     // One situation that never happened is not enough to name a skill (R-24).
     await expect(page.getByRole('group', { name: 'Time management' })).toHaveCount(0);
     await open(page, '/en/cv');
     await expect(page.getByRole('article', { name: 'Your CV' }).getByText('Knowledge: Network and Wi-Fi basics')).toBeVisible();
   });
+});
+
+test('three types of skills: named above the question, on the list and on the CV (R-89)', async ({ page }) => {
+  const skills = (s: Seed) => {
+    s.skills = ['h.barista', 's.teamwork', 'h.pos', 's.patience'].map((skillId, order) => ({ skillId, status: 'added' as const, order }));
+  };
+  await seed(page, at('S3.6', undefined, skills));
+  await open(page, '/en/play');
+  // No role kit here: the names are for everyone.
+  await expect(page.getByRole('heading', { level: 3, name: 'Practical skills' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Personal skills' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Knowledge' })).toHaveCount(0);
+  // A skill moves among its own type, so one press is enough to see it move on the CV.
+  await expect(page.getByRole('button', { name: 'Move up: Teamwork' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Move up: Patience' }).click();
+  await expect(page.getByRole('button', { name: 'Move up: Patience' })).toBeDisabled();
+  await open(page, '/en/cv');
+  const cv = page.getByRole('article', { name: 'Your CV' });
+  await expect(cv.getByText(/^Tools and practical skills:/)).toBeVisible();
+  await expect(cv.getByText('Personal skills: Patience, Teamwork')).toBeVisible();
+});
+
+test('a skill question says which type it asks about (R-89)', async ({ page }) => {
+  await seed(page, at('S3.4'));
+  await open(page, '/en/play');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleDescription(/^Practical skills/);
 });
 
 test.describe('reduced motion (R-70)', () => {
