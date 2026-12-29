@@ -122,3 +122,33 @@ test.describe('the top of the question page (R-88)', () => {
     await expectNoAxeViolations(page);
   });
 });
+
+test.describe('a calm first screen (R-99)', () => {
+  test.skip(({ isMobile }) => isMobile, 'Phones have neither the left menu nor the CV beside the question.');
+
+  test('a first visit starts with the menu and the CV folded, and one press opens each', async ({ page }) => {
+    await open(page, '/en/play');
+    const openMenu = page.getByRole('button', { name: 'Make the menu bigger' });
+    const openCv = page.getByRole('button', { name: 'Show your CV' });
+    await expect(openMenu).toBeVisible();
+    await expect(openCv).toBeVisible();
+    // Folded, the button stands where the logo was.
+    const logo = page.getByRole('link', { name: 'Petit Pas' }).filter({ visible: true });
+    await expect(logo).toHaveCount(0);
+    // The button is on the left of "Your CV", folded and open.
+    const label = page.locator('aside [data-cv-label]');
+    const before = async (name: string) => {
+      const [b, l] = [(await page.getByRole('button', { name }).boundingBox())!, (await label.boundingBox())!];
+      return b.x < l.x;
+    };
+    expect(await before('Show your CV')).toBe(true);
+    await openMenu.click();
+    await openCv.click();
+    await expect(logo).toHaveCount(1);
+    expect(await before('Hide your CV')).toBe(true);
+    // The choice is kept.
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Make the menu smaller' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Hide your CV' })).toBeVisible();
+  });
+});

@@ -136,8 +136,9 @@ export function defaultSettings(uiLocale: Lang = 'en'): Settings {
     volume: 0.6,
     calmMode: false,
     motion: 'system',
-    menuFolded: false,
-    cvFolded: false,
+    // A first visit starts with only the question; both sides open with a press (R-99). Saved choices win.
+    menuFolded: true,
+    cvFolded: true,
   };
 }
 

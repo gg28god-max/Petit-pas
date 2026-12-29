@@ -255,11 +255,7 @@ export function Journey() {
           cvFolded ? 'h-dvh gap-3 bg-popover/45 px-2 py-6 short:gap-1 short:py-2' : '-ml-14 max-h-dvh pt-4 short:pt-0',
         )}
       >
-        <div className={cn('flex shrink-0 items-center justify-between', cvFolded ? 'pl-2.5' : 'pl-24')}>
-          {/* Above the page, not on it: a real CV starts with the person's name. It stays put while the page scrolls. */}
-          <p aria-hidden="true" data-cv-label className="whitespace-nowrap text-base leading-5 font-bold text-foreground">
-            {t('common.your_cv')}
-          </p>
+        <div className={cn('flex shrink-0 items-center', !cvFolded && 'pl-20.5')}>
           {/* The same button folds the CV and brings it back, so the keyboard stays where it was. */}
           <button
             type="button"
@@ -270,6 +266,10 @@ export function Journey() {
           >
             {cvFolded ? <PanelRightOpen aria-hidden="true" /> : <PanelRightClose aria-hidden="true" />}
           </button>
+          {/* Above the page, not on it: a real CV starts with the person's name. It stays put while the page scrolls. */}
+          <p aria-hidden="true" data-cv-label className="-ml-1.5 whitespace-nowrap text-base leading-5 font-bold text-foreground">
+            {t('common.your_cv')}
+          </p>
         </div>
         {cvFolded ? (
           <CvRail parts={parts} live={live} onOpen={openPart} />

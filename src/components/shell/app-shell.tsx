@@ -31,8 +31,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <SkipLink />
       <div className="hidden lg:block">
         <div className="sticky top-0 flex h-dvh flex-col gap-8 overflow-y-auto [scrollbar-width:none] bg-popover/45 px-4 py-6">
-          <div className={cn('flex items-center', folded ? 'flex-col gap-4' : 'justify-between')}>
-            <BrandMark markOnly={folded} />
+          <div className={cn('flex items-center', folded ? 'justify-center' : 'justify-between')}>
+            {/* Folded, the button takes the logo's place: one clear thing at the top. */}
+            {folded ? null : <BrandMark />}
             <Button
               variant="ghost"
               size="icon"
