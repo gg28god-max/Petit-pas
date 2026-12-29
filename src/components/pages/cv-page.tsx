@@ -13,14 +13,14 @@ import { experienceEntry } from '@/lib/cv/view';
 import type { CvState, Experience } from '@/store/schema';
 
 /** The lines of one experience (R-23), and the title when it was typed in the other language. */
-function LineControls({ exp, state }: { exp: Experience; state: CvState }) {
+function LineControls({ id, exp, state }: { id: string; exp: Experience; state: CvState }) {
   const t = useMarketT();
   const nav = useNav();
   const { cvLocale: cv, market } = state.settings;
   const entry = experienceEntry(exp, cv, market, true);
   const [typed, setTyped] = useState('');
   return (
-    <section className="flex flex-col gap-2 rounded-card bg-card p-4 shadow-raise">
+    <section id={id} className="flex scroll-mt-24 flex-col gap-2 rounded-card bg-card p-4 shadow-raise">
       <h2 className="font-semibold">{entry.title || entry.subtitle}</h2>
       {entry.otherLang ? (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -69,8 +69,8 @@ export function CvPage() {
       <div className="flex flex-col gap-4">
         <h1 className="display text-4xl sm:text-5xl">{t('common.your_cv')}</h1>
         <CvPreview state={state} />
-        {state.experiences.filter((e) => e.cards.some((c) => c.sort !== 'not')).map((exp) => (
-          <LineControls key={exp.id} exp={exp} state={state} />
+        {state.experiences.filter((e) => e.cards.some((c) => c.sort !== 'not')).map((exp, i) => (
+          <LineControls key={exp.id} id={`lines-${i + 1}`} exp={exp} state={state} />
         ))}
       </div>
       <aside className="flex flex-col gap-4 xl:sticky xl:top-8 xl:self-start">

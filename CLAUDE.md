@@ -49,6 +49,6 @@ If documents disagree: PRD wins on *what*, the content bible on *words*, the SDD
 
 - Check library facts marked "Check at T-xx" in the SDD against the official docs before relying on them.
 - If a tool or connection fails, say so straight away. Don't guess around it.
-- When you give the user a link to check a change, open it exactly where the change is: `<preview>/en/see?at=<step>` (add `&job=support` for the skill questions inside a job, `&page=/path` or `&page=/cv` for other pages). Several changed screens: one link each. Previews only, never the live site.
+- When you give the user a link to check a change, open it exactly where the change is: `<preview>/en/see?at=<step>` (add `&job=support` for the skill questions inside a job, `&page=/path` or `&page=/cv` for other pages, and `&show=lines-1` to scroll to a part of it by its id). Several changed screens: one link each. Previews only, never the live site.
 - Commit or push only when asked. Commit messages end with the co-author line given in the session.
 - Before finishing a task: `npm run typecheck`, `npm run lint`, `npm run test`; before a checkpoint: `npm run verify`.
