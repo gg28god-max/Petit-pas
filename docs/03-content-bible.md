@@ -350,7 +350,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | skills_count | {n} of 12 chosen | {n} sur 12 choisies |
 | level_line | Your line | Votre ligne |
 | no_skill_yet | No skills from this one yet. That's fine. | Pas de compétence pour celle-ci. Aucun souci. |
-| skills_tap | Tap the ones you want on your CV. | Touchez celles que vous voulez sur votre CV. |
+| skills_from | We found these in your answers. | On les a trouvées dans vos réponses. |
 | skills_later | A detail or another card can help. | Un détail ou une autre carte peut aider. |
 | know_hint | Tap only what you really used. | Touchez seulement ce que vous avez vraiment utilisé. |
 | know_none | None of these | Rien de tout ça |
@@ -595,7 +595,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.5h | Did you do this for your family? / Avez-vous fait cela pour votre famille ? | The same question, for helping family |
 | S2.5o | Did you do this during this activity? / Avez-vous fait cela pendant cette activité ? | The same question, for something else |
 | S2.6 | Add one or two details. / Ajoutez un ou deux détails. | Chip rows |
-| S2.7 | What you did shows these skills. / Ce que vous avez fait montre ces compétences. | One row for each skill: its name, and under it the person's own answer that shows it. One tap adds it, another takes it off (R-102) |
+| S2.7 | Which skills do you want on your CV? / Quelles compétences mettre sur votre CV ? | One row for each skill: its name, and under it the person's own answer that shows it. One tap adds it, another takes it off (R-102) |
 | S2.8 | Want to add another experience? / Voulez-vous ajouter une autre expérience ? | Yes, another one / Oui, une autre · Not now / Pas maintenant |
 
 ---

@@ -328,7 +328,7 @@ export function FoundSkillsStep({ entry, state, nav, frame, ui }: StepProps) {
     <StepFrame
       {...frame}
       question={found ? t('questions.S2_7') : t('journey.no_skill_yet')}
-      hint={found ? t('journey.skills_tap') : t('journey.skills_later')}
+      hint={found ? t('journey.skills_from') : t('journey.skills_later')}
       mood={found ? 'proud' : 'thinking'}
       onContinue={() => nav.finish()}
     >

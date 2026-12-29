@@ -111,8 +111,8 @@ test.describe('discovery (stage 2)', () => {
   test('the skills found: the reason under each, one tap to add, and nothing lost (R-102)', async ({ page }) => {
     await seed(page, at('S2.7', BARISTA, (s) => (s.skills = [])));
     await open(page, '/en/play');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What you did shows these skills.');
-    const rows = page.getByRole('list', { name: 'What you did shows these skills.' }).getByRole('button');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Which skills do you want on your CV?');
+    const rows = page.getByRole('list', { name: 'Which skills do you want on your CV?' }).getByRole('button');
     const service = page.getByRole('button', { name: /^Customer service/ });
     await expect(service).toHaveAccessibleName('Customer service Serve 50 to 100 customers a day in English and French');
     // Nothing is ticked for them.
