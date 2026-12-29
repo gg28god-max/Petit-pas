@@ -113,6 +113,7 @@ export function ContactStep({ entry, state, nav, frame }: StepProps) {
     >
       <TextField
         hideLabel
+        typeHere
         label={t(questionKey(entry.def.id) as 'questions.S1_1')}
         value={value}
         onChange={setValue}

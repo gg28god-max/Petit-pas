@@ -24,7 +24,7 @@
     "not_sure_it_counts": "Imagine someone else did exactly this. Would you call it a skill?",
     "not_quite_lessons": "Close! Here’s the trick.",
     "milestone_1": "Your CV has a name. That’s a real start.",
-    "milestone_2": "First stage done. Folio just got its first fold.",
+    "milestone_2": "First section done. Nice work.",
     "milestone_3": "Halfway there. Your CV already says a lot.",
     "milestone_4": "Ready to fly. You did this, one small step at a time.",
     "stopping": "That’s plenty for today. All saved.",
@@ -303,8 +303,7 @@
     "type_knowledge": "Knowledge",
     "type_knowledge_is": "What I know",
     "type_personal": "Personal skills",
-    "type_personal_is": "How I work",
-    "milestone": "Milestone"
+    "type_personal_is": "How I work"
   },
   "road": {
     "s0_1": "Where you’ll apply",

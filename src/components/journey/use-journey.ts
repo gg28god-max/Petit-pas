@@ -3,6 +3,7 @@
 import { useShallow } from 'zustand/react/shallow';
 import { useMarketT } from '@/i18n/use-market-t';
 import { finish, goBack, skip, type Outcome } from '@/lib/journey/actions';
+import { current } from '@/lib/journey/engine';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
 import { savedPart, useStore } from '@/store/store';
@@ -38,7 +39,7 @@ export function useNav(): Nav {
     if (out.stageDone !== undefined) play(out.stageDone === 7 ? 'cvReady' : 'sectionDone');
     else if (out.xp > 0) play('lineLands');
     if (calm) return; // R-47: no points, streaks or banners in calm mode
-    if (out.milestone) ui.setCelebrate(out.milestone);
+    if (out.milestone) ui.setWin({ milestone: out.milestone, at: current(savedPart(useStore.getState())).key });
     else if (out.streak) {
       play('streak');
       ui.showToast(t('common.streak', { n: out.streak }));
@@ -47,6 +48,7 @@ export function useNav(): Nav {
 
   const move = (fn: (d: CvState) => Outcome | void, push = true) => {
     const box: { out?: Outcome } = {};
+    useUi.getState().setWin(null);
     apply((d) => {
       box.out = fn(d) ?? undefined;
     });

@@ -14,7 +14,7 @@ function stage7(stepId: string) {
 }
 
 test.describe('first steps (stages 0 and 1)', () => {
-  test('a first visit reaches stage 2, with points, a milestone, and the step in the address', async ({ page }) => {
+  test('a first visit reaches stage 2, with points, a milestone, and the step in the address', async ({ page, isMobile }) => {
     await open(page, '/en');
     await page.getByRole('link', { name: 'Let’s start' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('I’m Folio');
@@ -28,23 +28,30 @@ test.describe('first steps (stages 0 and 1)', () => {
 
     await page.getByRole('textbox').fill('Amina Diallo');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Your CV has a name.' })).toBeVisible();
-    await page.getByRole('button', { name: 'Close' }).click();
+    // The good news is a line above the next question, with nothing to close (R-97).
+    const win = page.locator('[data-win]');
+    await expect(win).toHaveText('Your CV has a name. That’s a real start.');
+    await expect(page.getByRole('button', { name: 'Close' })).toHaveCount(0);
+    // On computers, the cursor is already in the field. On phones, the keyboard doesn't open by itself.
+    await expect(isMobile ? page.getByRole('heading', { level: 1 }) : page.getByRole('textbox')).toBeFocused();
 
     // A social insurance number gets a calm warning (amber, never red).
     await page.getByRole('textbox').fill('046 454 286');
     await expect(page.getByText('Never put it on a CV.')).toBeVisible();
     await page.getByRole('textbox').fill('Montréal, QC');
     await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(win).toHaveCount(0);
     await page.getByRole('textbox').fill('514-555-0123');
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.keyboard.press('Enter');
     await page.getByRole('textbox').fill('amina.diallo@example.com');
     await page.getByRole('button', { name: 'Continue' }).click();
     // The next section introduces itself before its first question (R-83).
     await expect(page).toHaveURL(/#S2\.0$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Each experience has three parts.');
+    await expect(win).toHaveText('First section done. Nice work.');
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.1$/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
     await page.goBack();
     await expect(page).toHaveURL(/#S2\.0$/);
 
@@ -653,7 +660,7 @@ test.describe('ready to fly (stage 7)', () => {
     const bytes = await (await download.createReadStream()).toArray();
     const head = Buffer.concat(bytes).subarray(0, 5).toString();
     expect(head).toBe('%PDF-');
-    await expect(page.getByText('Ready to fly. You did this, one small step at a time.')).toBeVisible();
+    await expect(page.locator('[data-win]')).toHaveText('Ready to fly. You did this, one small step at a time.');
     await expect(page.getByText('1 page')).toBeVisible();
   });
 

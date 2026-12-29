@@ -164,7 +164,7 @@ petit-pas/
       │   │      EducationForm · LanguagePick · CertificatePick · IntroBuilder · Checklist · DownloadPanel
       │   ├─ CV map: beside the question from 1024 px wide (narrower below 1280 px); below that, CvPlace opens it in a sheet
       │   │   └─ CvMap (every part, the empty ones too, the current one lit: R-07, R-79)
-      │   └─ GameLayer: XpToast · StreakBadge · MilestoneBanner · Confetti (hidden in calm mode)
+      │   └─ GameLayer: XpToast · StreakBadge · Confetti (hidden in calm mode)
       ├─ cv → CvPreview (full size) · LineControls (hide, move up, move down) · DownloadPanel
       └─ about → Credits · Privacy
 ```
@@ -672,7 +672,7 @@ Run on PDFs downloaded by Playwright, read back with `pdfjs-dist` (T-47):
 | XP | "+10" floats up 16 px and fades, 700 ms | Fade | — |
 | Streak at 3, 5, 10 | Badge pops in with a spring | Fade | streak |
 | Stage done | Folio gains a fold: a coloured layer unfolds from a corner, 400 ms spring | Fade | sectionDone |
-| Milestone banner | Slides down 16 px, stays 4 s, pauses while hovered or focused | Fade | — |
+| Milestone | A line above the question in Folio's bubble (`win` in `StepFrame`, R-97). Folio moves for about 2 s | The same line, Folio still | — |
 | CV ready | Confetti once, under 2 s (`canvas-confetti`, about 80 pieces, `disableForReducedMotion: true`). Folio folds into a bird, 600 ms | No confetti. The bird fades in | cvReady |
 
 - **Calm mode** removes XP floats, streaks, banners and confetti (R-47, R-48).
@@ -988,6 +988,7 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9.1 Section intros | A drawing that did nothing | `ConceptCardsStep` (`concept-cards.tsx`): S2.0 and S3.0. Three buttons (`aria-pressed`) that flip, with the names, icons and examples of the path (`road`, `road_more`, `ROAD_ICONS`). Side by side when there is room, stacked on phones | The user's request on 29 Dec 2026 (R-93) |
 | 8 Kind of experience | `kind`: paid, volunteer or other | `kind` still decides the CV section. `choice` (optional) keeps the answer itself, one of eight. `src/lib/journey/kinds.ts` links each choice to its kind, its deck when the place is known, and its suggested roles. Older CVs have no `choice` and work as before | The user's request on 29 Dec 2026: "Something else" hid four different things (R-94) |
 | 9.2 Places | Ten tiles inside the component; the deck wrote the intro | `src/lib/journey/worlds.ts`: 18 places, the deck of each, and which ones to show for each kind of experience. `intro-fields.ts` reads the place first, then the deck. Places removed from the list stay in older CVs and use their deck's words | The user's request on 29 Dec 2026 (R-95). Found on the way: a warehouse job wrote "customer service in shops, cafés and restaurants" |
+| 10 Milestones, focus | A banner over the question, with Close. After Continue the focus was lost, because each step is a new frame | The line sits in the next question's bubble (R-97). `Journey` moves the focus on each new step, to `data-type-here` on computers or else to the question | The user's request on 29 Dec 2026: the pop-up covered the next question |
 | 14 Picking | Answers only changed colour | A copy flies into the CV (R-85) | The user's request on 26 Dec 2026: show clearly that an answer belongs to Work Experience |
 | 5, 11 CV map | Always open beside the question from 1024 px | It can be folded to a full-height bar with a small paper CV, a row for every part (R-86, `settings.cvFolded`, `cv-rail.tsx`). `CvMap` is not rendered while folded | The user's requests on 26 Dec 2026. A first version, a tiny CV in the corner, did not show the parts, and a second, icons above names, was too tall |
 | 17 Step question | 26 px, and the section name could be larger | The largest text on the page, in a taller bubble (R-87). The sort card's height follows the window instead of two fixed sizes | The user's request on 26 Dec 2026 |

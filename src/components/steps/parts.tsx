@@ -225,10 +225,13 @@ export function TextField({
   onEnter,
   lang,
   hideLabel,
+  typeHere,
 }: {
   label: string;
   /** When the question right above already says it. The name stays for screen readers. */
   hideLabel?: boolean;
+  /** The step is only this field, so it takes the focus on computers. */
+  typeHere?: boolean;
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -246,6 +249,7 @@ export function TextField({
         {label}
       </label>
       <input
+        data-type-here={typeHere || undefined}
         id={id}
         type={type}
         lang={lang}

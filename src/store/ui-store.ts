@@ -13,8 +13,9 @@ type UiStore = {
   setCvOpen: (open: boolean) => void;
   toast: { id: number; text: string } | null; // XP and other short messages
   showToast: (text: string) => void;
-  celebrate: { id: number; milestone: number } | null;
-  setCelebrate: (milestone: number | null) => void;
+  /** The milestone just reached, and the step that says so (R-97). It goes with the next move. */
+  win: { milestone: number; at: string } | null;
+  setWin: (win: { milestone: number; at: string } | null) => void;
   /** Pages in the last PDF made (R-57). Null until one is made. */
   pageCount: number | null;
   setPageCount: (n: number) => void;
@@ -30,8 +31,8 @@ export const useUi = create<UiStore>()((set) => ({
   setCvOpen: (cvOpen) => set({ cvOpen }),
   toast: null,
   showToast: (text) => set({ toast: { id: next++, text } }),
-  celebrate: null,
-  setCelebrate: (milestone) => set({ celebrate: milestone === null ? null : { id: next++, milestone } }),
+  win: null,
+  setWin: (win) => set({ win }),
   pageCount: null,
   setPageCount: (pageCount) => set({ pageCount }),
 }));

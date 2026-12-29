@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
@@ -17,6 +17,8 @@ type StepFrameProps = {
   question: string;
   /** A small line above the question: the type of skill it asks about, and what that means where there is room (R-89). */
   about?: { name: string; means: string };
+  /** Good news about the CV, above the question (R-97). Journey reads it out to screen readers. */
+  win?: string;
   /** A short line under the question (help, "There's no wrong answer"). */
   hint?: ReactNode;
   mood?: FolioMood;
@@ -67,6 +69,7 @@ export function StepFrame({
   stepKey,
   question,
   about,
+  win,
   hint,
   mood = 'thinking',
   folds = 0,
@@ -148,12 +151,20 @@ export function StepFrame({
                   onClick={() => setOpenKey((cur) => (cur === stepKey ? null : stepKey))}
                   className="group relative shrink-0 -translate-x-[5%] cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  <Folio mood={mood} folds={folds} bird={bird} celebrate={achieved} size={96} className="size-16 sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
+                  <Folio key={win} mood={win && !bird ? 'happy' : mood} folds={folds} bird={bird} celebrate={achieved || Boolean(win)} size={96} className="size-16 sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
                 </button>
               ) : (
-                <Folio mood={mood} folds={folds} bird={bird} celebrate={achieved} size={96} className="size-16 -translate-x-[5%] sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
+                <Folio key={win} mood={win && !bird ? 'happy' : mood} folds={folds} bird={bird} celebrate={achieved || Boolean(win)} size={96} className="size-16 -translate-x-[5%] sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
               )}
               <div className="bg-stage relative mb-2 flex min-w-0 flex-1 flex-col justify-center rounded-panel px-5 py-5 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
+                {win ? (
+                  <p data-win aria-hidden="true" className="mb-2 flex items-start gap-2 text-base leading-snug font-semibold text-white short:mb-1">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-white text-blurple-dark">
+                      <Check className="size-3.5" strokeWidth={3.5} />
+                    </span>
+                    {win}
+                  </p>
+                ) : null}
                 {about ? (
                   <p id={aboutId} className="mb-1 text-sm font-semibold text-white sm:@md:text-base mid:text-sm! short:mb-0">
                     {about.name}

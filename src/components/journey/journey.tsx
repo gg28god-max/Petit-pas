@@ -4,7 +4,7 @@ import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { useReducedMotionConfig } from 'motion/react';
 import { useLocale } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { type ComponentType, useEffect } from 'react';
+import { type ComponentType, useEffect, useRef } from 'react';
 import { CvMap } from '@/components/cv/cv-map';
 import { CvRail } from '@/components/cv/cv-rail';
 import { loadPdf } from '@/components/cv/download-panel';
@@ -176,10 +176,24 @@ export function Journey() {
     ),
   });
 
+  // Good news about the CV is one line above the next question: nothing to close (R-97). Not in calm mode (R-47).
+  const reachedNow = useUi((s) => s.win);
+  const win = reachedNow?.at === entry.key && !state.settings.calmMode ? t(`folio.milestone_${reachedNow.milestone}` as 'folio.milestone_1') : undefined;
+
+  // A new step takes the focus: its text field where there is a keyboard, so people can type at once, or else its question.
+  const lastKey = useRef(entry.key);
+  useEffect(() => {
+    if (lastKey.current === entry.key) return;
+    lastKey.current = entry.key;
+    const field = window.matchMedia('(hover: hover) and (pointer: fine)').matches ? document.querySelector<HTMLElement>('#step [data-type-here]') : null;
+    (field ?? document.querySelector<HTMLElement>('#step h1'))?.focus();
+  }, [entry.key]);
+
   const skillType = STEP_TYPE[entry.def.kind];
   const frame: FrameBase = {
     stepKey: entry.key,
     folds,
+    win,
     bird: stage === 7,
     left: leftText,
     about: skillType ? { name: t(`journey.type_${skillType}`), means: t(`journey.type_${skillType}_is`) } : undefined,
@@ -208,6 +222,10 @@ export function Journey() {
         {/* Key by step, so each step starts with fresh local state. */}
         <Body key={entry.key} {...props} />
       </main>
+
+      <p aria-live="polite" className="sr-only">
+        {win}
+      </p>
 
       {/* Outside the step, so it stays put: read out only when the part of the CV changes. */}
       <p aria-live="polite" className="sr-only">

@@ -118,6 +118,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-94 | **Eight kinds of experience** (the user's request, 29 Dec 2026). S2.1 offers eight plain choices instead of three: a paid job, an internship or placement, self-employed or odd jobs, volunteering, helping your family, a school project, a team or a club, a personal project. "I'm not sure" stays. The next questions use the words of the answer. For family, school and teams, the place (S2.2) is not asked, because the answer already says it. Self-employment, family, school, teams and personal projects get a few suggested roles at S2.3 |
 | R-95 | **Every kind of place** (the user's request, 29 Dec 2026). S2.2 offers 18 clear places instead of 10, one idea each, with "Something else" last. Added: hotels, technology, tutoring and camps, childcare, delivery, cleaning, animals, beauty, security. Only the likely ones are shown: 12 for volunteering, 6 for a personal project. Still one or two. **Each place has its own words in the CV's intro.** Before, warehouses, hotels or babysitting borrowed the words of a bigger group ("customer service in shops, cafés and restaurants", "with children and older adults"), which was not true |
 | R-96 | **Folio stands still** (the user's request, 29 Dec 2026). Folio never moves while people read or answer: no loop, no lean towards the mouse, no jump when tapped. Folio moves for about two seconds, once, only when the person achieves something: a round of cards is done, a CV line is finished, the card flips to the recruiter's words, a milestone, the CV is ready. Never with reduced motion or calm mode. The light bulb on Folio and the small white dots in the background are gone. Tapping Folio still opens the tip |
+| R-97 | **Good news without a pop-up** (the user's request, 29 Dec 2026). A milestone is one short line in Folio's bubble, above the next question, and Folio moves (R-96). It covers nothing, there is nothing to close, and it goes with the next answer. After every step, the focus moves on by itself: on computers, a step that is one typed field has the cursor in it, so people type at once and press Enter. On phones the keyboard doesn't open by itself |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -252,7 +253,7 @@ The full text is in the content bible. This is the inventory, so nothing is miss
 | R-44 | "Days you showed up" counts days with at least one finished step. It only goes up |
 | R-45 | Folio gains a fold and a colour for each finished stage from 1 to 6, and becomes an origami bird at stage 7 |
 | R-46 | Four milestones only: first step (the name on the CV), first stage, halfway (stage 3), ready to send (stage 7) |
-| R-47 | Calm mode hides XP, streaks, milestone banners and confetti. The path and the growing CV stay |
+| R-47 | Calm mode hides XP, streaks, milestone lines and confetti. The path and the growing CV stay |
 | R-48 | Confetti appears once, when the CV is ready, for under 2 seconds |
 | R-49 | No hearts, lives, leaderboards, countdowns, guilt messages or paid boosts |
 | R-50 | Sound is off at first visit. The switch is always on screen (top bar or left menu) and in the settings. The choice is remembered |
@@ -365,7 +366,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-96 |
+| Journey | R-13 to R-17, R-79 to R-97 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

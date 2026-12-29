@@ -26,7 +26,7 @@
     "not_sure_it_counts": "Imaginez qu’une autre personne ait fait exactement ça. Diriez-vous que c’est une compétence?",
     "not_quite_lessons": "Presque! Voici l’astuce.",
     "milestone_1": "Votre CV a un nom. C’est un vrai départ.",
-    "milestone_2": "Première étape terminée. Folio a reçu son premier pli.",
+    "milestone_2": "Première section terminée. Beau travail.",
     "milestone_3": "À mi-chemin. Votre CV en dit déjà beaucoup.",
     "milestone_4": "Prêt à s’envoler. Vous l’avez fait, un petit pas à la fois.",
     "stopping": "C’est très bien pour aujourd’hui. Tout est enregistré.",
@@ -315,8 +315,7 @@
     "type_knowledge": "Connaissances",
     "type_knowledge_is": "Ce que je connais",
     "type_personal": "Compétences personnelles",
-    "type_personal_is": "Ma façon de travailler",
-    "milestone": "Étape clé"
+    "type_personal_is": "Ma façon de travailler"
   },
   "road": {
     "s0_1": "Où vous postulez",

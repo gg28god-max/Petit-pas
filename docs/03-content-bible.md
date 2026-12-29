@@ -84,7 +84,7 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | "Not sure it counts" | thinking | Imagine someone else did exactly this. Would you call it a skill? | Imaginez qu'une autre personne ait fait exactement ça. Diriez-vous que c'est une compétence ? |
 | Not quite (lessons) | thinking | Close! Here's the trick. | Presque ! Voici l'astuce. |
 | Milestone 1 | happy | Your CV has a name. That's a real start. | Votre CV a un nom. C'est un vrai départ. |
-| Milestone 2 | proud | First stage done. Folio just got its first fold. | Première étape terminée. Folio a reçu son premier pli. |
+| Milestone 2 | proud | First section done. Nice work. | Première section terminée. Beau travail. |
 | Milestone 3 | proud | Halfway there. Your CV already says a lot. | À mi-chemin. Votre CV en dit déjà beaucoup. |
 | Milestone 4 | proud | Ready to fly. You did this, one small step at a time. | Prêt à s'envoler. Vous l'avez fait, un petit pas à la fois. |
 | Stopping | cosy | That's plenty for today. All saved. | C'est très bien pour aujourd'hui. Tout est enregistré. |
@@ -384,7 +384,6 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | type_knowledge_is | What I know | Ce que je connais |
 | type_personal | Personal skills | Compétences personnelles |
 | type_personal_is | How I work | Ma façon de travailler |
-| milestone | Milestone | Étape clé |
 
 **Roadmap details** (the small steps each stop opens, PRD R-91: a drawing and a name, nothing more. `s2_1` is the first step of stage 2. Only the three skill types have a second line, `_more`, because their names are not clear alone)
 
