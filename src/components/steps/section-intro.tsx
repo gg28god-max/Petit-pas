@@ -36,29 +36,26 @@ function CardFan({ scenes }: { scenes: [CardSceneId, CardSceneId, CardSceneId] }
   );
 }
 
-/** S2.0 and S3.0: one short screen that says what the next questions are about (R-83). It asks nothing. */
-export function SectionIntroStep({ entry, nav, frame }: StepProps) {
+/** S2.0: one short screen before the first experience (R-83). It asks nothing. */
+export function SectionIntroStep({ nav, frame }: StepProps) {
   const t = useMarketT();
-  const work = entry.def.kind === 'workIntro';
   return (
     <StepFrame
       {...frame}
       onSkip={undefined}
-      question={t(work ? 'questions.S2_0' : 'questions.S3_0')}
-      hint={t(work ? 'journey.intro_work' : 'journey.intro_skills')}
+      question={t('questions.S2_0')}
+      hint={t('journey.intro_work')}
       ways={
-        work ? (
-          <Button variant="ghost" size="sm" onClick={() => nav.finish()}>
-            {t('common.not_sure')}
-          </Button>
-        ) : undefined
+        <Button variant="ghost" size="sm" onClick={() => nav.finish()}>
+          {t('common.not_sure')}
+        </Button>
       }
       onContinue={() => nav.finish()}
-      continueLabel={work ? t('journey.intro_work_go') : undefined}
+      continueLabel={t('journey.intro_work_go')}
     >
       {/* Once the words are in view, nothing is missing: "More below" is not for a drawing. */}
       <div data-enough />
-      <CardFan scenes={work ? ['orders', 'team', 'stock'] : ['design', 'fix', 'charts']} />
+      <CardFan scenes={['orders', 'team', 'stock']} />
     </StepFrame>
   );
 }

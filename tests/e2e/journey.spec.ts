@@ -41,6 +41,8 @@ test.describe('first steps (stages 0 and 1)', () => {
     await page.getByRole('textbox').fill('amina.diallo@example.com');
     await page.getByRole('button', { name: 'Continue' }).click();
     // The next section introduces itself before its first question (R-83).
+    await expect(page).toHaveURL(/#S2\.0a$/);
+    await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.0$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let’s start with something you’ve done.');
     await page.getByRole('button', { name: 'I have one in mind' }).click();
@@ -49,6 +51,8 @@ test.describe('first steps (stages 0 and 1)', () => {
     await expect(page).toHaveURL(/#S2\.0$/);
 
     // The browser's Back button goes to the previous step, and saved answers come back.
+    await page.goBack();
+    await expect(page).toHaveURL(/#S2\.0a$/);
     await page.goBack();
     await expect(page).toHaveURL(/#S1\.4$/);
     await expect(page.getByRole('textbox')).toHaveValue('amina.diallo@example.com');
@@ -959,6 +963,7 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
   const screens: [string, string, () => Seed][] = [
     ['welcome back', '/fr', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['roadmap', '/fr/path', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
+    ['work cards', '/fr/play', () => at('S2.0a', undefined, (s) => void (s.experiences = []))],
     ['work intro', '/fr/play', () => at('S2.0', undefined, (s) => void (s.experiences = []))],
     ['skills intro', '/en/play', () => at('S3.0', undefined, (s) => void (s.progress.completed = []))],
     ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
@@ -997,6 +1002,46 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
       await expectNoAxeViolations(page);
     });
   }
+});
+
+test.describe('three ideas on cards that flip (R-93)', () => {
+  const work = () => at('S2.0a', undefined, (s) => void (s.experiences = []));
+  const skills = () => at('S3.0', undefined, (s) => void (s.progress.completed = []));
+
+  test('a tap or a key turns a card, and nobody has to', async ({ page }) => {
+    await seed(page, work());
+    await open(page, '/en/play');
+    const cards = page.locator('#step ul button');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.nth(1)).toHaveAccessibleName('Where and when');
+    await cards.nth(1).click();
+    await expect(cards.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(cards.nth(1)).toHaveAccessibleName(/Example.*Local family, 2023 – 2025/);
+    await cards.nth(2).focus();
+    await page.keyboard.press('Enter');
+    await expect(cards.nth(2)).toHaveAccessibleName(/Cared for 2 or 3 children/);
+    await cards.nth(1).click();
+    await expect(cards.nth(1)).toHaveAccessibleName('Where and when');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.0$/);
+  });
+
+  test('the words of each card fit, on small and large screens', async ({ page, isMobile }) => {
+    for (const make of [work, skills])
+      for (const [width, height] of isMobile ? [[320, 568], [390, 760]] : [[1024, 600], [1280, 720], [1440, 900]]) {
+        await page.setViewportSize({ width: width!, height: height! });
+        await page.goto('/fr/about');
+        await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: make(), version: 1 }));
+        await open(page, '/fr/play');
+        const cards = page.locator('#step ul button');
+        await expect(cards).toHaveCount(3);
+        for (const face of await cards.locator('> span > span').all()) {
+          const over = await face.evaluate((el) => [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight]);
+          expect(Math.max(...over), `${width} x ${height}`).toBeLessThanOrEqual(1);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width!);
+      }
+  });
 });
 
 test.describe('people know what each question is about (R-83 to R-85)', () => {

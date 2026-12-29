@@ -16,6 +16,7 @@ import { Intro1Step, Intro2Step, IntroReviewStep } from '@/components/steps/intr
 import { CertificatesStep, EduAnotherStep, EduLevelStep, EduSchoolStep, EduStatusStep, LanguageLadderStep, LanguagesStep } from '@/components/steps/learned';
 import { KnowledgeStep, PickCanStep, PickStrongStep, PickToolsStep, PickTopicsStep, ToolGridStep } from '@/components/steps/your-skills';
 import { SectionIntroStep } from '@/components/steps/section-intro';
+import { ConceptCardsStep } from '@/components/steps/concept-cards';
 import { ScenarioStep, SkillListStep, ToolLadderStep } from '@/components/steps/strengths';
 import type { FrameBase, StepProps } from '@/components/steps/types';
 import { BestToolsStep, BestTopicsStep } from '@/components/steps/pick-best';
@@ -47,8 +48,9 @@ const BODY: Record<StepKind, ComponentType<StepProps>> = {
   city: ContactStep,
   phone: ContactStep,
   email: ContactStep,
+  workParts: ConceptCardsStep,
   workIntro: SectionIntroStep,
-  skillsIntro: SectionIntroStep,
+  skillsIntro: ConceptCardsStep,
   kind: KindStep,
   world: WorldStep,
   role: RoleStep,
