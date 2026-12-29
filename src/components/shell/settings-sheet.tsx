@@ -1,7 +1,7 @@
 'use client';
 
 import { Menu, Settings } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale } from 'next-intl';
 import { type ReactNode, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
@@ -12,6 +12,7 @@ import { Switch } from '@/components/ui/switch';
 import { LOCALE_NAMES } from '@/content/locale-names';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
+import { useMarketT } from '@/i18n/use-market-t';
 import { sound } from '@/lib/sound/engine';
 import { useStore } from '@/store/store';
 import { PlaceLinks } from './side-nav';
@@ -38,7 +39,7 @@ export function SettingsSheet({
   /** The folded left menu: the icon alone. The name stays for screen readers. */
   iconOnly?: boolean;
 } = {}) {
-  const t = useTranslations();
+  const t = useMarketT();
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();

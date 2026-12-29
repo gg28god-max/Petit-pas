@@ -44,9 +44,9 @@ const s = StyleSheet.create({
 function CvDocument({ view, onPages }: { view: CvView; onPages: (n: number) => void }) {
   return (
     <Document
-      title={view.name ? `${view.name} – CV` : 'CV'}
+      title={view.name ? `${view.name} – ${view.doc}` : view.doc}
       author={view.name || undefined}
-      subject="CV"
+      subject={view.doc}
       creator="Petit Pas"
       producer="Petit Pas"
       language={view.langTag}

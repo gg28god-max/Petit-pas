@@ -1,4 +1,4 @@
-import { pick } from '@/content/pick';
+import { pick, pickEn } from '@/content/pick';
 import type { Lang, Market, T } from '@/content/types';
 import { stageDone } from '@/lib/journey/engine';
 import type { StepKind } from '@/lib/journey/steps';
@@ -35,10 +35,10 @@ const TIPS: Record<StepKind, TipEntry> = {
   market: {
     sketch: 'map-pin',
     tip: {
-      en: 'Canada and France use slightly different CV formats (Letter vs A4, date style, and phrasing). Picking your region sets everything up for you.',
+      en: 'Canada, the United States and France use slightly different CV formats (Letter vs A4, date style, and phrasing). Picking your region sets everything up for you.',
       fr: {
-        CA: 'Le Canada et la France ont des habitudes de CV un peu différentes (format Lettre vs A4, formulation). Choisir votre région règle tout automatiquement.',
-        FR: 'La France et le Canada ont des codes de CV un peu différents (format A4 vs Lettre, formulations). Choisir votre région adapte tout automatiquement.',
+        CA: 'Le Canada, les États-Unis et la France ont des habitudes de CV un peu différentes (format Lettre vs A4, formulation). Choisir votre région règle tout automatiquement.',
+        FR: 'La France, le Canada et les États-Unis ont des codes de CV un peu différents (format A4 vs Lettre, formulations). Choisir votre région adapte tout automatiquement.',
       },
     },
   },
@@ -384,12 +384,12 @@ function buildCheer(state: CvState, ui: Lang, market: Market): string {
 
   if (bullets >= 2) {
     return ui === 'en'
-      ? `You already built ${bullets} solid CV lines. You’re doing great.`
+      ? pickEn(`You already built ${bullets} solid CV lines. You’re doing great.`, market)
       : frScreen(`Vous avez déjà ${bullets} belles lignes sur votre CV. Bravo !`);
   }
   if (skills >= 3) {
     return ui === 'en'
-      ? `${skills} skills ready for your CV already. Keep going at your own pace.`
+      ? pickEn(`${skills} skills ready for your CV already. Keep going at your own pace.`, market)
       : frScreen(`Déjà ${skills} compétences prêtes pour votre CV. Avancez à votre rythme.`);
   }
   if (doneStages >= 2) {

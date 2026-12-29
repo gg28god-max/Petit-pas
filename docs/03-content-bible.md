@@ -43,10 +43,12 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 
 ### 0.4 American words (R-105)
 
-Used in English when the person is applying in the United States. Whole words only, capitals kept. Only our own words: what the person typed is never changed.
+Used in English when the person is applying in the United States. Whole words only, capitals kept; "CV" becomes "Resume" at the start of a sentence and "resume" elsewhere. Only our own words: what the person typed is never changed. The generated messages get their American version from this table, so nothing needs to be written twice. The title in the browser tab keeps "CV": it is written before we know the country.
 
 | Here | United States |
 |---|---|
+| CV | resume |
+| CVs | resumes |
 | behaviour | behavior |
 | centre | center |
 | colour | color |
@@ -271,7 +273,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | part_help_education | School and courses | Études et formations |
 | part_help_skills | What you can do, what you know, how you work | Ce que vous savez faire, ce que vous connaissez, votre façon de travailler |
 | part_help_languages | The languages you speak | Les langues que vous parlez |
-| part_help_certs | First aid, licences and more · *United States:* First aid, licenses and more | Secourisme, permis et autres |
+| part_help_certs | First aid, licences and more | Secourisme, permis et autres |
 | market_ca | Canada † | Canada |
 | market_us | United States † | États-Unis |
 | market_fr | France † | France |
@@ -473,7 +475,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | s6_2_cv | Strengths: reliability and calm under pressure | Atouts : fiabilité et sang-froid |
 | s6_3_cv | Looking for a part-time job | À la recherche d'un emploi à temps partiel |
 | s7_1_cv | Your phone number is there | Votre numéro de téléphone est là |
-| s7_2_cv | Amina-Diallo-CV-EN.pdf | Amina-Diallo-CV-FR.pdf |
+| s7_2_cv | Amina-Diallo-CV-EN.pdf · *United States:* Amina-Diallo-Resume-EN.pdf | Amina-Diallo-CV-FR.pdf |
 | s7_3_cv | To paste into an online job form | À coller dans un formulaire en ligne |
 
 
@@ -2595,6 +2597,7 @@ Section order and when each section shows: PRD section 10.1.
 
 | Key | En | Fr |
 |---|---|---|
+| doc | CV | CV |
 | h_profile | Profile | Profil |
 | h_work | Work Experience | Expérience professionnelle |
 | h_volunteer | Volunteer Experience | Bénévolat |
@@ -2611,6 +2614,7 @@ Section order and when each section shows: PRD section 10.1.
 
 - A French date at the start of a line takes a capital: « Janvier 2024 à décembre 2025 ». In the France style, both dates take one: « Janvier 2024 – Décembre 2025 » (PRD R-55).
 - If the month is unknown, the year stands alone: "2023 – 2024" / « 2023 à 2024 ».
+- `doc` is the word in the file name and in the PDF's title: "Amina-Diallo-CV-EN.pdf", "Amina-Diallo-Resume-EN.pdf" in the United States.
 - Contact details sit on one line, separated by " | ".
 
 

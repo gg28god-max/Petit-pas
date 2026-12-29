@@ -33,6 +33,7 @@ export type CvView = {
   lang: Lang;
   langTag: 'en-CA' | 'en-US' | 'fr-CA' | 'fr-FR';
   paper: 'LETTER' | 'A4';
+  doc: string; // "CV", or "Resume" in English in the United States
   name: string;
   contactLine: string;
   sections: CvSection[];
@@ -209,6 +210,7 @@ export function toCvView(state: CvState, lang: Lang, market: Market, withHidden 
   return {
     lang,
     langTag: lang === 'en' ? (market === 'US' ? 'en-US' : 'en-CA') : inNorthAmerica(market) ? 'fr-CA' : 'fr-FR',
+    doc: word('doc', lang, market),
     paper: inNorthAmerica(market) ? 'LETTER' : 'A4',
     name: c.name.trim(),
     contactLine: [c.city, c.phone, c.email].map((x) => x.trim()).filter(Boolean).join(' | '),
@@ -236,7 +238,7 @@ export function toPlainText(view: CvView): string {
 }
 
 /** Safe PDF file name (R-56): Amina-Diallo-CV-FR.pdf. */
-export function pdfFileName(name: string, lang: Lang): string {
+export function pdfFileName(name: string, lang: Lang, market: Market): string {
   const safe = name
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -244,6 +246,6 @@ export function pdfFileName(name: string, lang: Lang): string {
     .replace(/[^A-Za-z0-9-]/g, '')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '');
-  return `${safe ? `${safe}-` : ''}CV-${lang.toUpperCase()}.pdf`;
+  return `${safe ? `${safe}-` : ''}${word('doc', lang, market)}-${lang.toUpperCase()}.pdf`;
 }
 

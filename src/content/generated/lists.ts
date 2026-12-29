@@ -2983,6 +2983,10 @@ export const credits: T[] = [
 ];
 
 export const cvWords: Record<string, T> = {
+  "doc": {
+    "en": "CV",
+    "fr": "CV"
+  },
   "h_profile": {
     "en": "Profile",
     "fr": "Profil"

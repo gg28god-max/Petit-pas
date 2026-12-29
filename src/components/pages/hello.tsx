@@ -1,10 +1,12 @@
+'use client';
+
 import { Folio } from '@/components/folio/folio';
 import { Link } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { useMarketT } from '@/i18n/use-market-t';
 
 /** Folio says hello, alone on the screen, with one button (S0.1). The first question comes next. */
 export function Hello() {
-  const t = useTranslations();
+  const t = useMarketT();
   return (
     <main id="main" className="flex min-h-[calc(100dvh-66px)] flex-col">
       <div className="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-10">

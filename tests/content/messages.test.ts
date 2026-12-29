@@ -28,11 +28,11 @@ function args(text: string) {
 
 const enMap = new Map(flat(en as Tree));
 const frMap = new Map(flat(fr as Tree));
-const frBase = new Map([...frMap].filter(([key]) => !key.endsWith('__FR')));
+const base = (map: Map<string, string>) => [...map.keys()].filter((key) => !/__(FR|US)$/.test(key)).sort();
 
 describe('messages parity', () => {
   it('has the same keys in English and French', () => {
-    expect([...frBase.keys()].sort()).toEqual([...enMap.keys()].sort());
+    expect(base(frMap)).toEqual(base(enMap));
   });
 
   it('only adds France variants for keys that exist', () => {
@@ -42,13 +42,13 @@ describe('messages parity', () => {
   });
 
   it('only adds American variants for keys that exist (R-105)', () => {
-    const us = [...enMap.keys()].filter((key) => key.endsWith('__US'));
+    const us = [...enMap.keys(), ...frMap.keys()].filter((key) => key.endsWith('__US'));
     expect(us.length).toBeGreaterThan(0);
     for (const key of us) expect(enMap.has(key.slice(0, -4)), key).toBe(true);
   });
 
   it.each([...frMap.keys()])('%s uses the same placeholders as English', (key) => {
-    const english = enMap.get(key.replace(/__FR$/, '')) ?? '';
+    const english = enMap.get(key.replace(/__(FR|US)$/, '')) ?? '';
     expect(args(frMap.get(key) ?? '')).toEqual(args(english));
   });
 

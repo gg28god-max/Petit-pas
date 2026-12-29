@@ -24,7 +24,7 @@ First-time job seekers, or people with little experience. One person can fit mor
 
 Can't find all five? Start with whoever you can reach. Note who is missing.
 
-**In the US:** put the United States choice live first (it is on the preview since 29 December 2026). Check that they pick it by themselves. Write down what they say about the word "CV": people there say "resume".
+**In the US:** check that they pick "United States" by themselves. Before that, the app says "CV"; after it, "resume". Write down if the word confuses them at the start.
 
 ## Before the session
 

@@ -85,9 +85,9 @@ describe('CV model', () => {
   });
 
   it('gives a safe file name (R-56)', () => {
-    expect(pdfFileName('Amina Diallo', 'fr')).toBe('Amina-Diallo-CV-FR.pdf');
-    expect(pdfFileName('Zoé  Côté-Lévesque', 'en')).toBe('Zoe-Cote-Levesque-CV-EN.pdf');
-    expect(pdfFileName('', 'en')).toBe('CV-EN.pdf');
+    expect(pdfFileName('Amina Diallo', 'fr', 'CA')).toBe('Amina-Diallo-CV-FR.pdf');
+    expect(pdfFileName('Zoé  Côté-Lévesque', 'en', 'CA')).toBe('Zoe-Cote-Levesque-CV-EN.pdf');
+    expect(pdfFileName('', 'en', 'CA')).toBe('CV-EN.pdf');
   });
 
   it('fills named values and French cities', () => {

@@ -81,6 +81,6 @@ describe('the example on the roadmap is what the app really writes', () => {
       expect(intro.startsWith(example('s6_1').replace('…', ''))).toBe(true);
       expect(intro).toContain(example('s6_2'));
       expect(intro.toLocaleLowerCase(lang)).toContain(example('s6_3').toLocaleLowerCase(lang));
-      expect(example('s7_2')).toBe(pdfFileName(s.contact.name, lang));
+      expect(example('s7_2')).toBe(pdfFileName(s.contact.name, lang, market));
     });
 });

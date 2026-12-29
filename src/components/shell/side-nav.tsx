@@ -1,19 +1,19 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { Link, usePathname } from '@/i18n/navigation';
+import { type MessageKey, useMarketT } from '@/i18n/use-market-t';
 import { cn } from '@/lib/utils';
 
 const PLACES = [
-  { href: '/play', key: 'questions', icon: 'chat' },
-  { href: '/path', key: 'your_path', icon: 'map' },
-  { href: '/cv', key: 'your_cv', icon: 'clipboard' },
-] as const satisfies ReadonlyArray<{ href: string; key: string; icon: ClayIconName }>;
+  { href: '/play', key: 'app.questions', icon: 'chat' },
+  { href: '/path', key: 'app.your_path', icon: 'map' },
+  { href: '/cv', key: 'app.your_cv', icon: 'clipboard' },
+] as const satisfies ReadonlyArray<{ href: string; key: MessageKey; icon: ClayIconName }>;
 
 /** The three places in the app. In the left menu on wide screens, and inside the menu sheet on phones. */
 export function PlaceLinks({ onGo, iconsOnly = false }: { onGo?: () => void; iconsOnly?: boolean }) {
-  const t = useTranslations('app');
+  const t = useMarketT();
   const pathname = usePathname();
   return (
     <ul className="flex flex-col gap-1.5">

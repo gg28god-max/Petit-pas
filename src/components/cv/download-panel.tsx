@@ -38,7 +38,7 @@ export function DownloadPanel({ state, onDone }: { state: CvState; onDone?: () =
       const { makePdf } = await loadPdf();
       const { blob, pages } = await makePdf(view, window.location.origin);
       useUi.getState().setPageCount(pages);
-      downloadBlob(blob, pdfFileName(view.name, cv));
+      downloadBlob(blob, pdfFileName(view.name, cv, market));
       play('cvReady');
       onDone?.();
     } finally {

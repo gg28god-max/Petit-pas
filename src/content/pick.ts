@@ -1,3 +1,4 @@
+import { americanizer } from '@/lib/us-english.mjs';
 import { usWords } from './generated/us-words';
 import type { Fr, Lang, Market, T } from './types';
 
@@ -9,16 +10,10 @@ export function pickFr(fr: Fr, market: Market): string {
   return typeof fr === 'string' ? fr : inNorthAmerica(market) ? fr.CA : fr.FR;
 }
 
-const canadian = new RegExp(`\\b(${Object.keys(usWords).join('|')})\\b`, 'gi');
+const american = americanizer(usWords);
 
-/** Our own English, with American spelling for the United States (R-105, bible 0.4). Never for what the person typed. */
-export function pickEn(en: string, market: Market): string {
-  if (market !== 'US') return en;
-  return en.replace(canadian, (word) => {
-    const us = usWords[word.toLowerCase()]!;
-    return word[0] === word[0]!.toUpperCase() ? us[0]!.toUpperCase() + us.slice(1) : us;
-  });
-}
+/** Our own English, with American words for the United States: "color", "resume" (R-105, bible 0.4). Never for what the person typed. */
+export const pickEn = (en: string, market: Market): string => (market === 'US' ? american(en) : en);
 
 /** One text from an English/French pair (SDD section 6.1). */
 export function pick(t: T, lang: Lang, market: Market): string {

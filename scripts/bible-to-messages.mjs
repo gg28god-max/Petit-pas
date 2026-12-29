@@ -2,6 +2,7 @@
 // The bible (docs/03-content-bible.md) is the source of truth for every word (CLAUDE.md).
 // Run: npm run messages
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { americanizer } from '../src/lib/us-english.mjs';
 
 const BIBLE = 'docs/03-content-bible.md';
 
@@ -111,6 +112,7 @@ function placeholders(text) {
 }
 
 const tables = readTables(readFileSync(BIBLE, 'utf8').replace(/\r\n/g, '\n'));
+const american = americanizer(Object.fromEntries(tables.find((t) => t.section === '0' && t.sub === '0.4').rows.slice(1)));
 const en = {};
 const fr = {};
 const moods = {};
@@ -153,11 +155,10 @@ for (const source of SOURCES) {
     en[source.ns][key] = polish(enText);
     fr[source.ns][key] = frenchScreen(polish(frCa));
     if (frFr) fr[source.ns][`${key}__FR`] = frenchScreen(polish(frFr));
-    // Both languages have the key, so a missing half falls back to the usual text.
-    if (enUs || frUs) {
-      en[source.ns][`${key}__US`] = polish(enUs ?? enText);
-      fr[source.ns][`${key}__US`] = frenchScreen(polish(frUs ?? frCa));
-    }
+    // English also takes the words of section 0.4. A language with nothing to change has no American version.
+    const us = american(enUs ?? enText);
+    if (us !== enText) en[source.ns][`${key}__US`] = polish(us);
+    if (frUs) fr[source.ns][`${key}__US`] = frenchScreen(polish(frUs));
     for (const variant of [frCa, frFr, enUs, frUs].filter(Boolean)) {
       if (placeholders(enText) !== placeholders(variant)) {
         problems.push(`${source.ns}.${key}: placeholders differ between English and French`);

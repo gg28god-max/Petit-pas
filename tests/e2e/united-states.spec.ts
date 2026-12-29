@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { at, expectNoAxeViolations, open, seed } from './helpers';
+import { at, expectNoAxeViolations, open, seed, walkthrough } from './helpers';
 
 test.describe('applying in the United States (R-105)', () => {
   test('one choice changes the examples and the warning, and fits a small phone', async ({ page }) => {
@@ -12,15 +12,42 @@ test.describe('applying in the United States (R-105)', () => {
     await expectNoAxeViolations(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await page.getByRole('button', { name: 'United States' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Which language for your resume? You can switch later.');
     await page.getByRole('button', { name: 'English' }).click();
     await page.getByRole('textbox').fill('Amina Diallo');
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByRole('textbox')).toHaveAttribute('placeholder', 'Chicago, IL');
     await page.getByRole('textbox').fill('Chicago, IL 60601-1234');
-    await expect(page.getByText('Never put it on a CV.')).toHaveCount(0);
+    await expect(page.getByText('Never put it on a resume.')).toHaveCount(0);
     await page.getByRole('textbox').fill('123-45-6789');
     await expect(page.getByText('This looks like a Social Security number.')).toBeVisible();
     await expectNoAxeViolations(page);
+  });
+
+  test('no screen says "CV", from the menu to the file (R-105)', async ({ page }) => {
+    const s = walkthrough();
+    s.settings.market = 'US';
+    await seed(page, s);
+    for (const path of ['/en', '/en/hello', '/en/play', '/en/path', '/en/cv', '/en/about']) {
+      await open(page, path);
+      // The saved country arrives a moment after the first picture, so the page gets that moment.
+      await expect(async () => {
+        expect(await page.locator('body').innerText(), path).not.toMatch(/\bCVs?\b/);
+        const labels = await page.locator('[aria-label], [title]').evaluateAll((els) => els.map((e) => `${e.getAttribute('aria-label')} ${e.getAttribute('title')}`));
+        expect(labels.filter((x) => /\bCVs?\b/.test(x)), path).toEqual([]);
+      }).toPass({ timeout: 3000 });
+    }
+    await open(page, '/en/cv');
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    const phone = await menu.isVisible();
+    if (phone) await menu.click();
+    await expect(page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'Your resume' })).toBeVisible();
+    if (phone) await page.keyboard.press('Escape');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download PDF' }).click();
+    expect((await download).suggestedFilename()).toBe('Amina-Diallo-Resume-EN.pdf');
+    await open(page, '/fr/cv');
+    await expect(page.getByRole('heading', { level: 1, name: 'Votre CV' })).toBeVisible();
   });
 
   test('the diplomas, the certificates and the spelling are American', async ({ page }) => {
@@ -36,7 +63,7 @@ test.describe('applying in the United States (R-105)', () => {
     await expect(page.getByRole('button', { name: /DEC/ })).toHaveCount(0);
     await expectNoAxeViolations(page);
     await open(page, '/en/cv');
-    const cv = page.getByRole('article', { name: 'Your CV' });
+    const cv = page.getByRole('article', { name: 'Your resume' });
     await expect(cv).toHaveAttribute('lang', 'en-US');
     for (const text of ['General laborer', 'GED (high school equivalency)', 'OSHA 10-hour card', 'Driver’s license']) await expect(cv.getByText(text)).toBeVisible();
   });

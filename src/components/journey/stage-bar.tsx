@@ -9,6 +9,7 @@ import { STAGE_ICONS } from '@/components/icons/stage-icons';
 import type { CvPart } from '@/lib/cv/parts';
 import type { SectionProgress } from '@/lib/journey/section';
 import { STAGES, type Stage } from '@/lib/journey/steps';
+import { useMarketT } from '@/i18n/use-market-t';
 import { cn } from '@/lib/utils';
 
 type StageStatus = 'done' | 'here' | 'open' | 'later';
@@ -222,7 +223,7 @@ type CvPlaceProps = {
  * A press opens the CV map. Only below 1024 px: from there the map itself is beside the question.
  */
 export function CvPlace({ name, which, onCv, parts, onOpen }: CvPlaceProps) {
-  const t = useTranslations('journey');
+  const t = useMarketT();
   return (
     <button
       type="button"
@@ -232,7 +233,7 @@ export function CvPlace({ name, which, onCv, parts, onOpen }: CvPlaceProps) {
     >
       <CvMini parts={parts} />
       <span className="min-w-0">
-        {onCv ? <span className="block truncate leading-tight text-muted-foreground">{t('on_cv')}{which ? ` · ${which}` : null} </span> : null}
+        {onCv ? <span className="block truncate leading-tight text-muted-foreground">{t('journey.on_cv')}{which ? ` · ${which}` : null} </span> : null}
         <span className="block font-heading text-xl leading-tight font-bold text-foreground sm:text-2xl">{name}</span>
       </span>
       <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
