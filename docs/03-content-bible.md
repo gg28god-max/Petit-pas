@@ -563,7 +563,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
-| S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Only before the first experience, before S2.1. One sheet with three notes (R-93): `s2_1` to `s2_3`. Hint: `intro_work` |
+| S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Off for now (29 Dec 2026). Only before the first experience, before S2.1. One sheet with three notes (R-93): `s2_1` to `s2_3`. Hint: `intro_work` |
 | S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project` |
 | S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | Where did you volunteer? / Où avez-vous fait du bénévolat ? | The same question, for volunteering |

@@ -20,7 +20,7 @@ describe('journey engine', () => {
 
   it('follows the PRD order through the first stages', () => {
     const ids = timeline(defaultState()).map((e) => e.def.id);
-    expect(ids.slice(0, 10)).toEqual(['S0.2', 'S0.3', 'S1.1', 'S1.2', 'S1.3', 'S1.4', 'S2.0', 'S2.1', 'S2.2', 'S2.3']);
+    expect(ids.slice(0, 10)).toEqual(['S0.2', 'S0.3', 'S1.1', 'S1.2', 'S1.3', 'S1.4', 'S2.1', 'S2.2', 'S2.3', 'S2.4']);
     expect(ids.at(-1)).toBe('S7.2');
   });
 
@@ -32,7 +32,9 @@ describe('journey engine', () => {
   it('moves a CV saved on a lesson to the step after it', () => {
     const s = defaultState();
     expect(current(withCursor(s, 'L1')).def.id).toBe('S1.1');
-    expect(current(withCursor(s, 'L3')).def.id).toBe('S2.0');
+    expect(current(withCursor(s, 'L3')).def.id).toBe('S2.1');
+    // The sheet before the first experience is off too: a CV saved there goes on to the first question.
+    expect(current(withCursor(s, 'S2.0')).def.id).toBe('S2.1');
     expect(current(withCursor(s, 'L7')).def.id).toBe('S7.1');
     s.progress.completed = ['S0.2', 'S0.3'];
     expect(stageDone(withCursor(s, 'L1'), 0)).toBe(true);

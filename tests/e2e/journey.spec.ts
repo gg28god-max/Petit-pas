@@ -44,17 +44,12 @@ test.describe('first steps (stages 0 and 1)', () => {
     await page.keyboard.press('Enter');
     await page.getByRole('textbox').fill('amina.diallo@example.com');
     await page.getByRole('button', { name: 'Continue' }).click();
-    // The next section introduces itself before its first question (R-83).
-    await expect(page).toHaveURL(/#S2\.0$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Each experience has three parts.');
+    // Straight to the first question of the next section.
+    await expect(page).toHaveURL(/#S2\.1$/);
     // The section is done: a party that ends by itself.
     await expect(party).toHaveText('Name and contact');
     await expect(party).toHaveCount(0);
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/#S2\.1$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
-    await page.goBack();
-    await expect(page).toHaveURL(/#S2\.0$/);
 
     // The browser's Back button goes to the previous step, and saved answers come back.
     await page.goBack();
@@ -967,7 +962,6 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
   const screens: [string, string, () => Seed][] = [
     ['welcome back', '/fr', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['roadmap', '/fr/path', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
-    ['work intro', '/fr/play', () => at('S2.0', undefined, (s) => void (s.experiences = []))],
     ['skills intro', '/en/play', () => at('S3.0', undefined, (s) => void (s.progress.completed = []))],
     ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
     ['where did it happen', '/en/play', () => at('S2.2', BARISTA)],
@@ -1008,24 +1002,23 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
 });
 
 test.describe('three ideas on one sheet (R-93)', () => {
-  const work = () => at('S2.0', undefined, (s) => void (s.experiences = []));
   const skills = () => at('S3.0', undefined, (s) => void (s.progress.completed = []));
 
   test('shows a real example with a note for each part, and nothing to tap but Continue', async ({ page }) => {
-    await seed(page, work());
+    await seed(page, skills());
     await open(page, '/en/play');
     const sheet = page.locator('[data-sheet]');
-    await expect(sheet.locator('dt')).toHaveText(['Something you’ve done', 'Where and when', 'What you did there']);
-    await expect(sheet.locator('dd')).toHaveText(['Babysitter', 'Local family, 2023 – 2025', 'Cared for 2 or 3 children, including meals and homework']);
+    await expect(sheet.locator('dt')).toHaveText([/^Practical skills/, /^Knowledge/, /^Personal skills/]);
+    await expect(sheet.locator('dd')).toHaveText(['Homework help', 'Protecting personal information', 'Calm under pressure']);
     await expect(sheet.getByRole('button')).toHaveCount(0);
     // It fits on a common phone, so nothing covers the example.
     await expect(page.getByRole('button', { name: 'More below' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/#S2\.1$/);
+    await expect(page).toHaveURL(/#S3\.\d/);
   });
 
   test('the words of the sheet fit, on small and large screens', async ({ page, isMobile }) => {
-    for (const make of [work, skills])
+    for (const make of [skills])
       for (const [width, height] of isMobile ? [[320, 568], [390, 760]] : [[1024, 600], [1280, 720], [1440, 900]]) {
         await page.setViewportSize({ width: width!, height: height! });
         await page.goto('/fr/about');
