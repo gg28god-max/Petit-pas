@@ -676,14 +676,164 @@ export const introFields: Record<string, { field: T; where: T }> = {
   "caring": {
     "field": {
       "en": "caregiving",
-      "fr": "auprès d’enfants et de personnes âgées"
+      "fr": "en soins et en entraide"
     },
     "where": {
-      "en": "with children and older adults, at home and in the community",
+      "en": "at home and in the community",
       "fr": "à la maison et dans la communauté"
     }
   },
   "universal": {
+    "field": {
+      "en": "working with people",
+      "fr": "auprès du public"
+    },
+    "where": {
+      "en": "in busy environments",
+      "fr": "dans des environnements animés"
+    }
+  },
+  "hotels": {
+    "field": {
+      "en": "hospitality",
+      "fr": "en accueil"
+    },
+    "where": {
+      "en": "in hotels and tourism",
+      "fr": "dans l’hôtellerie et le tourisme"
+    }
+  },
+  "tech": {
+    "field": {
+      "en": "technology",
+      "fr": "en informatique"
+    },
+    "where": {
+      "en": "with computers and software",
+      "fr": "avec des ordinateurs et des logiciels"
+    }
+  },
+  "teaching": {
+    "field": {
+      "en": "learning support",
+      "fr": "en soutien éducatif"
+    },
+    "where": {
+      "en": "in schools and camps",
+      "fr": "dans des écoles et des camps"
+    }
+  },
+  "childcare": {
+    "field": {
+      "en": "childcare",
+      "fr": "en garde d’enfants"
+    },
+    "where": {
+      "en": "at home and in the community",
+      "fr": "à la maison et dans la communauté"
+    }
+  },
+  "health": {
+    "field": {
+      "en": "care and support",
+      "fr": "en soins et en accompagnement"
+    },
+    "where": {
+      "en": "in health and personal care",
+      "fr": "dans la santé et les services à la personne"
+    }
+  },
+  "warehouse": {
+    "field": {
+      "en": "logistics and production",
+      "fr": "en logistique et en production"
+    },
+    "where": {
+      "en": "in warehouses and factories",
+      "fr": "dans des entrepôts et des usines"
+    }
+  },
+  "driving": {
+    "field": {
+      "en": "driving and delivery",
+      "fr": "en conduite et en livraison"
+    },
+    "where": {
+      "en": "on the road",
+      "fr": "sur la route"
+    }
+  },
+  "trades": {
+    "field": {
+      "en": "hands-on",
+      "fr": "en travail manuel"
+    },
+    "where": {
+      "en": "in trades and construction",
+      "fr": "dans les métiers et la construction"
+    }
+  },
+  "cleaning": {
+    "field": {
+      "en": "cleaning and maintenance",
+      "fr": "en nettoyage et en entretien"
+    },
+    "where": {
+      "en": "in homes and workplaces",
+      "fr": "dans des maisons et des lieux de travail"
+    }
+  },
+  "nature": {
+    "field": {
+      "en": "outdoor work",
+      "fr": "en travail de plein air"
+    },
+    "where": {
+      "en": "on farms and in gardens",
+      "fr": "dans des fermes et des jardins"
+    }
+  },
+  "animals": {
+    "field": {
+      "en": "animal care",
+      "fr": "en soins aux animaux"
+    },
+    "where": {
+      "en": "at home and in the community",
+      "fr": "à la maison et dans la communauté"
+    }
+  },
+  "beauty": {
+    "field": {
+      "en": "beauty and wellness",
+      "fr": "en beauté et en bien-être"
+    },
+    "where": {
+      "en": "in salons and spas",
+      "fr": "dans des salons et des spas"
+    }
+  },
+  "security": {
+    "field": {
+      "en": "security",
+      "fr": "en sécurité"
+    },
+    "where": {
+      "en": "in public and private places",
+      "fr": "dans des lieux publics et privés"
+    }
+  },
+  "events": {
+    "field": {
+      "en": "event and community",
+      "fr": "en événements et en vie communautaire"
+    },
+    "where": {
+      "en": "with groups and teams",
+      "fr": "avec des groupes et des équipes"
+    }
+  },
+  "other": {
     "field": {
       "en": "working with people",
       "fr": "auprès du public"

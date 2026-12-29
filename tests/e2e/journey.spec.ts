@@ -1115,6 +1115,25 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     await expect(page.getByRole('button', { name: 'Helping your family' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('every kind of place, and only the likely ones (R-95)', async ({ page, isMobile }) => {
+    const places = page.locator('#step [role=group] button');
+    for (const [choice, kind, count] of [['paid', 'paid', 18], ['volunteer', 'volunteer', 12], ['project', 'other', 6]] as const)
+      for (const width of isMobile ? [320, 390] : [1024, 1440]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto('/fr/about');
+        const state = job('S2.2', (s) => void Object.assign(s.experiences[0]!, { choice, kind, roleId: undefined, decks: [], worlds: undefined }));
+        await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state, version: 1 }));
+        await open(page, '/fr/play');
+        await expect(places).toHaveCount(count);
+        const cut = await places.evaluateAll((all) => all.map((b) => b.scrollWidth - b.clientWidth));
+        expect(Math.max(...cut), `${choice} at ${width}`).toBeLessThanOrEqual(0);
+      }
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sur quoi portait votre projet?');
+    await page.getByRole('button', { name: 'Autre chose' }).click();
+    await page.getByRole('button', { name: 'Continuer' }).click();
+    await expect(page).toHaveURL(/#S2\.3$/);
+  });
+
   test('a picked answer flies into its part of the CV, and only when movement is welcome', async ({ page }) => {
     const watch = () =>
       page.evaluate(() => {

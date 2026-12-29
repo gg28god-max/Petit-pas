@@ -20,7 +20,7 @@ describe('the example on the roadmap is what the app really writes', () => {
       const exp = Experience.parse({
         id: 'a',
         kind: 'paid',
-        decks: ['caring'],
+        decks: ['caring'], worlds: ['childcare'],
         roleId: 'babysitter',
         place: lang === 'en' ? 'Local family' : 'Famille du quartier',
         start: { year: 2023 },
@@ -43,13 +43,13 @@ describe('the example on the roadmap is what the app really writes', () => {
       const s: CvState = {
         ...defaultState(lang),
         contact: { name: 'Amina Diallo', city: ca ? 'Montréal, QC' : 'Lyon', phone: ca ? '514-555-0123' : '06 12 34 56 78', email: 'amina.diallo@example.com' },
-        experiences: [Experience.parse({ id: 'a', kind: 'paid', decks: ['caring'], roleId: 'babysitter', start: { year: 2023 }, end: { year: 2025 } })],
+        experiences: [Experience.parse({ id: 'a', kind: 'paid', decks: ['caring'], worlds: ['childcare'], roleId: 'babysitter', start: { year: 2023 }, end: { year: 2025 } })],
         scenarioAnswers: [{ scenarioId: 'SC1', optionId: 'o3', real: true }],
         skills: ['h.childcare', 'h.homework-help'].map((skillId, order) => ({ skillId, order, status: 'added' as const })),
         education: [{ id: 'e', levelId: ca ? 'ca.hs' : 'fr.bac', school: lang === 'en' ? 'Maple High School' : ca ? 'École des Érables' : 'Lycée des Tilleuls', program: '', status: 'done', year: 2023 }],
         languages: [{ code: lang === 'en' ? 'english' : 'french', level: 'native' }, { code: 'spanish', level: 'intermediate' }],
         certificates: [{ certId: ca ? 'ca.babysitter' : 'fr.psc1' }],
-        profile: { duration: 'y1to2', fields: ['caring'], strengths: ['s.reliability', 's.calm-under-pressure'], goal: 'parttime', variant: 0 },
+        profile: { duration: 'y1to2', fields: ['childcare'], strengths: ['s.reliability', 's.calm-under-pressure'], goal: 'parttime', variant: 0 },
       };
       const plain = (x: string) => x.replace(/'/g, '\u2019').replace(/[\u00a0\u202f]/g, ' ');
       const cv = plain(toPlainText(toCvView(s, lang, market)));

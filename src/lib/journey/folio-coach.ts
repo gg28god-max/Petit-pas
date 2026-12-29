@@ -127,8 +127,8 @@ const TIPS: Record<StepKind, TipEntry> = {
   world: {
     sketch: 'map-pin',
     tip: {
-      en: 'Pick the place closest to what you did. It simply chooses the most relevant everyday activity cards for the next step.',
-      fr: 'Choisissez le milieu le plus proche de votre expérience : cela permet simplement de vous proposer des cartes plus pertinentes.',
+      en: 'Pick the closest one. It helps us show you the right tasks next.',
+      fr: 'Choisissez ce qui s’en rapproche le plus. Nous pourrons ensuite vous montrer les bonnes tâches.',
     },
   },
   role: {

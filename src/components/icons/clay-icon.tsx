@@ -365,6 +365,68 @@ const ICONS = {
     ),
   },
 
+  truck: {
+    halo: <path d="M9 19 H38 V25 H47 L55 34 V46 H9 Z M13 46 a6 6 0 1 0 12 0 M39 46 a6 6 0 1 0 12 0" />,
+    art: (
+      <>
+        <path d="M9 19 H38 V46 H9 Z" fill={PAPER} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+        <path d="M38 25 H47 L55 34 V46 H38 Z" fill={TINT} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+        <path d="M42.5 29 H46 L50 34 H42.5 Z" fill={INK} />
+        <path d="M15 27 H30 M15 33 H25" stroke={INK} strokeWidth={2.3} strokeLinecap="round" />
+        <circle cx={19} cy={46} r={5.5} fill={PAPER} stroke={INK} strokeWidth={2.5} />
+        <circle cx={45} cy={46} r={5.5} fill={PAPER} stroke={INK} strokeWidth={2.5} />
+        <circle cx={19} cy={46} r={1.6} fill={INK} />
+        <circle cx={45} cy={46} r={1.6} fill={INK} />
+      </>
+    ),
+  },
+
+  paw: {
+    halo: (
+      <>
+        <path d="M32 30 C24 30 16 39 17 46 C18 53 26 51 32 51 C38 51 46 53 47 46 C48 39 40 30 32 30 Z" />
+        <ellipse cx={15} cy={30} rx={4} ry={5.5} />
+        <ellipse cx={25.5} cy={18} rx={4.2} ry={6} />
+        <ellipse cx={38.5} cy={18} rx={4.2} ry={6} />
+        <ellipse cx={49} cy={30} rx={4} ry={5.5} />
+      </>
+    ),
+    art: (
+      <>
+        <path d="M32 30 C24 30 16 39 17 46 C18 53 26 51 32 51 C38 51 46 53 47 46 C48 39 40 30 32 30 Z" fill={PAPER} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+        <ellipse cx={15} cy={30} rx={4} ry={5.5} fill={INK} />
+        <ellipse cx={25.5} cy={18} rx={4.2} ry={6} fill={INK} />
+        <ellipse cx={38.5} cy={18} rx={4.2} ry={6} fill={INK} />
+        <ellipse cx={49} cy={30} rx={4} ry={5.5} fill={INK} />
+        {cuteFace(32, 41)}
+      </>
+    ),
+  },
+
+  scissors: {
+    halo: <path d="M20 12 L38 40 M44 12 L26 40 M22 45 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M42 45 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" />,
+    art: (
+      <>
+        <path d="M20 12 L38 40 M44 12 L26 40" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+        <circle cx={22} cy={45} r={7} fill={PAPER} stroke={INK} strokeWidth={3} />
+        <circle cx={42} cy={45} r={7} fill={PAPER} stroke={INK} strokeWidth={3} />
+        <circle cx={32} cy={30.5} r={1.7} fill={PAPER} />
+      </>
+    ),
+  },
+
+  broom: {
+    halo: <path d="M49 11 L34 29 M27 25 L39 35 L33 52 L12 45 Z" />,
+    art: (
+      <>
+        <path d="M49 11 L34 29" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+        <path d="M27 25 L39 35 L33 52 L12 45 Z" fill={PAPER} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+        <path d="M27 25 L39 35 L37 41 L22.5 30 Z" fill={INK} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+        <path d="M23.5 37 L19 46.5 M30 41.5 L26 49" stroke={INK} strokeWidth={2.2} strokeLinecap="round" />
+      </>
+    ),
+  },
+
   wrench: {
     halo: (
       <path d="M47.8 16.8 L41.5 23 C39.5 25 36.2 22 38.2 20 L44.5 13.8 C40 11.8 34.5 13.4 31.8 17.6 C29.8 20.8 29.8 24.6 31.2 27.6 L14.5 44.2 C12.4 46.3 12.4 49.8 14.5 51.8 C16.6 53.8 20 53.8 22.1 51.8 L38.8 35.2 C41.8 36.6 45.6 36.6 48.8 34.5 C53 31.8 54.4 25.8 51.8 21.2 C50.8 19.3 49.5 17.8 47.8 16.8 Z" />

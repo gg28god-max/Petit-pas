@@ -273,11 +273,24 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | kind_school | A school project | Un projet scolaire |
 | kind_team | A team or a club | Une équipe ou un club |
 | kind_project | A personal project | Un projet personnel |
-| world_warehouse | Warehouses, factories and delivery | Entrepôts, usines et livraison |
-| world_trades | Trades, construction and maintenance | Métiers, construction et entretien |
+| world_shops | Shops, cafés and restaurants | Commerces, cafés et restaurants |
+| world_hotels | Hotels and tourism | Hôtels et tourisme |
+| world_office | Office and admin | Bureau et administration |
+| world_tech | Computers and technology | Informatique et technologie |
+| world_digital | Art, design and media | Art, design et médias |
+| world_teaching | Schools, camps and tutoring | Écoles, camps et tutorat · *France:* Écoles, centres de loisirs et soutien scolaire |
+| world_childcare | Childcare | Garde d'enfants |
 | world_health | Health and personal care | Santé et services à la personne |
-| world_outdoors | Outdoors, farms and cleaning | Plein air, agriculture et nettoyage |
+| world_warehouse | Warehouses and factories | Entrepôts et usines |
+| world_driving | Driving and delivery | Conduite et livraison |
+| world_trades | Trades and construction | Métiers et construction · *France:* Artisanat et bâtiment |
+| world_cleaning | Cleaning and maintenance | Nettoyage et entretien |
+| world_nature | Farms, gardens and outdoors | Fermes, jardins et plein air |
+| world_animals | Animals | Animaux |
+| world_beauty | Hair, beauty and wellness | Coiffure, beauté et bien-être |
+| world_security | Security and public safety | Sécurité et protection du public |
 | world_events | Events, sports and community | Événements, sport et communautaire |
+| world_other | Something else | Autre chose |
 | role_other | Something else | Autre chose |
 | role_typed | Your role, in your own words | Votre rôle, dans vos mots |
 | role_search_label | Find your role or type what you did | Trouvez votre rôle ou écrivez ce que vous faisiez |
@@ -430,7 +443,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | s5_1_cv | English, Spanish | Français, Espagnol |
 | s5_2_cv | Spanish: Intermediate | Espagnol : intermédiaire |
 | s5_3_cv | Babysitting course | Cours de gardiens avertis · *France:* PSC1 (prévention et secours civiques) |
-| s6_1_cv | 1 to 2 years of caregiving experience with children… | 1 à 2 ans d'expérience auprès d'enfants… |
+| s6_1_cv | 1 to 2 years of childcare experience… | 1 à 2 ans d'expérience en garde d'enfants… |
 | s6_2_cv | Strengths: reliability and calm under pressure | Atouts : fiabilité et sang-froid |
 | s6_3_cv | Looking for a part-time job | À la recherche d'un emploi à temps partiel |
 | s7_1_cv | Your phone number is there | Votre numéro de téléphone est là |
@@ -556,18 +569,21 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 |---|---|---|
 | S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Only before the first experience, before S2.1. Three cards that flip (R-93): `s2_1` to `s2_3`. Hint: `intro_cards` |
 | S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project` |
-| S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
+| S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | Where did you volunteer? / Où avez-vous fait du bénévolat ? | The same question, for volunteering |
 | S2.2i | Where did you do your internship? / Où avez-vous fait votre stage ? | The same question, for an internship |
-| S2.2o | Where did you do this activity? / Où avez-vous fait cette activité ? | The same question, for a personal project or "I'm not sure". Not asked for family, school or a team: the answer already says it (R-94) |
+| S2.2p | What was your project about? / Sur quoi portait votre projet ? | The same question, for a personal project |
+| S2.2o | Where did you do this activity? / Où avez-vous fait cette activité ? | The same question, for "I'm not sure". Not asked for family, school or a team: the answer already says it (R-94) |
 | S2.3 | What was your job title? / Quel était votre poste ? | Role chips from the deck (section 8). "Something else" opens a typed field. In a French CV, a small choice follows: "On your CV: {feminine} · {masculine}" / « Sur votre CV : {féminin} · {masculin} » |
 | S2.3v | What was your role as a volunteer? / Quel était votre rôle comme bénévole ? | The same question, for volunteering |
 | S2.3i | What was your role during your internship? / Quel était votre rôle pendant votre stage ? | The same question, for an internship |
+| S2.3p | What was your role in this project? / Quel était votre rôle dans ce projet ? | The same question, for a personal or school project |
 | S2.3h | What was your role in your family? / Quel était votre rôle auprès de votre famille ? | The same question, for helping family |
 | S2.3o | What was your role in this activity? / Quel était votre rôle dans cette activité ? | The same question, for something else |
 | S2.4 | Where and when did you have this job? / Où et quand avez-vous occupé cet emploi ? | Hint: `both_optional`. Place (typed). Start and end: month and year buttons. "I still do this" / « J'y suis encore ». "I don't remember the month" / « Je ne me souviens plus du mois » |
 | S2.4v | Where and when did you volunteer? / Où et quand avez-vous fait ce bénévolat ? | The same question, for volunteering |
 | S2.4i | Where and when did you do your internship? / Où et quand avez-vous fait votre stage ? | The same question, for an internship |
+| S2.4p | Where and when did you work on this project? / Où et quand avez-vous travaillé sur ce projet ? | The same question, for a personal or school project |
 | S2.4h | Where and when did you help your family? / Où et quand avez-vous aidé votre famille ? | The same question, for helping family |
 | S2.4o | Where and when did you do this activity? / Où et quand avez-vous fait cette activité ? | The same question, for something else |
 | S2.4b | Which tools have you used? / Quels outils avez-vous déjà utilisés ? | Only with a role kit: the kit's tool groups (section 8.7), one open at a time, as many as they like. The search box finds every tool in sections 10.2 and 10.6, and takes a tool we don't have |
@@ -579,6 +595,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck |
 | S2.5v | Did you do this as a volunteer? / Avez-vous fait cela comme bénévole ? | The same question, for volunteering |
 | S2.5i | Did you do this during your internship? / Avez-vous fait cela pendant votre stage ? | The same question, for an internship |
+| S2.5p | Did you do this for this project? / Avez-vous fait cela pour ce projet ? | The same question, for a personal or school project |
 | S2.5h | Did you do this for your family? / Avez-vous fait cela pour votre famille ? | The same question, for helping family |
 | S2.5o | Did you do this during this activity? / Avez-vous fait cela pendant cette activité ? | The same question, for something else |
 | S2.6 | Add one or two details. / Ajoutez un ou deux détails. | Chip rows |
@@ -2341,7 +2358,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 
 ## 14. Your intro (stage 6)
 
-**Sentence 1:** "[{duration} of ]{field} experience {where}." / « {duration|Expérience} {field} {where}. » One option per deck the user worked in, up to 3. A role kit (section 8.7) has its own row, used in place of "digital" for that job.
+**Sentence 1:** "[{duration} of ]{field} experience {where}." / « {duration|Expérience} {field} {where}. » One option per place the user picked at S2.2, up to 3 (R-95). The deck's own row is for people who were not asked the place, and for older CVs. A role kit (section 8.7) has its own row, used in place of "digital" for that job.
 
 | Deck | En field / where | Fr field / where |
 |---|---|---|
@@ -2349,8 +2366,23 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | office | administrative support / in office settings | en soutien administratif / dans des bureaux |
 | digital | digital content and design / for clubs, businesses and personal projects | en création de contenu numérique / pour des clubs, des entreprises et des projets personnels |
 | school | teamwork and event planning / through school, clubs and sports | en travail d'équipe et en organisation d'événements / dans le cadre scolaire, associatif et sportif |
-| caring | caregiving / with children and older adults, at home and in the community *(changed at CP4: the old wording did not fit "{field} experience")* | auprès d'enfants et de personnes âgées / à la maison et dans la communauté |
+| caring | caregiving / at home and in the community *(changed 29 Dec 2026: not everyone looked after both children and older adults)* | en soins et en entraide / à la maison et dans la communauté |
 | universal | working with people / in busy environments | auprès du public / dans des environnements animés |
+| hotels | hospitality / in hotels and tourism | en accueil / dans l'hôtellerie et le tourisme |
+| tech | technology / with computers and software | en informatique / avec des ordinateurs et des logiciels |
+| teaching | learning support / in schools and camps | en soutien éducatif / dans des écoles et des camps · *France:* en soutien éducatif / dans des écoles et des centres de loisirs |
+| childcare | childcare / at home and in the community | en garde d'enfants / à la maison et dans la communauté |
+| health | care and support / in health and personal care | en soins et en accompagnement / dans la santé et les services à la personne |
+| warehouse | logistics and production / in warehouses and factories | en logistique et en production / dans des entrepôts et des usines |
+| driving | driving and delivery / on the road | en conduite et en livraison / sur la route |
+| trades | hands-on / in trades and construction | en travail manuel / dans les métiers et la construction · *France:* en travail manuel / dans l'artisanat et le bâtiment |
+| cleaning | cleaning and maintenance / in homes and workplaces | en nettoyage et en entretien / dans des maisons et des lieux de travail |
+| nature | outdoor work / on farms and in gardens | en travail de plein air / dans des fermes et des jardins |
+| animals | animal care / at home and in the community | en soins aux animaux / à la maison et dans la communauté |
+| beauty | beauty and wellness / in salons and spas | en beauté et en bien-être / dans des salons et des spas |
+| security | security / in public and private places | en sécurité / dans des lieux publics et privés |
+| events | event and community / with groups and teams | en événements et en vie communautaire / avec des groupes et des équipes |
+| other | working with people / in busy environments | auprès du public / dans des environnements animés |
 | it (role kit) | IT support / with hardware and software | en soutien informatique · *France:* en support informatique / pour le matériel et les logiciels |
 | ux (role kit) | UX and UI design / for websites and apps | en design UX et UI / pour des sites et des applications |
 | dev (role kit) | software and web development / for websites and apps | en développement Web et logiciel · *France:* en développement web et logiciel / pour des sites et des applications |

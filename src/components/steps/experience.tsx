@@ -7,26 +7,24 @@ import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
-import { decks } from '@/content/generated/decks';
 import { cvWords } from '@/content/generated/lists';
 import { pick } from '@/content/pick';
-import type { DeckId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { blankExperience, experienceHere } from '@/lib/journey/actions';
 import { CHOICE_IDS, choiceOf, choose, rolesForChoice, type Choice } from '@/lib/journey/kinds';
+import { decksOf, pickedWorlds, worldsToShow, type WorldId } from '@/lib/journey/worlds';
 import { findExactRole, suggestRolesFromCards } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience, YearMonth } from '@/store/schema';
 import { ChoiceButton, ChoiceCard, ChoiceList, TextField } from './parts';
 import { RolePicker } from './role-picker';
-import { useSay } from './say';
 import type { StepProps } from './types';
 
 export const expOf = (state: StepProps['state'], itemId?: string): Experience | undefined => state.experiences.find((e) => e.id === itemId);
 
 /** The same question in the words of the answer to S2.1, so it makes sense on its own (R-84): "Where did you volunteer?" */
 export const kindSuffix = (exp?: Experience) =>
-  exp?.choice === 'internship' ? 'i' : exp?.choice === 'family' ? 'h' : exp?.kind === 'paid' ? '' : exp?.kind === 'volunteer' ? 'v' : 'o';
+  exp?.choice === 'internship' ? 'i' : exp?.choice === 'family' ? 'h' : exp?.choice === 'project' || exp?.choice === 'school' ? 'p' : exp?.kind === 'paid' ? '' : exp?.kind === 'volunteer' ? 'v' : 'o';
 
 const CHOICE_ICONS: Record<Choice, ClayIconName> = {
   paid: 'briefcase',
@@ -58,7 +56,7 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
           {CHOICE_IDS.map((id) => (
           <ChoiceCard
             key={id}
-            small
+            small="row"
             icon={<ClayIcon name={CHOICE_ICONS[id]} className="size-11" />}
             selected={picked === id}
             toCv
@@ -73,52 +71,41 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
   );
 }
 
-type WorldMessageKey =
-  | 'journey.world_warehouse'
-  | 'journey.world_trades'
-  | 'journey.world_health'
-  | 'journey.world_outdoors'
-  | 'journey.world_events';
-type WorldOption = { id: string; deck: DeckId; icon: ClayIconName; messageKey?: WorldMessageKey };
+export const WORLD_ICONS: Record<WorldId, ClayIconName> = {
+  shops: 'cup',
+  hotels: 'globe',
+  office: 'clipboard',
+  tech: 'monitor',
+  digital: 'palette',
+  teaching: 'backpack',
+  childcare: 'home',
+  health: 'medical',
+  warehouse: 'box',
+  driving: 'truck',
+  trades: 'wrench',
+  cleaning: 'broom',
+  nature: 'leaf',
+  animals: 'paw',
+  beauty: 'scissors',
+  security: 'shield',
+  events: 'star',
+  other: 'puzzle',
+};
 
-const WORLD_OPTIONS: WorldOption[] = [
-  { id: 'shops', deck: 'shops', icon: 'cup' },
-  { id: 'office', deck: 'office', icon: 'clipboard' },
-  { id: 'digital', deck: 'digital', icon: 'palette' },
-  { id: 'school', deck: 'school', icon: 'backpack' },
-  { id: 'caring', deck: 'caring', icon: 'home' },
-  { id: 'warehouse', deck: 'shops', icon: 'box', messageKey: 'journey.world_warehouse' },
-  { id: 'trades', deck: 'universal', icon: 'wrench', messageKey: 'journey.world_trades' },
-  { id: 'health', deck: 'caring', icon: 'medical', messageKey: 'journey.world_health' },
-  { id: 'outdoors', deck: 'universal', icon: 'leaf', messageKey: 'journey.world_outdoors' },
-  { id: 'events', deck: 'school', icon: 'star', messageKey: 'journey.world_events' },
-];
-
-/** S2.2: pick one or two worlds. "Not sure" uses the universal deck. */
+/** S2.2: pick one or two places (R-95). "Not sure" uses the universal deck. */
 export function WorldStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
-  const say = useSay();
   const exp = expOf(state, entry.itemId);
   const suffix = kindSuffix(exp);
   const question = t(`questions.S2_2${suffix === 'h' ? 'o' : suffix}`); // not asked for family (R-94)
-  const [chosen, setChosen] = useState<string[]>(exp?.worlds ?? exp?.decks.filter((d) => d !== 'universal') ?? []);
-  const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 2 ? [...c, id] : c));
+  const [chosen, setChosen] = useState(() => pickedWorlds(exp));
+  const toggle = (id: WorldId) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 2 ? [...c, id] : c));
 
-  const labelOf = (w: WorldOption) => {
-    if (w.messageKey) return t(w.messageKey);
-    const deck = decks.find((d) => d.id === w.id);
-    return deck ? say(deck.tile) : w.id;
-  };
-
-  const save = (worldIds: string[]) =>
+  const save = (ids: WorldId[]) =>
     nav.finish((d) => {
       const e = experienceHere(d);
-      e.worlds = worldIds.length ? worldIds : undefined;
-      const mapped = worldIds
-        .map((id) => WORLD_OPTIONS.find((w) => w.id === id)?.deck)
-        .filter((x): x is DeckId => Boolean(x));
-      const unique = [...new Set(mapped)].slice(0, 2);
-      e.decks = unique.length ? unique : ['universal'];
+      e.worlds = ids.length ? ids : undefined;
+      e.decks = decksOf(ids);
     });
 
   return (
@@ -134,22 +121,22 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(chosen)}
       continueDisabled={chosen.length === 0}
     >
-      <div role="group" aria-label={question} className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
-        {WORLD_OPTIONS.map((w) => {
-          const on = chosen.includes(w.id);
-          return (
+      <div role="group" aria-label={question} className="@container">
+        <div className="grid grid-cols-2 gap-2.5 @lg:grid-cols-3 @lg:gap-3.5">
+          {worldsToShow(exp).map((id) => (
             <ChoiceCard
-              key={w.id}
-              selected={on}
+              key={id}
+              small="tile"
+              selected={chosen.includes(id)}
               toCv
-              disabled={!on && chosen.length >= 2}
-              icon={<ClayIcon name={w.icon} className="size-11" />}
-              onClick={() => toggle(w.id)}
+              disabled={!chosen.includes(id) && chosen.length >= 2}
+              icon={<ClayIcon name={WORLD_ICONS[id]} className="size-11" />}
+              onClick={() => toggle(id)}
             >
-              {labelOf(w)}
+              {t(`journey.world_${id}`)}
             </ChoiceCard>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </StepFrame>
   );

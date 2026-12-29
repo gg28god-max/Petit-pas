@@ -2,14 +2,22 @@ import { kits } from '@/content/generated/kits';
 import { introFields } from '@/content/generated/lists';
 import type { IntroFieldId } from '@/content/types';
 import { kitForRole, kitOf } from '@/lib/kits';
+import { isWorld, WORLD_DECKS } from '@/lib/journey/worlds';
 import type { CvState, Experience } from '@/store/schema';
 
 type Input = Pick<CvState, 'experiences' | 'profile'>;
 
+/** The places picked at S2.2 in their own words (R-95). A place with no words of its own, or none picked: the deck. */
+function placesOf(e: Experience): Array<{ id: IntroFieldId; deck: string }> {
+  const own = (e.worlds ?? []).filter((id) => isWorld(id) && introFields[id]).map((id) => ({ id, deck: WORLD_DECKS[id as keyof typeof WORLD_DECKS] }));
+  return own.length ? own : e.decks.map((id) => ({ id, deck: id }));
+}
+
 /** What the intro can talk about (bible 14): the worlds worked in. A role kit speaks for its own job instead of its world ("digital" for the tech kits, "office" for sales). */
 function fieldsOf(e: Experience): IntroFieldId[] {
   const kit = kitForRole(e.roleId);
-  const ids: IntroFieldId[] = kit ? [kit.id, ...e.decks.filter((d) => d !== 'digital' && d !== kit.world)] : e.decks;
+  const places = placesOf(e).filter((p) => !kit || (p.deck !== 'digital' && p.deck !== kit.world));
+  const ids: IntroFieldId[] = [...(kit ? [kit.id] : []), ...places.map((p) => p.id)];
   return ids.filter((id) => introFields[id]);
 }
 
@@ -32,7 +40,10 @@ export function introField(state: Input): IntroFieldId | undefined {
   const kit = state.experiences.map((e) => kitForRole(e.roleId)).find((k) => k?.world === saved);
   if (kit) return kit.id;
   if (saved === 'digital') return kitOf(state)?.id ?? saved;
-  return kits.some((k) => k.id === saved) ? ids[0] : saved;
+  // Chosen before the places had words of their own: "customer service in shops" for a warehouse.
+  const moved = state.experiences.find((e) => (e.decks as string[]).includes(saved));
+  if (moved) return fieldsOf(moved)[0] ?? saved;
+  return kits.some((k) => k.id === saved) || isWorld(saved) ? ids[0] : saved;
 }
 
 /**

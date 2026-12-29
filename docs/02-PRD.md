@@ -116,6 +116,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-92 | **The path shows the whole process, simply** (the user's requests, 29 Dec 2026). Tapping a small step shows one example and nothing else. A longer version (what we ask, an example, the CV line, and a hint under each name) was tried the same day and dropped: too much to read. Only the three skill types keep a second line (What I can do). One step is open at a time. The same example person, a babysitter, is used in every stage, and the example is what the app writes |
 | R-93 | **Three ideas on cards that flip** (the user's request, 29 Dec 2026). Just before the first experience, three cards show its three parts: something you've done, where and when, what you did there. Before the first question of Skills, three cards show the three types of skills. A tap flips a card to one example, the same as on the path (R-92). Nobody has to flip them. They ask nothing and aren't counted in "small steps left". They take the place of the drawing on both short intros (R-83), so each section has only one intro screen. "Let's start with something you've done" went the same day (the user's decision): the next question already offers a job, volunteering, school and family |
 | R-94 | **Eight kinds of experience** (the user's request, 29 Dec 2026). S2.1 offers eight plain choices instead of three: a paid job, an internship or placement, self-employed or odd jobs, volunteering, helping your family, a school project, a team or a club, a personal project. "I'm not sure" stays. The next questions use the words of the answer. For family, school and teams, the place (S2.2) is not asked, because the answer already says it. Self-employment, family, school, teams and personal projects get a few suggested roles at S2.3 |
+| R-95 | **Every kind of place** (the user's request, 29 Dec 2026). S2.2 offers 18 clear places instead of 10, one idea each, with "Something else" last. Added: hotels, technology, tutoring and camps, childcare, delivery, cleaning, animals, beauty, security. Only the likely ones are shown: 12 for volunteering, 6 for a personal project. Still one or two. **Each place has its own words in the CV's intro.** Before, warehouses, hotels or babysitting borrowed the words of a bigger group ("customer service in shops, cafés and restaurants", "with children and older adults"), which was not true |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -145,7 +146,7 @@ This turns section 8 of the research report into rules.
 
 ### 6.1 The loop: one card, four moves
 
-1. **Pick your world** (S2.2). Big illustrated tiles, one for each deck. "Not sure" opens the universal deck.
+1. **Pick your world** (S2.2). Illustrated tiles, one for each place (R-95). Each place takes its cards from a deck. "Not sure" opens the universal deck.
 2. **Sort the deck** (S2.5). One card at a time: "Not me", "Did this" or "Did this a lot!".
 3. **Level it up** (S2.6). Tap 1 to 3 chips. The card turns into a CV line in front of you.
 4. **Flip it** (S2.7). The experience card turns over and shows the skills recruiters would name, each with "Add to my CV", "Not now" or "Not sure it counts".
@@ -363,7 +364,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-94 |
+| Journey | R-13 to R-17, R-79 to R-95 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

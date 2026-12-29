@@ -9,6 +9,7 @@ import { skills as allSkills } from '@/content/generated/skills';
 import { pick } from '@/content/pick';
 import type { IntroFieldId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
+import { WORLD_ICONS } from './experience';
 import { introDuration, introField, introFieldOptions } from '@/lib/cv/intro-fields';
 import { introText } from '@/lib/cv/view';
 import { chosenSkills, topSoftSkills } from '@/lib/skills/infer';
@@ -19,9 +20,7 @@ import { useSay } from './say';
 import type { StepProps } from './types';
 
 const INTRO_FIELD_ICONS: Record<IntroFieldId, ClayIconName> = {
-  shops: 'cup',
-  office: 'clipboard',
-  digital: 'palette',
+  ...WORLD_ICONS,
   school: 'backpack',
   caring: 'home',
   universal: 'briefcase',
