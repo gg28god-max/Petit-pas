@@ -962,7 +962,6 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
   const screens: [string, string, () => Seed][] = [
     ['welcome back', '/fr', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['roadmap', '/fr/path', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
-    ['skills intro', '/en/play', () => at('S3.0', undefined, (s) => void (s.progress.completed = []))],
     ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
     ['where did it happen', '/en/play', () => at('S2.2', BARISTA)],
     ['role picker', '/en/play', () => at('S2.3', BARISTA, (s) => { s.experiences[0]!.roleId = undefined; s.experiences[0]!.customTitle = { en: 'warehouse' }; })],
@@ -1001,37 +1000,13 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
   }
 });
 
-test.describe('three ideas on one sheet (R-93)', () => {
-  const skills = () => at('S3.0', undefined, (s) => void (s.progress.completed = []));
-
-  test('shows a real example with a note for each part, and nothing to tap but Continue', async ({ page }) => {
-    await seed(page, skills());
+test.describe('no page before the first question of Skills (R-93)', () => {
+  test('a CV saved on that page opens on the first question', async ({ page }) => {
+    await seed(page, at('S3.0', undefined, (s) => void (s.progress.completed = [])));
     await open(page, '/en/play');
-    const sheet = page.locator('[data-sheet]');
-    await expect(sheet.locator('dt')).toHaveText([/^Practical skills/, /^Knowledge/, /^Personal skills/]);
-    await expect(sheet.locator('dd')).toHaveText(['Homework help', 'Protecting personal information', 'Calm under pressure']);
-    await expect(sheet.getByRole('button')).toHaveCount(0);
-    // It fits on a common phone, so nothing covers the example.
-    await expect(page.getByRole('button', { name: 'More below' })).toHaveCount(0);
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/#S3\.\d/);
-  });
-
-  test('the words of the sheet fit, on small and large screens', async ({ page, isMobile }) => {
-    for (const make of [skills])
-      for (const [width, height] of isMobile ? [[320, 568], [390, 760]] : [[1024, 600], [1280, 720], [1440, 900]]) {
-        await page.setViewportSize({ width: width!, height: height! });
-        await page.goto('/fr/about');
-        await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: make(), version: 1 }));
-        await open(page, '/fr/play');
-        const cards = page.locator('[data-sheet] > div');
-        await expect(cards).toHaveCount(3);
-        for (const face of await cards.locator('dt, dd').all()) {
-          const over = await face.evaluate((el) => [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight]);
-          expect(Math.max(...over), `${width} x ${height}`).toBeLessThanOrEqual(1);
-        }
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width!);
-      }
+    await expect(page).toHaveURL(/#S3\.1$/);
+    await expect(page.locator('[data-sheet]')).toHaveCount(0);
+    await expect(page.locator('#step').getByRole('button').first()).toBeVisible();
   });
 });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { timeline } from '@/lib/journey/engine';
+import { current, timeline } from '@/lib/journey/engine';
 import { asksNothing } from '@/lib/journey/steps';
 import { sectionProgress } from '@/lib/journey/section';
 import { CvState, defaultState, Experience } from '@/store/schema';
@@ -58,13 +58,14 @@ describe('what is left, and what comes next (R-80)', () => {
     expect(sectionProgress(at(s, 'S3.0'))).toEqual(sectionProgress(at(s, 'S3.1')));
   });
 
-  it('goes straight to the first experience, and introduces Skills until it is done (R-83)', () => {
-    const ids = (s: CvState) => timeline(s).map((e) => e.def.id);
-    expect(ids(defaultState('en'))).toContain('S3.0');
-    expect(ids(defaultState('en'))).not.toContain('S2.0');
-    const done = job();
-    done.progress.completed = ['stage-3'];
-    expect(ids(done)).not.toContain('S3.0');
+  it('goes straight to the first question of Work Experience and Skills (R-93)', () => {
+    const s = defaultState('en');
+    const ids = timeline(s).map((e) => e.def.id);
+    expect(ids).not.toContain('S2.0');
+    expect(ids).not.toContain('S3.0');
+    // A CV saved on one of those sheets goes on to the question after it.
+    expect(current(at(s, 'S2.0')).def.id).toBe('S2.1');
+    expect(current(at(s, 'S3.0')).def.id).toBe('S3.1');
   });
 
   it('stays small, and goes down by one at every step', () => {

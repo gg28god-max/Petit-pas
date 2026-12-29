@@ -74,8 +74,8 @@ const noKit = (s: CvState) => !hasKit(s);
  */
 export const LESSONS_ON: boolean = false;
 
-/** The sheet before the first experience (S2.0) is off for now too (the user's decision, 29 Dec 2026): one page less before the first question. */
-export const WORK_INTRO_ON: boolean = false;
+/** The sheets before Work Experience (S2.0) and Skills (S3.0) are off for now too (the user's decisions, 29 Dec 2026): straight to the first question. */
+export const INTROS_ON: boolean = false;
 
 /** Every step, lessons included, in PRD order. */
 export const ALL_STEPS: StepDef[] = [
@@ -91,7 +91,7 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S1.4', stage: 1, kind: 'email' },
   // 2 Work Experience: S2.1 to S2.8 repeat for each experience
   lesson('L3', 2),
-  // A short welcome (R-83, R-93). Off for now: see WORK_INTRO_ON.
+  // A short welcome (R-83, R-93). Off for now: see INTROS_ON.
   { id: 'S2.0', stage: 2, kind: 'workIntro', when: (s) => s.experiences.length === 0 },
   { id: 'S2.1', stage: 2, kind: 'kind', per: 'experience' },
   { id: 'S2.2', stage: 2, kind: 'world', per: 'experience', when: (s, i) => !placeKnown(s.experiences[i]) },
@@ -150,7 +150,7 @@ export const ALL_STEPS: StepDef[] = [
 ];
 
 /** The steps the journey uses. */
-export const STEPS: StepDef[] = ALL_STEPS.filter((s) => (LESSONS_ON || s.kind !== 'lesson') && (WORK_INTRO_ON || s.kind !== 'workIntro'));
+export const STEPS: StepDef[] = ALL_STEPS.filter((s) => (LESSONS_ON || s.kind !== 'lesson') && (INTROS_ON || (s.kind !== 'workIntro' && s.kind !== 'skillsIntro')));
 
 /** Screens that ask nothing: they are left out of "3 small steps left". */
 export const asksNothing = ({ kind }: StepDef) => kind === 'lesson' || kind === 'workIntro' || kind === 'skillsIntro';

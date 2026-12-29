@@ -1521,7 +1521,7 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 
 | Step | Folio asks (En / Fr) | Answers |
 |---|---|---|
-| S3.0 | Let's show what you're good at. / Montrons ce que vous savez bien faire. | One sheet with three notes (R-93): `s3_1` to `s3_3`. Hint: `intro_skills` |
+| S3.0 | Let's show what you're good at. / Montrons ce que vous savez bien faire. | Off for now (29 Dec 2026). One sheet with three notes (R-93): `s3_1` to `s3_3`. Hint: `intro_skills` |
 | S3.4 | Tap anything you've used, even once. / Touchez tout ce que vous avez déjà utilisé, même une fois. | The tool groups of the person's roles (section 8.7) and worlds (section 10.2), one open at a time, with the search box |
 | S3.5 | How well do you know each one? / Jusqu'où connaissez-vous chacun ? | A deck, one tool at a time: I've tried it with help / J'ai essayé avec de l'aide · I can do it on my own / Je me débrouille sans aide · I've shown someone else how / J'ai montré à quelqu'un comment faire |
 | S3.5b | What did you need to know for this work? / Que fallait-il savoir pour faire ce travail ? | Only with a role kit: the kit's topics (section 8.7) linked to a task they did, plus "None of these" / « Rien de tout ça » |
