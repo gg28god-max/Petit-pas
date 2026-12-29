@@ -226,6 +226,13 @@
     color: var(--color-foreground);
   }
 
+  /*
+   * Bars stuck to the bottom. Safari on iPhone floats its own bar over the page and draws the page behind it, below
+   * `bottom: 0`. The bar's colour goes on down there, so no answers show under the buttons. Shadows, because they never
+   * make the page longer. Two of them, so a low bar leaves no gap.
+   */
+  .under-bar { box-shadow: 0 2.5rem 0 0 var(--under, var(--color-background)), 0 5rem 0 0 var(--under, var(--color-background)), 0 7.5rem 0 0 var(--under, var(--color-background)), var(--over, 0 0 #0000); }
+
   /* A search field: lighter than the page, with a clear outline, so it reads as the place to type. */
   .field-search {
     background-color: var(--color-card);

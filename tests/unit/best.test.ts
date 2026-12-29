@@ -72,6 +72,21 @@ describe('pick your best (R-78)', () => {
     expect(suggestBest(s, 'tools')).toEqual(s.toolPicks.slice(0, 6));
   });
 
+  it('suggests what job ads often ask for first (R-101)', () => {
+    const s = person('ux-designer');
+    const ux = kits.find((k) => k.id === 'ux')!;
+    s.toolPicks = ux.tools.flatMap((g) => g.skills);
+    expect(ux.inAds).toHaveLength(6);
+    expect(suggestBest(s, 'tools')).toEqual(ux.inAds);
+    // Only what the person picked: never a tool they did not say they used.
+    s.toolPicks = s.toolPicks.filter((id) => id !== 'h.figma' && id !== 'h.javascript');
+    const mix = suggestBest(s, 'tools');
+    expect(mix.slice(0, 4)).toEqual(['h.html-css', 'h.photoshop', 'h.illustrator', 'h.adobe-xd']);
+    expect(mix).toHaveLength(6);
+    expect(mix).not.toContain('h.figma');
+    expect(suggestBest(s, 'tools', ['h.miro'])[0]).toBe('h.miro');
+  });
+
   it('puts only the best ones on the CV, and never deletes a pick', () => {
     const s = person('software-dev');
     s.toolPicks = TOOLS;

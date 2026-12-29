@@ -41,7 +41,8 @@ export function SkillPicker({
   state,
   nav,
   frame,
-  groups,
+  groups: allGroups,
+  inAds = [],
   elsewhere,
   prefix,
   question,
@@ -49,6 +50,8 @@ export function SkillPicker({
   none,
 }: Pick<StepProps, 'state' | 'nav' | 'frame'> & {
   groups: PickGroup[];
+  /** Tools of these groups that job ads often ask for (R-101): shown first, in sight, and not repeated in their group. */
+  inAds?: string[];
   /** Picks that belong to another job's screen: not shown here, and never touched. */
   elsewhere?: string[];
   /** Tools ("h.") get the search box. Topics ("k.") are a short list. */
@@ -63,7 +66,8 @@ export function SkillPicker({
   const baseId = useId();
   const [picked, setPicked] = useState<string[]>([...state.toolPicks, ...state.knowledge]);
   const [own, setOwn] = useState<OwnTools>(state.ownTools);
-  const listed = useMemo(() => groups.flatMap((g) => g.skills), [groups]);
+  const listed = useMemo(() => allGroups.flatMap((g) => g.skills), [allGroups]);
+  const groups = allGroups.map((g) => ({ ...g, skills: g.skills.filter((id) => !inAds.includes(id)) })).filter((g) => g.skills.length > 0);
   // Picked, but in no group here: found with the search box, or typed. Kept on screen when tapped off, so it can be tapped back.
   const [added, setAdded] = useState<string[]>(() => picked.filter((id) => id.startsWith(prefix) && !listed.includes(id) && !elsewhere?.includes(id)));
   // Every group starts closed: an open one filled the screen, and people missed the groups under it.
@@ -82,7 +86,7 @@ export function SkillPicker({
     if (!picked.includes(id)) setPicked([...picked, id]);
     const group = groups.findIndex((g) => g.skills.includes(id));
     if (group !== -1) setOpen(group);
-    else if (!added.includes(id)) setAdded([...added, id]);
+    else if (!listed.includes(id) && !added.includes(id)) setAdded([...added, id]);
   };
   const addOwn = (text: string) => {
     const id = nextOwnId([...own.map((o) => o.id), ...state.skills.map((s) => s.skillId)]);
@@ -111,6 +115,16 @@ export function SkillPicker({
         <section className="flex flex-col gap-2">
           <h2 className="font-heading text-base font-semibold">{t('journey.pick_added')}</h2>
           <ChipGroup toCv items={added.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_added')} />
+        </section>
+      ) : null}
+
+      {inAds.length ? (
+        <section data-in-ads className="flex flex-col gap-3">
+          <div>
+            <h2 className="font-heading text-lg leading-snug font-bold">{t('journey.pick_ads')}</h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">{t('journey.pick_ads_hint')}</p>
+          </div>
+          <ChipGroup toCv items={inAds.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_ads')} />
         </section>
       ) : null}
 

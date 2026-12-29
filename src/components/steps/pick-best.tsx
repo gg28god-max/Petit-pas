@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { useMarketT } from '@/i18n/use-market-t';
-import { BEST_MAX, chosenBest, inGroupOrder, saveBest, suggestBest, type BestKind } from '@/lib/skills/best';
+import { BEST_MAX, chosenBest, inGroupOrder, picksInAds, saveBest, suggestBest, type BestKind } from '@/lib/skills/best';
 import { skillOf } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
@@ -57,7 +57,7 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
       </div>
       {/* One calm line: what the suggestion did, or how to swap. */}
       <p role="status" className={full ? 'text-sm text-muted-foreground' : 'sr-only'}>
-        {full ? t(suggested ? 'journey.best_suggested' : 'journey.best_full') : ''}
+        {full ? t(suggested ? (picksInAds(state, kind).length ? 'journey.best_suggested_ads' : 'journey.best_suggested') : 'journey.best_full') : ''}
       </p>
       <ChipGroup
         items={items}

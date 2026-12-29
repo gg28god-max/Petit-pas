@@ -322,12 +322,17 @@ test.describe('role kits (R-76)', () => {
     await expectNoAxeViolations(page);
     // Every group starts closed, so the whole list shows.
     await expect(page.locator('main h2 button[aria-expanded="true"]')).toHaveCount(0);
+    // What job ads ask for most stands first, in sight, and is not repeated in its group (R-101).
+    const ads = page.getByRole('group', { name: 'Often in job ads' });
+    expect(await ads.getByRole('button').allTextContents()).toEqual(['Figma', 'HTML and CSS', 'JavaScript', 'Adobe Photoshop', 'Adobe Illustrator', 'Adobe XD']);
+    await ads.getByRole('button', { name: 'Figma', exact: true }).click();
     await page.getByRole('button', { name: /^Design and prototypes/ }).click();
-    await page.getByRole('button', { name: 'Figma', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Figma', exact: true })).toHaveCount(1);
+    await page.getByRole('button', { name: 'Sketch', exact: true }).click();
     // One group open at a time. The closed one says what was picked in it.
     await page.getByRole('button', { name: /^Images and motion/ }).click();
     await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toContainText('Figma1 picked');
+    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toContainText('Sketch1 picked');
     await page.getByRole('button', { name: 'Canva', exact: true }).click();
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();
@@ -362,7 +367,7 @@ test.describe('role kits (R-76)', () => {
     const bar = (await page.getByRole('button', { name: 'I’m stuck' }).boundingBox())!;
     expect(button.y + button.height).toBeLessThanOrEqual(bar.y);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state);
-    expect(saved).toMatchObject({ toolPicks: ['h.figma', 'h.canva'], knowledge: ['k.typography'], canDo: ['UX3'], countOn: ['s.attention-to-detail', 's.active-listening', 's.creativity'] });
+    expect(saved).toMatchObject({ toolPicks: ['h.figma', 'h.sketch', 'h.canva'], knowledge: ['k.typography'], canDo: ['UX3'], countOn: ['s.attention-to-detail', 's.active-listening', 's.creativity'] });
 
     // Back shows the picks again.
     await page.getByRole('button', { name: 'Back', exact: true }).click();
@@ -1054,6 +1059,45 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
       expect(cut, `${width} px wide`).toBeLessThanOrEqual(1);
       expect(size).toBeGreaterThanOrEqual(20);
     }
+  });
+
+  test('nothing shows under the bottom bar when the browser floats its own bar over the page (iPhone)', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Only phones float their bar over the page.');
+    await page.setViewportSize({ width: 390, height: 760 });
+    await seed(page, job('S2.2'));
+    await open(page, '/en/play');
+    const bar = page.locator('.under-bar');
+    // Stands in for Safari: its bar takes 80 px, and the page is still drawn behind it.
+    await page.addStyleTag({ content: '.under-bar { bottom: 80px !important; }' });
+    await settled(page);
+    expect(Math.round((await bar.boundingBox())!.y + (await bar.boundingBox())!.height)).toBe(680);
+    /** How far the strip under the bar is from one plain colour, from 0 to 255. Rounding gives 1 or 2. */
+    const uneven = async () => {
+      const png = (await page.screenshot({ clip: { x: 0, y: 684, width: 390, height: 76 } })).toString('base64');
+      return page.evaluate(async (data) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${data}`;
+        await img.decode();
+        const canvas = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        const px = ctx.getImageData(0, 0, img.width, img.height).data;
+        return px.reduce((most, v, n) => Math.max(most, Math.abs(v - px[n % 4]!)), 0);
+      }, png);
+    };
+    for (const by of [0, 60, 200]) {
+      await page.evaluate((y) => window.scrollBy(0, y), by);
+      expect(await uneven(), `scrolled by ${by}`).toBeLessThanOrEqual(5);
+    }
+    // Without the fix, the answers show there: the check can fail.
+    await page.addStyleTag({ content: '.under-bar.off { box-shadow: none !important; }' });
+    await page.evaluate(() => window.scrollTo(0, 60));
+    await bar.evaluate((el) => el.classList.add('off'));
+    expect(await uneven()).toBeGreaterThan(20);
+    await bar.evaluate((el) => el.classList.remove('off'));
+    // And it adds no empty space at the end of the page.
+    const extra = await page.evaluate(() => { const h = document.documentElement.scrollHeight; document.querySelector<HTMLElement>('.under-bar')!.style.boxShadow = 'none'; return h - document.documentElement.scrollHeight; });
+    expect(extra).toBe(0);
   });
 
   test('the question is the largest text on the page, and nothing in it is cut (R-87)', async ({ page, isMobile }) => {

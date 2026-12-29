@@ -1083,6 +1083,10 @@ export const credits: T[] = [
     "fr": "Les noms de compétences ont été vérifiés avec ESCO. Ce service utilise la classification ESCO de la Commission européenne."
   },
   {
+    "en": "The tools often asked for in job ads come from O*NET OnLine, by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence. We chose and shortened the list.",
+    "fr": "Les outils souvent demandés dans les offres d’emploi viennent d’O*NET OnLine, du département du Travail des États-Unis (USDOL/ETA), utilisé selon la licence CC BY 4.0. Nous avons choisi et raccourci la liste."
+  },
+  {
     "en": "Petit Pas uses no AI to write your CV. Every sentence was written by people.",
     "fr": "Petit Pas n’utilise aucune IA pour écrire votre CV. Chaque phrase a été écrite par des humains."
   }

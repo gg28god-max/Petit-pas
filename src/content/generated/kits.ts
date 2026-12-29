@@ -154,6 +154,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
+    "inAds": [],
     "topics": [
       {
         "name": {
@@ -487,6 +488,14 @@ export const kits: Kit[] = [
           "h.adobe-firefly"
         ]
       }
+    ],
+    "inAds": [
+      "h.figma",
+      "h.html-css",
+      "h.javascript",
+      "h.photoshop",
+      "h.illustrator",
+      "h.adobe-xd"
     ],
     "topics": [
       {
@@ -909,6 +918,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
+    "inAds": [],
     "topics": [
       {
         "name": {
@@ -1320,6 +1330,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
+    "inAds": [],
     "topics": [
       {
         "name": {
@@ -1682,6 +1693,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
+    "inAds": [],
     "topics": [
       {
         "name": {
@@ -1981,6 +1993,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
+    "inAds": [],
     "topics": [
       {
         "name": {
@@ -2326,6 +2339,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
+    "inAds": [],
     "topics": [
       {
         "name": {
@@ -2742,6 +2756,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
+    "inAds": [],
     "topics": [
       {
         "name": {

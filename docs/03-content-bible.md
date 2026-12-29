@@ -362,12 +362,15 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | pick_search_placeholder | e.g. Excel, Canva, Python | ex. Excel, Canva, Python |
 | pick_search_count | {n, plural, =0 {No match. You can add your own.} one {1 match.} other {# matches.}} | {n, plural, =0 {Aucun résultat. Vous pouvez ajouter le vôtre.} one {1 résultat.} other {# résultats.}} |
 | pick_own | Add "{text}" | Ajouter « {text} » |
+| pick_ads | Often in job ads | Souvent dans les offres d'emploi |
+| pick_ads_hint | Pick only what you've really used. | Choisissez seulement ce que vous avez vraiment utilisé. |
 | pick_added | You added | Vous avez ajouté |
 | pick_count | {n, plural, one {1 picked} other {# picked}} | {n, plural, one {1 choix} other {# choix}} |
 | best_hint | Choose up to {n} for your CV: the ones you could talk about in an interview. | Choisissez-en jusqu'à {n} pour votre CV : ceux dont vous pourriez parler en entrevue. · *France:* Choisissez-en jusqu'à {n} pour votre CV : ceux dont vous pourriez parler en entretien. |
 | best_count | {n} of {max} chosen | {n} sur {max} choisis |
 | best_suggest | Suggest for me | Aidez-moi |
 | best_suggested | A mix from each group. Change anything you like. | Un mélange de chaque groupe. Changez ce que vous voulez. |
+| best_suggested_ads | Often in job ads first, then a mix. Change anything you like. | D'abord ce que demandent souvent les offres d'emploi, puis un mélange. Changez ce que vous voulez. |
 | best_full | All set. To swap, take one off first. The others stay saved. | C'est complet. Pour changer, retirez-en un d'abord. Les autres restent enregistrés. |
 | pick_topics_hint | Pick as many as you like. The basics count. | Choisissez-en autant que vous voulez. Les bases comptent. |
 | pick_used_hint | Pick as many as you like. Once is enough. | Choisissez-en autant que vous voulez. Même une seule fois, ça compte. |
@@ -1259,6 +1262,12 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | UP7.what | What did you count or measure? / Qu'est-ce que vous comptiez ou mesuriez ? | trips: data on walking, cycling and car trips (label: Walking, cycling and car trips) → de données sur les déplacements à pied, à vélo et en voiture (label: Les déplacements à pied, à vélo et en voiture) · trees: data on trees and plants (label: Trees and plants) → de données sur les arbres et les plantes (label: Les arbres et les plantes) · samples: water and soil samples → d'échantillons d'eau et de sol (label: Des échantillons d'eau et de sol) · air: heat, noise and air quality data (label: Heat, noise or air quality) → de données sur la chaleur, le bruit et la qualité de l'air (label: La chaleur, le bruit ou la qualité de l'air) | |
 | UP8.what | What was it? / Qu'est-ce que c'était ? | cleanup: neighbourhood cleanups → de corvées de nettoyage de quartier (label: Des corvées de nettoyage) · *France:* de ramassages de déchets dans le quartier (label: Des ramassages de déchets) · garden: a community garden → d'un jardin communautaire (label: Un jardin communautaire) · *France:* d'un jardin partagé (label: Un jardin partagé) · trees: tree plantings → de plantations d'arbres (label: Des plantations d'arbres) · repair: repair and swap events → d'ateliers de réparation et d'échange (label: Des ateliers de réparation et d'échange) | |
 | UP8.size | For how many people? / Pour combien de personnes ? | few: fewer than 20 people → moins de 20 personnes · mid: 20 to 50 people → 20 à 50 personnes · many: more than 50 people → plus de 50 personnes | mid, many: proof (scale) |
+
+**Often in job ads** (S2.4b and S3.4, PRD R-101). Up to 6 tools of the kit, the most asked for first, with where the order comes from. They stand above the groups and are not repeated inside them. A kit gets a row only with real numbers behind it. Never say that a tool helps someone get hired: we only know how often ads ask for it.
+
+| Kit | In job ads | Where it comes from |
+|---|---|---|
+| ux | h.figma, h.html-css, h.javascript, h.photoshop, h.illustrator, h.adobe-xd | O*NET OnLine, "In Demand" list for 15-1255.00 Web and Digital Interface Designers, United States, seen 29 Dec 2026. Share of job ads: Figma 35%, CSS 21%, JavaScript 20%, HTML 19%, Photoshop 8%, Illustrator 7%, Adobe XD 7%. Left out because the kit doesn't have them: React 10%, Creative Cloud 9%, Angular 7%, InVision 5% (closed) |
 
 **Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. Every group starts closed. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
 
@@ -2434,6 +2443,7 @@ Each item shows ✓, or "Fix this" / « Corriger » and "Good for now" / « C'es
 |---|---|
 | Some task cards are based on Canada's National Occupational Classification (NOC) 2021 Version 1.0. Contains information licensed under the Open Government Licence – Canada. | Certaines cartes de tâches s'inspirent de la Classification nationale des professions (CNP) 2021 version 1.0. Contient des informations visées par la Licence du gouvernement ouvert – Canada. |
 | Skill names were checked against ESCO. This service uses the ESCO classification of the European Commission. | Les noms de compétences ont été vérifiés avec ESCO. Ce service utilise la classification ESCO de la Commission européenne. |
+| The tools often asked for in job ads come from O*NET OnLine, by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence. We chose and shortened the list. | Les outils souvent demandés dans les offres d'emploi viennent d'O*NET OnLine, du département du Travail des États-Unis (USDOL/ETA), utilisé selon la licence CC BY 4.0. Nous avons choisi et raccourci la liste. |
 | Petit Pas uses no AI to write your CV. Every sentence was written by people. | Petit Pas n'utilise aucune IA pour écrire votre CV. Chaque phrase a été écrite par des humains. |
 
 ---

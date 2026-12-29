@@ -1,29 +1,32 @@
 import walkthrough from '../../../tests/fixtures/walkthrough.json';
 import { stepKey, timeline } from '@/lib/journey/engine';
+import { kitForRole } from '@/lib/kits';
 import { ALL_STEPS } from '@/lib/journey/steps';
 import { CvState, type CvState as State } from '@/store/schema';
 
-/** A sample CV opened on one step, so a review link shows a change at once. `job` "support" gives an IT support job, with its own skills. */
+/** A sample CV opened on one step, so a review link shows a change at once. `job` is a role with its own skills: "support", "ux-designer". */
 export function sampleAt(stepId: string, job?: string): State | null {
   const def = ALL_STEPS.find((d) => d.id === stepId);
-  if (!def) return null;
+  const kit = kitForRole(job);
+  if (!def || (job && !kit)) return null;
   const s = CvState.parse(structuredClone(walkthrough));
   const first = s.experiences[0]!;
-  if (job === 'support') {
-    const cards = ['IT1', 'IT2', 'IT3', 'IT4', 'T03'].map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
-    s.experiences = [{ ...first, decks: ['digital'], worlds: ['digital'], roleId: 'support', current: false, cards }];
+  if (kit) {
+    const cards = kit.cards.map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
+    s.experiences = [{ ...first, decks: ['digital'], worlds: ['digital'], roleId: job, current: false, cards }];
     s.skills = [];
     s.tools = [];
-    s.toolPicks = [];
+    // Something to choose from on "pick your best".
+    s.toolPicks = stepId === 'S2.4f' ? kit.tools.flatMap((g) => g.skills.slice(0, 2)) : [];
     s.scenarioAnswers = [];
   }
   // The first questions about a job open with nothing answered, as they do for a person: no example already picked.
   const early = ['S2.1', 'S2.2', 'S2.3'].indexOf(stepId);
   if (early !== -1) {
-    const job = s.experiences[0]!;
-    Object.assign(job, { roleId: undefined, customTitle: undefined, place: '', start: undefined, end: undefined, current: false, cards: [], stuck: [], rounds: 1, sortDone: false });
-    if (early < 2) Object.assign(job, { worlds: undefined, decks: [] });
-    if (early < 1) Object.assign(job, { choice: undefined, kind: undefined });
+    const exp = s.experiences[0]!;
+    Object.assign(exp, { roleId: undefined, customTitle: undefined, place: '', start: undefined, end: undefined, current: false, cards: [], stuck: [], rounds: 1, sortDone: false });
+    if (early < 2) Object.assign(exp, { worlds: undefined, decks: [] });
+    if (early < 1) Object.assign(exp, { choice: undefined, kind: undefined });
   }
   const itemId = def.per === 'experience' ? first.id : def.per === 'education' ? s.education[0]?.id : undefined;
   s.progress.cursor = itemId ? { stepId, itemId } : { stepId };

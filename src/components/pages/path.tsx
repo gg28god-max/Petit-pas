@@ -27,7 +27,7 @@ export function Path() {
         <h1 className="mb-8 text-center text-2xl">{t('app.your_path')}</h1>
         <Roadmap picked={picked} onPick={setTapped} />
       </div>
-      <div className="sticky bottom-0 z-20 bg-popover shadow-[0_-12px_24px_-14px_rgb(0_0_0/0.9)]">
+      <div className="under-bar sticky bottom-0 z-20 bg-popover [--over:0_-12px_24px_-14px_rgb(0_0_0/0.9)] [--under:var(--color-popover)]">
         <NextStepBar />
       </div>
     </main>

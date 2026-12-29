@@ -9,7 +9,7 @@ import { canDo } from '@/content/generated/kits';
 import { skills as allSkills } from '@/content/generated/skills';
 import type { T } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { asksStrengths, kitForRole, kitOf, knowledgeOptions, toolGroups } from '@/lib/kits';
+import { asksStrengths, kitForRole, kitOf, knowledgeOptions, toolGroups, toolsInAds } from '@/lib/kits';
 import { skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
@@ -41,7 +41,7 @@ function elsewhere({ state, entry }: Pick<StepProps, 'state' | 'entry'>, kind: '
 export function PickToolsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const kit = kitHere({ state, entry });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} elsewhere={elsewhere({ state, entry }, 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} inAds={kit?.inAds} elsewhere={elsewhere({ state, entry }, 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
 }
 
 /** S2.4e: the topics of this role, in groups. */
@@ -55,7 +55,7 @@ export function PickTopicsStep({ entry, state, nav, frame }: StepProps) {
 export function ToolGridStep({ state, nav, frame }: StepProps) {
   const t = useMarketT();
   const [groups] = useState(() => toolGroups(state));
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} prefix="h." question={t('questions.S3_4')} none={t('journey.tools_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} inAds={toolsInAds(state)} prefix="h." question={t('questions.S3_4')} none={t('journey.tools_none')} />;
 }
 
 /** S3.5b: what they needed to know (R-76), when it was not asked before the cards. Only topics linked to a task they did. */

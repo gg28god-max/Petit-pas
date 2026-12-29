@@ -1,5 +1,5 @@
 import { skills } from '@/content/generated/skills';
-import { asksKitSkills, kitForRole, stepAnswered, toolGroups, topicGroups } from '@/lib/kits';
+import { asksKitSkills, kitForRole, stepAnswered, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
 // "Pick your best" (PRD R-78). People tap as many tools and topics as they like; then they choose the few that go
@@ -35,7 +35,13 @@ export function inGroupOrder(s: CvState, kind: BestKind): string[] {
   return [...listed.filter((id) => picks.includes(id)), ...picks.filter((id) => !listed.includes(id))];
 }
 
-/** Keeps what is chosen and fills the free places with a mix: one pick from each group, then a second one, and so on. */
+/** Picks that job ads often ask for (R-101), the most common first. */
+export const picksInAds = (s: CvState, kind: BestKind): string[] => {
+  const picks = picksOf(s, kind);
+  return kind === 'tools' ? toolsInAds(s).filter((id) => picks.includes(id)) : [];
+};
+
+/** Keeps what is chosen, then what job ads often ask for, then fills the free places with a mix: one pick from each group, then a second one, and so on. */
 export function suggestBest(s: CvState, kind: BestKind, keep: readonly string[] = []): string[] {
   const picks = inGroupOrder(s, kind);
   const groups = groupsOf(s, kind).map((g) => g.skills.filter((id) => picks.includes(id)));
@@ -43,7 +49,8 @@ export function suggestBest(s: CvState, kind: BestKind, keep: readonly string[] 
   groups.push(picks.filter((id) => !listed.includes(id)));
   const mix = Array.from({ length: Math.max(0, ...groups.map((g) => g.length)) }, (_, i) => groups.flatMap((g) => g[i] ?? [])).flat();
   const free = Math.max(0, BEST_MAX[kind] - keep.length);
-  return [...keep, ...mix.filter((id) => !keep.includes(id)).slice(0, free)];
+  const order = [...new Set([...picksInAds(s, kind), ...mix])];
+  return [...keep, ...order.filter((id) => !keep.includes(id)).slice(0, free)];
 }
 
 /** Already rated or put on the CV: a choice made before this screen existed, or on another one. */

@@ -119,6 +119,7 @@ export const Kit = z.object({
   cards: z.array(CardId).length(5), // the first round
   more: z.array(CardId), // the start of the next round
   tools: z.array(PickGroup).min(1), // S2.4b
+  inAds: z.array(SkillId).max(6), // R-101: its tools that job ads ask for most, first the most common; none without real numbers
   topics: z.array(PickGroup).min(1), // S2.4e
   knowledge: z.array(z.object({ skill: SkillId, usedIn: z.array(CardId).min(1) })), // every topic, and the cards that use it
   scenarios: z.array(z.string()).length(2),

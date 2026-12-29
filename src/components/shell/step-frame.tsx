@@ -191,7 +191,7 @@ export function StepFrame({
 
       {/* Other ways out on the left, the main action on the right (under each other on phones). */}
       {hasWays || onContinue ? (
-        <div className="sticky bottom-0 z-20 -mx-4 flex flex-col gap-1 bg-linear-to-t from-background from-75% to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 lg:pb-8 short:pt-2 short:pb-2">
+        <div className="under-bar sticky bottom-0 z-20 -mx-4 flex flex-col gap-1 bg-linear-to-t from-background from-75% to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 lg:pb-8 short:pt-2 short:pb-2">
           <MoreBelow />
           <div className="flex flex-wrap items-center justify-center gap-x-1 sm:-ml-4 sm:justify-start">
             {ways}

@@ -461,6 +461,7 @@ const canDo = [];
   const toolRows = ts.find((t) => t.header[1].startsWith('Tool group')).rows;
   const topicRows = ts.find((t) => t.header[1].startsWith('Topic group')).rows;
   for (const [card, sentence, skill] of ts.find((t) => t.header[0] === 'Card').rows) canDo.push({ card, text: both(sentence, `what you can do, ${card}`), skill });
+  const adRows = ts.find((t) => t.header[1] === 'In job ads').rows;
   const strengthRows = ts.find((t) => t.header[1] === 'Shown first').rows;
   for (const [id, name, roles, first, more, situations, world] of kitRows) {
     kits.push({
@@ -471,13 +472,14 @@ const canDo = [];
       cards: list(first),
       more: list(more),
       tools: toolRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} tools`), skills: list(ids) })),
+      inAds: list(adRows.find((r) => r[0] === id)?.[1] ?? '').filter(Boolean),
       topics: topicRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} topics`), skills: list(ids).map((c) => topic(c, `kit ${id}`).skill) })),
       knowledge: topicRows.filter((r) => r[0] === id).flatMap(([, , ids]) => list(ids).map((c) => topic(c, `kit ${id}`))),
       scenarios: list(situations),
       strengths: list(strengthRows.find((r) => r[0] === id)?.[1] ?? ''),
     });
   }
-  for (const [kitId] of [...toolRows, ...topicRows]) if (!kits.some((k) => k.id === kitId)) fail('kit tools and topics', `unknown kit ${kitId}`);
+  for (const [kitId] of [...toolRows, ...topicRows, ...adRows]) if (!kits.some((k) => k.id === kitId)) fail('kit tools and topics', `unknown kit ${kitId}`);
   readSamples(lines, 'kits');
 }
 
@@ -647,6 +649,7 @@ for (const k of kits) {
   if (!introFields[k.id]) fail(`kit ${k.id}`, 'no intro wording in section 14');
   for (const id of [...k.cards, ...k.more, ...k.knowledge.flatMap((x) => x.usedIn)]) if (!cardIds.has(id)) fail(`kit ${k.id}`, `unknown card ${id}`);
   for (const id of [...k.tools.flatMap((g) => g.skills), ...k.knowledge.map((x) => x.skill)]) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
+  for (const id of k.inAds) if (!k.tools.some((g) => g.skills.includes(id))) fail(`kit ${k.id}`, `${id} is often in job ads but not among its tools`);
   for (const id of k.strengths) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
   for (const id of [...k.cards, ...k.more]) if (!canDo.some((c) => c.card === id)) fail(`kit ${k.id}`, `no "I can" sentence for ${id}`);
   for (const id of k.scenarios) if (!scenarios.some((s) => s.id === id)) fail(`kit ${k.id}`, `unknown situation ${id}`);
