@@ -4,6 +4,8 @@
 **Date:** 29 December 2026. **Status:** research notes, not rules. **Builds on:** [01 Research](01-research-and-analysis.md).
 
 > **Read this first: how far to trust it.** This session's network blocked every research site. I could not open one full paper or report. Everything here comes from **search results** that quoted or summarised abstracts and reports. Section 8 marks each source. Check a figure at its source before you publish it.
+>
+> **Corrected on 29 December 2026.** Later the same day, 12 of the sources could be checked at the source. The lines marked *(checked)* were corrected or confirmed. The full list of changes is in [report 11, section 6](11-why-skills-are-hard-to-see.md).
 
 **Three labels used below**
 
@@ -41,7 +43,7 @@ Ranked by how strong the evidence is, not by how painful each one feels.
 | Duties instead of value | Nobody explains the difference | Mostly expert advice, plus one older experiment | Low to medium |
 | Matching a CV to a job ad | Takes time and careful reading | SAY: small interview studies | Low to medium |
 | Knowing the rules | Advice conflicts. Recruiters differ | SAY: UK census. SHOW: small or commercial tests | Medium |
-| Computers, files, formatting | No computer, low skills, lost files | SAY: Pew, France Travail. SHOW: Detroit pilot | Medium |
+| Computers, files, formatting | No computer, low skills, lost files | SAY: Pew, France Travail | Medium |
 | Starting and finishing | Putting off, low confidence, attention | SAY: 397 job seekers, but not about CVs | Medium to low |
 
 ---
@@ -52,23 +54,23 @@ Ranked by how strong the evidence is, not by how painful each one feels.
 
 - **SAY.** A study followed 397 unemployed job seekers over three waves. People who tend to put things off also put off their job search and searched in a scattered way. That was linked to fewer interviews and less success finding work. The link was weaker for people searching for their own reasons, not from pressure. ([Journal of Vocational Behavior](https://www.sciencedirect.com/science/article/pii/S0001879120301147), abstract)
 - **SAY.** In 54 students, inattention was the only ADHD-type trait linked to general procrastination. ([Niermann and Scheres, 2014](https://www.epanlab.nl/wp-content/uploads/2017/05/Niermann-Scheres-2014.pdf), abstract). Small, and students rather than diagnosed adults.
-- **SAY.** Autistic job seekers in one interview study found adjusting a CV for each job tiring. They had to guess the hidden meaning of each ad. ([CHI 2024](https://arxiv.org/pdf/2403.01715), snippet)
+- **SAY.** 20 people, 8 of them autistic job seekers. Several found adapting a CV tiring when they had to interpret subtle differences between job ads. ([CHI 2024](https://arxiv.org/pdf/2403.01715)) *(checked)*
 - **SAY.** In a survey of 1,000 neurodivergent adults in the UK, 54% felt recruitment is built to screen them out. ([HRreview on the Zurich UK survey](https://hrreview.co.uk/hr-news/recruitment/half-of-neurodivergent-job-seekers-hide-neurodiversity-to-avoid-discrimination/377894), snippet, **commercial**, press report)
 
 **Against the first report:** it agrees with section 4.1, but doesn't make it much stronger. The link between ADHD and *CV writing* still rests on practitioner advice. We should say so.
 
 ### 3.2 Seeing your own skills
 
-- **SAY (employers).** UK employers value part-time work, but said graduates don't make the best use of it in applications. ([Evans, Maxfield and Gbadamosi, 2015](https://eprints.worc.ac.uk/3951/), abstract)
-- **SHOW (tiny).** 12 students with volunteer roles at one university were all "fairly" or "completely" confident they could explain their skills. Asked to do it, they named few skills and didn't say how they transfer to work. ([ERIC EJ1464803](https://files.eric.ed.gov/fulltext/EJ1464803.pdf), snippet)
-- **SAY.** 11 low-income job seekers in Detroit had trouble choosing relevant experience and adapting a CV to another field. Their top three wishes: CV feedback, help naming skills from past jobs, and a clear path to a goal. ([Dillahunt and others, 2018](https://par.nsf.gov/servlets/purl/10063705), snippet)
+- **SAY (employers).** 9 recruitment managers in the West Midlands, UK, value part-time work. The point that students don't make the most of it in applications rests partly on an older 2004 paper. ([Evans, Maxfield and Gbadamosi, 2015](https://eprints.worc.ac.uk/3951/)) *(checked)*
+- **SAY (tiny).** 12 of 200 invited students replied. All felt fairly or completely confident about explaining their skills. Asked which skills they had gained, most only listed words, and 6 of 12 named leadership although all held leadership roles. They were not asked to explain the skills as they would in a job application. ([ERIC EJ1464803](https://files.eric.ed.gov/fulltext/EJ1464803.pdf)) *(checked)*
+- **SAY.** 11 low-income job seekers in the US ranked ten ideas. The top three: CV feedback, help naming skills from past jobs, and a path to a goal. ([Dillahunt and others, 2018](https://par.nsf.gov/servlets/purl/10063705)) *(checked)*
 - **SHOW.** 16 job seekers in Switzerland, mostly immigrants and women, used a tool that lists skills from past jobs. It helped, above all people who didn't speak French. But a bare label such as "active listening" was not enough. It needed context. ([Cherubini and others, 2021](https://dl.acm.org/doi/fullHtml/10.1145/3461778.3462049), snippet)
 
 **Underselling: be careful.**
 
 - **SHOW.** Women described the same performance less favourably than men, even in private and even when they knew their score. But only for maths and science tasks. On a task seen as more female, there was no gap. ([Exley and Kessler, QJE 2022](https://www.nber.org/papers/w26345), abstract)
 - **SHOW.** On one hiring platform, women with proven experience in a programming language were less likely to list it. The figure is about 8% or 11%, depending on the version. ([Murciano-Goroff, 2022](https://gap.hks.harvard.edu/missing-women-tech-labor-market-highly-skilled-software-engineers), summary)
-- **Counter-evidence, SHOW.** Young job seekers in Johannesburg often misjudged which of their skills was stronger. They were **more often overconfident than underconfident**. ([Kiss and others](https://docs.iza.org/dp16522.pdf), abstract and summary)
+- **Counter-evidence, SHOW.** Young job seekers in Johannesburg often misjudged which of their skills was stronger. They were **more often overconfident than underconfident**: 63% of beliefs above the tested level and 19% below in one experiment, 46% and 15% in the larger one. ([Kiss and others](https://docs.iza.org/dp16522.pdf)) *(checked)*
 - **Counter-evidence, SAY and SHOW.** In the US, students rate their own professionalism much higher than employers rate new graduates: 84.6% against 50%. ([NACE, 2024](https://naceweb.org/career-readiness/competencies/the-gap-in-perceptions-of-new-grads-competency-proficiency-and-resources-to-shrink-it), snippet)
 
 **Against the first report:** section 8.3 says "our users underrate what they did". That is too broad. **INFER:** the common problem is *not seeing or not explaining* a skill. Some people undersell, others oversell. "Show a real example" fixes both.
@@ -85,7 +87,7 @@ Ranked by how strong the evidence is, not by how painful each one feels.
 
 ### 3.4 Little, informal or interrupted experience
 
-- **SAY.** UK Youth Voice Census 2026 (11,508 people aged 11 to 30, March to June 2026): lack of work experience is the top barrier, named by 57% of those asked, up from 47% in 2025. Only 28% are confident their experience is suitable. ([results](https://www.youthemployment.org.uk/youth-voice-census/results/), [report](https://www.youthemployment.org.uk/dev/wp-content/uploads/2026/09/Youth-Voice-Census-2026-report.pdf), snippets). An open online survey, so not a random sample.
+- **SAY.** UK Youth Voice Census 2026 (11,508 people aged 11 to 30, March to June 2026): lack of work experience is the top barrier, named by 57% of the people asked about barriers (not of all 11,508), up from 47% in 2025. Only 28% are confident their experience is suitable. ([results](https://www.youthemployment.org.uk/youth-voice-census/results/), [report](https://www.youthemployment.org.uk/dev/wp-content/uploads/2026/09/Youth-Voice-Census-2026-report.pdf), snippets). An open online survey, so not a random sample.
 - **SAY.** France: 72% of job seekers name an obstacle linked to skills or experience, and 61% a psychological one. Online survey of 4,553 people, 1,547 of them job seekers, September 2025. ([Unédic and Elabe](https://www.unedic.org/publications/barometre-unedic-quand-les-freins-a-lemploi-saccumulent), snippet). The search didn't show whether CV writing was on the list.
 
 **Gaps: the evidence disagrees.**
@@ -120,7 +122,7 @@ Ranked by how strong the evidence is, not by how painful each one feels.
 
 - **SAY.** US, 2,001 adults, June and July 2015. 17% said making a professional CV would not be easy (retired and disabled people left out). High school or less: 30%. Graduates: 6%. Not working: 28%. Working: 14%. ([Pew Research Center](https://www.pewresearch.org/internet/2015/11/19/1-the-internet-and-job-seeking/), snippet)
 - **SAY.** France: a quarter of people who register as job seekers say they need help with digital tasks such as laying out a CV or sending an application. The figure is about eight years old. ([France Travail](https://www.francetravail.org/accueil/actualites/acteuremploi/le-numerique-ne-doit-pas-etre-un-frein-mais-un-accelerateur-vers-lemploi.html?type=article), snippet)
-- **SHOW.** In a US pilot of a CV feedback site, most people had no digital CV at first. Logging in, uploading a PDF and finding their files were the main problems. ([Dillahunt and others, CHI 2020](https://par.nsf.gov/servlets/purl/10183911), snippet)
+- **SAY.** An earlier pilot of a US job-search tool found limits for people with few digital skills, and problems with storing files and digital access. This is cited in the 2020 paper, but the pilot itself was not checked. ([Dillahunt and others, CHI 2020](https://par.nsf.gov/servlets/purl/10183911)) *(checked)*
 - **SAY.** Four in ten US students had never visited their career centre. Among those who had, a CV was the most common reason (60%), and 48% found that help very useful. ([Strada and Gallup, 2017](https://news.gallup.com/poll/225446/half-college-students-say-major-leads-good-job.aspx), snippet)
 - **Time.** I found no solid data on how long a CV takes people.
 
@@ -136,7 +138,7 @@ This is the thinnest part. I found **no large, independent study** that counts t
 
 **What recruiters do with errors, SHOW**
 
-- 445 recruiters in Flanders, Belgium: five errors cut interview chances by 18.5 points, and two errors by 7.3 points. ([Sterkens and others, 2023](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283280), abstract)
+- 445 recruiters in Flanders, Belgium: five errors cut interview chances by 18.5 points, and two errors by 7.3 points. The CVs were made up, so this is what recruiters said they would do. *(checked)* ([Sterkens and others, 2023](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283280), abstract)
 - 536 recruiters, in research by French authors: spelling errors hurt as much as having no work experience. Recruiters who spell badly themselves are more forgiving. ([Martin-Lacroux and Lacroux, 2017](https://eric.ed.gov/?id=EJ1154451), abstract)
 
 ---
@@ -145,12 +147,12 @@ This is the thinnest part. I found **no large, independent study** that counts t
 
 | Help | Result | Strength |
 |---|---|---|
-| **Fixing spelling and grammar while people write** | 8% more people hired, at 10% higher pay. The weakest writers gained most. Employers were not less satisfied ([Wiles and others](https://www.nber.org/papers/w30886), 480,948 people, randomised) | High. One online market |
-| **CV templates and tips online** | About 2,700 job seekers in Australia. Work rate up to 7 or 8 points higher, **for ages 35 to 50** ([Briscese and others, 2022](https://docs.iza.org/dp13170.pdf)) | Medium to high. The search shows gains for that age group only |
-| **A short workshop on CVs, letters and interviews, plus skill tests** | 3,052 young people in Addis Ababa. Earnings 20% higher after four years ([Abebe and others](https://www.povertyactionlab.org/print/pdf/node/2468)) | Medium to high. Very different job market, and CVs were only one part |
+| **Fixing spelling and grammar while people write** | 8% more people hired (95% range 3 to 13%), at 8.4% higher hourly pay *(checked)*. The weakest spellers' writing improved most, but the study couldn't show that they gained most in hiring. Employers were not less satisfied ([Wiles and others](https://www.nber.org/papers/w30886), 480,948 people, randomised) | High. One online market |
+| **CV templates and tips online** | About 2,700 job seekers in Australia. For everyone, work rose 3.5 points in month 3, borderline, and faded to zero by about 18 months. **For ages 35 to 50** it rose 7 to 8 points in months 4 to 11. The gains were among women *(checked)* ([Briscese and others, 2022](https://docs.iza.org/dp13170.pdf)) | Medium. Clear gains for that age group only |
+| **A short workshop on CVs, letters and interviews, plus skill tests** | 3,052 young people in Addis Ababa. No effect on jobs or earnings at 8 months. Earnings 20% higher after four years, mostly for the least educated *(checked)* ([Abebe and others](https://www.povertyactionlab.org/print/pdf/node/2468)) | Medium to high. Very different job market, and CVs were only one part |
 | **Teaching skills *and* building motivation** | 47 trials and near-trials: 2.67 times higher odds of finding work. It worked only when both were present ([Liu, Huang and Wang, 2014](https://research.monash.edu/en/publications/effectiveness-of-job-search-interventions-a-meta-analytic-review/)) | High for job-search help as a whole |
 | **Years worked instead of dates** | 15% more callbacks than CVs with a gap ([Kristal and others](https://www.nature.com/articles/s41562-022-01485-6)) | High in the UK, untested in Canada and France |
-| **Encouraging feedback from volunteers** | Confidence rose most in the group using the feedback tool ([Dillahunt and others, 2020](https://par.nsf.gov/servlets/purl/10183911)) | Low. 23 people |
+| **Encouraging feedback from volunteers** | Self-rated confidence rose most in the feedback group (6 people), which also started lowest. Not statistically significant. 131 signed up, 23 finished *(checked)* ([Dillahunt and others, 2020](https://par.nsf.gov/servlets/purl/10183911)) | Very low |
 | **A letter from a past employer** | 60% more callbacks in South Africa ([Abel and others, 2020](https://www.aeaweb.org/doi/10.1257/app.20180666)) | High there. Not usual in Canada or France CVs |
 
 **INFER:** the best-tested help is simple. Start from a template, help with the words, remove errors, keep people going.
