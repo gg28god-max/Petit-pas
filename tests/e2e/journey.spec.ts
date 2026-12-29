@@ -735,8 +735,8 @@ test.describe('roadmap (R-13)', () => {
     await expect(page).toHaveURL(/\/en\/path$/);
     const road = page.getByRole('navigation', { name: 'Your path' });
     await expect(road.locator('ol > li')).toHaveCount(8);
-    // The open stop lists its three small steps.
-    await expect(road.locator('ul > li')).toHaveCount(3);
+    // The open stop lists its small steps: four for Skills.
+    await expect(road.locator('ul > li')).toHaveCount(4);
     await expect(road.locator('[aria-current="step"]')).toContainText('Skills');
     // The next step starts open. Tapping a stop says what it is right under it, without leaving the page (R-91).
     const card = page.getByRole('main');
@@ -792,6 +792,26 @@ test.describe('roadmap, one level deeper (R-92)', () => {
     await name.click();
     await expect(road.getByRole('term')).toHaveCount(0);
     await expect(page).toHaveURL(/\/en\/path$/);
+  });
+
+  test('every small step of every stage opens, and nothing makes the page scroll sideways', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await seed(page, at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2'])));
+    await open(page, '/fr/path');
+    const road = page.getByRole('navigation', { name: 'Votre parcours' });
+    await expect(road.locator('.road-stop')).toHaveCount(8);
+    let steps = 0;
+    for (const stop of await road.locator('.road-stop').all()) {
+      if ((await stop.getAttribute('aria-expanded')) === 'false') await stop.click();
+      for (const step of await road.locator('ul > li > button').all()) {
+        await step.click();
+        await expect(step).toHaveAttribute('aria-expanded', 'true');
+        await expect(road.getByRole('definition')).toHaveCount(3);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+        steps++;
+      }
+    }
+    expect(steps).toBe(26);
   });
 });
 

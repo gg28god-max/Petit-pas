@@ -18,7 +18,7 @@ export const ROAD_ICONS: Record<Stage, ClayIconName[]> = {
   0: ['map', 'globe', 'shield'],
   1: ['badge', 'home', 'phone'],
   2: ['briefcase', 'calendar', 'clipboard', 'star'],
-  3: ['wrench', 'bulb', 'heart'],
+  3: ['wrench', 'bulb', 'heart', 'clipboard'],
   4: ['cap', 'backpack', 'calendar'],
   5: ['globe', 'chart', 'medical'],
   6: ['briefcase', 'heart', 'magnifier'],

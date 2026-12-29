@@ -3,9 +3,10 @@ import en from '../../messages/en.json';
 import fr from '../../messages/fr.json';
 import { pick } from '@/content/pick';
 import type { Lang, Market } from '@/content/types';
-import { experienceEntry } from '@/lib/cv/view';
-import { flipSuggestions, skillById } from '@/lib/skills/infer';
-import { defaultState, Experience } from '@/store/schema';
+import { experienceEntry, introText, pdfFileName, toCvView, toPlainText } from '@/lib/cv/view';
+import { kits } from '@/content/generated/kits';
+import { flipSuggestions, pendingSuggestions, skillById } from '@/lib/skills/infer';
+import { type CvState, defaultState, Experience } from '@/store/schema';
 
 const said = (key: string, lang: Lang, market: Market) => {
   const words = (lang === 'en' ? en : fr).road_more as Record<string, string>;
@@ -33,5 +34,55 @@ describe('the example on the roadmap is what the app really writes', () => {
       expect(curly(said('s2_3_cv', lang, market))).toBe(curly(entry.bullets[0]!.text));
       const skills = flipSuggestions({ ...defaultState(), experiences: [exp] }, 'a').map((id) => curly(pick(skillById.get(id)!.name, lang, market)));
       expect(skills).toContain(said('s2_4_cv', lang, market));
+    });
+
+  // English has one wording, for Canada; French has one for Québec and one for France.
+  for (const [lang, market] of [['en', 'CA'], ['fr', 'CA'], ['fr', 'FR']] as const)
+    it(`the other stages: ${lang} ${market}`, () => {
+      const ca = market === 'CA';
+      const s: CvState = {
+        ...defaultState(lang),
+        contact: { name: 'Amina Diallo', city: ca ? 'Montréal, QC' : 'Lyon', phone: ca ? '514-555-0123' : '06 12 34 56 78', email: 'amina.diallo@example.com' },
+        experiences: [Experience.parse({ id: 'a', kind: 'paid', decks: ['caring'], roleId: 'babysitter', start: { year: 2023 }, end: { year: 2025 } })],
+        scenarioAnswers: [{ scenarioId: 'SC1', optionId: 'o3', real: true }],
+        skills: ['h.childcare', 'h.homework-help'].map((skillId, order) => ({ skillId, order, status: 'added' as const })),
+        education: [{ id: 'e', levelId: ca ? 'ca.hs' : 'fr.bac', school: lang === 'en' ? 'Maple High School' : ca ? 'École des Érables' : 'Lycée des Tilleuls', program: '', status: 'done', year: 2023 }],
+        languages: [{ code: lang === 'en' ? 'english' : 'french', level: 'native' }, { code: 'spanish', level: 'intermediate' }],
+        certificates: [{ certId: ca ? 'ca.babysitter' : 'fr.psc1' }],
+        profile: { duration: 'y1to2', fields: ['caring'], strengths: ['s.reliability', 's.calm-under-pressure'], goal: 'parttime', variant: 0 },
+      };
+      const plain = (x: string) => x.replace(/'/g, '\u2019').replace(/[\u00a0\u202f]/g, ' ');
+      const cv = plain(toPlainText(toCvView(s, lang, market)));
+      const example = (key: string) => plain(said(`${key}_cv`, lang, market));
+      const lines = cv.split('\n');
+      const name = (id: string) => plain(pick(skillById.get(id)!.name, lang, market));
+
+      const { sections, paper } = toCvView(s, lang, market);
+      expect(paper).toBe(ca ? 'LETTER' : 'A4');
+      for (const id of ['work', 'skills', 'education']) expect(example('s0_2')).toContain(sections.find((x) => x.id === id)!.heading);
+
+      expect(lines[0]).toBe(example('s1_1').toLocaleUpperCase(lang));
+      expect(lines[1]).toBe(`${example('s1_2')} | ${example('s1_3')}`);
+
+      expect(example('s3_1')).toBe(name('h.homework-help'));
+      expect(example('s3_2')).toBe(name('k.privacy'));
+      expect(kits.find((k) => k.id === 'it')!.knowledge.map((k) => k.skill)).toContain('k.privacy');
+      expect(pendingSuggestions(s)).toContain('s.calm-under-pressure');
+      expect(example('s3_3')).toBe(name('s.calm-under-pressure'));
+      expect(lines).toContain(example('s3_4'));
+
+      expect(lines).toContain(example('s4_1'));
+      expect(lines).toContain(example('s4_3').replace(', 2023', ' | 2023'));
+      expect(example('s4_3')).toContain(example('s4_2'));
+
+      for (const language of example('s5_1').split(', ')) expect(lines.some((l) => l.startsWith(language))).toBe(true);
+      expect(lines).toContain(example('s5_2'));
+      expect(lines).toContain(example('s5_3'));
+
+      const intro = plain(introText(s, lang, market));
+      expect(intro.startsWith(example('s6_1').replace('…', ''))).toBe(true);
+      expect(intro).toContain(example('s6_2'));
+      expect(intro.toLocaleLowerCase(lang)).toContain(example('s6_3').toLocaleLowerCase(lang));
+      expect(example('s7_2')).toBe(pdfFileName(s.contact.name, lang));
     });
 });
