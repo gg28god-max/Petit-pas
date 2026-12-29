@@ -4,7 +4,7 @@ import { kits } from '@/content/generated/kits';
 import { certificates, education, languages } from '@/content/generated/lists';
 import { samples } from '@/content/generated/samples';
 import { scenarios, scenariosByDeck, skills } from '@/content/generated/skills';
-import { Card, ChipRow, Deck, Kit, MarketItem, Scenario, Skill } from '@/content/types';
+import { Card, Certificate, ChipRow, Deck, Kit, MarketItem, Scenario, Skill } from '@/content/types';
 import { pickFr } from '@/content/pick';
 import { catalogRoleById } from '@/content/roles';
 import { outsideFamily } from '@/lib/cards';
@@ -27,7 +27,12 @@ describe('content shapes (zod)', () => {
     for (const s of skills) expect(Skill.safeParse(s).error, s.id).toBeUndefined();
     for (const s of scenarios) expect(Scenario.safeParse(s).error, s.id).toBeUndefined();
     for (const k of kits) expect(Kit.safeParse(k).error, k.id).toBeUndefined();
-    for (const m of [...education, ...certificates]) expect(MarketItem.safeParse(m).error, m.id).toBeUndefined();
+    for (const m of education) expect(MarketItem.safeParse(m).error, m.id).toBeUndefined();
+    for (const c of certificates) {
+      expect(Certificate.safeParse(c).error, c.id).toBeUndefined();
+      for (const r of c.roles) expect(catalogRoleById(r), `${c.id} role ${r}`).toBeDefined();
+    }
+    expect(new Set(certificates.map((c) => c.id)).size).toBe(certificates.length);
   });
 
   it('has the counts the PRD expects', () => {

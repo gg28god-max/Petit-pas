@@ -6,8 +6,9 @@ import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
-import { certificates, education as levels, languageLadder, languages } from '@/content/generated/lists';
+import { education as levels, languageLadder, languages } from '@/content/generated/lists';
 import { useMarketT } from '@/i18n/use-market-t';
+import { certificateChoices } from '@/lib/certificates';
 import { LANGUAGE_LEVELS } from '@/lib/cv/levels';
 import { blankEducation, educationHere } from '@/lib/journey/actions';
 import { useSound } from '@/lib/sound/use-sound';
@@ -266,14 +267,20 @@ export function LanguageLadderStep({ state, nav, frame, topAt }: StepProps) {
   );
 }
 
-/** S5.3: certificates by market, optional year, or "None for now". */
+/** How many each "Show me more" adds. */
+const MORE_CERTIFICATES = 10;
+
+/** S5.3: the certificates that go with the person's jobs (R-103), optional year, or "None for now". */
 export function CertificatesStep({ state, nav, frame, market }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const [chosen, setChosen] = useState(state.certificates);
   const now = new Date().getFullYear();
   const toggle = (id: string) => setChosen((c) => (c.some((x) => x.certId === id) ? c.filter((x) => x.certId !== id) : [...c, { certId: id }]));
-  const list = forMarket(certificates, market);
+  // Worked out once, so nothing moves while the person taps.
+  const [{ first, more }] = useState(() => certificateChoices(state, market));
+  const [extra, setExtra] = useState(0);
+  const list = [...first, ...more.slice(0, extra)];
   return (
     <StepFrame
       {...frame}
@@ -302,6 +309,11 @@ export function CertificatesStep({ state, nav, frame, market }: StepProps) {
       continueDisabled={chosen.length === 0}
     >
       <ChipGroup items={list.map((c) => ({ id: c.id, label: say(c.name) }))} selected={chosen.map((c) => c.certId)} onToggle={toggle} label={t('questions.S5_3')} />
+      {extra < more.length ? (
+        <Button variant="outline" className="self-start" onClick={() => setExtra(extra + MORE_CERTIFICATES)}>
+          {t('common.show_more')}
+        </Button>
+      ) : null}
       {chosen.map((c) => {
         const cert = list.find((x) => x.id === c.certId);
         if (!cert) return null;

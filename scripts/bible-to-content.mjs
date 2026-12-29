@@ -566,7 +566,18 @@ const educationStatus = (() => {
   const line = block('## 11. ').find((l) => l.startsWith('**Status lines:**')) ?? '';
   return line;
 })();
-const certificates = marketList('## 13. ');
+const certificates = (() => {
+  let market = null;
+  return tables(block('## 13. '))
+    .find((x) => x.header[0] === 'Market')
+    .rows.map(([marketCell, id, en, frCell, forCell]) => {
+      if (marketCell) market = marketCell === 'Every country' ? 'ALL' : MARKETS[marketCell];
+      if (!market) fail(id, `unknown market "${marketCell}"`);
+      const roles = (forCell ?? '').split(',').map((r) => r.trim()).filter(Boolean);
+      if (!roles.length) fail(id, 'for nobody');
+      return { id, market, name: { en: polish(en), fr: fr(frCell, id) }, basic: roles.includes('basic'), roles: roles.filter((r) => r !== 'basic') };
+    });
+})();
 
 const languageLines = block('## 12. ');
 const namesLine = languageLines.find((l) => l.startsWith('**Names:**')) ?? '';
@@ -695,10 +706,10 @@ write(
 );
 write(
   'lists.ts',
-  `import type { LanguageName, MarketItem, T } from '../types';\n\n` +
+  `import type { Certificate, LanguageName, MarketItem, T } from '../types';\n\n` +
     `export const education: MarketItem[] = ${json(education)};\n\n` +
     `export const educationStatusNote = ${json(educationStatus)};\n\n` +
-    `export const certificates: MarketItem[] = ${json(certificates)};\n\n` +
+    `export const certificates: Certificate[] = ${json(certificates)};\n\n` +
     `export const languages: LanguageName[] = ${json(languages)};\n\n` +
     `export const languageLadder: Array<{ choice: T; onCv: T }> = ${json(languageLadder)};\n\n` +
     `export const introFields: Record<string, { field: T; where: T }> = ${json(introFields)};\n\n` +

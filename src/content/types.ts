@@ -133,6 +133,9 @@ export type CanDo = z.infer<typeof CanDo>;
 
 export const MarketItem = z.object({ id: z.string(), market: Market, name: T });
 export type MarketItem = z.input<typeof MarketItem>;
+/** Section 13 (R-103): the roles it goes with. ALL: known in every country. basic: for everyone. */
+export const Certificate = z.object({ id: z.string(), market: z.enum([...Market.options, 'ALL']), name: T, basic: z.boolean(), roles: z.array(z.string()) });
+export type Certificate = z.input<typeof Certificate>;
 export const LanguageName = z.object({ code: z.string(), name: T });
 export type LanguageName = z.input<typeof LanguageName>;
 

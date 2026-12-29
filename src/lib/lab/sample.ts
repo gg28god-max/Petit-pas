@@ -13,6 +13,7 @@ export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
   const first = s.experiences[0]!;
   if (kit) {
     const cards = kit.cards.map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
+    s.certificates = []; // the sample's own goes with its café job
     s.experiences = Array.from({ length: Math.min(Math.max(Math.trunc(jobs) || 1, 1), 5) }, (_, i) => ({ ...first, id: i ? `${first.id}${i}` : first.id, decks: ['digital'], worlds: ['digital'], roleId: job, current: false, cards }));
     s.skills = [];
     s.tools = [];

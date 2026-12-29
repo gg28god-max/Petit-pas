@@ -2336,26 +2336,104 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 
 ## 13. Certificates
 
-| Market | ID | En | Fr |
-|---|---|---|---|
-| Canada | ca.firstaid | First aid and CPR | Secourisme et RCR |
-| | ca.food | Food handler certificate (MAPAQ) | Certificat en hygiène et salubrité alimentaires (MAPAQ) |
-| | ca.licence | Driver's licence (Class 5) | Permis de conduire (classe 5) |
-| | ca.whmis | WHMIS | SIMDUT |
-| | ca.smartserve | Smart Serve (Ontario) | Smart Serve (Ontario) |
-| | ca.lifeguard | National Lifeguard | Sauveteur national |
-| | ca.babysitter | Babysitting course | Cours de gardiens avertis |
-| France | fr.psc1 | First aid (PSC1) | PSC1 (prévention et secours civiques) |
-| | fr.sst | Workplace first aid (SST) | SST (sauveteur secouriste du travail) |
-| | fr.haccp | Food hygiene training (HACCP) | Formation en hygiène alimentaire (HACCP) |
-| | fr.permisb | Driving licence (B) | Permis B |
-| | fr.bafa | Youth leader certificate (BAFA) | BAFA |
-| | fr.caces | Forklift certificate (CACES) | CACES |
-| | fr.bnssa | Lifeguard (BNSSA) | BNSSA |
-| Somewhere else | ot.firstaid | First aid | Premiers secours |
-| | ot.licence | Driving licence | Permis de conduire |
-| | ot.food | Food hygiene | Hygiène alimentaire |
-| | ot.language | Language certificate (e.g. TEF, DELF, IELTS) | Certificat de langue (TEF, DELF, IELTS…) |
+**For:** the role IDs a certificate goes with (R-103). "basic" is for everyone: it is shown when the role is not known, or has fewer than 3 of its own. The order here is the order on the screen. "Every country" comes after the country's own. The names were checked on 29 Dec 2026; the choice of roles is ours, not a count of job ads.
+
+| Market | ID | En | Fr | For |
+|---|---|---|---|---|
+| Canada | ca.food | Food handler certificate (MAPAQ) | Certificat en hygiène et salubrité alimentaires (MAPAQ) | basic, server, barista, cook, kitchen, host, dishwasher, busser, prepcook, baker, counter-clerk, bartender, grocery-clerk, food-bank |
+| | ca.foodsafe | FOODSAFE Level 1 (British Columbia) | FOODSAFE niveau 1 (Colombie-Britannique) | server, barista, cook, kitchen, prepcook, baker, counter-clerk |
+| | ca.smartserve | Smart Serve (Ontario) | Smart Serve (Ontario) | server, bartender, host, busser, event-staff |
+| | ca.proserve | ProServe (Alberta) | ProServe (Alberta) | server, bartender |
+| | ca.servingitright | Serving It Right (British Columbia) | Serving It Right (Colombie-Britannique) | server, bartender |
+| | ca.asp | ASP Construction card (Québec) | Carte ASP Construction (Québec) | construction, labourer, painter, electrician-apprentice, plumber-apprentice, maintenance |
+| | ca.heights | Working at Heights (Ontario) | Travail en hauteur (Ontario) | construction, labourer, painter, electrician-apprentice, plumber-apprentice, maintenance |
+| | ca.redseal | Red Seal | Sceau rouge | cook, baker, construction, painter, electrician-apprentice, plumber-apprentice, mechanic-helper |
+| | ca.forklift | Forklift operator certificate | Attestation de cariste | forklift, warehouse-clerk, order-picker, shipping-clerk, stock, production-worker, labourer, mover |
+| | ca.truck | Driver's licence (Class 1) | Permis de conduire (classe 1) | truck-driver |
+| | ca.tdg | Transportation of Dangerous Goods (TDG) | Transport des marchandises dangereuses (TMD) | truck-driver, delivery-driver, shipping-clerk, warehouse-clerk, forklift, dispatcher |
+| | ca.security | Security guard licence | Permis d'agent de sécurité | security-guard, event-staff |
+| | ca.pdsp | Safe moving of people (PDSP or PDSB) | Déplacement sécuritaire des personnes (PDSP ou PDSB) | psw, home-aide, nurse, caregiver |
+| | ca.dafa | Day camp leader training (DAFA) | DAFA (animation) | camp, youth-worker, seasonal |
+| | ca.nccp | National Coaching Certification Program (NCCP) | Programme national de certification des entraîneurs (PNCE) | coach, team |
+| | ca.lifeguard | National Lifeguard | Sauveteur national | lifeguard, camp |
+| | ca.bronzecross | Bronze Cross | Croix de bronze | lifeguard, camp |
+| | ca.babysitter | Babysitting course | Cours de gardiens avertis | babysitter, camp, daycare-educator, family-helper |
+| | ca.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | ca.mind | Mental Health First Aid | Premiers soins en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
+| | ca.securities | Canadian Securities Course (CSC) | Cours sur le commerce des valeurs mobilières au Canada (CCVM) | bank-teller |
+| | ca.oaths | Commissioner for oaths | Commissaire à l'assermentation | legal-assistant |
+| | ca.translator | Certified translator title | Titre de traduction agréée | translator |
+| | ca.drone | Drone pilot certificate (Transport Canada) | Certificat de pilote de drone (Transports Canada) | photographer, video, gis-technician |
+| | ca.pesticide | Pesticide certificate | Certificat pour l'application de pesticides | landscaper, farm-worker |
+| | ca.whmis | WHMIS | SIMDUT | basic, cleaner, housekeeper, janitor, maintenance, production-worker, warehouse-clerk, order-picker, shipping-clerk, forklift, stock, construction, labourer, painter, electrician-apprentice, plumber-apprentice, mechanic-helper, landscaper, farm-worker, kitchen, dishwasher, cook, grocery-clerk, salon-assistant, vet-assistant, dental-assistant, psw, environmental-assistant, environmental-research |
+| | ca.licence | Driver's licence (Class 5) | Permis de conduire (classe 5) | basic, delivery-driver, mover, sales-rep, landscaper, home-aide, community-worker, construction, mechanic-helper, electrician-apprentice, plumber-apprentice, painter, maintenance, petsitter, event-staff, family-helper |
+| France | fr.haccp | Food hygiene training (HACCP) | Formation en hygiène alimentaire (HACCP) | basic, server, barista, cook, kitchen, host, dishwasher, busser, prepcook, baker, counter-clerk, bartender, grocery-clerk, food-bank |
+| | fr.caces | Forklift certificate (CACES) | CACES | forklift, warehouse-clerk, order-picker, shipping-clerk, stock, production-worker, labourer, mover |
+| | fr.nacelle | Aerial platform certificate (CACES R486) | CACES nacelle (R486) | construction, painter, electrician-apprentice, maintenance |
+| | fr.electric | Electrical safety authorization | Habilitation électrique | electrician-apprentice, plumber-apprentice, maintenance, construction |
+| | fr.permisc | Truck driving licence (C) | Permis C | truck-driver |
+| | fr.fimo | Professional truck driver training (FIMO) | FIMO | truck-driver |
+| | fr.cnaps | Security guard card (CNAPS) | Carte professionnelle de sécurité privée (CNAPS) | security-guard, event-staff |
+| | fr.ssiap | Fire safety (SSIAP 1) | SSIAP 1 | security-guard |
+| | fr.prap | Safe moving of people (PRAP 2S) | PRAP 2S | psw, home-aide, nurse, caregiver |
+| | fr.afgsu | Emergency care (AFGSU 2) | AFGSU niveau 2 | psw, nurse, dental-assistant, pharmacy-tech, medical-secretary |
+| | fr.bafa | Youth leader certificate (BAFA) | BAFA | basic, camp, youth-worker, babysitter, daycare-educator, teachers-aide, tutor, volunteer, seasonal |
+| | fr.bpjeps | Sports and activity leader (BPJEPS) | BPJEPS | coach, youth-worker, lifeguard, camp |
+| | fr.bnssa | Lifeguard (BNSSA) | BNSSA | lifeguard |
+| | fr.psc1 | First aid (PSC1) | PSC1 (prévention et secours civiques) | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | fr.sst | Workplace first aid (SST) | SST (sauveteur secouriste du travail) | basic, forklift, warehouse-clerk, order-picker, shipping-clerk, stock, production-worker, labourer, mover, construction, painter, electrician-apprentice, plumber-apprentice, maintenance, cleaner, housekeeper, janitor, security-guard, cook, kitchen, mechanic-helper, landscaper, farm-worker, psw, home-aide, hr-assistant, shift-lead |
+| | fr.mind | Mental health first aid (PSSM) | Premiers secours en santé mentale (PSSM) | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
+| | fr.pix | Digital skills certificate (Pix) | Certification Pix | receptionist, admin, clerk, data, csr, intern, bookkeeper, payroll-clerk, hr-assistant, medical-secretary, legal-assistant, library-clerk, bank-teller, dispatcher, student, support |
+| | fr.voltaire | French spelling certificate (Voltaire) | Certificat Voltaire | copywriter, translator, admin, receptionist, legal-assistant, medical-secretary, csr, library-clerk |
+| | fr.certiphyto | Pesticide certificate (Certiphyto) | Certiphyto | landscaper, farm-worker |
+| | fr.permisb | Driving licence (B) | Permis B | basic, delivery-driver, mover, sales-rep, landscaper, home-aide, community-worker, construction, mechanic-helper, electrician-apprentice, plumber-apprentice, painter, maintenance, petsitter, event-staff, family-helper |
+| Somewhere else | ot.food | Food hygiene | Hygiène alimentaire | basic, server, barista, cook, kitchen, host, dishwasher, busser, prepcook, baker, counter-clerk, bartender, grocery-clerk, food-bank |
+| | ot.alcohol | Responsible alcohol service | Service responsable de l'alcool | server, bartender, event-staff |
+| | ot.site | Construction safety card | Carte de sécurité sur les chantiers | construction, labourer, painter, electrician-apprentice, plumber-apprentice, maintenance |
+| | ot.forklift | Forklift licence | Permis de cariste | forklift, warehouse-clerk, order-picker, shipping-clerk, stock, production-worker, labourer, mover |
+| | ot.truck | Truck driving licence | Permis poids lourd | truck-driver |
+| | ot.security | Security guard licence | Permis d'agent de sécurité | security-guard, event-staff |
+| | ot.moving | Safe moving of people | Déplacement sécuritaire des personnes | psw, home-aide, nurse, caregiver |
+| | ot.coach | Coaching certificate | Certificat d'entraînement sportif | coach, team |
+| | ot.lifeguard | Lifeguard certificate | Certificat de sauvetage aquatique | lifeguard, camp |
+| | ot.firstaid | First aid | Premiers secours | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | ot.mind | Mental health first aid | Premiers secours en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
+| | ot.pesticide | Pesticide certificate | Certificat pour l'application de pesticides | landscaper, farm-worker |
+| | ot.licence | Driving licence | Permis de conduire | basic, delivery-driver, mover, sales-rep, landscaper, home-aide, community-worker, construction, mechanic-helper, electrician-apprentice, plumber-apprentice, painter, maintenance, petsitter, event-staff, family-helper |
+| Every country | in.google-ux | Google UX Design Certificate | Certificat Google UX Design | ux-designer, designer |
+| | in.nng | UX Certification (Nielsen Norman Group) | Certification UX (Nielsen Norman Group) | ux-designer |
+| | in.cpacc | Accessibility certification (CPACC) | Certification en accessibilité (CPACC) | ux-designer, webdev |
+| | in.adobe | Adobe Certified Professional | Adobe Certified Professional | designer, video, photographer, creator, social, marketing-assistant |
+| | in.comptia-a | CompTIA A+ | CompTIA A+ | support |
+| | in.comptia-network | CompTIA Network+ | CompTIA Network+ | support |
+| | in.google-it | Google IT Support Certificate | Certificat Google IT Support | support |
+| | in.itil | ITIL 4 Foundation | ITIL 4 Foundation | support |
+| | in.aws-cloud | AWS Certified Cloud Practitioner | AWS Certified Cloud Practitioner | software-dev, webdev, support, data-analyst |
+| | in.aws-dev | AWS Certified Developer | AWS Certified Developer | software-dev |
+| | in.azure | Microsoft Azure Fundamentals | Microsoft Azure Fundamentals | software-dev, webdev, support |
+| | in.meta-front | Meta Front-End Developer Certificate | Certificat Meta Front-End Developer | webdev, software-dev |
+| | in.istqb | ISTQB Foundation Level | ISTQB niveau Fondation | qa-tester |
+| | in.google-data | Google Data Analytics Certificate | Certificat Google Data Analytics | data-analyst, data |
+| | in.powerbi | Microsoft Power BI Data Analyst | Microsoft Power BI Data Analyst | data-analyst |
+| | in.google-pm | Google Project Management Certificate | Certificat Google Project Management | project-coordinator, project, event-organizer |
+| | in.capm | Certified Associate in Project Management (CAPM) | Certified Associate in Project Management (CAPM) | project-coordinator, project, event-organizer |
+| | in.pmp | Project Management Professional (PMP) | Project Management Professional (PMP) | project-coordinator |
+| | in.scrum | Professional Scrum Master (PSM I) | Professional Scrum Master (PSM I) | project-coordinator, software-dev, qa-tester, project |
+| | in.google-marketing | Google Digital Marketing & E-commerce Certificate | Certificat Google Digital Marketing & E-commerce | marketing-assistant, ecommerce, social |
+| | in.google-ads | Google Ads certification | Certification Google Ads | marketing-assistant, social, ecommerce |
+| | in.google-analytics | Google Analytics certification | Certification Google Analytics | marketing-assistant, social, ecommerce, data-analyst, creator, copywriter |
+| | in.hubspot-content | HubSpot Content Marketing | HubSpot Content Marketing | marketing-assistant, copywriter, social, creator |
+| | in.hubspot-sales | HubSpot Inbound Sales | HubSpot Inbound Sales | sales-rep |
+| | in.salesforce | Salesforce Administrator | Salesforce Administrator | sales-rep, csr |
+| | in.office | Microsoft Office Specialist | Microsoft Office Specialist | receptionist, admin, clerk, data, csr, intern, bookkeeper, payroll-clerk, hr-assistant, medical-secretary, legal-assistant, library-clerk, bank-teller, dispatcher, data-analyst, project-coordinator, urban-planning-assistant |
+| | in.quickbooks | QuickBooks Online certification | Certification QuickBooks en ligne | bookkeeper, payroll-clerk |
+| | in.arcgis | ArcGIS certification (Esri) | Certification ArcGIS (Esri) | gis-technician, urban-planning-assistant, environmental-research |
+| | in.leed | LEED Green Associate | LEED Green Associate | sustainability-assistant, urban-planning-assistant, environmental-assistant |
+| | in.iso14001 | ISO 14001 training | Formation ISO 14001 | environmental-assistant, sustainability-assistant |
+| | in.iap2 | Public participation training (IAP2) | Formation en participation publique (AIP2) | community-engagement, urban-planning-assistant, transportation-assistant |
+| | in.tefl | Teaching English certificate (TEFL) | Certificat d'enseignement de l'anglais (TEFL) | tutor, teachers-aide |
+| | in.pet | Pet first aid | Premiers soins pour animaux | petsitter, vet-assistant |
+| | ot.language | Language certificate (e.g. TEF, DELF, IELTS) | Certificat de langue (TEF, DELF, IELTS…) | basic, translator, tour-guide, hotel-desk, tutor, receptionist |
 
 "Sauveteur national" and "gardiens avertis" are official program names, so they stay as written.
 
