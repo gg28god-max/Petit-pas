@@ -1,6 +1,6 @@
 import enMessages from '../../../messages/en.json';
 import frMessages from '../../../messages/fr.json';
-import { cardFor } from '@/lib/cards';
+import { cardFor, orderedCards } from '@/lib/cards';
 import { roleById } from '@/content/roles';
 import { certificates, cvWords, education as educationLevels, introDurations, introFields, introGoals, introPatterns, languageLadder, languages as languageNames } from '@/content/generated/lists';
 import { skillLabels } from '@/content/generated/skills';
@@ -68,7 +68,7 @@ export function experienceEntry(exp: Experience, lang: Lang, market: Market, wit
   const { title, otherLang } = roleTitle(exp, lang, market);
   const dates = formatRange(exp.start, exp.end, exp.current, lang, market);
   const answers = withHidden
-    ? exp.cards.filter((c) => c.sort !== 'not').sort((a, b) => (a.sort === b.sort ? a.order - b.order : a.sort === 'lots' ? -1 : 1))
+    ? orderedCards(exp)
     : visibleCards(exp);
   const bullets = answers.flatMap((a) => {
     const card = cardFor(exp, a.cardId);

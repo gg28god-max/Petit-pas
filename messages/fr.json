@@ -278,6 +278,7 @@
     "credits": "Sources et mentions",
     "full_cv": "Voir le CV en entier",
     "back_to_path": "Retour au parcours",
+    "line_moved": "{line} : {n} sur {max}",
     "skills_count": "{n} sur {max} choisies",
     "level_line": "Votre ligne",
     "no_skill_yet": "Pas de compétence pour celle-ci. Aucun souci.",

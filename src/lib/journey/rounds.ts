@@ -1,3 +1,4 @@
+import { orderedCards } from '@/lib/cards';
 import { cards, decks } from '@/content/generated/decks';
 import { catalogRoleById } from '@/content/roles';
 import type { DeckId } from '@/content/types';
@@ -109,9 +110,8 @@ export function nextRound(exp: RoundInput & { rounds: number }): string[] {
 
 /** Cards that will be levelled up (R-22, R-23): "a lot" first, at most 4, only cards with rows. */
 export function levelUpCards(exp: Experience, hasRows: (cardId: string) => boolean): string[] {
-  return exp.cards
-    .filter((c) => c.sort !== 'not' && !c.hidden && hasRows(c.cardId))
-    .sort((a, b) => (a.sort === b.sort ? a.order - b.order : a.sort === 'lots' ? -1 : 1))
+  return orderedCards(exp)
+    .filter((c) => !c.hidden && hasRows(c.cardId))
     .slice(0, 4)
     .map((c) => c.cardId);
 }

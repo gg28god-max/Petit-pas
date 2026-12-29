@@ -18,3 +18,13 @@ export function cardFor(exp: Pick<Experience, 'kind' | 'roleId'> | undefined, id
   const work = exp?.kind === 'paid' || exp?.kind === 'volunteer';
   return (work && !FAMILY_ROLES.has(exp.roleId ?? '') ? outside : usual).get(id);
 }
+
+/** The cards that give a line, in the CV's order (R-23): "a lot" first, until the person puts them in their own order. */
+export const orderedCards = (exp: Pick<Experience, 'cards' | 'arranged'>) =>
+  exp.cards.filter((c) => c.sort !== 'not').sort((a, b) => (exp.arranged || a.sort === b.sort ? a.order - b.order : a.sort === 'lots' ? -1 : 1));
+
+/** Saves the person's own order. */
+export function arrangeCards(exp: Experience, cardIds: readonly string[]): void {
+  exp.arranged = true;
+  for (const c of exp.cards) if (cardIds.includes(c.cardId)) c.order = cardIds.indexOf(c.cardId);
+}

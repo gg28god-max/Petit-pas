@@ -1,5 +1,5 @@
 import { cardLine } from '@/lib/cv/line';
-import { cardFor } from '@/lib/cards';
+import { cardFor, orderedCards } from '@/lib/cards';
 import type { Cursor, CvState } from '@/store/schema';
 import { asksNothing, ALL_STEPS, NEW_ITEM, LESSONS_ON, STAGES, STEPS, type Stage, type StepDef } from './steps';
 
@@ -140,12 +140,9 @@ export function recap(s: CvState): { lastDone: Stage | null; next: Stage } {
   return { lastDone: last ? last.def.stage : null, next: current(s).def.stage };
 }
 
-/** Visible CV lines for one experience (R-23): "a lot" first, then the user's order, at most 4. */
+/** Visible CV lines for one experience (R-23): in the CV's order, at most 4. */
 export function visibleCards(exp: CvState['experiences'][number]) {
-  return exp.cards
-    .filter((c) => c.sort !== 'not' && !c.hidden)
-    .sort((a, b) => (a.sort === b.sort ? a.order - b.order : a.sort === 'lots' ? -1 : 1))
-    .slice(0, 4);
+  return orderedCards(exp).filter((c) => !c.hidden).slice(0, 4);
 }
 
 /** True when the CV has a name and one visible experience line (R-14). */

@@ -49,6 +49,7 @@ export const Experience = z.object({
   end: YearMonth.optional(),
   current: z.boolean().default(false),
   cards: z.array(CardAnswer).default([]),
+  arranged: z.boolean().optional(), // the person put the lines in their own order (R-23)
   rounds: z.number().int().min(1).default(1), // sort rounds opened with "Show me more" (R-20)
   stuck: z.array(CardId).default([]), // cards moved to the front by "I'm stuck" (R-27)
   sortDone: z.boolean().default(false), // "That's enough for now", or the deck ran out

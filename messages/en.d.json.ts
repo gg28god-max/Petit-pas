@@ -270,6 +270,7 @@ declare const messages: {
     "credits": "Sources and credits",
     "full_cv": "See the full CV",
     "back_to_path": "Back to the path",
+    "line_moved": "{line}: {n} of {max}",
     "skills_count": "{n} of {max} chosen",
     "level_line": "Your line",
     "no_skill_yet": "No skills from this one yet. That’s fine.",

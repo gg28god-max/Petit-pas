@@ -347,6 +347,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | credits | Sources and credits | Sources et mentions |
 | full_cv | See the full CV | Voir le CV en entier |
 | back_to_path | Back to the path | Retour au parcours |
+| line_moved | {line}: {n} of {max} | {line} : {n} sur {max} |
 | skills_count | {n} of {max} chosen | {n} sur {max} choisies |
 | level_line | Your line | Votre ligne |
 | no_skill_yet | No skills from this one yet. That's fine. | Pas de compétence pour celle-ci. Aucun souci. |
