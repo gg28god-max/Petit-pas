@@ -8,7 +8,7 @@ export function Hello() {
   return (
     <main id="main" className="flex min-h-[calc(100dvh-66px)] flex-col">
       <div className="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-10">
-        <h1 className="relative max-w-sm rounded-panel bg-card px-7 py-5 text-center font-sans text-xl leading-snug font-semibold tracking-normal text-balance shadow-lift before:absolute before:-bottom-2 before:left-1/2 before:size-5 before:-translate-x-1/2 before:rotate-45 before:bg-card">
+        <h1 className="tail-bottom relative max-w-sm rounded-panel bg-card px-7 py-5 text-center font-sans text-xl leading-snug font-semibold tracking-normal text-balance shadow-lift">
           {t('folio.first_hello')}
         </h1>
         <Folio mood="hello" size={128} className="size-44 sm:size-52" />

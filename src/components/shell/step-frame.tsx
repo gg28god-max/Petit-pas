@@ -164,7 +164,7 @@ export function StepFrame({
               ) : (
                 <Folio mood={cheer ? 'happy' : mood} folds={folds} bird={bird} celebrate={achieved || cheer} size={96} className="size-16 -translate-x-[5%] sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
               )}
-              <div className="bg-stage relative mb-2 flex min-w-0 flex-1 flex-col justify-center rounded-panel px-5 py-5 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
+              <div className="bubble-stage mb-2 flex min-w-0 flex-1 flex-col justify-center px-5 py-5 text-white shadow-float sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
                 <h1 ref={questionRef} tabIndex={-1} aria-describedby={about ? aboutId : undefined} className={cn(
                     'text-xl leading-tight text-balance outline-none @xs:text-2xl short:text-2xl! tiny:text-xl!',
                     // A long question goes one size down, so it never pushes the answers away.

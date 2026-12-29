@@ -123,7 +123,7 @@ export function CvMap({ state, view, parts, brief = false, onOpen }: CvMapProps)
           <div className="flex flex-col items-center pr-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/folio/pencil/brand-mark.webp" alt="" draggable={false} className="size-11 object-contain" />
-            <span className="relative w-full rounded-lg bg-blurple px-1 py-1.5 text-center text-sm leading-[1.15] font-bold text-balance text-white shadow-raise after:absolute after:top-1/2 after:-right-1.5 after:size-3.5 after:-translate-y-1/2 after:rotate-45 after:rounded-[3px] after:bg-blurple">
+            <span className="tail-right relative w-full rounded-lg bg-blurple px-1 py-1.5 text-center text-sm leading-[1.15] font-bold text-balance text-white shadow-raise [--tail:8px]">
               <span className="relative z-10">{t('journey.map_here')}</span>
             </span>
           </div>

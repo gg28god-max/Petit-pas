@@ -22,7 +22,7 @@ export function FolioSays({ mood, folds, bird, celebrate, size = 96, children, l
       <Folio mood={mood} folds={folds} bird={bird} celebrate={celebrate} size={size} />
       <div
         aria-live={live ? 'polite' : undefined}
-        className="relative mb-4 max-w-sm min-w-0 rounded-card break-words bg-card px-4 py-3 shadow-lift text-base font-semibold before:absolute before:-left-[9px] before:bottom-4 before:size-4 before:rotate-45 before:bg-card"
+        className="tail-left relative mb-4 max-w-sm min-w-0 rounded-card break-words bg-card px-4 py-3 shadow-lift text-base font-semibold"
       >
         {children}
       </div>
