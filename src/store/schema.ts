@@ -112,6 +112,7 @@ export const CvState = z.object({
     .default([]),
   certificates: z.array(z.object({ certId: z.string(), year: z.number().int().optional() })).default([]),
   noCertificates: z.boolean().default(false),
+  keptWords: z.array(z.string()).default([]), // R-104: words the spelling check must not ask about again
   profile: z
     .object({
       duration: z.string().optional(),

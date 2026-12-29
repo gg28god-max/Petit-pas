@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "messages": "node scripts/bible-to-messages.mjs && node scripts/bible-to-content.mjs",
+    "spelling": "node scripts/spelling.mjs",
     "content:check": "npm run messages && vitest run tests/content",
     "content:report": "vitest run --config scripts/content-report.config.mts",
     "verify": "npm run content:check && npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e"
@@ -43,6 +44,9 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "dictionary-en": "^4.0.0",
+    "dictionary-en-ca": "^3.0.0",
+    "dictionary-fr": "^3.0.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "pdfjs-dist": "6.5.438",

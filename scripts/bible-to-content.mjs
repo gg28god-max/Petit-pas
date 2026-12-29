@@ -639,7 +639,8 @@ const introGoals = introTables[2].rows.map(([id, en, frCell]) => ({ id, text: { 
 const checklist = tables(block('## 15. '))[0].rows.map(([id, en, frCell, opens]) => ({ id, text: { en: polish(en), fr: fr(frCell, id) }, opens }));
 const credits = tables(block('## 16. '))[0].rows.map(([en, frText]) => ({ en: polish(en), fr: polish(frText) }));
 const checkWords = Object.fromEntries(
-  tables(block('## 17. '))[1].rows.map(([id, words]) => [id, words.split(',').map((w) => w.trim().toLocaleLowerCase('fr'))]),
+  // spell_en and spell_fr are for scripts/spelling.mjs.
+  tables(block('## 17. '))[1].rows.filter(([id]) => !id.startsWith('spell_')).map(([id, words]) => [id, words.split(',').map((w) => w.trim().toLocaleLowerCase('fr'))]),
 );
 for (const id of ['playful_email', 'title_en', 'title_fr']) if (!checkWords[id]?.length) throw new Error(`content: word list ${id} is missing`);
 const cvWords = Object.fromEntries(tables(block('## 17. '))[0].rows.map(([key, en, frCell]) => [key, { en: polish(en), fr: fr(frCell, key) }]));

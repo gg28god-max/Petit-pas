@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { DownloadPanel, loadPdf } from '@/components/cv/download-panel';
 import { STEP_CHANGE } from '@/components/journey/use-journey';
+import { SpellingRows, useSpelling } from '@/components/cv/spelling';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { checklist } from '@/content/generated/lists';
@@ -14,6 +15,7 @@ import { openStage } from '@/lib/journey/actions';
 import { visibleCards } from '@/lib/journey/engine';
 import type { Stage } from '@/lib/journey/steps';
 import { chosenSkills } from '@/lib/skills/infer';
+import { cn } from '@/lib/utils';
 import type { CvState } from '@/store/schema';
 import { useUi } from '@/store/ui-store';
 import { useSay } from './say';
@@ -40,7 +42,8 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
   const router = useRouter();
   const pageCount = useUi((s) => s.pageCount);
   const [okay, setOkay] = useState<string[]>([]);
-  const done = checks(state, pageCount);
+  const spelling = useSpelling(state);
+  const done = { ...checks(state, pageCount), spelling: spelling.slips.length === 0 };
 
   // Measure the page count quietly, so "It fits on one page" is true to the PDF (R-57).
   useEffect(() => {
@@ -68,14 +71,24 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
     <StepFrame {...frame} question={t('questions.S7_1')} mood="proud" bird onContinue={() => nav.finish()}>
       <ul className="flex flex-col gap-2">
         {checklist.map((item) => {
-          const ok = done[item.id] || okay.includes(item.id);
+          const isSpelling = item.id === 'spelling';
+          if (isSpelling && !spelling.typed) return null; // nothing typed, nothing to check
+          const ok = done[item.id as keyof typeof done] || okay.includes(item.id);
           return (
-            <li key={item.id} className="flex flex-col gap-2 rounded-card bg-card p-3 shadow-raise sm:flex-row sm:items-center">
+            <li
+              key={item.id}
+              id={isSpelling ? 'spelling' : undefined}
+              data-spell-home={isSpelling || undefined}
+              tabIndex={isSpelling ? -1 : undefined}
+              className={cn('flex flex-col gap-2 rounded-card bg-card p-3 shadow-raise', !isSpelling && 'sm:flex-row sm:items-center')}
+            >
               <span className="flex flex-1 items-center gap-2 font-semibold">
                 {ok ? <Check aria-hidden="true" className="size-5 shrink-0 text-mint" strokeWidth={3} /> : <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-dashed border-line" />}
-                {say(item.text)}
+                {/* "No mistakes" above a list of mistakes would confuse. */}
+                {isSpelling && !ok ? t('journey.spell_title') : say(item.text)}
               </span>
-              {!ok ? (
+              {isSpelling ? <SpellingRows slips={spelling.slips} /> : null}
+              {!ok && !isSpelling ? (
                 <span className="flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" onClick={() => fix(item.opens)}>
                     {t('journey.fix_this')}

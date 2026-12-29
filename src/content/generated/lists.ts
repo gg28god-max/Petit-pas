@@ -2483,6 +2483,14 @@ export const checklist: Array<{ id: string; text: T; opens: string }> = [
       "fr": "Les textes saisis sont dans la langue du CV"
     },
     "opens": "CV view"
+  },
+  {
+    "id": "spelling",
+    "text": {
+      "en": "No spelling mistakes spotted in the words you typed",
+      "fr": "Aucune faute repérée dans les mots que vous avez écrits"
+    },
+    "opens": "Here, one row for each word, under the title `spell_title`"
   }
 ];
 
@@ -2498,6 +2506,10 @@ export const credits: T[] = [
   {
     "en": "The tools often asked for in job ads come from O*NET OnLine, by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence. We chose and shortened the list.",
     "fr": "Les outils souvent demandés dans les offres d’emploi viennent d’O*NET OnLine, du département du Travail des États-Unis (USDOL/ETA), utilisé selon la licence CC BY 4.0. Nous avons choisi et raccourci la liste."
+  },
+  {
+    "en": "The spelling check uses word lists made from the French dictionary of Grammalecte (Olivier R. and contributors, MPL 2.0 licence) and the English SCOWL lists (Kevin Atkinson and contributors). It works on your device.",
+    "fr": "La vérification de l’orthographe utilise des listes de mots tirées du dictionnaire français de Grammalecte (Olivier R. et ses collaborateurs, licence MPL 2.0) et des listes anglaises SCOWL (Kevin Atkinson et ses collaborateurs). Elle fonctionne sur votre appareil."
   },
   {
     "en": "Petit Pas uses no AI to write your CV. Every sentence was written by people.",

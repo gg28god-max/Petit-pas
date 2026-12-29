@@ -347,6 +347,9 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | credits | Sources and credits | Sources et mentions |
 | full_cv | See the full CV | Voir le CV en entier |
 | back_to_path | Back to the path | Retour au parcours |
+| spell_title | Quick spelling check | Petite vérification de l'orthographe |
+| spell_change | Change to "{word}" | Remplacer par « {word} » |
+| spell_keep | Keep it as is | Garder tel quel |
 | line_moved | {line}: {n} of {max} | {line} : {n} sur {max} |
 | skills_count | {n} of {max} chosen | {n} sur {max} choisies |
 | level_line | Your line | Votre ligne |
@@ -2511,6 +2514,7 @@ Each item shows ✓, or "Fix this" / « Corriger » and "Good for now" / « C'es
 | education | Education is added | La formation est ajoutée | Stage 4 |
 | pages | It fits on one page | Il tient sur une page | CV view |
 | language | Typed text is in the CV language | Les textes saisis sont dans la langue du CV | CV view |
+| spelling | No spelling mistakes spotted in the words you typed | Aucune faute repérée dans les mots que vous avez écrits | Here, one row for each word, under the title `spell_title` |
 
 ---
 
@@ -2521,6 +2525,7 @@ Each item shows ✓, or "Fix this" / « Corriger » and "Good for now" / « C'es
 | Some task cards are based on Canada's National Occupational Classification (NOC) 2021 Version 1.0. Contains information licensed under the Open Government Licence – Canada. | Certaines cartes de tâches s'inspirent de la Classification nationale des professions (CNP) 2021 version 1.0. Contient des informations visées par la Licence du gouvernement ouvert – Canada. |
 | Skill names were checked against ESCO. This service uses the ESCO classification of the European Commission. | Les noms de compétences ont été vérifiés avec ESCO. Ce service utilise la classification ESCO de la Commission européenne. |
 | The tools often asked for in job ads come from O*NET OnLine, by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence. We chose and shortened the list. | Les outils souvent demandés dans les offres d'emploi viennent d'O*NET OnLine, du département du Travail des États-Unis (USDOL/ETA), utilisé selon la licence CC BY 4.0. Nous avons choisi et raccourci la liste. |
+| The spelling check uses word lists made from the French dictionary of Grammalecte (Olivier R. and contributors, MPL 2.0 licence) and the English SCOWL lists (Kevin Atkinson and contributors). It works on your device. | La vérification de l'orthographe utilise des listes de mots tirées du dictionnaire français de Grammalecte (Olivier R. et ses collaborateurs, licence MPL 2.0) et des listes anglaises SCOWL (Kevin Atkinson et ses collaborateurs). Elle fonctionne sur votre appareil. |
 | Petit Pas uses no AI to write your CV. Every sentence was written by people. | Petit Pas n'utilise aucune IA pour écrire votre CV. Chaque phrase a été écrite par des humains. |
 
 ---
@@ -2557,3 +2562,8 @@ Section order and when each section shows: PRD section 10.1.
 | playful_email | cute, sexy, hottie, babe, baby, princess, prince, queen, king, angel, devil, boss, lover, crazy, killer, gamer, ninja, kitty, bunny, xoxo, lol, swag, bisou, cherie, mignon, mignonne, coquine, loulou, doudou, poupee, bebe |
 | title_en | and, of, the, for, assistant, sales, manager, clerk, cashier, worker, helper, server, cook, driver, teacher, tutor, babysitter, caregiver, volunteer, associate, representative, coordinator, designer, developer, receptionist, stock, crew, member, lead |
 | title_fr | et, de, du, des, la, le, les, en, vendeur, vendeuse, caissier, caissière, commis, serveur, serveuse, cuisinier, cuisinière, préposé, préposée, aide, animateur, animatrice, gérant, gérante, chauffeur, chauffeuse, bénévole, gardienne, gardien, éducatrice, éducateur, conseiller, conseillère, équipier, équipière, réceptionniste |
+| spell_en | restaurant, school, secondary, elementary, university, college, institute, academy, center, centre, community, hospital, pharmacy, clinic, daycare, library, hotel, coffee, bakery, grocery, supermarket, store, warehouse, garage, salon, services, service, company, association, foundation, church, museum, theatre, theater, office, bank, insurance, government, city, region, engineering, computer, science, sciences, business, administration, management, accounting, finance, marketing, communication, communications, design, graphic, interior, fashion, education, childhood, nursing, health, biology, chemistry, physics, mathematics, psychology, sociology, history, geography, literature, languages, translation, journalism, economics, politics, philosophy, architecture, environment, environmental, agriculture, tourism, hospitality, cooking, culinary, carpentry, plumbing, electricity, electrical, mechanics, mechanical, welding, technology, information, software, development, developer, designer, engineer, manager, assistant, associate, coordinator, supervisor, receptionist, volunteer, customer, technician, specialist, representative, administrator, professional, experience, studies, general, arts, music, sports, spanish, portuguese, arabic, italian, german, chinese, russian, vietnamese, ukrainian |
+| spell_fr | restaurant, école, secondaire, primaire, polyvalente, université, collège, lycée, cégep, institut, académie, centre, communautaire, hôpital, pharmacie, clinique, garderie, crèche, bibliothèque, hôtel, café, boulangerie, pâtisserie, épicerie, supermarché, magasin, boutique, entrepôt, garage, salon, service, services, entreprise, association, fondation, église, musée, théâtre, bureau, banque, assurance, gouvernement, ville, région, ingénierie, informatique, science, sciences, commerce, administration, gestion, comptabilité, finance, marketing, communication, communications, design, graphisme, graphique, intérieur, mode, éducation, enfance, soins, infirmiers, santé, biologie, chimie, physique, mathématiques, psychologie, sociologie, histoire, géographie, littérature, langues, traduction, journalisme, économie, politique, philosophie, architecture, environnement, agriculture, tourisme, hôtellerie, restauration, cuisine, menuiserie, charpenterie, plomberie, électricité, mécanique, soudure, technologie, technique, techniques, logiciel, développement, développeur, développeuse, designer, ingénieur, ingénieure, gestionnaire, assistant, assistante, coordonnateur, coordonnatrice, superviseur, superviseure, responsable, réceptionniste, bénévole, clientèle, technicien, technicienne, spécialiste, représentant, représentante, professionnel, professionnelle, expérience, études, général, générale, humaines, arts, musique, sports, espagnol, portugais, arabe, italien, allemand, chinois, russe, vietnamien, ukrainien |
+| spell_ask | restaurent |
+
+`spell_en` and `spell_fr` are everyday CV words the spelling check compares with (R-104). `spell_ask` are real words that are nearly always a slip on a CV.

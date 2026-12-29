@@ -22,6 +22,11 @@ export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
     s.knowledge = stepId === 'S3.5e' ? kit.topics.flatMap((g) => g.skills) : [];
     s.scenarioAnswers = [];
   }
+  // Something for the spelling check to find (R-104).
+  if (stepId === 'S7.1') {
+    s.experiences[0]!.place = 'Resturant Chez Paul';
+    if (s.education[0]) s.education[0].school = 'Univeristy of Montréal';
+  }
   // The first questions about a job open with nothing answered, as they do for a person: no example already picked.
   const early = ['S2.1', 'S2.2', 'S2.3'].indexOf(stepId);
   if (early !== -1) {

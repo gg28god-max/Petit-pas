@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CvPreview } from '@/components/cv/cv-preview';
 import { DownloadPanel } from '@/components/cv/download-panel';
+import { SpellingPanel } from '@/components/cv/spelling';
 import { LineList } from '@/components/cv/line-list';
 import { useCvState, useNav } from '@/components/journey/use-journey';
 import { TextField } from '@/components/steps/parts';
@@ -73,7 +74,8 @@ export function CvPage() {
           <LineControls key={exp.id} id={`lines-${i + 1}`} exp={exp} state={state} />
         ))}
       </div>
-      <aside className="flex flex-col gap-4 xl:sticky xl:top-8 xl:self-start">
+      <aside data-spell-home tabIndex={-1} className="flex flex-col gap-4 xl:sticky xl:top-8 xl:self-start">
+        <SpellingPanel state={state} />
         <DownloadPanel state={state} />
         <Link href="/path" className="inline-flex min-h-12 items-center justify-center font-bold underline underline-offset-4 hover:no-underline">
           {t('journey.back_to_path')}

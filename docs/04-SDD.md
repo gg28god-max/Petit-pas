@@ -388,13 +388,14 @@ We do not call `navigator.storage.persist()`. Firefox shows a permission prompt 
 
 ### 8.8 Checks on typed text (`text-checks.ts`)
 
-All three checks are gentle hints. They never block the user.
+All these checks are gentle hints. They never block the user.
 
 | Check | How | Shows |
 |---|---|---|
 | Looks like an insurance number (R-59) | Canada: 9 digits, in groups of 3 or not, passing the Luhn check digit test. France: 15 digits starting with 1 or 2 | `sin_warning` |
 | Playful email | The part before "@" is split into words. A short list of words (kept in content, reviewed by people) is matched as whole words only, so "hotmail" or "photo" never match | The tip at S1.4, once |
 | Typed in the other language (R-39) | Only for typed job titles. A small list of common words and accents for each language. Marked only when the signal is clear: at least 2 hits for the other language and none for the CV language. When unsure, it does not mark | `typed_other_lang` in the CV view |
+| Spelling (R-104) | `spelling.ts`, with lists made by `npm run spelling` (run it again when roles, skills or `spell_en` / `spell_fr` change). `known`: words of the app. `fine`: real words that look like a known one, worked out from the dictionaries, which are development tools only. A word of 5 letters or more, in neither list, and 1 slip away from a known word (2 from 9 letters) gets a suggestion. In a French CV a missing accent counts too. Loaded only where it is shown | One row for each word, at S7.1 and on the full CV |
 
 ---
 
@@ -1003,3 +1004,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9.5 Pick your best | 6 tools and 3 topics for everyone, asked during the first job (S2.4f, S2.4g). 12 skills on the CV | `bestMax` and `skillsMax` in `best.ts` follow the number of experiences: 8 + 8, 6 + 6 or 6 + 4, and 3 people skills. Asked at S3.4b and S3.5e. S2.4f and S2.4g are left for a job added or opened again after stage 3 | The user's request on 29 Dec 2026: a person with one job needs more room for skills than a person with four, and the app only knows once all the jobs are in |
 | 14, 16 CV lines and skill list | Up and down buttons only. "A lot" lines stay first, so some arrows were off in the middle of the list | `swap-list.tsx` with Motion's `Reorder`, used by `line-list.tsx` and S3.6: drag, or the same buttons, with a slide of the cards. `arranged` on the experience says the person's own order is used (`orderedCards` in `src/lib/cards.ts`). Older CVs have no `arranged` and look the same | The user's request on 29 Dec 2026 |
 | 13 Certificates | The same 7 for everyone in a country | `certificateChoices` in `src/lib/certificates.ts` picks by role. The bible table has a "For" column, and an "Every country" group (`market: 'ALL'`). IDs already saved have not changed | R-103, the user's request on 29 Dec 2026 |
+| 8.8 Checks on typed text | Insurance number, email, language | Also spelling, on the last checklist and the full CV. The lists are committed (58 KB zipped, loaded on demand), so the app ships no dictionary | R-104, the user's request on 29 Dec 2026 |
