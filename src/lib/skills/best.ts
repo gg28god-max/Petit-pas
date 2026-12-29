@@ -1,32 +1,49 @@
 import { skills } from '@/content/generated/skills';
-import { asksKitSkills, kitForRole, stepAnswered, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
+import { asksKitSkills, kitForRole, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
-// "Pick your best" (PRD R-78). People tap as many tools and topics as they like; then they choose the few that go
-// on the CV. With up to 3 people skills this makes 12, what the CV's skills section holds (R-30).
+// "Pick your best" (PRD R-78). People tap as many tools and topics as they like; then, once all their jobs are in,
+// they choose the ones that go on the CV. The fewer jobs there are, the more room the CV has for skills.
 
 export type BestKind = 'tools' | 'topics';
-export const BEST_MAX: Record<BestKind, number> = { tools: 6, topics: 3 };
+/** Room on the CV with one job (or none), with two, and with three or more. */
+const ROOM: Record<BestKind, number>[] = [{ tools: 8, topics: 8 }, { tools: 6, topics: 6 }, { tools: 6, topics: 4 }];
+const PEOPLE_SKILLS = 3;
 
 const kindOf = (id: string): BestKind => (id.startsWith('k.') ? 'topics' : 'tools');
 const known = new Set(skills.map((x) => x.id));
 /** What was picked. A saved tool the app no longer has is left out, so an old CV never breaks a screen. */
 export const picksOf = (s: Pick<CvState, 'toolPicks' | 'knowledge' | 'ownTools'>, kind: BestKind): string[] =>
   (kind === 'tools' ? s.toolPicks : s.knowledge).filter((id) => known.has(id) || s.ownTools.some((o) => o.id === id));
+
+/** An experience takes room on the CV once it has a title or a line. */
+const takesRoom = (e: CvState['experiences'][number]): boolean =>
+  Boolean(e.roleId || e.customTitle?.en?.trim() || e.customTitle?.fr?.trim() || e.cards.some((c) => c.sort !== 'not' && !c.hidden));
+
+/** How many the CV has room for. A job added later never takes off what the person chose before (R-25). */
+export function bestMax(s: CvState, kind: BestKind): number {
+  const jobs = s.experiences.filter(takesRoom).length;
+  const room = ROOM[Math.min(Math.max(jobs, 1), ROOM.length) - 1]![kind];
+  return Math.max(room, picksOf(s, kind).filter((id) => s.best.includes(id)).length);
+}
+
+/** Everything the skills section holds. */
+export const skillsMax = (s: CvState): number => bestMax(s, 'tools') + bestMax(s, 'topics') + PEOPLE_SKILLS;
+
 const groupsOf = (s: CvState, kind: BestKind) => (kind === 'tools' ? toolGroups(s) : topicGroups(s));
 
 /** More picks than the CV has room for, so there is something to choose. */
-export const tooMany = (s: CvState, kind: BestKind): boolean => picksOf(s, kind).length > BEST_MAX[kind];
+export const tooMany = (s: CvState, kind: BestKind): boolean => picksOf(s, kind).length > bestMax(s, kind);
 
-/** Asked right after the picking, once for each kit that has picks. */
+/**
+ * Asked in stage 3, once all the jobs are in. After that, only a job that is added or opened again asks right after
+ * its picking, because the person then goes back to where they were and does not pass through stage 3.
+ */
 export const asksBest = (s: CvState, index: number, kind: BestKind): boolean => {
-  if (!asksKitSkills(s, index) || !tooMany(s, kind)) return false;
+  if (!s.progress.completed.includes('stage-3') || !asksKitSkills(s, index) || !tooMany(s, kind)) return false;
   const here = kitForRole(s.experiences[index]?.roleId)?.[kind].flatMap((g) => g.skills) ?? [];
   return index === 0 || picksOf(s, kind).some((id) => here.includes(id));
 };
-
-/** Asked in stage 3 when it was not answered before the cards. Skipped is not answered. */
-export const asksBestLater = (s: CvState, kind: BestKind): boolean => tooMany(s, kind) && !stepAnswered(s, kind === 'tools' ? 'S2.4f' : 'S2.4g');
 
 /** The picks in the order of the groups on screen. Tools typed or found by search come last. */
 export function inGroupOrder(s: CvState, kind: BestKind): string[] {
@@ -35,10 +52,15 @@ export function inGroupOrder(s: CvState, kind: BestKind): string[] {
   return [...listed.filter((id) => picks.includes(id)), ...picks.filter((id) => !listed.includes(id))];
 }
 
-/** Picks that job ads often ask for (R-101), the most common first. */
+/** One from each list in turn: the first ones, then the second ones, and so on. */
+const inTurn = (lists: string[][]): string[] =>
+  Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.flatMap((l) => l[i] ?? [])).flat();
+
+/** Picks that job ads often ask for (R-101), the most common first. With several jobs, each job in turn. */
 export const picksInAds = (s: CvState, kind: BestKind): string[] => {
   const picks = picksOf(s, kind);
-  return kind === 'tools' ? toolsInAds(s).filter((id) => picks.includes(id)) : [];
+  const lists = kind === 'tools' ? s.experiences.map((e) => toolsInAds({ experiences: [e] }).filter((id) => picks.includes(id))) : [];
+  return [...new Set(inTurn(lists))];
 };
 
 /** Keeps what is chosen, then what job ads often ask for, then fills the free places with a mix: one pick from each group, then a second one, and so on. */
@@ -47,8 +69,8 @@ export function suggestBest(s: CvState, kind: BestKind, keep: readonly string[] 
   const groups = groupsOf(s, kind).map((g) => g.skills.filter((id) => picks.includes(id)));
   const listed = groups.flat();
   groups.push(picks.filter((id) => !listed.includes(id)));
-  const mix = Array.from({ length: Math.max(0, ...groups.map((g) => g.length)) }, (_, i) => groups.flatMap((g) => g[i] ?? [])).flat();
-  const free = Math.max(0, BEST_MAX[kind] - keep.length);
+  const mix = inTurn(groups);
+  const free = Math.max(0, bestMax(s, kind) - keep.length);
   const order = [...new Set([...picksInAds(s, kind), ...mix])];
   return [...keep, ...order.filter((id) => !keep.includes(id)).slice(0, free)];
 }
@@ -60,7 +82,7 @@ const settled = (s: CvState, kind: BestKind): string[] =>
 /** What the "pick your best" screen shows as chosen when it opens. */
 export function chosenBest(s: CvState, kind: BestKind): string[] {
   const best = s.best.filter((id) => picksOf(s, kind).includes(id));
-  return (best.length ? best : settled(s, kind)).slice(0, BEST_MAX[kind]);
+  return (best.length ? best : settled(s, kind)).slice(0, bestMax(s, kind));
 }
 
 /** The picks the rest of the journey works with: all of them when they are few, or else the best ones. */

@@ -347,7 +347,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | credits | Sources and credits | Sources et mentions |
 | full_cv | See the full CV | Voir le CV en entier |
 | back_to_path | Back to the path | Retour au parcours |
-| skills_count | {n} of 12 chosen | {n} sur 12 choisies |
+| skills_count | {n} of {max} chosen | {n} sur {max} choisies |
 | level_line | Your line | Votre ligne |
 | no_skill_yet | No skills from this one yet. That's fine. | Pas de compétence pour celle-ci. Aucun souci. |
 | skills_from | We found these in your answers. | On les a trouvées dans vos réponses. |
@@ -362,7 +362,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | pick_ads_hint | Pick only what you've really used. | Choisissez seulement ce que vous avez vraiment utilisé. |
 | pick_added | You added | Vous avez ajouté |
 | pick_count | {n, plural, one {1 picked} other {# picked}} | {n, plural, one {1 choix} other {# choix}} |
-| best_hint | Choose up to {n} for your CV: the ones you could talk about in an interview. | Choisissez-en jusqu'à {n} pour votre CV : ceux dont vous pourriez parler en entrevue. · *France:* Choisissez-en jusqu'à {n} pour votre CV : ceux dont vous pourriez parler en entretien. |
+| best_hint | Your CV has room for {n}. Pick the ones you could talk about in an interview. | Votre CV a de la place pour {n}. Choisissez ceux dont vous pourriez parler en entrevue. · *France:* Votre CV a de la place pour {n}. Choisissez ceux dont vous pourriez parler en entretien. |
 | best_count | {n} of {max} chosen | {n} sur {max} choisis |
 | best_suggest | Suggest for me | Aidez-moi |
 | best_suggested | A mix from each group. Change anything you like. | Un mélange de chaque groupe. Changez ce que vous voulez. |
@@ -584,8 +584,8 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.4o | Where and when did you do this activity? / Où et quand avez-vous fait cette activité ? | The same question, for something else |
 | S2.4b | Which tools have you used? / Quels outils avez-vous déjà utilisés ? | Only with a role kit: the kit's tool groups (section 8.7), one open at a time, as many as they like. The search box finds every tool in sections 10.2 and 10.6, and takes a tool we don't have |
 | S2.4e | What have you learned about? / Quels sujets connaissez-vous un peu ? | Only with a role kit: the kit's topic groups (section 8.7), as many as they like. Comes right after S2.4b |
-| S2.4f | Which tools are your best? / Quels sont vos meilleurs outils ? | Only with more than 6 tools picked: those tools, up to 6 for the CV, and "Suggest for me". Also asked at S3.4b |
-| S2.4g | Which topics do you know best? / Quels sujets connaissez-vous le mieux ? | Only with more than 3 topics picked: those topics, up to 3 for the CV, and "Suggest for me". Also asked at S3.5e |
+| S2.4f | Which tools are your best? / Quels sont vos meilleurs outils ? | Asked at S3.4b, after all the jobs, and only with more tools picked than the CV has room for: those tools, up to 8 with one job or 6 with more, and "Suggest for me" |
+| S2.4g | Which topics do you know best? / Quels sujets connaissez-vous le mieux ? | Asked at S3.5e, after all the jobs, and only with more topics picked than the CV has room for: those topics, up to 8 with one job, 6 with two or 4 with more, and "Suggest for me" |
 | S2.4c | What can you do, even a little? / Que savez-vous faire, même un peu ? | Only with a role kit: the sentences in section 8.7, plus "I'm not sure" |
 | S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
 | S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck |
@@ -1533,7 +1533,7 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 | S3.4 | Tap anything you've used, even once. / Touchez tout ce que vous avez déjà utilisé, même une fois. | The tool groups of the person's roles (section 8.7) and worlds (section 10.2), one open at a time, with the search box |
 | S3.5 | How well do you know each one? / Jusqu'où connaissez-vous chacun ? | A deck, one tool at a time: I've tried it with help / J'ai essayé avec de l'aide · I can do it on my own / Je me débrouille sans aide · I've shown someone else how / J'ai montré à quelqu'un comment faire |
 | S3.5b | What did you need to know for this work? / Que fallait-il savoir pour faire ce travail ? | Only with a role kit: the kit's topics (section 8.7) linked to a task they did, plus "None of these" / « Rien de tout ça » |
-| S3.6 | Here's your skill list. Pick the ones you want on your CV. / Voici votre liste de compétences. Choisissez celles que vous voulez sur votre CV. | Skills found, as at S2.7, then up to 12 chosen, with Move up / Move down |
+| S3.6 | Here's your skill list. Pick the ones you want on your CV. / Voici votre liste de compétences. Choisissez celles que vous voulez sur votre CV. | Skills found, as at S2.7, then the chosen ones, as many as the CV has room for (R-78), with Move up / Move down |
 | S4.1 | What's the highest level you've reached, or are working on? / Quel est le niveau le plus élevé que vous avez atteint, ou que vous visez en ce moment ? | Section 11, by market |
 | S4.2 | Which school, and which program? The program is optional. / Quel établissement, et quel programme ? Le programme est facultatif. | Two typed fields |
 | S4.3 | Where are you with it? / Où en êtes-vous ? | Finished / Terminé · Still studying / En cours · I took some courses / J'ai suivi une partie du programme. Then a year picker |

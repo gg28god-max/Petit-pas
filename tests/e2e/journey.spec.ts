@@ -521,15 +521,25 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'None of these' }).click();
 
+    // The best ones wait until all the jobs are in (R-78).
+    await expect(page).toHaveURL(/#S2\.4c$/);
+    await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('petit-pas:state')!);
+      saved.state.progress.cursor = { stepId: 'S3.4b' };
+      localStorage.setItem('petit-pas:state', JSON.stringify(saved));
+    });
+    await page.goto('/en/about');
+    await open(page, '/en/play');
+    await expect(page.getByText('Your CV has room for 8.')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Which tools are your best?');
     const best = page.getByRole('group', { name: 'Which tools are your best?' });
     await expect(best.getByRole('button')).toHaveText(names); // only what they picked
     await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
     await expectNoAxeViolations(page);
     await best.getByRole('button', { name: 'Rust' }).click();
-    await expect(page.getByText('1 of 6 chosen')).toBeVisible();
+    await expect(page.getByText('1 of 8 chosen')).toBeVisible();
     await page.getByRole('button', { name: 'Suggest for me' }).click();
-    await expect(page.getByText('6 of 6 chosen')).toBeVisible();
+    await expect(page.getByText('8 of 8 chosen')).toBeVisible();
     await expect(best.getByRole('button', { name: 'Rust' })).toHaveAttribute('aria-pressed', 'true');
     await expect(best.getByRole('button', { name: 'Ruby' })).toBeDisabled();
     await expectNoAxeViolations(page);
@@ -538,12 +548,12 @@ test.describe('role kits (R-76)', () => {
     await best.getByRole('button', { name: 'Ruby' }).click();
     await expect(page.getByText('To swap, take one off first.')).toBeVisible();
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/#S2\.4c$/);
+    await expect(page).toHaveURL(/#S3\.5$/);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state);
     expect(saved.toolPicks).toHaveLength(14);
-    expect(saved.best).toEqual(['h.rust', 'h.python', 'h.javascript', 'h.html-css', 'h.typescript', 'h.ruby']);
+    expect(saved.best).toEqual(['h.rust', 'h.python', 'h.javascript', 'h.html-css', 'h.typescript', 'h.csharp', 'h.cpp', 'h.ruby']);
     await page.getByRole('button', { name: 'Back', exact: true }).click();
-    await expect(page.getByText('6 of 6 chosen')).toBeVisible();
+    await expect(page.getByText('8 of 8 chosen')).toBeVisible();
   });
 
   test('tools: a second job has its own list and its own room, and never touches the first job’s tools', async ({ page }) => {

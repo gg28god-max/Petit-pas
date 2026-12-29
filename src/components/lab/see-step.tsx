@@ -14,7 +14,7 @@ export function SeeStep() {
   useEffect(() => {
     if (!hydrated) return;
     const q = new URLSearchParams(window.location.search);
-    const sample = sampleAt(q.get('at') ?? 'S2.1', q.get('job') ?? undefined);
+    const sample = sampleAt(q.get('at') ?? 'S2.1', q.get('job') ?? undefined, Number(q.get('jobs') ?? 1));
     if (sample) {
       const { settings } = useStore.getState();
       useStore.getState().replace({ ...sample, settings });

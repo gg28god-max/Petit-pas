@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { kits } from '@/content/generated/kits';
-import { blankExperience, finish, skip } from '@/lib/journey/actions';
+import { blankExperience, skip } from '@/lib/journey/actions';
 import { timeline } from '@/lib/journey/engine';
-import { BEST_MAX, bestOf, chosenBest, saveBest, suggestBest } from '@/lib/skills/best';
+import { bestMax, bestOf, chosenBest, saveBest, skillsMax, suggestBest } from '@/lib/skills/best';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample } from '@/lib/skills/infer';
 import { CvState, defaultState } from '@/store/schema';
 import { savedPart } from '@/store/store';
@@ -19,34 +19,66 @@ const person = (...roles: string[]): CvState => ({
 const ids = (s: CvState) => timeline(s).map((e) => e.def.id);
 
 describe('pick your best (R-78)', () => {
-  it('is asked right after the picking, only when there is something to choose', () => {
-    const s = person('software-dev');
+  it('is asked once all the jobs are in, and only when there is something to choose', () => {
+    const s = person('software-dev', 'ux-designer');
+    s.progress.completed = ['S2.4b#job0', 'S2.4e#job0'];
     s.toolPicks = TOOLS.slice(0, 6);
-    s.knowledge = TOPICS.slice(0, 3);
-    expect(ids(s)).not.toContain('S2.4f');
-    expect(ids(s)).not.toContain('S2.4g');
+    s.knowledge = TOPICS.slice(0, 6);
+    expect(ids(s)).not.toContain('S3.4b');
+    expect(ids(s)).not.toContain('S3.5e');
     expect(bestOf(s, 'tools')).toEqual(s.toolPicks);
     s.toolPicks = TOOLS;
     s.knowledge = TOPICS;
     const all = ids(s);
-    expect(all.slice(all.indexOf('S2.4b'), all.indexOf('S2.4d') + 1)).toEqual(['S2.4b', 'S2.4e', 'S2.4f', 'S2.4g', 'S2.4c', 'S2.4d']);
+    expect(all).not.toContain('S2.4f');
+    expect(all).not.toContain('S2.4g');
+    expect(all.filter((id) => id === 'S3.4b' || id === 'S3.5e')).toEqual(['S3.4b', 'S3.5e']);
+    expect(all.indexOf('S3.4b')).toBeGreaterThan(all.lastIndexOf('S2.8'));
+    expect(all.indexOf('S3.4b')).toBeLessThan(all.indexOf('S3.5'));
   });
 
-  it('comes back in stage 3 if skipped, before the tools are rated, and never twice', () => {
+  it('has more room with one job than with several', () => {
+    const room = (...roles: string[]) => {
+      const s = person(...roles);
+      return [bestMax(s, 'tools'), bestMax(s, 'topics'), skillsMax(s)];
+    };
+    expect(room()).toEqual([8, 8, 19]);
+    expect(room('barista')).toEqual([8, 8, 19]);
+    expect(room('barista', 'webdev')).toEqual([6, 6, 15]);
+    expect(room('barista', 'webdev', 'cashier')).toEqual([6, 4, 13]);
+    expect(room('barista', 'webdev', 'cashier', 'webdev')).toEqual([6, 4, 13]);
+    // An experience with nothing in it yet takes no room.
+    const s = person('barista');
+    s.experiences.push(blankExperience('empty'));
+    expect(bestMax(s, 'topics')).toBe(8);
+  });
+
+  it('a job added later never takes off what was chosen', () => {
     const s = person('software-dev');
     s.toolPicks = TOOLS;
-    s.progress.cursor = { stepId: 'S2.4f', itemId: 'job0' };
-    const skipped = structuredClone(s);
-    skipped.progress.completed = ['S2.4b#job0'];
-    skip(skipped);
-    const later = ids(skipped);
-    expect(later.indexOf('S3.4b')).toBeGreaterThan(-1);
-    expect(later.indexOf('S3.4b')).toBeLessThan(later.indexOf('S3.5'));
-    saveBest(s, 'tools', TOOLS.slice(0, 4));
-    finish(s);
-    expect(ids(s)).not.toContain('S3.4b');
-    // Skipped both times: still only a few tools to rate, not all 20.
-    expect(bestOf(skipped, 'tools')).toHaveLength(BEST_MAX.tools);
+    s.knowledge = TOPICS;
+    saveBest(s, 'tools', TOOLS.slice(0, 8));
+    saveBest(s, 'topics', TOPICS.slice(0, 8));
+    s.experiences.push(...person('barista', 'cashier').experiences.map((e) => ({ ...e, id: `later-${e.id}` })));
+    expect(bestOf(s, 'topics')).toHaveLength(8);
+    expect(chosenBest(s, 'topics')).toHaveLength(8);
+    expect(chosenSkills(s)).toHaveLength(16);
+  });
+
+  it('skipped: still only a few tools to rate, not all 20', () => {
+    const s = person('software-dev');
+    s.toolPicks = TOOLS;
+    s.progress.completed = ['S2.4b#job0'];
+    s.progress.cursor = { stepId: 'S3.4b' };
+    skip(s);
+    expect(s.progress.cursor.stepId).toBe('S3.5');
+    expect(bestOf(s, 'tools')).toHaveLength(8);
+  });
+
+  it('suggests from every job in turn', () => {
+    const s = person('software-dev', 'ux-designer');
+    s.toolPicks = [...new Set([...dev.inAds['software-dev']!, ...kits.find((k) => k.id === 'ux')!.inAds['ux-designer']!])];
+    expect(suggestBest(s, 'tools').slice(0, 4)).toEqual(['h.python', 'h.figma', 'h.aws', 'h.html-css']);
   });
 
   it('works for a role without a kit too', () => {
@@ -64,15 +96,15 @@ describe('pick your best (R-78)', () => {
     s.toolPicks = [...qa.tools.flatMap((g) => g.skills), 'h.own-a'];
     s.ownTools = [{ id: 'h.own-a', name: 'Perl' }];
     const mix = suggestBest(s, 'tools');
-    expect(mix).toEqual(qa.tools.slice(0, 6).map((g) => g.skills[0]));
+    expect(mix).toEqual([...qa.tools.map((g) => g.skills[0]), ...qa.tools.map((g) => g.skills[1])].filter(Boolean).slice(0, 8));
     const last = s.toolPicks[5]!;
     const kept = suggestBest(s, 'tools', [last]);
     expect(kept[0]).toBe(last);
-    expect(new Set(kept).size).toBe(6);
+    expect(new Set(kept).size).toBe(8);
     // All from one group, or only typed tools: still fills the places.
     s.toolPicks = 'abcdefgh'.split('').map((x) => `h.own-${x}`);
     s.ownTools = s.toolPicks.map((id) => ({ id, name: id }));
-    expect(suggestBest(s, 'tools')).toEqual(s.toolPicks.slice(0, 6));
+    expect(suggestBest(s, 'tools')).toEqual(s.toolPicks);
   });
 
   it('suggests what job ads often ask for first (R-101)', () => {
@@ -81,12 +113,12 @@ describe('pick your best (R-78)', () => {
     s.toolPicks = ux.tools.flatMap((g) => g.skills);
     const ads = ux.inAds['ux-designer']!;
     expect(ads).toHaveLength(6);
-    expect(suggestBest(s, 'tools')).toEqual(ads);
+    expect(suggestBest(s, 'tools').slice(0, 6)).toEqual(ads);
     // Only what the person picked: never a tool they did not say they used.
     s.toolPicks = s.toolPicks.filter((id) => id !== 'h.figma' && id !== 'h.javascript');
     const mix = suggestBest(s, 'tools');
     expect(mix.slice(0, 4)).toEqual(['h.html-css', 'h.adobe-xd', 'h.photoshop', 'h.illustrator']);
-    expect(mix).toHaveLength(6);
+    expect(mix).toHaveLength(8);
     expect(mix).not.toContain('h.figma');
     expect(suggestBest(s, 'tools', ['h.miro'])[0]).toBe('h.miro');
   });
@@ -95,7 +127,7 @@ describe('pick your best (R-78)', () => {
     const suggested = (role: string) => {
       const s = person(role);
       s.toolPicks = dev.tools.flatMap((g) => g.skills);
-      return suggestBest(s, 'tools');
+      return suggestBest(s, 'tools').slice(0, 6);
     };
     expect(suggested('software-dev')).toEqual(['h.python', 'h.aws', 'h.java', 'h.sql', 'h.azure', 'h.javascript']);
     expect(suggested('webdev')).toEqual(['h.javascript', 'h.react', 'h.html-css', 'h.aws', 'h.java', 'h.typescript']);
@@ -139,8 +171,9 @@ describe('pick your best (R-78)', () => {
     expect(chosenSkills(s)).toContain(TOOLS[0]);
   });
 
-  it('a second job asks again only when it has picks, with the first choice kept', () => {
+  it('after stage 3, a job added asks right after its picking, only when it has picks, with the first choice kept', () => {
     const s = person('software-dev', 'ux-designer');
+    s.progress.completed = ['stage-2', 'stage-3'];
     s.toolPicks = TOOLS;
     s.best = TOOLS.slice(0, 6);
     const ux = kits.find((k) => k.id === 'ux')!.tools[0]!.skills.filter((id) => !TOOLS.includes(id));
@@ -153,7 +186,7 @@ describe('pick your best (R-78)', () => {
 
   it('leaves out a saved tool the app no longer has', () => {
     const s = person('software-dev');
-    s.toolPicks = ['h.gone', ...TOOLS.slice(0, 7)];
+    s.toolPicks = ['h.gone', ...TOOLS.slice(0, 9)];
     s.best = ['h.gone', TOOLS[0]!];
     expect(suggestBest(s, 'tools')).not.toContain('h.gone');
     expect(chosenBest(s, 'tools')).toEqual([TOOLS[0]]);
@@ -171,7 +204,7 @@ describe('pick your best (R-78)', () => {
     const loaded = CvState.parse(old);
     expect(loaded.best).toEqual([]);
     expect(bestOf(loaded, 'tools')).toEqual(s.toolPicks);
-    expect(chosenBest(loaded, 'tools')).toHaveLength(6);
+    expect(chosenBest(loaded, 'tools')).toHaveLength(8);
     expect(savedPart({ ...s, best: ['h.react'] }).best).toEqual(['h.react']);
   });
 });

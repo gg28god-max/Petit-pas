@@ -4,8 +4,8 @@ import { kitForRole } from '@/lib/kits';
 import { ALL_STEPS } from '@/lib/journey/steps';
 import { CvState, type CvState as State } from '@/store/schema';
 
-/** A sample CV opened on one step, so a review link shows a change at once. `job` is a role with its own skills: "support", "ux-designer". */
-export function sampleAt(stepId: string, job?: string): State | null {
+/** A sample CV opened on one step, so a review link shows a change at once. `job` is a role with its own skills: "support", "ux-designer". `jobs`: how many of them. */
+export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
   const def = ALL_STEPS.find((d) => d.id === stepId);
   const kit = kitForRole(job);
   if (!def || (job && !kit)) return null;
@@ -13,11 +13,12 @@ export function sampleAt(stepId: string, job?: string): State | null {
   const first = s.experiences[0]!;
   if (kit) {
     const cards = kit.cards.map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
-    s.experiences = [{ ...first, decks: ['digital'], worlds: ['digital'], roleId: job, current: false, cards }];
+    s.experiences = Array.from({ length: Math.min(Math.max(Math.trunc(jobs) || 1, 1), 5) }, (_, i) => ({ ...first, id: i ? `${first.id}${i}` : first.id, decks: ['digital'], worlds: ['digital'], roleId: job, current: false, cards }));
     s.skills = [];
     s.tools = [];
     // Something to choose from on "pick your best".
-    s.toolPicks = stepId === 'S2.4f' ? kit.tools.flatMap((g) => g.skills.slice(0, 2)) : [];
+    s.toolPicks = stepId === 'S3.4b' ? kit.tools.flatMap((g) => g.skills.slice(0, 2)) : [];
+    s.knowledge = stepId === 'S3.5e' ? kit.topics.flatMap((g) => g.skills) : [];
     s.scenarioAnswers = [];
   }
   // The first questions about a job open with nothing answered, as they do for a person: no example already picked.

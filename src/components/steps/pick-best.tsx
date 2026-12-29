@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { useMarketT } from '@/i18n/use-market-t';
-import { BEST_MAX, chosenBest, inGroupOrder, picksInAds, saveBest, suggestBest, type BestKind } from '@/lib/skills/best';
+import { bestMax, chosenBest, inGroupOrder, picksInAds, saveBest, suggestBest, type BestKind } from '@/lib/skills/best';
 import { skillOf } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
@@ -18,7 +18,7 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
   const t = useMarketT();
   const say = useSay();
   const play = useSound();
-  const max = BEST_MAX[kind];
+  const [max] = useState(() => bestMax(state, kind));
   const [best, setBest] = useState(() => chosenBest(state, kind));
   const [suggested, setSuggested] = useState(false);
   const full = best.length >= max;
@@ -74,13 +74,13 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
   );
 }
 
-/** S2.4f, or S3.4b when it was not answered before the cards. */
+/** S3.4b, or S2.4f for a job added after stage 3. */
 export function BestToolsStep({ state, nav, frame }: StepProps) {
   const t = useMarketT();
   return <PickBest kind="tools" question={t('questions.S2_4f')} state={state} nav={nav} frame={frame} />;
 }
 
-/** S2.4g, or S3.5e. */
+/** S3.5e, or S2.4g. */
 export function BestTopicsStep({ state, nav, frame }: StepProps) {
   const t = useMarketT();
   return <PickBest kind="topics" question={t('questions.S2_4g')} state={state} nav={nav} frame={frame} />;

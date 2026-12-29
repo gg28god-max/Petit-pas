@@ -7,7 +7,7 @@ describe('review links (/see)', () => {
   it('open the sample CV on the step asked for', () => {
     for (const id of ['S1.4', 'S2.1', 'S2.5', 'S3.4', 'S3.6', 'S4.2', 'S6.1', 'S7.2']) expect(current(sampleAt(id)!).def.id).toBe(id);
     for (const id of ['S2.4b', 'S2.4e', 'S2.4c', 'S2.4d']) expect(current(sampleAt(id, 'support')!).def.id).toBe(id);
-    for (const id of ['S2.4b', 'S2.4f']) expect(current(sampleAt(id, 'ux-designer')!).def.id).toBe(id);
+    for (const id of ['S2.4b', 'S3.4b', 'S3.5e']) expect(current(sampleAt(id, 'ux-designer')!).def.id).toBe(id);
     expect(sampleAt('S2.4b', 'astronaut')).toBeNull();
   });
 

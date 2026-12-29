@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { scenarios, scenariosByDeck, toolLadder } from '@/content/generated/skills';
 import { useMarketT } from '@/i18n/use-market-t';
 import { kitOf } from '@/lib/kits';
-import { bestOf } from '@/lib/skills/best';
+import { bestOf, skillsMax } from '@/lib/skills/best';
 import { decide } from '@/lib/skills/decide';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillOf } from '@/lib/skills/infer';
 import { SkillArt } from '@/components/icons/skill-art';
@@ -157,7 +157,7 @@ function TypeHeading({ type, as: Tag }: { type: SkillType; as: 'h2' | 'h3' }) {
   );
 }
 
-/** S3.6: the skill list. Tick the skills found (R-102), then keep up to 12 and order them. */
+/** S3.6: the skill list. Tick the skills found (R-102), then order them. The CV shows as many as it has room for. */
 export function SkillListStep({ state, nav, frame, ui }: StepProps) {
   const t = useMarketT();
   const say = useSay();
@@ -209,7 +209,7 @@ export function SkillListStep({ state, nav, frame, ui }: StepProps) {
       {added.length ? (
         <section className="flex flex-col gap-2">
           <h2 className="font-heading text-lg font-semibold">{t('common.your_cv')}</h2>
-          <p className="text-sm text-muted-foreground">{t('journey.skills_count', { n: Math.min(12, chosen.length) })}</p>
+          <p className="text-sm text-muted-foreground">{t('journey.skills_count', { n: chosen.length, max: skillsMax(state) })}</p>
           {addedByType.map(({ type, list }) => (
             <div key={type} className="mt-2 flex flex-col gap-2">
               <TypeHeading type={type} as="h3" />
@@ -218,7 +218,7 @@ export function SkillListStep({ state, nav, frame, ui }: StepProps) {
                   const name = skillOf(state, s.skillId);
                   return (
                     <li key={s.skillId} className="flex items-center gap-2 rounded-control bg-card py-1 pr-1 pl-3 shadow-raise">
-                      <span className={`min-w-0 flex-1 font-semibold break-words ${added.indexOf(s) >= 12 ? 'text-muted-foreground' : ''}`}>{name ? say(name.name) : s.skillId}</span>
+                      <span className={`min-w-0 flex-1 font-semibold break-words ${!chosen.includes(s.skillId) ? 'text-muted-foreground' : ''}`}>{name ? say(name.name) : s.skillId}</span>
                       <Button variant="ghost" size="icon" aria-label={`${t('common.move_up')}: ${name ? say(name.name) : ''}`} disabled={i === 0} onClick={() => move(s.skillId, -1)}>
                         <ArrowUp aria-hidden="true" />
                       </Button>

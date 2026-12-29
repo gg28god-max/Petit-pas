@@ -3,7 +3,7 @@ import { canDo as canDoLines } from '@/content/generated/kits';
 import { scenarios, skills as allSkills } from '@/content/generated/skills';
 import type { Skill } from '@/content/types';
 import { knowledgeBacked } from '@/lib/kits';
-import { bestOf } from '@/lib/skills/best';
+import { bestOf, skillsMax } from '@/lib/skills/best';
 import type { CvState } from '@/store/schema';
 
 // Skill inference (SDD section 10). Signals are worked out each time from saved answers, never stored.
@@ -119,13 +119,13 @@ export function pickedWithoutExample(state: CvState): string[] {
   return [...new Set([...canDoSkills(state), ...state.countOn, ...bestOf(state, 'topics')])].filter((id) => !passes(all.get(id)) && !done.has(id) && skillOf(state, id));
 }
 
-/** The skills shown on the CV, in the user's order (R-30: tools taught first, then on my own). */
+/** The skills shown on the CV, as many as it has room for (R-78), in the user's order (R-30: tools taught first, then on my own). */
 export function chosenSkills(state: CvState): string[] {
   const added = state.skills
     .filter((s) => s.status === 'added')
     .sort((a, b) => a.order - b.order)
     .map((s) => s.skillId);
-  return added.slice(0, 12);
+  return added.slice(0, skillsMax(state));
 }
 
 /** The two added soft skills with the most signals, for the intro (SDD 10.3). */

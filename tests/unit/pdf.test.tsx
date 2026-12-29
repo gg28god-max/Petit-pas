@@ -6,6 +6,9 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { describe, expect, it } from 'vitest';
 import { makePdf } from '@/lib/cv/pdf';
 import { toCvView, toPlainText } from '@/lib/cv/view';
+import { kits } from '@/content/generated/kits';
+import { bestMax } from '@/lib/skills/best';
+import { chosenSkills } from '@/lib/skills/infer';
 import { CvState } from '@/store/schema';
 
 const PUBLIC = fileURLToPath(new URL('../../public', import.meta.url)).replace(/[\\/]$/, '');
@@ -39,6 +42,24 @@ describe('PDF', () => {
       expect((meta.info as { Language?: string }).Language).toBe(view.langTag);
     }, 30_000);
   }
+
+  // The numbers of R-78 were 6 tools and 3 topics for everyone. The new ones must never cost a page.
+  for (const lang of ['en', 'fr'] as const)
+    it(`a full skills section takes no more pages than the old 12 skills did (${lang})`, async () => {
+      const ux = kits.find((k) => k.id === 'ux')!;
+      const pagesWith = async (jobs: number, room?: [number, number]) => {
+        const state = walkthrough();
+        state.experiences = Array.from({ length: jobs }, (_, i) => ({ ...state.experiences[0]!, id: `job${i}` }));
+        const [tools, topics] = room ?? [bestMax(state, 'tools'), bestMax(state, 'topics')];
+        const ids = [...ux.tools.flatMap((g) => g.skills).slice(0, tools), ...ux.topics.flatMap((g) => g.skills).slice(0, topics), 's.teamwork', 's.patience', 's.customer-service'];
+        state.skills = ids.map((skillId, order) => ({ skillId, status: 'added' as const, order }));
+        expect(chosenSkills(state)).toEqual(ids);
+        return (await makePdf(toCvView(state, lang, 'CA'), PUBLIC)).pages;
+      };
+      for (const jobs of [1, 2, 3, 4]) expect(await pagesWith(jobs), `${jobs} jobs`).toBe(await pagesWith(jobs, [6, 3]));
+      expect(await pagesWith(1)).toBe(1);
+      expect(await pagesWith(2)).toBe(1);
+    }, 30_000);
 
   it('keeps French letters, curly apostrophes and "fi" as real characters (no ligatures, no missing glyphs)', async () => {
     const state = walkthrough();
