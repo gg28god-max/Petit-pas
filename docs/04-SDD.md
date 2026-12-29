@@ -305,6 +305,7 @@ const CvState = z.object({
   contact: z.object({ name: z.string(), city: z.string(), phone: z.string(), email: z.string() }),
   experiences: z.array(z.object({
     id: z.string(), kind: z.enum(['paid', 'volunteer', 'other']),
+    choice: z.enum([…]).optional(),                                       // the answer to S2.1 (R-94)
     decks: z.array(DeckId).min(1).max(2),
     roleId: z.string().optional(), customTitle: z.object({ en: z.string(), fr: z.string() }).partial().optional(),
     titleForm: z.enum(['f', 'm']),                                       // R-40
@@ -985,6 +986,7 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 5, 11 CV map | Friendly stage names ("What you've done"), a checklist of stages under the progress bar, and a CV that showed only filled sections | The CV's own headings everywhere, and one CV map in place of the checklist and the "Your CV" button (R-79) | The user's request on 25 Dec 2026: people did not know which part of the CV they were working on |
 | 5 Section name | From 1024 px, the CV map alone said which section a question fills | The name is back above every question, bigger, and two sections start with a short intro (R-83, R-84) | User tests on 26 Dec 2026: people look at the question, not at the CV beside it, and forgot what it was about |
 | 9.1 Section intros | A drawing that did nothing | `ConceptCardsStep` (`concept-cards.tsx`): S2.0 and S3.0. Three buttons (`aria-pressed`) that flip, with the names, icons and examples of the path (`road`, `road_more`, `ROAD_ICONS`). Side by side when there is room, stacked on phones | The user's request on 29 Dec 2026 (R-93) |
+| 8 Kind of experience | `kind`: paid, volunteer or other | `kind` still decides the CV section. `choice` (optional) keeps the answer itself, one of eight. `src/lib/journey/kinds.ts` links each choice to its kind, its deck when the place is known, and its suggested roles. Older CVs have no `choice` and work as before | The user's request on 29 Dec 2026: "Something else" hid four different things (R-94) |
 | 14 Picking | Answers only changed colour | A copy flies into the CV (R-85) | The user's request on 26 Dec 2026: show clearly that an answer belongs to Work Experience |
 | 5, 11 CV map | Always open beside the question from 1024 px | It can be folded to a full-height bar with a small paper CV, a row for every part (R-86, `settings.cvFolded`, `cv-rail.tsx`). `CvMap` is not rendered while folded | The user's requests on 26 Dec 2026. A first version, a tiny CV in the corner, did not show the parts, and a second, icons above names, was too tall |
 | 17 Step question | 26 px, and the section name could be larger | The largest text on the page, in a taller bubble (R-87). The sort card's height follows the window instead of two fixed sizes | The user's request on 26 Dec 2026 |

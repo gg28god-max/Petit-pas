@@ -1093,6 +1093,26 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     await page.getByRole('button', { name: 'Back' }).click();
     await page.getByRole('button', { name: 'A paid job' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where did you work?');
+    await page.getByRole('button', { name: 'Back' }).click();
+    await page.getByRole('button', { name: 'An internship or placement' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where did you do your internship?');
+  });
+
+  test('eight kinds of experience, and no question about a place the answer already says (R-94)', async ({ page }) => {
+    await seed(page, job('S2.1', (s) => void Object.assign(s.experiences[0]!, { kind: undefined, roleId: undefined, decks: [], worlds: undefined })));
+    await open(page, '/en/play');
+    await expect(page.getByRole('group', { name: 'What kind of experience do you want to add?' }).getByRole('button')).toHaveCount(8);
+    const cut = await page.locator('#step [role=group] button').evaluateAll((all) => all.map((b) => b.scrollWidth - b.clientWidth));
+    expect(Math.max(...cut)).toBeLessThanOrEqual(0);
+    await page.getByRole('button', { name: 'Helping your family' }).click();
+    await expect(page).toHaveURL(/#S2\.3$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What was your role in your family?');
+    await page.getByRole('button', { name: /^Family caregiver/ }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where and when did you help your family?');
+    await page.getByRole('button', { name: 'Back' }).click();
+    await page.getByRole('button', { name: 'Back' }).click();
+    await expect(page.getByRole('button', { name: 'Helping your family' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('a picked answer flies into its part of the CV, and only when movement is welcome', async ({ page }) => {

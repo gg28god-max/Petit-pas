@@ -36,7 +36,8 @@ export type CardAnswer = z.infer<typeof CardAnswer>;
 
 export const Experience = z.object({
   id: z.string(),
-  kind: z.enum(['paid', 'volunteer', 'other']).optional(),
+  kind: z.enum(['paid', 'volunteer', 'other']).optional(), // the CV section (PRD 6.2)
+  choice: z.enum(['paid', 'internship', 'odd', 'volunteer', 'family', 'school', 'team', 'project']).optional(), // the answer to S2.1 (R-94)
   decks: z.array(DeckId).max(2).default([]),
   worlds: z.array(z.string()).max(2).optional(), // S2.2 tiles picked (maps onto decks)
   roleId: z.string().optional(),

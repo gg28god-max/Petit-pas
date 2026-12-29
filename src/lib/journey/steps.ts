@@ -1,3 +1,4 @@
+import { placeKnown } from './kinds';
 import type { LessonId } from '@/content/types';
 import { asksKitSkills, asksStrengths, kitForRole, kitOf, knowledgeOptions, toolsAnswered, topicsAnswered } from '@/lib/kits';
 import { asksBest, asksBestLater, bestOf } from '@/lib/skills/best';
@@ -90,7 +91,7 @@ export const ALL_STEPS: StepDef[] = [
   // A short welcome to the two longest sections (R-83), on cards that flip (R-93). Only before the first experience, so it never repeats.
   { id: 'S2.0', stage: 2, kind: 'workIntro', when: (s) => s.experiences.length === 0 },
   { id: 'S2.1', stage: 2, kind: 'kind', per: 'experience' },
-  { id: 'S2.2', stage: 2, kind: 'world', per: 'experience' },
+  { id: 'S2.2', stage: 2, kind: 'world', per: 'experience', when: (s, i) => !placeKnown(s.experiences[i]) },
   { id: 'S2.3', stage: 2, kind: 'role', per: 'experience' },
   { id: 'S2.4', stage: 2, kind: 'placeDates', per: 'experience' },
   // "Your skills" (R-77), with a role kit: know, can do, be. Then the cards follow what was picked.

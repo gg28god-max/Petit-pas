@@ -120,8 +120,8 @@ const TIPS: Record<StepKind, TipEntry> = {
   kind: {
     sketch: 'lightbulb',
     tip: {
-      en: 'Paid jobs, volunteering, school teams, caregiving, and personal projects all build real skills employers value.',
-      fr: 'Emplois payés, bénévolat, projets d’école, entraide familiale ou projets personnels : tout cela développe de vraies compétences.',
+      en: 'A summer job, a temp job or a job in another country is a paid job. Two answers fit? Pick the closest one.',
+      fr: 'Un emploi d’été, un contrat temporaire ou un emploi dans un autre pays, c’est un emploi payé. Deux réponses conviennent ? Prenez la plus proche.',
     },
   },
   world: {

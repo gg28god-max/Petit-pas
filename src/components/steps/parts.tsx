@@ -21,6 +21,7 @@ export function ChoiceCard({
   badge,
   lang,
   toCv,
+  small,
 }: {
   selected?: boolean;
   disabled?: boolean;
@@ -31,6 +32,8 @@ export function ChoiceCard({
   lang?: string;
   /** Picking it sends a copy into the CV beside the question (R-85). */
   toCv?: boolean;
+  /** A low tile, or one row when there is room (needs an @container around it). */
+  small?: boolean;
 }) {
   return (
     <button
@@ -45,11 +48,12 @@ export function ChoiceCard({
       className={cn(
         'edge group relative flex min-h-[8.25rem] w-full cursor-pointer flex-col justify-start gap-3.5 rounded-card bg-card p-5 text-left transition-[background-color,transform,opacity] duration-150 select-none',
         'hover:bg-accent active:translate-y-px',
+        small && 'min-h-0 gap-2 p-3.5 @lg:min-h-20 @lg:flex-row @lg:items-center @lg:gap-4 @lg:px-5',
         selected && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
         disabled && 'cursor-not-allowed opacity-55 hover:bg-card active:translate-y-0',
       )}
     >
-      <span className="flex w-full items-start justify-between gap-3">
+      <span className={cn('flex w-full items-start justify-between gap-3', small && '@lg:contents')}>
         {icon ? (
           <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center">
             {icon}
@@ -60,6 +64,7 @@ export function ChoiceCard({
         <span
           aria-hidden="true"
           className={cn(
+            small && '@lg:order-2',
             'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
             selected
               ? 'scale-100 bg-white text-blurple-dark shadow-xs'
@@ -70,7 +75,7 @@ export function ChoiceCard({
         </span>
       </span>
 
-      <span className="flex flex-col items-start gap-2">
+      <span className={cn('flex flex-col items-start gap-2', small && '@lg:order-1 @lg:flex-1')}>
         <span className="text-base leading-snug font-bold">{children}</span>
         {badge ? (
           <span

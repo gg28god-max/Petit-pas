@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import type { Experience } from '@/store/schema';
 
 type RolePickerProps = {
-  /** Optional task-based suggestions shown when query is empty (used on S2.5b after sorting tasks). */
+  /** Optional task-based suggestions shown when query is empty (S2.5b after sorting tasks, S2.3 for some kinds of experience). */
   suggestions?: CatalogRole[];
   decks: DeckId[];
   kind?: Experience['kind'];
@@ -194,7 +194,7 @@ export function RolePicker({
         </div>
       ) : null}
 
-      {/* Task-based suggestions (S2.5b only, when the user hasn't started typing). */}
+      {/* Suggestions (S2.5b, and S2.3 for some kinds of experience, R-94), when the user hasn't started typing. */}
       {suggestions?.length && trimmed.length === 0 ? (
         <div className="flex flex-col gap-2">
           <p className="text-sm font-semibold text-muted-foreground">{t('journey.role_matches_label')}</p>

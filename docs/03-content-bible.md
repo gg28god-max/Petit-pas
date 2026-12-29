@@ -267,7 +267,12 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | email_tip | Tip: firstname.lastname@… looks more professional. Keep yours if you like it. † | Astuce : prenom.nom@… fait plus professionnel. Gardez la vôtre si elle vous plaît. |
 | kind_paid | A paid job † | Un emploi payé |
 | kind_volunteer | Volunteering † | Du bénévolat |
-| kind_other | Something else: school, a team, family, a personal project † | Autre chose : école, équipe, famille, projet personnel |
+| kind_internship | An internship or placement | Un stage |
+| kind_odd | Self-employed or odd jobs | Travail autonome ou petits contrats · *France:* Travail indépendant ou petits boulots |
+| kind_family | Helping your family | De l'aide à votre famille |
+| kind_school | A school project | Un projet scolaire |
+| kind_team | A team or a club | Une équipe ou un club |
+| kind_project | A personal project | Un projet personnel |
 | world_warehouse | Warehouses, factories and delivery | Entrepôts, usines et livraison |
 | world_trades | Trades, construction and maintenance | Métiers, construction et entretien |
 | world_health | Health and personal care | Santé et services à la personne |
@@ -550,15 +555,20 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
 | S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Only before the first experience, before S2.1. Three cards that flip (R-93): `s2_1` to `s2_3`. Hint: `intro_cards` |
-| S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | A paid job / Un emploi payé · Volunteering / Du bénévolat · Something else: school, a team, family, a personal project / Autre chose : école, équipe, famille, projet personnel |
+| S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project` |
 | S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | Where did you volunteer? / Où avez-vous fait du bénévolat ? | The same question, for volunteering |
-| S2.2o | Where did you do this activity? / Où avez-vous fait cette activité ? | The same question, for something else or "I'm not sure" |
+| S2.2i | Where did you do your internship? / Où avez-vous fait votre stage ? | The same question, for an internship |
+| S2.2o | Where did you do this activity? / Où avez-vous fait cette activité ? | The same question, for a personal project or "I'm not sure". Not asked for family, school or a team: the answer already says it (R-94) |
 | S2.3 | What was your job title? / Quel était votre poste ? | Role chips from the deck (section 8). "Something else" opens a typed field. In a French CV, a small choice follows: "On your CV: {feminine} · {masculine}" / « Sur votre CV : {féminin} · {masculin} » |
 | S2.3v | What was your role as a volunteer? / Quel était votre rôle comme bénévole ? | The same question, for volunteering |
+| S2.3i | What was your role during your internship? / Quel était votre rôle pendant votre stage ? | The same question, for an internship |
+| S2.3h | What was your role in your family? / Quel était votre rôle auprès de votre famille ? | The same question, for helping family |
 | S2.3o | What was your role in this activity? / Quel était votre rôle dans cette activité ? | The same question, for something else |
 | S2.4 | Where and when did you have this job? / Où et quand avez-vous occupé cet emploi ? | Hint: `both_optional`. Place (typed). Start and end: month and year buttons. "I still do this" / « J'y suis encore ». "I don't remember the month" / « Je ne me souviens plus du mois » |
 | S2.4v | Where and when did you volunteer? / Où et quand avez-vous fait ce bénévolat ? | The same question, for volunteering |
+| S2.4i | Where and when did you do your internship? / Où et quand avez-vous fait votre stage ? | The same question, for an internship |
+| S2.4h | Where and when did you help your family? / Où et quand avez-vous aidé votre famille ? | The same question, for helping family |
 | S2.4o | Where and when did you do this activity? / Où et quand avez-vous fait cette activité ? | The same question, for something else |
 | S2.4b | Which tools have you used? / Quels outils avez-vous déjà utilisés ? | Only with a role kit: the kit's tool groups (section 8.7), one open at a time, as many as they like. The search box finds every tool in sections 10.2 and 10.6, and takes a tool we don't have |
 | S2.4e | What have you learned about? / Quels sujets connaissez-vous un peu ? | Only with a role kit: the kit's topic groups (section 8.7), as many as they like. Comes right after S2.4b |
@@ -568,6 +578,8 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
 | S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck |
 | S2.5v | Did you do this as a volunteer? / Avez-vous fait cela comme bénévole ? | The same question, for volunteering |
+| S2.5i | Did you do this during your internship? / Avez-vous fait cela pendant votre stage ? | The same question, for an internship |
+| S2.5h | Did you do this for your family? / Avez-vous fait cela pour votre famille ? | The same question, for helping family |
 | S2.5o | Did you do this during this activity? / Avez-vous fait cela pendant cette activité ? | The same question, for something else |
 | S2.6 | Add one or two details. / Ajoutez un ou deux détails. | Chip rows |
 | S2.7 | Here's what recruiters would call it. / Voici comment on appelle ça en recrutement. | Flip. Each skill: Add to my CV · Not now · Not sure it counts |

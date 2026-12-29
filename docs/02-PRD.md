@@ -115,6 +115,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-91 | **The path explains itself** (the user's request, 29 Dec 2026). Tapping a stop opens it on the same page: one sentence, then two to four small steps, each only a drawing and a name. The next step starts open, one stop is open at a time, and every stage can be read, even one that can't be started yet |
 | R-92 | **The path shows the whole process, simply** (the user's requests, 29 Dec 2026). Tapping a small step shows one example and nothing else. A longer version (what we ask, an example, the CV line, and a hint under each name) was tried the same day and dropped: too much to read. Only the three skill types keep a second line (What I can do). One step is open at a time. The same example person, a babysitter, is used in every stage, and the example is what the app writes |
 | R-93 | **Three ideas on cards that flip** (the user's request, 29 Dec 2026). Just before the first experience, three cards show its three parts: something you've done, where and when, what you did there. Before the first question of Skills, three cards show the three types of skills. A tap flips a card to one example, the same as on the path (R-92). Nobody has to flip them. They ask nothing and aren't counted in "small steps left". They take the place of the drawing on both short intros (R-83), so each section has only one intro screen. "Let's start with something you've done" went the same day (the user's decision): the next question already offers a job, volunteering, school and family |
+| R-94 | **Eight kinds of experience** (the user's request, 29 Dec 2026). S2.1 offers eight plain choices instead of three: a paid job, an internship or placement, self-employed or odd jobs, volunteering, helping your family, a school project, a team or a club, a personal project. "I'm not sure" stays. The next questions use the words of the answer. For family, school and teams, the place (S2.2) is not asked, because the answer already says it. Self-employment, family, school, teams and personal projects get a few suggested roles at S2.3 |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -126,7 +127,7 @@ The lessons in this table are not shown for now (see above). Step and lesson IDs
 |---|---|---|
 | **0 Start** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
 | **1 Name and contact** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. **Milestone 1** when the name appears |
-| **2 Work Experience** (coral) | Lesson L3 · S2.0 Short intro with three cards (R-83, R-93) · then for each experience: S2.1 Kind (paid, volunteering, something else) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · with a role kit, "Your skills" (R-77): S2.4b Tools, S2.4e Topics, S2.4f and S2.4g Your best ones (R-78), S2.4c What you can do, S2.4d What people count on you for · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
+| **2 Work Experience** (coral) | Lesson L3 · S2.0 Short intro with three cards (R-83, R-93) · then for each experience: S2.1 Kind (eight choices, R-94) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · with a role kit, "Your skills" (R-77): S2.4b Tools, S2.4e Topics, S2.4f and S2.4g Your best ones (R-78), S2.4c What you can do, S2.4d What people count on you for · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
 | **3 Skills** (mint) | Lesson L6 · S3.0 Short intro with three cards (R-83, R-93) · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.4b Your best tools (R-78), S3.5, S3.5b What you needed to know, S3.5e Your best topics (R-78), S3.5c–S3.5d two situations, S3.6. S3.4 is left out when S2.4b was answered, S3.5b when S2.4e was | Skills. **Milestone 3** at the end |
 | **4 Education** (sunny) | S4.1 Level reached · S4.2 School and program · S4.3 Status and year · S4.4 Another? | Education |
 | **5 Languages and Certifications** (lilac) | S5.1 Languages · S5.2 How well? (a deck) · S5.3 Certificates | Languages, certifications |
@@ -178,9 +179,9 @@ This turns section 8 of the research report into rules.
 
 | Kind chosen at S2.1 | CV section (EN / FR) |
 |---|---|
-| Paid job | Work Experience / Expérience professionnelle |
+| Paid job, internship or placement, self-employed or odd jobs | Work Experience / Expérience professionnelle |
 | Volunteering | Volunteer Experience / Bénévolat |
-| Something else (school, team, family, personal project) | Other Experience / Autres expériences |
+| Helping your family, a school project, a team or a club, a personal project | Other Experience / Autres expériences |
 
 ---
 
@@ -224,7 +225,7 @@ The full text is in the content bible. This is the inventory, so nothing is miss
 
 | Type | How it works | Where |
 |---|---|---|
-| **Tap one** | 2 to 6 big options, plus a way out | S0.2, S0.3, S2.1, S2.3, S4.1, S4.3 |
+| **Tap one** | 2 to 6 big options (8 at S2.1, R-94), plus a way out | S0.2, S0.3, S2.1, S2.3, S4.1, S4.3 |
 | **Tiles** | Illustrated tiles, pick 1 or 2 | S2.2 |
 | **Short typed field** | One field, with an example underneath | S1.1–S1.4, S2.4 (place), S4.2 |
 | **Month and year picker** | Big buttons, plus "I don't remember the month" | S2.4, S4.3 |
@@ -362,7 +363,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-93 |
+| Journey | R-13 to R-17, R-79 to R-94 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

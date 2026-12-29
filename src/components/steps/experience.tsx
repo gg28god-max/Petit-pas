@@ -13,6 +13,7 @@ import { pick } from '@/content/pick';
 import type { DeckId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { blankExperience, experienceHere } from '@/lib/journey/actions';
+import { CHOICE_IDS, choiceOf, choose, rolesForChoice, type Choice } from '@/lib/journey/kinds';
 import { findExactRole, suggestRolesFromCards } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience, YearMonth } from '@/store/schema';
@@ -24,17 +25,24 @@ import type { StepProps } from './types';
 export const expOf = (state: StepProps['state'], itemId?: string): Experience | undefined => state.experiences.find((e) => e.id === itemId);
 
 /** The same question in the words of the answer to S2.1, so it makes sense on its own (R-84): "Where did you volunteer?" */
-export const kindSuffix = (exp?: Experience) => (exp?.kind === 'paid' ? '' : exp?.kind === 'volunteer' ? 'v' : 'o');
+export const kindSuffix = (exp?: Experience) =>
+  exp?.choice === 'internship' ? 'i' : exp?.choice === 'family' ? 'h' : exp?.kind === 'paid' ? '' : exp?.kind === 'volunteer' ? 'v' : 'o';
 
-/** S2.1: paid job, volunteering or something else. Decides the CV section (PRD 6.2). */
+const CHOICE_ICONS: Record<Choice, ClayIconName> = {
+  paid: 'briefcase',
+  internship: 'badge',
+  odd: 'coin',
+  volunteer: 'heart',
+  family: 'home',
+  school: 'backpack',
+  team: 'people',
+  project: 'bulb',
+};
+
+/** S2.1: what kind of experience, in eight choices (R-94). Decides the CV section (PRD 6.2). */
 export function KindStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
-  const exp = expOf(state, entry.itemId);
-  const kinds = [
-    { id: 'paid', key: 'journey.kind_paid', icon: 'briefcase' },
-    { id: 'volunteer', key: 'journey.kind_volunteer', icon: 'heart' },
-    { id: 'other', key: 'journey.kind_other', icon: 'puzzle' },
-  ] as const;
+  const picked = choiceOf(expOf(state, entry.itemId));
   return (
     <StepFrame
       {...frame}
@@ -45,23 +53,22 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
         </Button>
       }
     >
-      <ChoiceList>
-        {kinds.map((k) => (
-          <ChoiceButton
-            key={k.id}
-            icon={<ClayIcon name={k.icon} className="size-11" />}
-            selected={exp?.kind === k.id}
+      <div role="group" aria-label={t('questions.S2_1')} className="@container">
+        <div className="grid grid-cols-2 gap-2.5 @lg:gap-3.5">
+          {CHOICE_IDS.map((id) => (
+          <ChoiceCard
+            key={id}
+            small
+            icon={<ClayIcon name={CHOICE_ICONS[id]} className="size-11" />}
+            selected={picked === id}
             toCv
-            onClick={() =>
-              nav.finish((d) => {
-                experienceHere(d).kind = k.id;
-              })
-            }
+            onClick={() => nav.finish((d) => choose(experienceHere(d), id))}
           >
-            {t(k.key)}
-          </ChoiceButton>
+            {t(`journey.kind_${id}`)}
+          </ChoiceCard>
         ))}
-      </ChoiceList>
+        </div>
+      </div>
     </StepFrame>
   );
 }
@@ -92,6 +99,8 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const exp = expOf(state, entry.itemId);
+  const suffix = kindSuffix(exp);
+  const question = t(`questions.S2_2${suffix === 'h' ? 'o' : suffix}`); // not asked for family (R-94)
   const [chosen, setChosen] = useState<string[]>(exp?.worlds ?? exp?.decks.filter((d) => d !== 'universal') ?? []);
   const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 2 ? [...c, id] : c));
 
@@ -115,7 +124,7 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
   return (
     <StepFrame
       {...frame}
-      question={t(`questions.S2_2${kindSuffix(exp)}`)}
+      question={question}
       hint={t('journey.world_hint')}
       ways={
         <Button variant="ghost" size="sm" onClick={() => save([])}>
@@ -125,7 +134,7 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(chosen)}
       continueDisabled={chosen.length === 0}
     >
-      <div role="group" aria-label={t(`questions.S2_2${kindSuffix(exp)}`)} className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
+      <div role="group" aria-label={question} className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
         {WORLD_OPTIONS.map((w) => {
           const on = chosen.includes(w.id);
           return (
@@ -151,7 +160,7 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
   const t = useMarketT();
   const exp = expOf(state, entry.itemId);
   const afterTasks = entry.def.kind === 'roleAfter';
-  const suggestions = afterTasks ? suggestRolesFromCards(exp, 5) : undefined;
+  const suggestions = afterTasks ? suggestRolesFromCards(exp, 5) : rolesForChoice(exp);
   const [roleId, setRoleId] = useState<string | undefined>(exp?.roleId);
   const [customText, setCustomText] = useState(exp?.customTitle?.[cv] ?? '');
   const [form, setForm] = useState<'f' | 'm'>(exp?.titleForm ?? 'f');
