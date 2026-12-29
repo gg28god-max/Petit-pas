@@ -41,7 +41,7 @@ function elsewhere({ state, entry }: Pick<StepProps, 'state' | 'entry'>, kind: '
 export function PickToolsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const kit = kitHere({ state, entry });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} inAds={kit?.inAds} elsewhere={elsewhere({ state, entry }, 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} inAds={toolsInAds({ experiences: state.experiences.filter((e) => e.id === entry.itemId) })} elsewhere={elsewhere({ state, entry }, 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
 }
 
 /** S2.4e: the topics of this role, in groups. */

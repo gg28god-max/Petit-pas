@@ -284,7 +284,7 @@ test.describe('role kits (R-76)', () => {
   });
 
   for (const [roleId, card, name, tools] of [
-    ['software-dev', 'DV1', 'Programming languages', ['HTML and CSS', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#']],
+    ['software-dev', 'DV1', 'Programming languages', ['HTML and CSS', 'TypeScript', 'C#', 'C++']],
     ['qa-tester', 'QA1', 'Test cases and bugs', ['Jira', 'Microsoft Excel', 'Azure DevOps', 'TestRail']],
     ['data-analyst', 'DA1', 'Spreadsheets and lists', ['Microsoft Excel', 'Google Sheets', 'Power Query']],
     ['sales-rep', 'SA1', 'Client databases (CRM)', ['Customer databases (CRM)', 'Salesforce', 'HubSpot']],
@@ -496,8 +496,11 @@ test.describe('role kits (R-76)', () => {
     const names = ['HTML and CSS', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'C++', 'C', 'PHP', 'Go', 'Kotlin', 'Swift', 'Rust', 'Ruby'];
     await page.getByRole('button', { name: /^Programming languages/ }).click();
     const list = page.getByRole('group', { name: 'Programming languages' });
-    for (const name of names) await list.getByRole('button', { name, exact: true }).click();
-    await expect(page.getByRole('button', { name: /^Programming languages/ })).toContainText('14 picked');
+    // Three of them stand above, with what job ads ask for (R-101).
+    const ads = page.getByRole('group', { name: 'Often in job ads' });
+    const inAds = ['JavaScript', 'Python', 'Java'];
+    for (const name of names) await (inAds.includes(name) ? ads : list).getByRole('button', { name, exact: true }).click();
+    await expect(page.getByRole('button', { name: /^Programming languages/ })).toContainText('11 picked');
     await expect(list.getByRole('button', { name: 'Dart' })).toBeEnabled();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'None of these' }).click();
@@ -522,7 +525,7 @@ test.describe('role kits (R-76)', () => {
     await expect(page).toHaveURL(/#S2\.4c$/);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state);
     expect(saved.toolPicks).toHaveLength(14);
-    expect(saved.best).toEqual(['h.rust', 'h.html-css', 'h.javascript', 'h.typescript', 'h.python', 'h.ruby']);
+    expect(saved.best).toEqual(['h.rust', 'h.python', 'h.javascript', 'h.html-css', 'h.typescript', 'h.ruby']);
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(page.getByText('6 of 6 chosen')).toBeVisible();
   });

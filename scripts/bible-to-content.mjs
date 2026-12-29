@@ -472,14 +472,15 @@ const canDo = [];
       cards: list(first),
       more: list(more),
       tools: toolRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} tools`), skills: list(ids) })),
-      inAds: list(adRows.find((r) => r[0] === id)?.[1] ?? '').filter(Boolean),
+      inAds: Object.fromEntries(adRows.filter((r) => list(roles).includes(r[0])).map(([role, ids]) => [role, list(ids)])),
       topics: topicRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} topics`), skills: list(ids).map((c) => topic(c, `kit ${id}`).skill) })),
       knowledge: topicRows.filter((r) => r[0] === id).flatMap(([, , ids]) => list(ids).map((c) => topic(c, `kit ${id}`))),
       scenarios: list(situations),
       strengths: list(strengthRows.find((r) => r[0] === id)?.[1] ?? ''),
     });
   }
-  for (const [kitId] of [...toolRows, ...topicRows, ...adRows]) if (!kits.some((k) => k.id === kitId)) fail('kit tools and topics', `unknown kit ${kitId}`);
+  for (const [role] of adRows) if (!kits.some((k) => k.roles.includes(role))) fail('often in job ads', `no kit has the role ${role}`);
+  for (const [kitId] of [...toolRows, ...topicRows]) if (!kits.some((k) => k.id === kitId)) fail('kit tools and topics', `unknown kit ${kitId}`);
   readSamples(lines, 'kits');
 }
 
@@ -649,7 +650,7 @@ for (const k of kits) {
   if (!introFields[k.id]) fail(`kit ${k.id}`, 'no intro wording in section 14');
   for (const id of [...k.cards, ...k.more, ...k.knowledge.flatMap((x) => x.usedIn)]) if (!cardIds.has(id)) fail(`kit ${k.id}`, `unknown card ${id}`);
   for (const id of [...k.tools.flatMap((g) => g.skills), ...k.knowledge.map((x) => x.skill)]) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
-  for (const id of k.inAds) if (!k.tools.some((g) => g.skills.includes(id))) fail(`kit ${k.id}`, `${id} is often in job ads but not among its tools`);
+  for (const id of Object.values(k.inAds).flat()) if (!k.tools.some((g) => g.skills.includes(id))) fail(`kit ${k.id}`, `${id} is often in job ads but not among its tools`);
   for (const id of k.strengths) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
   for (const id of [...k.cards, ...k.more]) if (!canDo.some((c) => c.card === id)) fail(`kit ${k.id}`, `no "I can" sentence for ${id}`);
   for (const id of k.scenarios) if (!scenarios.some((s) => s.id === id)) fail(`kit ${k.id}`, `unknown situation ${id}`);

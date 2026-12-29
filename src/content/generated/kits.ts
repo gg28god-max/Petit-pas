@@ -154,7 +154,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": [],
+    "inAds": {},
     "topics": [
       {
         "name": {
@@ -489,14 +489,16 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": [
-      "h.figma",
-      "h.html-css",
-      "h.javascript",
-      "h.adobe-xd",
-      "h.photoshop",
-      "h.illustrator"
-    ],
+    "inAds": {
+      "ux-designer": [
+        "h.figma",
+        "h.html-css",
+        "h.javascript",
+        "h.adobe-xd",
+        "h.photoshop",
+        "h.illustrator"
+      ]
+    },
     "topics": [
       {
         "name": {
@@ -918,7 +920,24 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": [],
+    "inAds": {
+      "software-dev": [
+        "h.python",
+        "h.aws",
+        "h.java",
+        "h.sql",
+        "h.azure",
+        "h.javascript"
+      ],
+      "webdev": [
+        "h.javascript",
+        "h.react",
+        "h.html-css",
+        "h.aws",
+        "h.java",
+        "h.typescript"
+      ]
+    },
     "topics": [
       {
         "name": {
@@ -1330,7 +1349,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": [],
+    "inAds": {},
     "topics": [
       {
         "name": {
@@ -1693,7 +1712,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": [],
+    "inAds": {},
     "topics": [
       {
         "name": {
@@ -1993,7 +2012,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": [],
+    "inAds": {},
     "topics": [
       {
         "name": {
@@ -2339,7 +2358,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": [],
+    "inAds": {},
     "topics": [
       {
         "name": {
@@ -2756,7 +2775,7 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": [],
+    "inAds": {},
     "topics": [
       {
         "name": {

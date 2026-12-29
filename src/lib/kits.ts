@@ -67,8 +67,8 @@ export function toolGroups(state: Jobs): PickGroup[] {
   return mergeGroups(jobs.flatMap((e) => kitForRole(e?.roleId)?.tools ?? (e?.decks.length ? e.decks : ['universal']).flatMap(ofWorld)));
 }
 
-/** The tools job ads ask for most, for this person's roles (R-101). Empty when we have no numbers. */
-export const toolsInAds = (state: Jobs): string[] => [...new Set(state.experiences.flatMap((e) => kitForRole(e.roleId)?.inAds ?? []))];
+/** The tools job ads ask for most, for these roles (R-101). Empty when we have no numbers. */
+export const toolsInAds = (state: Jobs): string[] => [...new Set(state.experiences.flatMap((e) => kitForRole(e.roleId)?.inAds[e.roleId!] ?? []))];
 
 /** Every topic group of this person's roles. */
 export const topicGroups = (state: Jobs): PickGroup[] => mergeGroups(state.experiences.flatMap((e) => kitForRole(e.roleId)?.topics ?? []));

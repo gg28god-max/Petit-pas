@@ -57,12 +57,15 @@ describe('pick your best (R-78)', () => {
   });
 
   it('suggests a mix from different groups, and keeps what was already chosen', () => {
-    const s = person('software-dev');
-    s.toolPicks = [...dev.tools.flatMap((g) => g.skills), 'h.own-a'];
+    // A role without job-ad numbers.
+    const qa = kits.find((k) => k.id === 'qa')!;
+    expect(qa.inAds).toEqual({});
+    const s = person('qa-tester');
+    s.toolPicks = [...qa.tools.flatMap((g) => g.skills), 'h.own-a'];
     s.ownTools = [{ id: 'h.own-a', name: 'Perl' }];
     const mix = suggestBest(s, 'tools');
-    expect(mix).toEqual(dev.tools.slice(0, 6).map((g) => g.skills[0]));
-    const last = TOOLS[5]!;
+    expect(mix).toEqual(qa.tools.slice(0, 6).map((g) => g.skills[0]));
+    const last = s.toolPicks[5]!;
     const kept = suggestBest(s, 'tools', [last]);
     expect(kept[0]).toBe(last);
     expect(new Set(kept).size).toBe(6);
@@ -76,8 +79,9 @@ describe('pick your best (R-78)', () => {
     const s = person('ux-designer');
     const ux = kits.find((k) => k.id === 'ux')!;
     s.toolPicks = ux.tools.flatMap((g) => g.skills);
-    expect(ux.inAds).toHaveLength(6);
-    expect(suggestBest(s, 'tools')).toEqual(ux.inAds);
+    const ads = ux.inAds['ux-designer']!;
+    expect(ads).toHaveLength(6);
+    expect(suggestBest(s, 'tools')).toEqual(ads);
     // Only what the person picked: never a tool they did not say they used.
     s.toolPicks = s.toolPicks.filter((id) => id !== 'h.figma' && id !== 'h.javascript');
     const mix = suggestBest(s, 'tools');
@@ -85,6 +89,16 @@ describe('pick your best (R-78)', () => {
     expect(mix).toHaveLength(6);
     expect(mix).not.toContain('h.figma');
     expect(suggestBest(s, 'tools', ['h.miro'])[0]).toBe('h.miro');
+  });
+
+  it('has one job-ads list for each role, not for each kit (R-101)', () => {
+    const suggested = (role: string) => {
+      const s = person(role);
+      s.toolPicks = dev.tools.flatMap((g) => g.skills);
+      return suggestBest(s, 'tools');
+    };
+    expect(suggested('software-dev')).toEqual(['h.python', 'h.aws', 'h.java', 'h.sql', 'h.azure', 'h.javascript']);
+    expect(suggested('webdev')).toEqual(['h.javascript', 'h.react', 'h.html-css', 'h.aws', 'h.java', 'h.typescript']);
   });
 
   it('puts only the best ones on the CV, and never deletes a pick', () => {
