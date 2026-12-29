@@ -790,7 +790,7 @@ Tokens live in `src/styles/globals.css` with Tailwind v4's `@theme`. The page is
 
 A unit test recomputes these from the CSS file, for both scopes, so a token change can't silently break contrast (T-05).
 
-**Stage panels:** each step's question sits on its stage's own gradient (`.stage-0` to `.stage-7`, `.bg-stage`), like Discord's feature cards.
+**Stage panels:** each step's question sits on its stage's own gradient (`.stage-0` to `.stage-7`, `.bubble-stage`, which also draws the bubble's pointer from the same gradient), like Discord's feature cards.
 
 **The path (changed 22 Dec 2026 at the user's request):** three looks only, so progress reads at a glance. Done: Blurple with a tick. Here: white with its number, a Blurple glow and a slow pulse (none with reduced motion or calm mode). Ahead: dim with its number. The line between two dots fills with Blurple once the first is done. Under the path, "Step 3 of 8" (`path_count`) sits above the stage name; on wide screens each dot shows its stage name on hover or keyboard focus. All dots are the same size, so the gaps stay equal. Folio peeks over the top edge of the panel, as Discord's characters overlap their cards. White text on every gradient stop is at least 4.5:1 (tested).
 
