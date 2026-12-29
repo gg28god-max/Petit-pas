@@ -70,6 +70,8 @@ Order inside each section: **most recent first**. Québec.ca and OQLF both say s
 
 ### 3.2 Keep or cut
 
+> **Newer:** the rules for Canada, Québec, the US and France are in [13 CV rules by place](13-cv-rules-by-country.md) (29 Dec 2026).
+
 | Item | Canada / Québec | France | UK | Our rule |
 |---|---|---|---|---|
 | Photo | Not the norm | Optional, and debated | Not covered on the page I read | **No photo in v1** |

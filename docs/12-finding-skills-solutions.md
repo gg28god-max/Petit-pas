@@ -34,7 +34,7 @@
 | "I can't think of anything" | Scene cues | Cards. "I'm stuck" opens four scenes, but only if people tap it | **S1.** Offer the scenes to everyone at the end of the cards | Small |
 | The cards hide what isn't on them | Let people choose when to see more cues | "Show me more" adds cards in our order | **S1**, the same change | Small |
 | "It's vague in my head" | One real time, with small cues | Details are asked (how often, who, when), but not about one real time | **S2.** "Think of one time you did this." | Small |
-| "Does this even count?" | None tested. People say it is a barrier | Unpaid kinds are offered. Nothing says they count | **S3.** One short line where people pick the kind | Small |
+| "Does this even count?" | None tested. People say it is a barrier | Unpaid kinds are offered. Only the About page says "it all counts" | **S3.** One short line where people pick the kind | Small |
 | Claiming too much, or too little | Ask for detail next to the claim | Skills from cards show the person's answer. Skills picked without an example only get a hint | **S4.** "Where did you use it?" | Medium |
 | "It's just normal, I do it without thinking" | Ask about decisions, not only actions | Cards ask what people did, rarely how they knew what to do | **S5.** One detail about judgement on some cards | Medium: many words to write, twice |
 | "What do I call this?" | Scene first, name second. Plain words | Already so | Keep it | None |
@@ -128,16 +128,8 @@ A tap brings the cards for that scene. "That's enough for now" stays the main wa
 3. **S4**, if people pick skills they can't explain.
 4. The rest only if the sessions show a need.
 
-**The test: five people, 20 minutes each.** First-time job seekers, at least one newcomer and one person with ADHD.
-
-| Step | What to do | What to count |
-|---|---|---|
-| 1 | "Tell me what you did in that job." No app yet | What they name alone |
-| 2 | They sort the cards | New things the cards brought back |
-| 3 | They reach "Did we miss something?" | Who opens a scene, and what it adds |
-| 4 | "Did the app miss anything you told me?" | Things the cards don't cover |
-| 5 | Pick three skills: "Tell me about one time" | How many they can back up |
+**The test: five people, 45 minutes each.** The full script, in English and French, is in [14 User session script](14-user-session-script.md). It also tries S1 by voice, so we learn if it helps **before** building it.
 
 Five people show where it breaks. They don't prove that it works. The app has no tracking, so watching people is the only way to learn this.
 
-**A question this may raise:** people can't add something they did that no card covers. The house rule says CV lines come only from words we wrote. If step 4 shows this happens often, that rule needs a decision.
+**A question this may raise:** people can't add something they did that no card covers. The house rule says CV lines come only from words we wrote. If the sessions show this happens often, that rule needs a decision.
