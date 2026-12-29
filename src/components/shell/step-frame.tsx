@@ -138,14 +138,6 @@ export function StepFrame({
           {/* Folio asks the question: the character on the left, the words in a bubble on the stage's own
               gradient. It is the one bright thing above the answers, and its words are the largest on the page (R-87). White text: 4.5:1 or more. */}
           {/* The sizes follow the room there is, so it still fits when the menu and the CV are both beside it. */}
-          {about ? (
-            <div className="-mb-3 short:-mb-1">
-              {about.sign}
-              <p id={aboutId} className="sr-only">
-                {about.name} · {about.means}
-              </p>
-            </div>
-          ) : null}
           <div className="@container">
             <div className="flex items-end gap-4 sm:@md:gap-6 short:gap-4">
               {/* Folio's picture has a little air on its left. Moved by that much, it stands on the same edge as the rest (R-88). */}
@@ -184,6 +176,15 @@ export function StepFrame({
               onClose={() => setOpenKey(null)}
               coach={coach}
             />
+          ) : null}
+          {/* The type of skill, right above its answers: the question first, then what kind of thing to pick. */}
+          {about ? (
+            <div className="-mb-3 short:-mb-1">
+              {about.sign}
+              <p id={aboutId} className="sr-only">
+                {about.name} · {about.means}
+              </p>
+            </div>
           ) : null}
           <div className="flex flex-1 flex-col gap-4">{children}</div>
         </motion.div>

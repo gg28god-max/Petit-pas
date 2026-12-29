@@ -647,10 +647,15 @@ test('a skill question says which type it asks about (R-89)', async ({ page }) =
   await seed(page, at('S3.4'));
   await open(page, '/en/play');
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleDescription(/^Practical skills/);
-  // The three types stand above the question, and only this one has its name (R-98).
+  // The three types stand together, and only this one has its name (R-98).
   const sign = page.locator('[data-skill-type="practical"]');
   await expect(sign.locator('svg')).toHaveCount(3);
   await expect(sign).toHaveText('Practical skills');
+  // Under the question and above the answers.
+  const [question, line] = [(await page.locator('#step h1').boundingBox())!, (await sign.boundingBox())!];
+  expect(line.y).toBeGreaterThan(question.y + question.height);
+  const answers = await page.locator('#step input, #step button[aria-pressed], #step button[aria-expanded]:not([title])').evaluateAll((all) => all.map((el) => el.getBoundingClientRect().top));
+  expect(Math.min(...answers)).toBeGreaterThan(line.y + line.height - 1);
 });
 
 test('the name of the type fits in French, on small and large screens (R-98)', async ({ page, isMobile }) => {
