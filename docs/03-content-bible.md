@@ -2336,7 +2336,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 
 ## 13. Certificates
 
-**For:** the role IDs a certificate goes with (R-103). "basic" is for everyone: it is shown when the role is not known, or has fewer than 3 of its own. The order here is the order on the screen. "Every country" comes after the country's own. The names were checked on 29 Dec 2026; the choice of roles is ours, not a count of job ads.
+**For:** the role IDs a certificate goes with (R-103). "basic" is for everyone: it is shown when the role is not known, or has fewer than 3 of its own. The order here is the order on the screen. "Every country" comes after the country's own. Looked up on 29 Dec 2026: Smart Serve, ProServe, Serving It Right, ASP Construction, the Québec security licence, PDSP, DAFA, CNAPS, SSIAP 1, CACES R489, PRAP 2S, CompTIA A+ and Network+, AWS Cloud Practitioner, QuickBooks and the Google Career Certificates. The other names still need a check, and so does the French. The choice of roles is ours, not a count of job ads.
 
 | Market | ID | En | Fr | For |
 |---|---|---|---|---|
