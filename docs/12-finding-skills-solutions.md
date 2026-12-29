@@ -1,6 +1,7 @@
 # Helping people see their skills: methods and solutions
 
 **Date:** 29 December 2026. **Status: ideas to choose from, not rules.** When one is decided, it gets a rule number in the PRD, and its words go in the content bible. The words below are drafts.
+**Update, 29 December 2026:** S1, S2 and S3 are built (rules R-106 to R-108). Still untested with real people.
 **Built on:** [11 Why skills are hard to see](11-why-skills-are-hard-to-see.md) and [10 Why CVs are hard](10-why-cvs-are-hard.md).
 
 > **Be honest about the proof.** The methods come from studies. The solutions are our own ideas for using them. No study tested an app like this one. Test each solution with real people.

@@ -1,7 +1,7 @@
 import { orderedCards } from '@/lib/cards';
 import { cards, decks } from '@/content/generated/decks';
 import { catalogRoleById } from '@/content/roles';
-import type { DeckId } from '@/content/types';
+import type { DeckId, Scene } from '@/content/types';
 import { kitForRole } from '@/lib/kits';
 import type { Experience } from '@/store/schema';
 
@@ -97,6 +97,16 @@ function afterKit(ids: string[], roleId: string | undefined): string[] {
 }
 
 type RoundInput = QueueInput & { cards: ReadonlyArray<{ cardId: string }> };
+
+/** The scenes of the person's worlds, with only the cards not sorted yet. A scene with none left is not offered (R-27, R-106). At most 4. */
+export function scenesLeft(exp: Pick<RoundInput, 'decks' | 'roleId' | 'cards'>): Scene[] {
+  const sorted = new Set(exp.cards.map((c) => c.cardId));
+  return worldsFor(exp)
+    .flatMap((id) => decks.find((d) => d.id === id)?.scenes ?? [])
+    .map((scene) => ({ ...scene, cards: scene.cards.filter((id) => !sorted.has(id)) }))
+    .filter((scene) => scene.cards.length > 0)
+    .slice(0, 4);
+}
 
 export function remaining(exp: RoundInput): string[] {
   const sorted = new Set(exp.cards.map((c) => c.cardId));

@@ -7,15 +7,15 @@ import { type SortDecision, SortDeck } from '@/components/deck/sort-deck';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
-import { decks, rows } from '@/content/generated/decks';
+import { rows } from '@/content/generated/decks';
 import { pickEn, pickFr } from '@/content/pick';
-import type { Chip as ChipT, Lang, Market } from '@/content/types';
+import type { Chip as ChipT, Lang, Market, Scene } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { cardFor } from '@/lib/cards';
+import { cardFor, oneTimeRow } from '@/lib/cards';
 import { cardLine, cardLineParts } from '@/lib/cv/line';
 import { experienceEntry } from '@/lib/cv/view';
 import { experienceHere } from '@/lib/journey/actions';
-import { levelUpCards, MAX_CHIPS, nextRound, remaining, worldsFor } from '@/lib/journey/rounds';
+import { levelUpCards, MAX_CHIPS, nextRound, remaining, scenesLeft, worldsFor } from '@/lib/journey/rounds';
 import { foundSkills } from '@/lib/skills/infer';
 import { skillReasons } from '@/lib/skills/reasons';
 import { kitForRole } from '@/lib/kits';
@@ -49,8 +49,14 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   const exp = expOf(state, entry.itemId);
   const deckIds = worldsFor({ decks: exp?.decks ?? [], roleId: exp?.roleId });
   const kitCards = entry.def.id === 'S2.5c' ? kitForRole(exp?.roleId)?.cards : undefined;
-  const [round, setRound] = useState<string[]>(() => kitCards ?? (exp ? nextRound({ ...exp, canDo: state.canDo }) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
+  // Coming back to cards already sorted opens on the end of the round: more cards are offered, never required.
+  const back = !kitCards && Boolean(exp?.sortDone && exp.cards.length);
+  const [round, setRound] = useState<string[]>(() => back ? [] : kitCards ?? (exp ? nextRound({ ...exp, canDo: state.canDo }) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
   const [stuckOpen, setStuckOpen] = useState(false);
+  /** The moment picked at the end of a round (R-106). */
+  const [moment, setMoment] = useState<Scene>();
+  /** Counts the rounds opened here, so each one starts like a new screen and the keyboard follows. */
+  const [opened, setOpened] = useState(0);
 
   const answers = exp?.cards ?? [];
   const decisions: SortDecision[] = round.flatMap((id) => {
@@ -79,6 +85,20 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
     });
     const e = experienceHere(structuredClone(state));
     setRound(nextRound({ ...e, canDo: state.canDo, rounds: (exp?.rounds ?? 1) + 1 }));
+    setMoment(undefined);
+    setOpened((n) => n + 1);
+  };
+
+  /** "Did we miss something?" (R-106): a short round with that moment's cards. */
+  const missedMoment = (scene: Scene) => {
+    nav.apply((d) => {
+      const e = experienceHere(d);
+      e.rounds += 1;
+      e.stuck = scene.cards;
+    });
+    setRound(scene.cards);
+    setMoment(scene);
+    setOpened((n) => n + 1);
   };
 
   const stuckScene = (cardIds: string[]) => {
@@ -91,7 +111,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
     setStuckOpen(false);
   };
 
-  const scenes = deckIds.flatMap((id) => decks.find((d) => d.id === id)?.scenes ?? []).slice(0, 4);
+  const scenes = exp ? scenesLeft(exp) : [];
   // After "Your skills" (R-77), the cards look for real examples of what was picked.
   const kit = kitForRole(exp?.roleId);
   const followsPicks = Boolean(kit && [...kit.cards, ...kit.more].some((id) => state.canDo.includes(id)));
@@ -100,13 +120,14 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   return (
     <StepFrame
       {...frame}
+      stepKey={`${frame.stepKey}:${opened}`}
       question={roundDone ? t('folio.end_of_a_round') : t(`questions.S2_5${kindSuffix(exp)}`)}
-      hint={roundDone ? undefined : followsPicks ? t('journey.pick_real_hint') : t(intro)}
+      hint={roundDone ? undefined : moment ? say(moment.title) : followsPicks ? t('journey.pick_real_hint') : t(intro)}
       mood={roundDone ? 'happy' : 'thinking'}
-      achieved={roundDone}
+      achieved={roundDone && round.length > 0}
       left={undefined}
       ways={
-        !roundDone ? (
+        !roundDone && !moment && scenes.length > 0 ? (
           <Button variant="ghost" size="sm" onClick={() => setStuckOpen((o) => !o)} aria-expanded={stuckOpen}>
             {t('common.im_stuck')}
           </Button>
@@ -131,6 +152,21 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
             <Button size="lg" variant="secondary" onClick={moreCards}>
               {t('common.show_more')}
             </Button>
+          ) : null}
+          {scenes.length > 0 ? (
+            <section id="missed" aria-labelledby="missed-title" className="mt-5 w-full text-center">
+              <h2 id="missed-title" className="font-heading text-xl font-semibold">
+                {t('journey.missed_title')}
+              </h2>
+              <p className="mt-1 text-muted-foreground">{t('journey.missed_hint')}</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {scenes.map((scene) => (
+                  <Button key={scene.title.en} variant="outline" className="h-auto min-h-12 py-2 whitespace-normal" onClick={() => missedMoment(scene)}>
+                    {say(scene.title)}
+                  </Button>
+                ))}
+              </div>
+            </section>
           ) : null}
         </div>
       ) : (
@@ -252,7 +288,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       {...frame}
       stepKey={`${frame.stepKey}:${cardIndex}`}
       question={showDone ? t('folio.line_upgraded') : row ? say(row.question) : t('questions.S2_6')}
-      hint={showDone ? undefined : cardIndex === 0 && rowIndex === 0 ? t('folio.level_up_start') : say(card.front)}
+      hint={showDone ? undefined : row && row.id === oneTimeRow(card) ? t('journey.one_time') : cardIndex === 0 && rowIndex === 0 ? t('folio.level_up_start') : say(card.front)}
       mood={showDone ? 'happy' : 'thinking'}
       achieved={showDone}
       {...topAt(cardIndex / targets.length)}

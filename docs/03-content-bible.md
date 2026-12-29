@@ -246,6 +246,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | next_up | Next: {name} | Ensuite : {name} |
 | intro_work | Here's an example. | Voici un exemple. |
 | intro_skills | There are three kinds of skills. | Il y a trois types de compétences. |
+| kind_hint | Paid or not, it counts. | Payée ou non, chaque expérience compte. |
 | world_hint | Pick the closest one, or two. | Choisissez le plus proche, ou deux. |
 | both_optional | Both are optional. | Les deux sont facultatifs. |
 | next_skills | Your skills | Vos compétences |
@@ -405,6 +406,9 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
 | pick_strong_hint | Pick up to 3. Job ads often call these "soft skills". | Choisissez-en jusqu'à 3. Les offres d'emploi parlent souvent de « savoir-être ». |
 | pick_real_hint | Did you do this here? | L'avez-vous fait ici ? |
+| missed_title | Did we miss something? | On a oublié quelque chose ? |
+| missed_hint | Think back to one of these moments. | Repensez à un de ces moments. |
+| one_time | Think of one time you did this. | Pensez à une fois où vous l'avez fait. |
 | pick_left | You also picked these | Vous avez aussi choisi |
 | pick_left_hint | Add one only if you have an example in mind. | Ajoutez-en seulement si vous avez un exemple en tête. |
 | type_practical | Practical skills | Compétences pratiques |
@@ -596,7 +600,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
 | S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Off for now (29 Dec 2026). Only before the first experience, before S2.1. One sheet with three notes (R-93): `s2_1` to `s2_3`. Hint: `intro_work` |
-| S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project` |
+| S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project`. Hint: `kind_hint` (R-108) |
 | S2.2 | What type of work was it? / Dans quel domaine avez-vous travaillé ? | A paid job. It asks for the kind of work, not the employer: "Where did you work?" confused people. Hint: `world_hint`. The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | What type of volunteer work was it? / Dans quel domaine avez-vous fait du bénévolat ? | The same question, for volunteering |
 | S2.2i | What type of work did you do in your internship? / Dans quel domaine avez-vous fait votre stage ? | The same question, for an internship |
@@ -620,13 +624,13 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.4g | Which topics do you know best? / Quels sujets connaissez-vous le mieux ? | Asked at S3.5e, after all the jobs, and only with more topics picked than the CV has room for: those topics, up to 8 with one job, 6 with two or 4 with more, and "Suggest for me" |
 | S2.4c | What can you do, even a little? / Que savez-vous faire, même un peu ? | Only with a role kit: the sentences in section 8.7, plus "I'm not sure" |
 | S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
-| S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck |
+| S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck. After a round, with cards left: `missed_title`, `missed_hint` and the titles of the "I'm stuck" scenes that still have new cards, at most four (R-106) |
 | S2.5v | Did you do this as a volunteer? / Avez-vous fait cela comme bénévole ? | The same question, for volunteering |
 | S2.5i | Did you do this during your internship? / Avez-vous fait cela pendant votre stage ? | The same question, for an internship |
 | S2.5p | Did you do this for this project? / Avez-vous fait cela pour ce projet ? | The same question, for a personal or school project |
 | S2.5h | Did you do this for your family? / Avez-vous fait cela pour votre famille ? | The same question, for helping family |
 | S2.5o | Did you do this during this activity? / Avez-vous fait cela pendant cette activité ? | The same question, for something else |
-| S2.6 | Add one or two details. / Ajoutez un ou deux détails. | Chip rows |
+| S2.6 | Add one or two details. / Ajoutez un ou deux détails. | Chip rows. On the first question about one event, the hint is `one_time` (R-107) |
 | S2.7 | Which skills do you want on your CV? / Quelles compétences mettre sur votre CV ? | One row for each skill: its name, and under it the person's own answer that shows it. One tap adds it, another takes it off (R-102) |
 | S2.8 | Want to add another experience? / Voulez-vous ajouter une autre expérience ? | Yes, another one / Oui, une autre · Not now / Pas maintenant |
 

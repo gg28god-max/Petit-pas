@@ -45,6 +45,7 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
     <StepFrame
       {...frame}
       question={t('questions.S2_1')}
+      hint={t('journey.kind_hint')}
       ways={
         <Button variant="ghost" size="sm" onClick={() => nav.finish((d) => void experienceHere(d))}>
           {t('common.not_sure')}

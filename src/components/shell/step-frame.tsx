@@ -3,7 +3,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useId, useRef, useState } from 'react';
 import { Folio, type FolioMood } from '@/components/folio/folio';
 import { FolioCoachCard } from '@/components/folio/folio-coach';
 import { Button } from '@/components/ui/button';
@@ -90,20 +90,18 @@ export function StepFrame({
 }: StepFrameProps) {
   const t = useTranslations('common');
   const reduce = useReducedMotionConfig();
-  const questionRef = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
+  // The new question takes the keyboard when it arrives: the old one is still on its way out when `stepKey` changes.
+  // The first question is left to the journey, which may prefer a text field.
+  const questionRef = useCallback((question: HTMLHeadingElement | null) => {
+    if (!question) return;
+    if (first.current) first.current = false;
+    else question.focus();
+  }, []);
   const coachId = useId();
   const aboutId = useId();
   const [openKey, setOpenKey] = useState<string | null>(null);
   const coachOpen = Boolean(coach && openKey === stepKey);
-
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    questionRef.current?.focus();
-  }, [stepKey]);
 
   const hasWays = Boolean(onSkip || ways);
 
