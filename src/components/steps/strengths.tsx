@@ -144,16 +144,13 @@ export function ToolLadderStep({ state, nav, frame, topAt }: StepProps) {
   );
 }
 
-/** "Practical skills" and, beside it, "What I can do" (R-89). */
+/** A small drawing and "Practical skills" (R-89, R-98). */
 function TypeHeading({ type, as: Tag }: { type: SkillType; as: 'h2' | 'h3' }) {
   const t = useMarketT();
   return (
-    <div className="flex items-center gap-3">
-      <SkillArt type={type} className="size-14" />
-      <div className="min-w-0">
-        <Tag className="font-heading text-lg leading-tight font-semibold">{t(`journey.type_${type}`)}</Tag>
-        <p className="text-base text-muted-foreground">{t(`journey.type_${type}_is`)}</p>
-      </div>
+    <div className="flex items-center gap-2.5">
+      <SkillArt type={type} className="size-7" />
+      <Tag className="min-w-0 text-lg leading-tight font-semibold">{t(`journey.type_${type}`)}</Tag>
     </div>
   );
 }

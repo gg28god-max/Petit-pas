@@ -624,13 +624,13 @@ test('a skill question says which type it asks about (R-89)', async ({ page }) =
   await seed(page, at('S3.4'));
   await open(page, '/en/play');
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleDescription(/^Practical skills/);
-  // The three types stand above the question, with this one lit (R-98).
+  // The three types stand above the question, and only this one has its name (R-98).
   const sign = page.locator('[data-skill-type="practical"]');
   await expect(sign.locator('svg')).toHaveCount(3);
-  await expect(sign.getByText('What I can do')).toBeVisible();
+  await expect(sign).toHaveText('Practical skills');
 });
 
-test('the names of the three types fit in French, on small and large screens (R-98)', async ({ page, isMobile }) => {
+test('the name of the type fits in French, on small and large screens (R-98)', async ({ page, isMobile }) => {
   for (const [width, height] of isMobile ? [[320, 640], [390, 760]] : [[1024, 600], [1280, 720], [1440, 900]])
     for (const step of ['S3.1', 'S3.4']) {
       await page.setViewportSize({ width: width!, height: height! });
@@ -641,7 +641,7 @@ test('the names of the three types fit in French, on small and large screens (R-
         all.map((p) => {
           const words = document.createRange();
           words.selectNodeContents(p);
-          return words.getBoundingClientRect().right - p.closest('[data-skill-type] > div > div')!.getBoundingClientRect().right;
+          return words.getBoundingClientRect().right - p.closest('[data-skill-type]')!.getBoundingClientRect().right;
         }),
       );
       expect(Math.max(...over), `${step} at ${width}`).toBeLessThanOrEqual(1);
