@@ -291,7 +291,7 @@
   html:not([data-calm='on']) {
     .road-stop[data-look='here'] .road-icon { animation: road-float 3s ease-in-out infinite; }
     .road-stop[data-look='here'] .road-beam { animation: road-beam 3s ease-in-out infinite; }
-    .road-stop:not([data-look='here'])[aria-pressed='true'] .road-icon { animation: road-hop 520ms var(--ease-soft); }
+    .road-stop:not([data-look='here'])[aria-expanded='true'] .road-icon { animation: road-hop 520ms var(--ease-soft); }
     .hero-float { animation: hero-float 5s ease-in-out infinite; }
     .road-card { animation: road-card 200ms var(--ease-soft); }
     .folio-idle { transform-origin: 50% 92%; animation: folio-idle 3.6s ease-in-out infinite; }

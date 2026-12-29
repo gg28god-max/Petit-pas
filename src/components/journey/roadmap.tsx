@@ -1,15 +1,19 @@
 'use client';
 
-import { Check } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { Check, ChevronDown } from 'lucide-react';
+import { useReducedMotionConfig } from 'motion/react';
 import { useId } from 'react';
+import { flushSync } from 'react-dom';
 import { ClayIcon } from '@/components/icons/clay-icon';
-import { STAGE_ICONS } from '@/components/icons/stage-icons';
+import { ROAD_ICONS, STAGE_ICONS } from '@/components/icons/stage-icons';
+import { Button } from '@/components/ui/button';
 import { Link, useRouter } from '@/i18n/navigation';
+import { useMarketT } from '@/i18n/use-market-t';
 import { visitStage } from '@/lib/journey/actions';
 import { current, stageDone, stageReached } from '@/lib/journey/engine';
 import { STAGES, type Stage } from '@/lib/journey/steps';
 import { cn } from '@/lib/utils';
+import { useStore } from '@/store/store';
 import { useCvState, useNav } from './use-journey';
 
 type Look = 'here' | 'done' | 'open' | 'later';
@@ -71,33 +75,82 @@ function Platform({ look, selected }: { look: Look; selected: boolean }) {
   );
 }
 
+/** Brings a stop and its panel into view: whole when they fit, from the top when they don't. */
+export function showStop(stop: Element | null | undefined, smooth = false) {
+  if (!stop) return;
+  const tall = stop.getBoundingClientRect().height > window.innerHeight * 0.7;
+  stop.scrollIntoView({ block: tall ? 'start' : smooth ? 'nearest' : 'center', behavior: smooth ? 'smooth' : 'auto' });
+}
+
+/** What a stage is about, right under its stop (R-91): one sentence, then three small steps with a drawing each. */
+function StopPanel({ stage, look, id, onOpen }: { stage: Stage; look: Look; id: string; onOpen: () => void }) {
+  const t = useMarketT();
+  return (
+    <div id={id} className="road-card mt-2 mb-6 rounded-panel bg-card p-4 shadow-raise sm:p-5">
+      <p className="font-semibold text-balance">{t(`journey.about_${stage}`)}</p>
+      <ul className="mt-3 flex flex-col gap-3 sm:mt-4 sm:gap-4">
+        {ROAD_ICONS[stage].map((icon, i) => {
+          const key = `road.s${stage}_${(i + 1) as 1 | 2 | 3}` as const;
+          return (
+            <li key={key} className="flex items-center gap-4">
+              <ClayIcon name={icon} className="size-12" />
+              <div className="min-w-0">
+                <p className="leading-snug font-bold">{t(key)}</p>
+                <p className="leading-snug text-muted-foreground">{t(`${key}_more`)}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {/* The next step has the main button at the foot of the page. */}
+      {look === 'done' || look === 'open' ? (
+        <Button variant="outline" className="mt-4 w-full bg-accent hover:bg-accent/80" onClick={onOpen}>
+          {t(look === 'done' ? 'journey.path_again' : 'journey.path_open')}
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
 /**
  * The roadmap on its own screen (PRD 5.1), after Brilliant's lesson path (the user's reference, 22 Dec 2026):
  * eight platforms in two tidy columns, with each name on the right. No line between them. The icon stands in
- * the middle of its platform; on the next step it floats in a beam of light. Tapping a stop picks it, and
- * the bar at the foot says what it is. Tapping the picked stop again opens it.
+ * the middle of its platform; on the next step it floats in a beam of light. Tapping a stop opens a short
+ * explanation right under it (R-91), one at a time. Tapping it again closes it.
  */
-export function Roadmap({ picked, onPick }: { picked: Stage; onPick: (stage: Stage) => void }) {
-  const t = useTranslations('journey');
-  const label = useTranslations('app')('your_path');
+export function Roadmap({ picked, onPick }: { picked: Stage | null; onPick: (stage: Stage | null) => void }) {
+  const t = useMarketT();
   const { look, open } = useRoad();
-  const WORDS = { here: 'path_next', done: 'path_done', later: 'path_later' } as const;
+  const still = useReducedMotionConfig() ?? false;
+  const calm = useStore((s) => s.settings.calmMode);
+  const id = useId();
+  const WORDS = { here: 'journey.path_next', done: 'journey.path_done', later: 'journey.path_later' } as const;
+
+  const toggle = (stage: Stage, stop: HTMLElement) => {
+    const before = stop.getBoundingClientRect().top;
+    const opens = picked !== stage;
+    flushSync(() => onPick(opens ? stage : null));
+    // A panel that closes above would pull this stop away from the finger: keep it where it was.
+    window.scrollBy({ top: stop.getBoundingClientRect().top - before, behavior: 'instant' });
+    if (opens) showStop(stop.closest('li'), !still && !calm);
+  };
 
   return (
-    <nav aria-label={label} className="@container mx-auto w-full max-w-md">
+    <nav aria-label={t('app.your_path')} className="@container mx-auto w-full max-w-md">
       <ol className="flex flex-col gap-1">
         {STAGES.map((stage) => {
           const as = look(stage);
           const selected = picked === stage;
           return (
-            <li key={stage} className={cn(stage % 2 === 0 ? 'pl-[16cqw]' : 'pl-0')}>
+            <li key={stage}>
               <button
                 type="button"
                 data-look={as}
-                aria-pressed={selected}
+                aria-expanded={selected}
+                aria-controls={selected ? `${id}-${stage}` : undefined}
                 aria-current={as === 'here' ? 'step' : undefined}
-                onClick={() => (selected ? open(stage) : onPick(stage))}
-                className="road-stop group flex w-full scroll-mb-12 items-end gap-3 rounded-panel text-left"
+                onClick={(e) => toggle(stage, e.currentTarget)}
+                className={cn('road-stop group flex w-full items-end gap-3 rounded-panel text-left', stage % 2 === 0 && 'pl-[16cqw]')}
               >
                 {/* One fixed box for every stop, so platforms and icons always line up. */}
                 <span className="relative block aspect-[128/116] w-[clamp(6rem,30cqw,8.5rem)] shrink-0">
@@ -113,14 +166,18 @@ export function Roadmap({ picked, onPick }: { picked: Stage; onPick: (stage: Sta
                 </span>
                 <span
                   className={cn(
-                    'mb-[clamp(1.4rem,8cqw,2.1rem)] min-w-0 flex-1 font-heading text-lg leading-tight font-bold text-balance transition-colors',
+                    'mb-[clamp(1.4rem,8cqw,2.1rem)] flex min-w-0 flex-1 items-center gap-2 font-heading text-lg leading-tight font-bold transition-colors',
                     as === 'later' && !selected ? 'text-muted-foreground group-hover:text-foreground' : 'text-foreground',
                   )}
                 >
-                  {t(`stage_${stage}`)}
-                  {as !== 'open' ? <span className="sr-only"> · {t(WORDS[as])}</span> : null}
+                  <span className="min-w-0 flex-1 text-balance">
+                    {t(`journey.stage_${stage}`)}
+                    {as !== 'open' ? <span className="sr-only"> · {t(WORDS[as])}</span> : null}
+                  </span>
+                  <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 text-muted-foreground', selected && 'rotate-180')} />
                 </span>
               </button>
+              {selected ? <StopPanel stage={stage} look={as} id={`${id}-${stage}`} onOpen={() => open(stage)} /> : null}
             </li>
           );
         })}
@@ -129,34 +186,22 @@ export function Roadmap({ picked, onPick }: { picked: Stage; onPick: (stage: Sta
   );
 }
 
-const buttonClass =
-  'edge flex min-h-14 w-full shrink-0 items-center justify-center rounded-control bg-primary px-8 text-lg font-bold text-primary-foreground hover:bg-blurple-dark sm:w-auto';
-
-/** The bar under the road: what the picked stop is, in one line, and one button. */
-export function StageCard({ picked }: { picked: Stage }) {
-  const t = useTranslations('journey');
-  const resume = useTranslations('app')('resume');
-  const { look, open } = useRoad();
-  const as = look(picked);
+/** The bar under the road: always the next step, and one button to go there. */
+export function NextStepBar() {
+  const t = useMarketT();
+  const { here } = useRoad();
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:justify-between">
-      <div aria-live="polite" key={picked} className="road-card min-w-0">
-        <h2 className="text-xl leading-tight">
-          {t(`stage_${picked}`)}
-          {as === 'later' ? <span className="font-sans text-sm font-semibold tracking-normal text-muted-foreground"> · {t('path_later')}</span> : null}
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t(`about_${picked}`)}</p>
-      </div>
-      {as === 'done' || as === 'open' ? (
-        <button type="button" onClick={() => open(picked)} className={buttonClass}>
-          {as === 'done' ? t('path_again') : t('path_open')}
-        </button>
-      ) : (
-        // The next step, or a stage further on: the button always leads to the next step.
-        <Link href="/play" className={buttonClass}>
-          {resume}
-        </Link>
-      )}
+    <section className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <p className="hidden min-w-0 sm:block">
+        <span className="block text-sm text-muted-foreground">{t('journey.path_next')}</span>
+        <span className="block font-heading text-xl leading-tight font-bold">{t(`journey.stage_${here}`)}</span>
+      </p>
+      <Link
+        href="/play"
+        className="edge flex min-h-14 w-full shrink-0 items-center justify-center rounded-control bg-primary px-8 text-lg font-bold text-primary-foreground hover:bg-blurple-dark sm:w-auto"
+      >
+        {t('app.resume')}
+      </Link>
     </section>
   );
 }

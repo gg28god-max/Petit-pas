@@ -12,6 +12,7 @@ const SOURCES = [
   { section: '3', label: 'Notices', ns: 'notices', key: (c) => c[0], en: 1, fr: 2 },
   { section: '3', label: 'Page titles and app frame', ns: 'app', key: (c) => c[0], en: 1, fr: 2 },
   { section: '3', label: 'Journey words', ns: 'journey', key: (c) => c[0], en: 1, fr: 2 },
+  { section: '3', label: 'Roadmap details', ns: 'road', key: (c) => c[0], en: 1, fr: 2 },
   // Stage questions: "English / Français" in one cell. Keys use _ for the dot (S2.5 → S2_5).
   { section: '4', label: null, ns: 'questions', key: stepKey, both: 1 },
   { section: '6', label: null, ns: 'questions', key: stepKey, both: 1, append: true },

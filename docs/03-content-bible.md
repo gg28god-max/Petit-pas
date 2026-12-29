@@ -208,7 +208,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | stage_6 | Profile | Profil |
 | stage_7 | Download | Téléchargement |
 | path_next | Next step | Prochaine étape |
-| path_done | Done. Tap to look again | Fait. Touchez pour revoir |
+| path_done | Done | Fait |
 | path_later | Later | Plus tard |
 | path_count | Step {n} of 8 | Étape {n} sur 8 |
 | back_title | Good to see you | Content de vous revoir |
@@ -368,6 +368,59 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | type_personal | Personal skills | Compétences personnelles |
 | type_personal_is | How I work | Ma façon de travailler |
 | milestone | Milestone | Étape clé |
+
+**Roadmap details** (what each stop opens: three small steps, PRD R-91. `s2_1` is the first line of stage 2, `s2_1_more` the line under it. The three skill types keep their names from `type_`)
+
+| Key | English | Français |
+|---|---|---|
+| s0_1 | Where you'll apply | Où vous postulez |
+| s0_1_more | Canada, France or somewhere else. | Au Canada, en France ou ailleurs. |
+| s0_2 | The language of your CV | La langue de votre CV |
+| s0_2_more | English or French. You can switch later. | Français ou anglais. Vous pourrez changer plus tard. |
+| s0_3 | Your privacy | Votre vie privée |
+| s0_3_more | Your CV stays on this device. | Votre CV reste sur cet appareil. |
+| s1_1 | Your name | Votre nom |
+| s1_1_more | It goes at the top of your CV. | Il va tout en haut de votre CV. |
+| s1_2 | Your city | Votre ville |
+| s1_2_more | No full address needed. | Pas besoin d'adresse complète. |
+| s1_3 | Phone and email | Téléphone et courriel · *France:* Téléphone et e-mail |
+| s1_3_more | So employers can reach you. | Pour qu'on puisse vous joindre. |
+| s2_1 | Something you've done | Une expérience |
+| s2_1_more | A job, volunteering, school or family. | Emploi, bénévolat, école ou famille. |
+| s2_2 | Where and when | Où et quand |
+| s2_2_more | Rough dates are fine. | Des dates approximatives suffisent. |
+| s2_3 | What you did there | Ce que vous y avez fait |
+| s2_3_more | Tap what's true for you. We write the lines. | Touchez ce qui est vrai pour vous. On écrit les lignes. |
+| s3_1 | Practical skills | Compétences pratiques |
+| s3_1_more | What I can do, like making a schedule. | Ce que je sais faire, comme préparer un horaire. · *France:* Ce que je sais faire, comme préparer un planning. |
+| s3_2 | Knowledge | Connaissances |
+| s3_2_more | What I know, like safety rules. | Ce que je connais, comme les règles de sécurité. |
+| s3_3 | Personal skills | Compétences personnelles |
+| s3_3_more | How I work, like staying calm. | Ma façon de travailler, comme garder mon calme. |
+| s4_1 | Your highest level | Votre plus haut niveau |
+| s4_1_more | Finished or not, it counts. | Terminé ou non, ça compte. |
+| s4_2 | Your school | Votre établissement |
+| s4_2_more | The program is optional. | Le programme est facultatif. |
+| s4_3 | The year | L'année |
+| s4_3_more | When you finished, or plan to. | Celle de la fin, même prévue. |
+| s5_1 | Languages you speak | Les langues que vous parlez |
+| s5_1_more | Even a little. | Même un peu. |
+| s5_2 | How well | Votre niveau |
+| s5_2_more | From the basics to your first language. | Des bases à votre langue maternelle. |
+| s5_3 | Certificates | Vos certificats |
+| s5_3_more | First aid or a driver's licence, for example. | Secourisme ou permis de conduire, par exemple. |
+| s6_1 | Your experience | Votre expérience |
+| s6_1_more | Summed up in a few words. | Résumée en quelques mots. |
+| s6_2 | Two personal skills | Deux compétences personnelles |
+| s6_2_more | The ones that fit you best. | Celles qui vous ressemblent le plus. |
+| s6_3 | What you're looking for | Ce que vous cherchez |
+| s6_3_more | A full-time job or an internship, for example. | Un emploi à temps plein ou un stage, par exemple. |
+| s7_1 | A last check | Une dernière vérification |
+| s7_1_more | We show you what's missing. | On vous montre ce qui manque. |
+| s7_2 | Your CV as a PDF | Votre CV en PDF |
+| s7_2_more | Ready to send. | Prêt à envoyer. |
+| s7_3 | Plain text | Texte brut |
+| s7_3_more | To paste into online forms. | À coller dans les formulaires en ligne. |
 
 
 ---

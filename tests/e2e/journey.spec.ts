@@ -734,15 +734,23 @@ test.describe('roadmap (R-13)', () => {
     await page.getByRole('link', { name: 'Your path' }).click();
     await expect(page).toHaveURL(/\/en\/path$/);
     const road = page.getByRole('navigation', { name: 'Your path' });
-    await expect(road.getByRole('listitem')).toHaveCount(8);
+    await expect(road.locator('ol > li')).toHaveCount(8);
+    // The open stop lists its three small steps.
+    await expect(road.locator('ul > li')).toHaveCount(3);
     await expect(road.locator('[aria-current="step"]')).toContainText('Skills');
-    // The card starts on the next step. Tapping a stop shows what it is, without leaving the page.
+    // The next step starts open. Tapping a stop says what it is right under it, without leaving the page (R-91).
     const card = page.getByRole('main');
     await expect(card.getByText('Find the skills you already have.')).toBeVisible();
     await road.getByRole('button', { name: /^Profile/ }).click();
     await expect(card.getByText('Two sentences for the top of your CV. We write them last.')).toBeVisible();
-    // A stage further on can't be opened yet: tapping it again stays here.
+    await expect(road.getByText('Two personal skills')).toBeVisible();
+    // One at a time. A stage further on can be read, but not started yet. Tapping it again closes it.
+    await expect(card.getByText('Find the skills you already have.')).toHaveCount(0);
+    await expect(road.getByRole('button', { name: /^Profile/ })).toHaveAttribute('aria-expanded', 'true');
+    await expect(road.getByRole('button', { name: /^(Look again|Open this step)$/ })).toHaveCount(0);
     await road.getByRole('button', { name: /^Profile/ }).click();
+    await expect(road.getByRole('button', { name: /^Profile/ })).toHaveAttribute('aria-expanded', 'false');
+    await expect(road.getByText('Two personal skills')).toHaveCount(0);
     await expect(page).toHaveURL(/\/en\/path$/);
 
     // Coming back to the roadmap always starts on the next step, not on the last stop tapped.
