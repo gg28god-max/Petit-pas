@@ -117,6 +117,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-93 | **Three ideas on cards that flip** (the user's request, 29 Dec 2026). Just before the first experience, three cards show its three parts: something you've done, where and when, what you did there. Before the first question of Skills, three cards show the three types of skills. A tap flips a card to one example, the same as on the path (R-92). Nobody has to flip them. They ask nothing and aren't counted in "small steps left". They take the place of the drawing on both short intros (R-83), so each section has only one intro screen. "Let's start with something you've done" went the same day (the user's decision): the next question already offers a job, volunteering, school and family |
 | R-94 | **Eight kinds of experience** (the user's request, 29 Dec 2026). S2.1 offers eight plain choices instead of three: a paid job, an internship or placement, self-employed or odd jobs, volunteering, helping your family, a school project, a team or a club, a personal project. "I'm not sure" stays. The next questions use the words of the answer. For family, school and teams, the place (S2.2) is not asked, because the answer already says it. Self-employment, family, school, teams and personal projects get a few suggested roles at S2.3 |
 | R-95 | **Every kind of place** (the user's request, 29 Dec 2026). S2.2 offers 18 clear places instead of 10, one idea each, with "Something else" last. Added: hotels, technology, tutoring and camps, childcare, delivery, cleaning, animals, beauty, security. Only the likely ones are shown: 12 for volunteering, 6 for a personal project. Still one or two. **Each place has its own words in the CV's intro.** Before, warehouses, hotels or babysitting borrowed the words of a bigger group ("customer service in shops, cafés and restaurants", "with children and older adults"), which was not true |
+| R-96 | **Folio stands still** (the user's request, 29 Dec 2026). Folio never moves while people read or answer: no loop, no lean towards the mouse, no jump when tapped. Folio moves for about two seconds, once, only when the person achieves something: a round of cards is done, a CV line is finished, the card flips to the recruiter's words, a milestone, the CV is ready. Never with reduced motion or calm mode. The light bulb on Folio and the small white dots in the background are gone. Tapping Folio still opens the tip |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -364,7 +365,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-95 |
+| Journey | R-13 to R-17, R-79 to R-96 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

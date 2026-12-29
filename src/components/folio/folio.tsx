@@ -1,8 +1,8 @@
 'use client';
 
-import { AnimatePresence, motion, useMotionValue, useReducedMotionConfig, useSpring, useTransform } from 'motion/react';
+import { useReducedMotionConfig } from 'motion/react';
 import dynamic from 'next/dynamic';
-import { type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FOLIO_POSE_INDEX, FOLIO_RIVE_SRC, FOLIO_RIVE_STATE_MACHINE } from '@/lib/rive/runtime';
 import { cn } from '@/lib/utils';
 import { FolioPencil } from './folio-pencil';
@@ -38,8 +38,8 @@ type FolioProps = {
   /** Stage 7 / completion: triggers the Victory Jump celebration pose. */
   bird?: boolean;
   size?: FolioSize;
-  /** Enable playful hover/click reaction (defaults to true). */
-  interactive?: boolean;
+  /** The person just achieved something: Folio moves for a moment (R-96). */
+  celebrate?: boolean;
   /** Optional short greeting shown in a subtle sketched pencil speech bubble (home hero). */
   greeting?: string;
   /** Optional .riv override (defaults to FOLIO_RIVE_SRC in src/lib/rive/runtime.ts). */
@@ -61,59 +61,17 @@ export function resolveFolioPose(mood: FolioMood, bird?: boolean): FolioPose {
   return MOOD_TO_POSE[mood as LegacyFolioMood] ?? 'proud-smile';
 }
 
-const PENCIL_SPARKLES = [
-  { x: -30, y: -24, delay: 0, size: 13, color: '#fff8ea', top: '16%', left: '16%' },
-  { x: 32, y: -22, delay: 0.04, size: 12, color: '#e8dcff', top: '12%', left: '78%' },
-  { x: -24, y: -32, delay: 0.07, size: 10, color: '#ffd5c8', top: '28%', left: '10%' },
-  { x: 28, y: -14, delay: 0.05, size: 11, color: '#fff8ea', top: '28%', left: '84%' },
-] as const;
-
-/** Hand-sketched graphite/cream pencil star burst played briefly when clicking/tapping Folio. */
-function SparkleBurst({ burstId }: { burstId: number }) {
-  return (
-    <span key={burstId} className="pointer-events-none absolute inset-0 overflow-visible">
-      {PENCIL_SPARKLES.map((s, i) => (
-        <motion.svg
-          key={i}
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          focusable="false"
-          style={{ top: s.top, left: s.left, width: s.size, height: s.size }}
-          className="absolute"
-          initial={{ opacity: 0, scale: 0.35, x: 0, y: 0, rotate: -18 }}
-          animate={{ opacity: [0, 0.9, 0.85, 0], scale: [0.35, 1.12, 0.92, 0.25], x: s.x, y: s.y, rotate: 28 }}
-          transition={{ duration: 0.58, delay: s.delay, ease: 'easeOut' }}
-        >
-          <path
-            d="M12 2.2 C12.4 7.8 14.2 10.6 21.6 12 C14.6 13.1 12.6 15.2 12 21.8 C11.2 15.6 9.3 13.2 2.4 12 C9.2 10.8 11.4 8.2 12 2.2 Z"
-            fill="none"
-            stroke={s.color}
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </motion.svg>
-      ))}
-    </span>
-  );
-}
-
 /**
- * Subtle hand-sketched pencil speech bubble floating softly near Folio's waving hand.
+ * Subtle hand-sketched pencil speech bubble near Folio's waving hand.
  * Drawn with delicate double-stroke organic pencil lines and low-contrast tint so it blends
  * naturally with the 2B graphite rough-animation character.
  */
 function SketchGreetingBubble({ text }: { text: string }) {
   const isLong = text.length > 4;
   return (
-    <motion.span
-      key="sketch-greeting"
-      initial={{ opacity: 0, y: 5, scale: 0.88, rotate: -4 }}
-      animate={{ opacity: 0.92, y: 0, scale: 1, rotate: -2 }}
-      exit={{ opacity: 0, y: 3, scale: 0.92, rotate: -4 }}
-      transition={{ duration: 0.26, ease: 'easeOut' }}
+    <span
       className={cn(
-        'pointer-events-none absolute top-[1%] right-[1%] z-20 inline-flex items-center justify-center',
+        'pointer-events-none absolute top-[1%] right-[1%] z-20 -rotate-2 opacity-90 inline-flex items-center justify-center',
         isLong ? 'h-10 w-[5.25rem]' : 'h-9 w-16',
       )}
     >
@@ -163,7 +121,7 @@ function SketchGreetingBubble({ text }: { text: string }) {
       >
         {text}
       </span>
-    </motion.span>
+    </span>
   );
 }
 
@@ -174,161 +132,54 @@ const SIZE_CLASS: Record<FolioSize, string> = {
 };
 
 /**
- * Folio, Petit Pas's hand-drawn 2B graphite Disney rough pencil-test mascot:
- * Plays Retina frame-by-frame squash-and-stretch sprite animations across all 6 poses,
- * paired with a subtle hand-sketched speech bubble, gentle sketchbook cursor tilt,
- * click replay + pencil star burst, and full prefers-reduced-motion / Calm Mode support.
+ * Folio, Petit Pas's hand-drawn pencil mascot. Folio stands still while people read and answer. With `celebrate`,
+ * Folio moves for about two seconds, once, then stands still again (R-96). Never with reduced motion or calm mode.
  */
 export function Folio({
   mood = 'proud-smile',
   folds = 0,
   bird = false,
   size = 96,
-  interactive = true,
+  celebrate = false,
   greeting,
   riveSrc = FOLIO_RIVE_SRC,
   className,
 }: FolioProps) {
   const reduce = useReducedMotionConfig() ?? false;
-  const animated = !reduce;
   const basePose = resolveFolioPose(mood, bird);
-
-  const [hovered, setHovered] = useState(false);
-  const [boopCount, setBoopCount] = useState(0);
-  const [sparkleId, setSparkleId] = useState(0);
+  const [doneFor, setDoneFor] = useState<FolioPose | null>(null);
   const [shadowScale, setShadowScale] = useState(1);
-  const [waveGreetingPeak, setWaveGreetingPeak] = useState(false);
-  const sparkleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The win is over: forget it, so the next one plays too.
+  if (!celebrate && doneFor) setDoneFor(null);
+  const playing = celebrate && !reduce && doneFor !== basePose;
+  // Every frame of the jump is in the air, so Folio lands on a standing pose.
+  const pose = basePose === 'victory-jump' && !playing ? 'thrilled' : basePose;
+  const onDone = useCallback(() => setDoneFor(basePose), [basePose]);
 
-  // Subtle sketchbook-page tilt on pointer move (zero React re-renders)
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 220, damping: 22, mass: 0.65 });
-  const smoothY = useSpring(pointerY, { stiffness: 220, damping: 22, mass: 0.65 });
-  const tiltY = useTransform(smoothX, [-1, 1], [-5.5, 5.5]);
-  const tiltX = useTransform(smoothY, [-1, 1], [4.5, -4.5]);
-
-  useEffect(() => {
-    return () => {
-      if (sparkleTimer.current) clearTimeout(sparkleTimer.current);
-    };
-  }, []);
-
-  const handleStepChange = useCallback(
-    ({ shadow, greetingVisible }: { shadow: number; greetingVisible: boolean }) => {
-      setShadowScale(shadow);
-      setWaveGreetingPeak(greetingVisible);
-    },
-    [],
-  );
-
-  const handlePointerMove = (event: PointerEvent<HTMLSpanElement>) => {
-    if (!interactive || !animated) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
-    const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
-    pointerX.set(nx);
-    pointerY.set(ny);
-  };
-
-  const handlePointerLeave = () => {
-    setHovered(false);
-    pointerX.set(0);
-    pointerY.set(0);
-  };
-
-  const triggerPlayfulClick = () => {
-    if (!interactive || !animated) return;
-    const next = boopCount + 1;
-    setBoopCount(next);
-    setSparkleId(next);
-    if (sparkleTimer.current) clearTimeout(sparkleTimer.current);
-    sparkleTimer.current = setTimeout(() => setSparkleId(0), 650);
-  };
-
-  const riveInputs = useMemo(
-    () => ({ pose: FOLIO_POSE_INDEX[basePose], isHovered: hovered }),
-    [basePose, hovered],
-  );
-  const riveTrigger = useMemo(() => ({ name: 'react', count: boopCount }), [boopCount]);
-
-  const showSketchGreeting = Boolean(greeting) && animated && (hovered || waveGreetingPeak);
+  const riveInputs = useMemo(() => ({ pose: FOLIO_POSE_INDEX[basePose], isHovered: false }), [basePose]);
 
   const pencilVisual = (
     <>
       {/* Soft grounded shadow under Folio's feet, scaling gently with squash & stretch */}
       <span
-        className="pointer-events-none absolute inset-x-0 bottom-[2.5%] mx-auto h-[6.5%] w-[52%] rounded-full bg-black/50 blur-[4px] transition-transform duration-100"
-        style={{ transform: `scaleX(${animated ? shadowScale : 1})` }}
+        className="pointer-events-none absolute inset-x-0 bottom-[2.5%] mx-auto h-[6.5%] w-[52%] rounded-full bg-black/50 blur-[4px]"
+        style={{ transform: `scaleX(${shadowScale})` }}
       />
-
-      {/* Subtle sketchbook cursor tilt + soft hover lift */}
-      <motion.span
-        className="relative block size-full"
-        style={animated ? { rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' } : undefined}
-        animate={animated ? (hovered ? { y: -3, scale: 1.02 } : { y: 0, scale: 1 }) : undefined}
-        transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-      >
-        {/* Smooth pose transition between journey steps */}
-        <motion.span
-          key={basePose}
-          className="relative block size-full"
-          initial={animated ? { opacity: 0.65, scale: 0.96 } : false}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={animated ? { duration: 0.22, ease: 'easeOut' } : { duration: 0 }}
-        >
-          <FolioPencil
-            pose={basePose}
-            animated={animated}
-            hovered={hovered}
-            reactCount={boopCount}
-            priority={size === 128}
-            onStepChange={handleStepChange}
-          />
-        </motion.span>
-      </motion.span>
-
-      {/* Subtle hand-sketched speech bubble synced softly with Folio's wave or hover */}
-      <AnimatePresence>
-        {showSketchGreeting && greeting ? <SketchGreetingBubble text={greeting} /> : null}
-      </AnimatePresence>
-
-      {/* Hand-drawn pencil star burst on click/tap */}
-      {sparkleId > 0 && animated ? <SparkleBurst burstId={sparkleId} /> : null}
+      <FolioPencil key={`${pose}:${playing}`} pose={pose} playing={playing} priority={size === 128} onShadow={setShadowScale} onDone={onDone} />
+      {greeting ? <SketchGreetingBubble text={greeting} /> : null}
     </>
   );
 
   return (
     <span
       aria-hidden="true"
-      style={animated ? { perspective: 760 } : undefined}
-      onPointerEnter={interactive ? () => setHovered(true) : undefined}
-      onPointerMove={interactive ? handlePointerMove : undefined}
-      onPointerLeave={interactive ? handlePointerLeave : undefined}
-      onClick={interactive ? triggerPlayfulClick : undefined}
-      className={cn(
-        'relative inline-flex shrink-0 items-center justify-center select-none',
-        SIZE_CLASS[size],
-        interactive && 'cursor-pointer',
-        className,
-      )}
+      className={cn('relative inline-flex shrink-0 items-center justify-center select-none', SIZE_CLASS[size], className)}
       data-mood={mood}
       data-pose={basePose}
       data-folds={folds}
-      data-animated={animated ? 'true' : 'false'}
+      data-moving={playing}
     >
-      {riveSrc ? (
-        <RiveGraphic
-          src={riveSrc}
-          stateMachine={FOLIO_RIVE_STATE_MACHINE}
-          inputs={riveInputs}
-          trigger={riveTrigger}
-          fallback={pencilVisual}
-        />
-      ) : (
-        pencilVisual
-      )}
+      {riveSrc ? <RiveGraphic src={riveSrc} stateMachine={FOLIO_RIVE_STATE_MACHINE} inputs={riveInputs} fallback={pencilVisual} /> : pencilVisual}
     </span>
   );
 }

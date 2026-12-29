@@ -800,7 +800,7 @@ A unit test recomputes these from the CSS file, for both scopes, so a token chan
 
 **Icons and flags (added 22 Dec 2026):** `components/icons/clay-icon.tsx` holds small clay icons drawn in code like Folio: one per stage (`stage-icons.ts`), plus experience kinds and work worlds. `flag.tsx` holds four flags. All are decoration (`aria-hidden`), always beside a word, and never on the CV (R-52). A flag stands for a place, not a language, so: English = United Kingdom; French = Québec, or France when the person applies in France or somewhere else (the same rule as the wording). The "languages you speak" step has no flags: many languages belong to several countries, and some to none.
 
-**Background:** a fixed Blurple glow at the top of the page and a few still dots for stars, drawn with CSS gradients. Nothing moves. Calm mode (R-47) removes them.
+**Background:** a fixed Blurple glow at the top of the page, drawn with a CSS gradient. Nothing moves. Calm mode (R-47) removes it. The few dots for stars were removed on 29 Dec 2026 at the user's request (R-96).
 
 **Stage colours** (PRD 5.2), on the path dots inside `on-light`: 0 white · 1 sky · 2 coral · 3 mint · 4 sunny · 5 lilac · 6 peach · 7 mint tint.
 
@@ -829,7 +829,7 @@ A unit test recomputes these from the CSS file, for both scopes, so a token chan
 - **Moods:** `hello` (waving), `thinking` (eyes up, small round mouth), `happy` (smiling closed eyes), `proud` (big smile), `cosy` (half-closed eyes, soft smile). **There is no sad, angry or disappointed mood in the code at all**, so it can never appear (R-10).
 - **Folds (R-45):** one coloured triangle per finished stage, in stage colours (sky, coral, mint, sunny, lilac, peach), added in a fixed order.
 - **Bird:** at stage 7, a separate origami-bird drawing with the same face, each paper piece shaded on its own so the folds show without outlines.
-- **Blink** every 4 to 7 seconds, at random. No blinking with reduced motion.
+- **Still (changed 29 Dec 2026, R-96):** Folio rests on one frame of the pose. `celebrate` plays the pose for about 2.4 seconds, once, then Folio stands still. `StepFrame` passes it on as `achieved`. Never with reduced motion.
 - **Speech bubble:** real text next to Folio, from `messages/*.json`.
 
 ---

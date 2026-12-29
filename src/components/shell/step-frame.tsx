@@ -22,6 +22,8 @@ type StepFrameProps = {
   mood?: FolioMood;
   folds?: number;
   bird?: boolean;
+  /** The person just achieved something. The only time Folio moves (R-96). */
+  achieved?: boolean;
   /** Above the step: the progress bar on the journey. */
   top?: ReactNode;
   /** Under the progress bar: what is left and what comes next, or the part of the CV on smaller screens. */
@@ -69,6 +71,7 @@ export function StepFrame({
   mood = 'thinking',
   folds = 0,
   bird,
+  achieved,
   top,
   place,
   left,
@@ -145,25 +148,10 @@ export function StepFrame({
                   onClick={() => setOpenKey((cur) => (cur === stepKey ? null : stepKey))}
                   className="group relative shrink-0 -translate-x-[5%] cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
-                  {/* Subtle hand-drawn pencil lightbulb floating above Folio's shoulder */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/coach/pencil/lightbulb.webp"
-                    alt=""
-                    aria-hidden="true"
-                    width={28}
-                    height={28}
-                    className={cn(
-                      'pointer-events-none absolute -top-1.5 left-[5%] size-5 object-contain select-none transition-all duration-200 sm:@md:-top-1 sm:@md:size-7',
-                      coachOpen
-                        ? 'scale-110 -rotate-6 opacity-100'
-                        : 'opacity-70 group-hover:scale-110 group-hover:-rotate-6 group-hover:opacity-100',
-                    )}
-                  />
+                  <Folio mood={mood} folds={folds} bird={bird} celebrate={achieved} size={96} className="size-16 sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
                 </button>
               ) : (
-                <Folio mood={mood} folds={folds} bird={bird} size={96} className="size-16 -translate-x-[5%] sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
+                <Folio mood={mood} folds={folds} bird={bird} celebrate={achieved} size={96} className="size-16 -translate-x-[5%] sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
               )}
               <div className="bg-stage relative mb-2 flex min-w-0 flex-1 flex-col justify-center rounded-panel px-5 py-5 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
                 {about ? (

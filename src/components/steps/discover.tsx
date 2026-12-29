@@ -104,6 +104,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
       question={roundDone ? t('folio.end_of_a_round') : t(`questions.S2_5${kindSuffix(exp)}`)}
       hint={roundDone ? undefined : followsPicks ? t('journey.pick_real_hint') : t(intro)}
       mood={roundDone ? 'happy' : 'thinking'}
+      achieved={roundDone}
       left={undefined}
       ways={
         !roundDone ? (
@@ -254,6 +255,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       question={showDone ? t('folio.line_upgraded') : row ? say(row.question) : t('questions.S2_6')}
       hint={showDone ? undefined : cardIndex === 0 && rowIndex === 0 ? t('folio.level_up_start') : say(card.front)}
       mood={showDone ? 'happy' : 'thinking'}
+      achieved={showDone}
       {...topAt(cardIndex / targets.length)}
       left={t('common.left_small', { n: targets.length - cardIndex })}
       onBack={upgraded || rowIndex > 0 || cardIndex > 0 ? stepBack : frame.onBack}
@@ -390,6 +392,7 @@ export function FlipStep({ entry, state, nav, frame, cv, market }: StepProps) {
       {...frame}
       question={flipped ? t('questions.S2_7') : t('folio.before_the_flip')}
       mood={flipped ? 'proud' : 'thinking'}
+      achieved={flipped}
       onContinue={flipped ? () => nav.finish() : undefined}
     >
       <FlipCard

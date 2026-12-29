@@ -335,6 +335,7 @@ export function LessonStep({ entry, nav, frame }: StepProps) {
       question={atOutro ? say(lesson.outro) : say(lesson.title)}
       hint={atOutro ? undefined : `${t('journey.lesson')} · ${index + 1} / ${lesson.items.length}`}
       mood={atOutro ? 'happy' : 'thinking'}
+      achieved={atOutro}
       onSkip={undefined}
       ways={
         atOutro ? undefined : (

@@ -98,7 +98,7 @@ export function DownloadStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const first = !state.progress.completed.includes(entry.key);
   return (
-    <StepFrame {...frame} question={t('questions.S7_2')} mood="proud" bird onSkip={undefined}>
+    <StepFrame {...frame} question={t('questions.S7_2')} mood="proud" bird achieved onSkip={undefined}>
       <DownloadPanel state={state} onDone={first ? () => nav.finish() : undefined} />
     </StepFrame>
   );

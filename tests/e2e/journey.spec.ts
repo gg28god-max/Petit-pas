@@ -1170,3 +1170,27 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     expect(await flown()).toBe(0);
   });
 });
+
+test.describe('Folio stands still (R-96)', () => {
+  test('moves only for a win, then stops', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await seed(page, at('S2.1', BARISTA));
+    await open(page, '/en/play');
+    const folio = page.locator('#step [data-pose]');
+    const frame = () => folio.locator('img').evaluate((el) => (el as HTMLElement).style.transform);
+    await expect(folio.locator('img')).toHaveCount(1);
+    await folio.hover();
+    const still = await frame();
+    for (let i = 0; i < 8; i++) {
+      await page.waitForTimeout(150);
+      expect(await frame()).toBe(still);
+    }
+    await expect(folio).toHaveAttribute('data-moving', 'false');
+
+    await page.goto('/en/about');
+    await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: at('S7.2'), version: 1 }));
+    await open(page, '/en/play');
+    await expect(folio).toHaveAttribute('data-moving', 'true');
+    await expect(folio).toHaveAttribute('data-moving', 'false', { timeout: 6000 });
+  });
+});

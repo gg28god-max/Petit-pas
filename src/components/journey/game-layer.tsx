@@ -71,7 +71,7 @@ export function GameLayer() {
             className="fixed inset-x-3 bottom-40 z-50 mx-auto flex max-w-md flex-col items-start gap-2 stage-7 bg-stage rounded-panel p-4 shadow-float"
           >
             <p className="font-heading text-sm font-semibold tracking-wide uppercase">{t('journey.milestone')}</p>
-            <FolioSays mood={celebrate.milestone >= 2 ? 'proud' : 'happy'} folds={folds} bird={celebrate.milestone === 4} size={64} live={false}>
+            <FolioSays mood={celebrate.milestone >= 2 ? 'proud' : 'happy'} folds={folds} bird={celebrate.milestone === 4} celebrate size={64} live={false}>
               {t(milestoneKey)}
             </FolioSays>
             <Button size="sm" className="self-end" onClick={() => useUi.getState().setCelebrate(null)}>
