@@ -33,7 +33,7 @@ describe('what an answer writes on the CV (R-109)', () => {
   });
 
   it('names a skill, not the whole list, and nothing when one is taken off', () => {
-    expect(after('S3.6', (s) => void s.skills.push({ skillId: 's.teamwork', status: 'added', order: 99 }))).toEqual({ part: 'skills', text: 'Teamwork' });
+    expect(after('S3.6', (s) => void s.skills.push({ skillId: 's.teamwork', status: 'added', order: 99 }))).toEqual({ part: 'skills', keys: ['s.teamwork'], text: 'Teamwork' });
     expect(after('S3.6', (s) => void s.skills.pop())).toBeUndefined();
   });
 

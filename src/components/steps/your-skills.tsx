@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { Place } from '@/components/cv/fly-to-cv';
 import { ClayIcon } from '@/components/icons/clay-icon';
 import { SENTENCE_ICONS } from '@/components/icons/sentence-icons';
 import { StepFrame } from '@/components/shell/step-frame';
@@ -18,6 +19,7 @@ import { ChoiceCard } from './parts';
 import { useSay } from './say';
 import { SkillPicker } from './skill-picker';
 import type { StepProps } from './types';
+import { useDraft } from './use-draft';
 
 // "Your skills" (PRD R-77): short screens before the cards, for roles with a kit.
 // Tools, topics, what you can do, how you are. Everything is picked; typing is only for a tool we do not have.
@@ -71,7 +73,7 @@ export function KnowledgeStep({ state, nav, frame }: StepProps) {
 type Line = { id: string; text: T; skill: string };
 
 /** Plain sentences to tap. A tapped one shows the name recruiters use, so people learn it without having to know it first. */
-function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]; first: number; picked: string[]; max?: number; onToggle: (id: string) => void }) {
+function SentencePicker({ lines, first, picked, max, flies, onToggle }: { flies: Place; lines: Line[]; first: number; picked: string[]; max?: number; onToggle: (id: string) => void }) {
   const t = useMarketT();
   const say = useSay();
   const play = useSound();
@@ -90,6 +92,7 @@ function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]
             <ChoiceCard
               key={line.id}
               selected={on}
+              flies={flies}
               disabled={full && !on}
               icon={<ClayIcon name={icon} className="size-11" />}
               badge={on ? say(skillById.get(line.skill)!.name) : undefined}
@@ -122,6 +125,7 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
   });
   const [picked, setPicked] = useState<string[]>(state.canDo);
   const own = (id: string) => lines.some((l) => l.id === id);
+  useDraft({ canDo: picked });
   const save = (ids: string[]) => nav.finish((d) => void (d.canDo = ids));
   return (
     <StepFrame
@@ -137,7 +141,7 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(picked)}
       continueDisabled={!picked.some(own)}
     >
-      <SentencePicker lines={lines} first={PAGE} picked={picked} onToggle={(id) => setPicked((p) => toggled(p, id))} />
+      <SentencePicker flies="leads" lines={lines} first={PAGE} picked={picked} onToggle={(id) => setPicked((p) => toggled(p, id))} />
     </StepFrame>
   );
 }
@@ -151,6 +155,8 @@ export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
   const first = kit?.strengths ?? [];
   const lines = [...first.map((id) => skillById.get(id)!), ...peopleSkills.filter((s) => !first.includes(s.id))].map((s) => ({ id: s.id, text: s.says!, skill: s.id }));
   const [picked, setPicked] = useState<string[]>(state.countOn);
+  const say = useSay();
+  useDraft({ skills: picked.map((id) => say(skillById.get(id)!.name)) });
   const save = (ids: string[]) =>
     nav.finish((d: CvState) => {
       d.countOn = ids;
@@ -169,7 +175,7 @@ export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(picked)}
       continueDisabled={picked.length === 0}
     >
-      <SentencePicker lines={lines} first={PAGE} picked={picked} max={MAX_STRENGTHS} onToggle={(id) => setPicked((p) => toggled(p, id))} />
+      <SentencePicker flies="skills" lines={lines} first={PAGE} picked={picked} max={MAX_STRENGTHS} onToggle={(id) => setPicked((p) => toggled(p, id))} />
     </StepFrame>
   );
 }

@@ -5,12 +5,22 @@ import { create } from 'zustand';
 // Runtime-only state: never saved.
 export type NoticeId = 'notice_private' | 'notice_full' | 'notice_other_tab' | 'notice_broken' | 'notice_safari';
 
+export type Draft = {
+  worlds?: string[]; // S2.2
+  skills?: string[]; // S2.4b to S2.4d: names, in the language of the app
+  canDo?: string[]; // S2.4c
+  card?: string; // S2.6: the task getting its details
+};
+
 type UiStore = {
   notices: NoticeId[];
   showNotice: (id: NoticeId) => void;
   dismissNotice: (id: NoticeId) => void;
   cvOpen: boolean; // the "Your CV" sheet on narrow screens
   setCvOpen: (open: boolean) => void;
+  /** What is picked on this screen and not saved yet, so the live panel shows it at once (R-110). */
+  draft: Draft | null;
+  setDraft: (draft: Draft | null) => void;
   toast: { id: number; text: string } | null; // XP and other short messages
   showToast: (text: string) => void;
   /** The section just finished (R-97). It ends by itself, with a tap or a key, or with the next move. */
@@ -32,6 +42,8 @@ export const useUi = create<UiStore>()((set) => ({
   dismissNotice: (id) => set((s) => ({ notices: s.notices.filter((n) => n !== id) })),
   cvOpen: false,
   setCvOpen: (cvOpen) => set({ cvOpen }),
+  draft: null,
+  setDraft: (draft) => set({ draft }),
   toast: null,
   showToast: (text) => set({ toast: { id: next++, text } }),
   party: null,

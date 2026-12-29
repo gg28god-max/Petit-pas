@@ -14,6 +14,7 @@ export const Settings = z.object({
   calmMode: z.boolean(),
   motion: z.enum(['system', 'reduced']),
   menuFolded: z.boolean().default(false), // R-81: the left menu shows icons only
+  jobFolded: z.boolean().default(false), // R-110: the live panel of the job is folded to the same bar
   cvFolded: z.boolean().default(false), // R-86: the CV beside the question is folded to a bar with its parts
 });
 export type Settings = z.infer<typeof Settings>;
@@ -140,6 +141,7 @@ export function defaultSettings(uiLocale: Lang = 'en'): Settings {
     motion: 'system',
     // A first visit starts with only the question; both sides open with a press (R-99). Saved choices win.
     menuFolded: true,
+    jobFolded: false,
     cvFolded: true,
   };
 }

@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { ChipGroup } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
+import { useDraft } from './use-draft';
 
 /** "Pick your best" (R-78): only what the person picked, and the few places the CV has for it. */
 function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state' | 'nav' | 'frame'> & { kind: BestKind; question: string }) {
@@ -23,6 +24,8 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
   const [suggested, setSuggested] = useState(false);
   const full = best.length >= max;
   const items = inGroupOrder(state, kind).map((id) => ({ id, label: say(skillOf(state, id)!.name) }));
+
+  useDraft({ skills: items.filter((x) => best.includes(x.id)).map((x) => x.label) });
 
   return (
     <StepFrame
@@ -60,6 +63,7 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
         {full ? t(suggested ? (picksInAds(state, kind).length ? 'journey.best_suggested_ads' : 'journey.best_suggested') : 'journey.best_full') : ''}
       </p>
       <ChipGroup
+        flies="skills"
         items={items}
         selected={best}
         full={full}

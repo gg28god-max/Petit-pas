@@ -19,6 +19,7 @@ import type { Experience, YearMonth } from '@/store/schema';
 import { ChoiceButton, ChoiceCard, ChoiceList, TextField } from './parts';
 import { RolePicker } from './role-picker';
 import type { StepProps } from './types';
+import { useDraft } from './use-draft';
 
 export const expOf = (state: StepProps['state'], itemId?: string): Experience | undefined => state.experiences.find((e) => e.id === itemId);
 
@@ -26,7 +27,7 @@ export const expOf = (state: StepProps['state'], itemId?: string): Experience | 
 export const kindSuffix = (exp?: Experience) =>
   exp?.choice === 'internship' ? 'i' : exp?.choice === 'family' ? 'h' : exp?.choice === 'project' || exp?.choice === 'school' ? 'p' : exp?.kind === 'paid' ? '' : exp?.kind === 'volunteer' ? 'v' : 'o';
 
-const CHOICE_ICONS: Record<Choice, ClayIconName> = {
+export const CHOICE_ICONS: Record<Choice, ClayIconName> = {
   paid: 'briefcase',
   internship: 'badge',
   odd: 'coin',
@@ -58,6 +59,7 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
           <ChoiceCard
             key={id}
             small="row"
+            flies="tab"
             icon={<ClayIcon name={CHOICE_ICONS[id]} className="size-11" />}
             selected={picked === id}
             onClick={() => nav.finish((d) => choose(experienceHere(d), id))}
@@ -99,6 +101,7 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
   const suffix = kindSuffix(exp);
   const question = t(`questions.S2_2${suffix === 'h' ? 'o' : suffix}`); // not asked for family (R-94)
   const [chosen, setChosen] = useState(() => pickedWorlds(exp));
+  useDraft({ worlds: chosen });
   const toggle = (id: WorldId) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 2 ? [...c, id] : c));
 
   const save = (ids: WorldId[]) =>
@@ -128,6 +131,7 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
             <ChoiceCard
               key={id}
               small="tile"
+              flies="tab"
               selected={chosen.includes(id)}
               disabled={!chosen.includes(id) && chosen.length >= 2}
               icon={<ClayIcon name={WORLD_ICONS[id]} className="size-11" />}

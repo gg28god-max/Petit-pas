@@ -353,7 +353,7 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
       fr: ['promeneur chien', 'garde chien', 'garde chat', 'animaux', 'gardiennage animaux'],
     },
     decks: ['caring'],
-    skills: ['s.reliability', 's.responsibility', 's.patience'],
+    skills: ['h.animal-care', 's.reliability', 's.responsibility', 's.patience'],
     kindHint: 'other',
   },
 };
@@ -524,7 +524,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['entrepot', 'manutention', 'manutentionnaire', 'logistique', 'boites', 'colis', 'magasinier', 'magasiniere'],
     },
     decks: ['shops'],
-    skills: ['h.receiving', 'h.stocking', 'h.inventory', 's.organization', 's.reliability'],
+    skills: ['h.packing', 'h.receiving', 'h.stocking', 'h.inventory', 's.organization', 's.reliability'],
     kindHint: 'paid',
   },
   {
@@ -537,7 +537,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['commandes', 'emballage', 'emballeur', 'emballeuse', 'colis', 'scanneur', 'entrepot'],
     },
     decks: ['shops'],
-    skills: ['h.inventory', 'h.stocking', 's.attention-to-detail', 's.time-management'],
+    skills: ['h.packing', 'h.inventory', 'h.stocking', 's.attention-to-detail', 's.time-management'],
     kindHint: 'paid',
   },
   {
@@ -553,7 +553,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['expedition', 'reception', 'quai', 'livraisons', 'colis', 'bons de livraison'],
     },
     decks: ['shops', 'office'],
-    skills: ['h.receiving', 'h.inventory', 'h.data-entry', 's.organization', 's.attention-to-detail'],
+    skills: ['h.packing', 'h.receiving', 'h.inventory', 'h.data-entry', 's.organization', 's.attention-to-detail'],
     kindHint: 'paid',
   },
   {
@@ -566,7 +566,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['chariot elevateur', 'lift', 'palettes', 'transpalette', 'entrepot'],
     },
     decks: ['shops'],
-    skills: ['h.receiving', 'h.stocking', 's.responsibility', 's.attention-to-detail'],
+    skills: ['h.forklift', 'h.receiving', 'h.stocking', 's.responsibility', 's.attention-to-detail'],
     kindHint: 'paid',
   },
   {
@@ -582,7 +582,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['livraison', 'chauffeur', 'camionnette', 'uber eats', 'coursier', 'coursiere', 'colis', 'velo', 'conduire'],
     },
     decks: ['shops'],
-    skills: ['s.time-management', 's.reliability', 's.customer-service', 's.organization'],
+    skills: ['h.deliveries', 'h.driving', 's.time-management', 's.reliability', 's.customer-service', 's.organization'],
     kindHint: 'paid',
   },
   {
@@ -598,7 +598,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['chauffeur poids lourd', 'classe 1', 'classe 3', 'transport', 'routier', 'camion'],
     },
     decks: ['shops'],
-    skills: ['s.reliability', 's.responsibility', 's.time-management', 's.planning'],
+    skills: ['h.driving', 'h.deliveries', 's.reliability', 's.responsibility', 's.time-management', 's.planning'],
     kindHint: 'paid',
   },
   {
@@ -1035,7 +1035,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['veterinaire', 'animaux', 'toilettage', 'spca', 'clinique animaux'],
     },
     decks: ['caring'],
-    skills: ['h.cleaning-standards', 's.empathy', 's.patience', 's.attention-to-detail'],
+    skills: ['h.animal-care', 'h.cleaning-standards', 's.empathy', 's.patience', 's.attention-to-detail'],
     kindHint: 'paid',
   },
 
@@ -1082,7 +1082,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['reparations', 'bricolage', 'entretien general', 'maintenance', 'batiment'],
     },
     decks: ['shops'],
-    skills: ['s.problem-solving', 's.reliability', 's.attention-to-detail', 's.initiative'],
+    skills: ['h.hand-tools', 's.problem-solving', 's.reliability', 's.attention-to-detail', 's.initiative'],
     kindHint: 'paid',
   },
   {
@@ -1114,7 +1114,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['chantier', 'renovation', 'charpentier', 'menuisier', 'batiment', 'couvreur', 'macon'],
     },
     decks: ['shops'],
-    skills: ['s.teamwork', 's.reliability', 's.attention-to-detail', 's.problem-solving'],
+    skills: ['h.hand-tools', 's.teamwork', 's.reliability', 's.attention-to-detail', 's.problem-solving'],
     kindHint: 'paid',
   },
   {
@@ -1127,7 +1127,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['peinture', 'peintre', 'murs', 'platre', 'renovation'],
     },
     decks: ['shops'],
-    skills: ['s.attention-to-detail', 's.time-management', 's.reliability'],
+    skills: ['h.hand-tools', 's.attention-to-detail', 's.time-management', 's.reliability'],
     kindHint: 'paid',
   },
   {
@@ -1140,7 +1140,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['electricite', 'electricien', 'electricienne', 'cablage', 'dep'],
     },
     decks: ['shops'],
-    skills: ['s.attention-to-detail', 's.problem-solving', 's.learning-agility', 's.responsibility'],
+    skills: ['h.hand-tools', 's.attention-to-detail', 's.problem-solving', 's.learning-agility', 's.responsibility'],
     kindHint: 'paid',
   },
   {
@@ -1153,7 +1153,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['plomberie', 'plombier', 'tuyauterie', 'chauffage'],
     },
     decks: ['shops'],
-    skills: ['s.problem-solving', 's.learning-agility', 's.reliability'],
+    skills: ['h.hand-tools', 's.problem-solving', 's.learning-agility', 's.reliability'],
     kindHint: 'paid',
   },
   {
@@ -1166,7 +1166,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['mecanique', 'garage', 'pneus', 'auto', 'voiture', 'velo', 'mecanicien'],
     },
     decks: ['shops'],
-    skills: ['s.problem-solving', 's.attention-to-detail', 's.reliability'],
+    skills: ['h.hand-tools', 's.problem-solving', 's.attention-to-detail', 's.reliability'],
     kindHint: 'paid',
   },
   {
@@ -1195,7 +1195,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['jardinier', 'jardiniere', 'pelouse', 'espaces verts', 'horticulture', 'deneigement', 'gazon'],
     },
     decks: ['shops'],
-    skills: ['s.reliability', 's.teamwork', 's.time-management', 's.attention-to-detail'],
+    skills: ['h.gardening', 's.reliability', 's.teamwork', 's.time-management', 's.attention-to-detail'],
     kindHint: 'paid',
   },
   {
@@ -1211,7 +1211,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['ferme', 'recolte', 'serre', 'agriculture', 'cueillette', 'maraicher'],
     },
     decks: ['shops'],
-    skills: ['s.reliability', 's.teamwork', 's.adaptability'],
+    skills: ['h.gardening', 's.reliability', 's.teamwork', 's.adaptability'],
     kindHint: 'paid',
   },
   {
@@ -1224,7 +1224,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['securite', 'gardien', 'gardienne', 'surveillance', 'patrouille', 'bsp', 'portier'],
     },
     decks: ['shops', 'office'],
-    skills: ['s.calm-under-pressure', 's.conflict-resolution', 's.reliability', 's.responsibility'],
+    skills: ['h.security-monitoring', 's.calm-under-pressure', 's.conflict-resolution', 's.reliability', 's.responsibility'],
     kindHint: 'paid',
   },
   {
@@ -1237,7 +1237,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['coiffure', 'coiffeuse', 'coiffeur', 'barbier', 'esthetique', 'salon', 'spa'],
     },
     decks: ['shops'],
-    skills: ['s.customer-service', 'h.cleaning-standards', 'h.scheduling', 's.communication'],
+    skills: ['h.beauty-care', 's.customer-service', 'h.cleaning-standards', 'h.scheduling', 's.communication'],
     kindHint: 'paid',
   },
   {
@@ -1535,7 +1535,7 @@ const EXTRA_ROLES: CatalogRole[] = [
       fr: ['spca', 'refuge', 'chiens', 'chats', 'animaux'],
     },
     decks: ['caring'],
-    skills: ['h.cleaning-standards', 's.empathy', 's.reliability', 's.patience'],
+    skills: ['h.animal-care', 'h.cleaning-standards', 's.empathy', 's.reliability', 's.patience'],
     kindHint: 'volunteer',
   },
   {

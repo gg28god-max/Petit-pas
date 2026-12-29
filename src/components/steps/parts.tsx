@@ -2,6 +2,7 @@
 
 import { Check } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
+import { flyToCv, type Place } from '@/components/cv/fly-to-cv';
 import { Chip } from '@/components/ui/chip';
 import { cn } from '@/lib/utils';
 
@@ -20,6 +21,7 @@ export function ChoiceCard({
   badge,
   lang,
   small,
+  flies,
 }: {
   selected?: boolean;
   disabled?: boolean;
@@ -30,6 +32,8 @@ export function ChoiceCard({
   lang?: string;
   /** `tile`: a low tile. `row`: the same, but one row when there is room (needs an @container around it). */
   small?: 'tile' | 'row';
+  /** Where a picked card goes in the live panel (R-110). */
+  flies?: Place;
 }) {
   return (
     <button
@@ -37,7 +41,10 @@ export function ChoiceCard({
       disabled={disabled}
       lang={lang}
       aria-pressed={selected}
-      onClick={onClick}
+      onClick={(e) => {
+        if (flies && !selected) flyToCv(e.currentTarget, flies);
+        onClick();
+      }}
       className={cn(
         'edge group relative flex min-h-[8.25rem] w-full cursor-pointer flex-col justify-start gap-3.5 rounded-card bg-card p-5 text-left transition-[background-color,transform,opacity] duration-150 select-none',
         'hover:bg-accent active:translate-y-px',
@@ -167,6 +174,7 @@ export function ChoiceList({ children, label }: { children: ReactNode; label?: s
 /** Toggle chips for "pick any" questions. */
 export function ChipGroup<T extends string>({
   items,
+  flies,
   selected,
   onToggle,
   label,
@@ -174,6 +182,8 @@ export function ChipGroup<T extends string>({
   full: isFull,
 }: {
   items: Array<{ id: T; label: string }>;
+  /** Where a picked chip goes in the live panel (R-110). */
+  flies?: Place;
   selected: readonly T[];
   onToggle: (id: T) => void;
   label?: string;
@@ -187,7 +197,7 @@ export function ChipGroup<T extends string>({
       {items.map((item) => {
         const on = selected.includes(item.id);
         return (
-          <Chip key={item.id} selected={on} disabled={!on && full} onSelectedChange={() => onToggle(item.id)}>
+          <Chip key={item.id} selected={on} disabled={!on && full} onClick={(e) => void (flies && !on && flyToCv(e.currentTarget, flies))} onSelectedChange={() => onToggle(item.id)}>
             {item.label}
           </Chip>
         );

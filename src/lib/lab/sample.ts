@@ -4,6 +4,9 @@ import { kitForRole } from '@/lib/kits';
 import { ALL_STEPS } from '@/lib/journey/steps';
 import { CvState, type CvState as State } from '@/store/schema';
 
+/** Sample jobs in "Computers and technology"; the others are in "Art, design and media". */
+const TECH = new Set(['support', 'webdev', 'software-dev', 'qa-tester', 'data-analyst']);
+
 /** A sample CV opened on one step, so a review link shows a change at once. `job` is a role with its own skills: "support", "ux-designer". `jobs`: how many of them. */
 export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
   const def = ALL_STEPS.find((d) => d.id === stepId);
@@ -14,7 +17,7 @@ export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
   if (kit) {
     const cards = kit.cards.map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
     s.certificates = []; // the sample's own goes with its café job
-    s.experiences = Array.from({ length: Math.min(Math.max(Math.trunc(jobs) || 1, 1), 5) }, (_, i) => ({ ...first, id: i ? `${first.id}${i}` : first.id, decks: ['digital'], worlds: ['digital'], roleId: job, current: false, cards }));
+    s.experiences = Array.from({ length: Math.min(Math.max(Math.trunc(jobs) || 1, 1), 5) }, (_, i) => ({ ...first, id: i ? `${first.id}${i}` : first.id, decks: ['digital'], worlds: [TECH.has(job!) ? 'tech' : 'digital'], roleId: job, current: false, cards }));
     s.skills = [];
     s.tools = [];
     // Something to choose from on "pick your best".

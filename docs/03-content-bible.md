@@ -249,6 +249,22 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | kind_hint | Paid or not, it counts. | Payée ou non, chaque expérience compte. |
 | world_hint | Pick the closest one, or two. | Choisissez le plus proche, ou deux. |
 | lines_full | Your CV shows 4 tasks here. We keep the others, and you can swap them later. | Votre CV montre 4 tâches ici. Nous gardons les autres, et vous pourrez les échanger plus tard. |
+| panel_job | This job | Cet emploi |
+| panel_exp | This experience | Cette expérience |
+| panel_full | Full CV | CV complet |
+| panel_pick | Your pick goes here | Votre choix ira ici |
+| panel_title | Your job title goes here | Votre titre de poste ira ici |
+| panel_role | Your role goes here | Votre rôle ira ici |
+| panel_then | Then where and when | Puis le lieu et les dates |
+| panel_where | Where and when | Lieu et dates |
+| panel_leads | This leads to tasks like | Cela mène à des tâches comme |
+| panel_choose | You choose what goes on your CV. | Vous choisissez ce qui va sur votre CV. |
+| panel_first | Your first task goes here | Votre première tâche ira ici |
+| panel_next | Your next task goes here | Votre prochaine tâche ira ici |
+| panel_room | Room for {n} more after this | Encore de la place pour {n} après celle-ci |
+| panel_skills | Skills you picked | Compétences choisies |
+| panel_skills_cv | Skills for your CV | Compétences pour votre CV |
+| panel_skills_empty | Your picks go here | Vos choix iront ici |
 | picked_world | This helps us suggest tasks. You choose which ones go on your CV. | Cela nous aide à proposer des tâches. Vous choisirez celles qui iront sur votre CV. |
 | picked_can | We'll ask about these tasks first. You choose which ones go on your CV. | Nous commencerons par ces tâches. Vous choisirez celles qui iront sur votre CV. |
 | picked_skills | We'll keep these. Later, you choose what goes on your CV. | Nous les gardons. Plus tard, vous choisirez ce qui ira sur votre CV. |
@@ -605,7 +621,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 |---|---|---|
 | S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Off for now (29 Dec 2026). Only before the first experience, before S2.1. One sheet with three notes (R-93): `s2_1` to `s2_3`. Hint: `intro_work` |
 | S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project`. Hint: `kind_hint` (R-108) |
-| S2.2 | What type of work was it? / Dans quel domaine avez-vous travaillé ? | A paid job. It asks for the kind of work, not the employer: "Where did you work?" confused people. Hint: `world_hint`, and `picked_world` above "Continue" once a place is picked (R-109). The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
+| S2.2 | What type of work was it? / Dans quel domaine avez-vous travaillé ? | A paid job. It asks for the kind of work, not the employer: "Where did you work?" confused people. Hint: `world_hint`, and `picked_world` above "Continue" once a place is picked, where the live panel can't be seen (R-109, R-110: `panel_…`). The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | What type of volunteer work was it? / Dans quel domaine avez-vous fait du bénévolat ? | The same question, for volunteering |
 | S2.2i | What type of work did you do in your internship? / Dans quel domaine avez-vous fait votre stage ? | The same question, for an internship |
 | S2.2p | What was your project about? / Sur quoi portait votre projet ? | The same question, for a personal project |
@@ -1073,7 +1089,7 @@ Each deck lists its world tile, cards, card-only chip rows, roles and "I'm stuck
 | C07 | You cared for a family member who was sick or had a disability. / Vous preniez soin d'un membre de la famille malade ou en situation de handicap. | En: **Provided / Provide** · `daily care for a family member[ {C07.need}]`<br>Fr: `Soins quotidiens à un membre de la famille[ {C07.need}]` | C07.need | s.empathy, s.patience, s.responsibility |
 | C08 | You coached or led a kids' activity. / Vous encadriez une activité pour les jeunes. | En: **Coached / Coach** · `{C08.what\|a youth activity}[ {often}]`<br>Fr: `Encadrement {C08.what\|d'une activité jeunesse}[, {often}]` | C08.what, often | h.youth-activities, s.leadership, s.mentoring |
 | C09 | You helped newcomers settle in. / Vous avez aidé des personnes nouvellement arrivées à s'installer. | En: **Helped / Help** · `newcomers settle in[, including {C09.tasks}]`<br>Fr: `Accompagnement de personnes nouvellement arrivées[ : {C09.tasks}]` | C09.tasks | s.intercultural, s.empathy, s.communication |
-| C10 | You took care of pets or animals. / Vous vous occupiez d'animaux. | En: **Cared for / Care for** · `{C10.what\|animals}[ {often}]`<br>Fr: `Soins {C10.what\|aux animaux}[, {often}]` | C10.what, often | s.reliability, s.responsibility |
+| C10 | You took care of pets or animals. / Vous vous occupiez d'animaux. | En: **Cared for / Care for** · `{C10.what\|animals}[ {often}]`<br>Fr: `Soins {C10.what\|aux animaux}[, {often}]` | C10.what, often | h.animal-care, s.reliability, s.responsibility |
 | C11 | You kept a busy household organized. / Vous organisiez la vie d'une maison bien remplie. | En: **Coordinated / Coordinate** · `{C11.what\|family schedules}[ for {caring.household}]`<br>Fr: `Coordination {C11.what\|des horaires familiaux}[ {caring.household}]` · *France:* `Coordination {C11.what\|des emplois du temps familiaux}[ {caring.household}]` | C11.what, caring.household | s.organization, s.planning, s.multitasking |
 | C12 | You taught someone to use a phone or computer. / Vous avez appris à quelqu'un à utiliser un téléphone ou un ordinateur. | En: **Taught / Teach** · `{C12.who\|an older relative} to use {C12.what\|a smartphone}`<br>Fr: `Initiation {C12.who\|d'une personne âgée de la famille} {C12.what\|à l'utilisation d'un téléphone intelligent}` · *France:* `Initiation {C12.who\|d'une personne âgée de la famille} {C12.what\|à l'utilisation d'un smartphone}` | C12.who, C12.what | s.patience, s.mentoring, h.tech-support |
 
@@ -1519,6 +1535,84 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 - UP7 + trees + small → "Collected data on trees and plants in a team of 2 to 5" / « Collecte de données sur les arbres et les plantes, au sein d'une équipe de 2 à 5 personnes »
 - UP8 + garden → "Helped organize a community garden" / « Participation à l'organisation d'un jardin communautaire » · *France:* « Participation à l'organisation d'un jardin partagé »
 
+### 8.8 First cards for each type of work
+
+The type of work picked at S2.2 decides the first cards (PRD R-111). A place in this table starts with these cards, in this order, then its deck follows. A place that is not here starts with its deck: shops, office and "Art, design and media" already fit. "Something else" starts with everyday cards.
+
+| Type of work | Deck | First cards |
+|---|---|---|
+| tech | digital | IT1, IT2, D05, D06, D11, T03 |
+| hotels | shops | HO1, HO2, HO3, CL1, U07, R02 |
+| teaching | school | S04, U06, S07, C08, S03, T01 |
+| childcare | caring | C01, S07, S04, C08, C05, U15 |
+| health | caring | C02, C07, C05, O11, U15, U01 |
+| warehouse | universal | R10, WH1, WH2, WH3, U04, U15 |
+| driving | universal | DL1, DL2, DL4, DL3, U15, U05 |
+| trades | universal | TR1, TR2, TR4, TR3, U15, U03 |
+| cleaning | universal | CL1, CL2, CL3, U08, U15, U10 |
+| nature | universal | NA1, NA2, NA3, TR2, C10, UP8 |
+| animals | caring | C10, AN1, AN2, O06, U08, U15 |
+| beauty | shops | BE1, BE2, O02, BE3, R02, R06 |
+| security | universal | SE1, SE2, R11, SE3, U01, O01 |
+| events | school | S03, O09, D01, S09, U14, S08 |
+
+**Cards that are in no deck.** They belong to the deck of their type of work.
+
+| ID | Card front (En / Fr) | CV line | Rows | Skills |
+|---|---|---|---|---|
+| HO1 | You welcomed guests when they arrived or left. / Vous accueilliez les gens à leur arrivée ou à leur départ. | En: **Checked / Check** · `guests in and out[ {when}]`<br>Fr: `Accueil de la clientèle à l'arrivée et au départ[, {when}]` | when | h.phone-reception, s.customer-service, s.communication |
+| HO2 | You took or changed bookings. / Vous preniez ou modifiiez des réservations. | En: **Managed / Manage** · `guest bookings[ {HO2.how}][ {often}]`<br>Fr: `Gestion de réservations[ {HO2.how}][, {often}]` | HO2.how, often | h.scheduling, s.customer-service, s.attention-to-detail |
+| HO3 | You told visitors what to see, eat or do. / Vous conseilliez aux touristes quoi voir, manger ou faire. | En: **Recommended / Recommend** · `local places and activities to visitors[ {when}]`<br>Fr: `Conseils aux touristes sur les lieux et les activités de la région[, {when}]` | when | s.customer-service, s.communication, s.intercultural |
+| WH1 | You packed orders or put labels on them. / Vous emballiez ou étiquetiez des commandes. | En: **Packed / Pack** · `orders for shipping[ {team}][ {often}]`<br>Fr: `Emballage et étiquetage de commandes[, {team}][, {often}]` | team, often | h.packing, s.attention-to-detail |
+| WH2 | You loaded, unloaded or moved goods. / Vous chargiez, déchargiez ou déplaciez des marchandises. | En: **Loaded and unloaded / Load and unload** · `goods[ with {WH2.tool}][ {team}]`<br>Fr: `Chargement et déchargement de marchandises[ {WH2.tool}][, {team}]` | WH2.tool, team | h.receiving, s.teamwork |
+| WH3 | You worked on a production line. / Vous travailliez sur une chaîne de production. | En: **Worked / Work** · `on a production line[ {team}][ {when}]`<br>Fr: `Travail sur une chaîne de production[, {team}][, {when}]` | team, when | s.teamwork, s.reliability |
+| DL1 | You delivered parcels, meals or groceries. / Vous livriez des colis, des repas ou des courses. | En: **Delivered / Deliver** · `{DL1.what\|orders}[ {DL1.how}][ {often}]`<br>Fr: `Livraison {DL1.what\|de commandes}[ {DL1.how}][, {often}]` | DL1.what, DL1.how, often | h.deliveries, s.reliability, s.time-management |
+| DL2 | You drove people from one place to another. / Vous conduisiez des gens d'un endroit à un autre. | En: **Drove / Drive** · `people safely to their destination[ {when}]`<br>Fr: `Transport de personnes en toute sécurité[, {when}]` | when | h.driving, s.customer-service, s.responsibility |
+| DL3 | You checked a vehicle before you drove it. / Vous vérifiiez un véhicule avant de le conduire. | En: **Checked / Check** · `vehicles before each trip[ ({DL3.what})]`<br>Fr: `Vérification des véhicules avant chaque trajet[ ({DL3.what})]` | DL3.what | h.driving, s.attention-to-detail, s.responsibility |
+| DL4 | You planned a route to save time. / Vous planifiiez un trajet pour gagner du temps. | En: **Planned / Plan** · `routes to save time[ {often}]`<br>Fr: `Planification de trajets pour gagner du temps[, {often}]` | often | s.planning, s.time-management |
+| TR1 | You built, installed or repaired something. / Vous avez construit, installé ou réparé quelque chose. | En: **Installed and repaired / Install and repair** · `{TR1.what\|equipment}[ {team}]`<br>Fr: `Installation et réparation {TR1.what\|d'équipements}[, {team}]` | TR1.what, team | h.hand-tools, s.problem-solving |
+| TR2 | You used hand tools or power tools. / Vous utilisiez des outils manuels ou électriques. | En: **Used / Use** · `hand and power tools safely[ {often}]`<br>Fr: `Utilisation d'outils manuels et électriques en toute sécurité[, {often}]` | often | h.hand-tools, s.responsibility |
+| TR3 | You painted or finished a room. / Vous avez peint ou fini une pièce. | En: **Painted and finished / Paint and finish** · `rooms and walls[ {team}]`<br>Fr: `Peinture et finition de pièces et de murs[, {team}]` | team | h.hand-tools, s.attention-to-detail |
+| TR4 | You measured, cut or prepared materials. / Vous mesuriez, coupiez ou prépariez des matériaux. | En: **Measured and cut / Measure and cut** · `materials to size[ {team}]`<br>Fr: `Mesure et coupe de matériaux[, {team}]` | team | h.hand-tools, s.attention-to-detail |
+| CL1 | You cleaned homes, rooms or offices. / Vous nettoyiez des logements, des chambres ou des bureaux. | En: **Cleaned / Clean** · `{CL1.where\|rooms and shared spaces}[ {often}]`<br>Fr: `Nettoyage {CL1.where\|de pièces et d'espaces communs}[, {often}]` | CL1.where, often | h.cleaning-standards, s.reliability, s.attention-to-detail |
+| CL2 | You used cleaning products or machines safely. / Vous utilisiez des produits ou des machines de nettoyage en toute sécurité. | En: **Used / Use** · `cleaning products and equipment safely[ {often}]`<br>Fr: `Utilisation de produits et d'appareils de nettoyage en toute sécurité[, {often}]` | often | h.cleaning-standards, s.responsibility |
+| CL3 | You refilled supplies like soap, paper or towels. / Vous remettiez du savon, du papier ou des serviettes. | En: **Restocked / Restock** · `soap, paper and other supplies[ {often}]`<br>Fr: `Réapprovisionnement en savon, en papier et en autres fournitures[, {often}]` | often | s.organization, s.attention-to-detail |
+| NA1 | You planted, watered or harvested. / Vous plantiez, arrosiez ou récoltiez. | En: **Planted and harvested / Plant and harvest** · `{NA1.what\|crops}[ {team}]`<br>Fr: `Plantation et récolte {NA1.what\|de végétaux}[, {team}]` | NA1.what, team | h.gardening, s.reliability |
+| NA2 | You mowed lawns or cared for a garden. / Vous tondiez des pelouses ou entreteniez un jardin. | En: **Maintained / Maintain** · `lawns and gardens[ {often}]`<br>Fr: `Entretien de pelouses et de jardins[, {often}]` | often | h.gardening, s.reliability |
+| NA3 | You worked outside in all kinds of weather. / Vous travailliez dehors par tous les temps. | En: **Worked / Work** · `outdoors in all weather[ {team}]`<br>Fr: `Travail en plein air par tous les temps[, {team}]` | team | s.adaptability, s.reliability |
+| AN1 | You kept cages, stalls or kennels clean. / Vous nettoyiez des cages, des enclos ou des chenils. | En: **Cleaned / Clean** · `animal living areas[ {often}]`<br>Fr: `Nettoyage des espaces de vie des animaux[, {often}]` | often | h.animal-care, h.cleaning-standards, s.reliability |
+| AN2 | You noticed when an animal was sick or stressed. / Vous remarquiez quand un animal était malade ou stressé. | En: **Watched / Watch** · `animals for signs of illness or stress[ {often}]`<br>Fr: `Repérage des signes de maladie ou de stress chez des animaux[, {often}]` | often | h.animal-care, s.attention-to-detail, s.empathy |
+| BE1 | You did people's hair, nails or makeup. / Vous faisiez des coiffures, des manucures ou des maquillages. | En: **Provided / Provide** · `{BE1.what\|beauty services}[ {when}]`<br>Fr: `Réalisation {BE1.what\|de soins de beauté}[, {when}]` | BE1.what, when | h.beauty-care, s.customer-service, s.attention-to-detail |
+| BE2 | You asked clients what they wanted, and gave advice. / Vous demandiez aux gens ce qu'ils voulaient, et vous les conseilliez. | En: **Advised / Advise** · `clients on styles and products[ {often}]`<br>Fr: `Conseils à la clientèle sur les styles et les produits[, {often}]` | often | s.customer-service, s.active-listening, s.communication |
+| BE3 | You cleaned and disinfected tools between appointments. / Vous nettoyiez et désinfectiez les outils entre les rendez-vous. | En: **Cleaned and disinfected / Clean and disinfect** · `tools between appointments`<br>Fr: `Nettoyage et désinfection des outils entre les rendez-vous` | | h.cleaning-standards, s.responsibility |
+| SE1 | You watched over a place or an entrance. / Vous surveilliez un lieu ou une entrée. | En: **Monitored / Monitor** · `{SE1.where\|buildings and entrances}[ {when}]`<br>Fr: `Surveillance {SE1.where\|de bâtiments et d'entrées}[, {when}]` | SE1.where, when | h.security-monitoring, s.responsibility, s.attention-to-detail |
+| SE2 | You did rounds to check that all was well. / Vous faisiez des rondes pour vérifier que tout allait bien. | En: **Patrolled / Patrol** · `the site to spot problems early[ {when}]`<br>Fr: `Rondes de surveillance pour repérer rapidement les problèmes[, {when}]` | when | h.security-monitoring, s.reliability, s.attention-to-detail |
+| SE3 | You wrote down what happened during your shift. / Vous notiez ce qui s'était passé pendant votre quart de travail. · *France:* Vous notiez ce qui s'était passé pendant votre service. | En: **Wrote / Write** · `clear incident reports[ {often}]`<br>Fr: `Rédaction de rapports d'incident clairs[, {often}]` | often | h.report-writing, s.attention-to-detail |
+
+**Card-only rows**
+
+| Row | Question (En / Fr) | Chips: En → Fr | Extra |
+|---|---|---|---|
+| HO2.how | How? / Comment ? | phone: by phone → par téléphone · online: online → en ligne · desk: at the front desk → à la réception | |
+| WH2.tool | With what? / Avec quoi ? | jack: a pallet jack → avec un transpalette (label: Transpalette) · forklift: a forklift → avec un chariot élévateur (label: Chariot élévateur) · cart: a hand truck → avec un diable (label: Diable) | Skills: forklift h.forklift |
+| DL1.what | What did you deliver? / Que livriez-vous ? | parcels: parcels → de colis (label: Colis) · meals: meals → de repas (label: Repas) · groceries: groceries → de courses (label: Courses) | |
+| DL1.how | How? / Comment ? | car: by car or van → en voiture ou en camionnette · bike: by bike → à vélo · truck: by truck → en camion · foot: on foot → à pied | Skills: car h.driving · truck h.driving |
+| DL3.what | What did you check? / Que vérifiiez-vous ? | safety: lights, brakes and tires → éclairage, freins et pneus · load: the load → chargement | |
+| TR1.what | What was it? / C'était quoi ? | furniture: furniture → de meubles (label: Meubles) · doors: doors and windows → de portes et de fenêtres (label: Portes et fenêtres) · plumbing: plumbing fixtures → d'appareils de plomberie (label: Plomberie) · machines: machines → de machines (label: Machines) | |
+| CL1.where | Where? / Où ? | homes: private homes → de logements (label: Logements) · hotel: hotel rooms → de chambres d'hôtel (label: Chambres d'hôtel) · offices: offices → de bureaux (label: Bureaux) · public: public buildings → de bâtiments publics (label: Bâtiments publics) | |
+| NA1.what | What did you grow? / Que faisiez-vous pousser ? | vegetables: vegetables → de légumes (label: Légumes) · fruit: fruit → de fruits (label: Fruits) · flowers: flowers → de fleurs (label: Fleurs) | |
+| BE1.what | Which ones? / Lesquels ? | hair: haircuts and styling → de coupes et de coiffures (label: Coupes et coiffures) · nails: nail care → de manucures (label: Manucures) · makeup: makeup services → de maquillages (label: Maquillages) | |
+| SE1.where | Where? / Où ? | store: a store → d'un magasin (label: Magasin) · event: public events → d'événements publics (label: Événements) · building: an office building → d'un immeuble de bureaux (label: Immeuble de bureaux) | |
+
+**Samples (used in tests)**
+
+- WH2 + forklift + small → "Loaded and unloaded goods with a forklift in a team of 2 to 5" / « Chargement et déchargement de marchandises avec un chariot élévateur, au sein d'une équipe de 2 à 5 personnes »
+- DL1 + meals + bike + daily → "Delivered meals by bike daily" / « Livraison de repas à vélo, au quotidien »
+- TR1 with no chip → "Installed and repaired equipment" / « Installation et réparation d'équipements »
+- CL1 + hotel + daily → "Cleaned hotel rooms daily" / « Nettoyage de chambres d'hôtel, au quotidien »
+- BE1 with no chip → "Provided beauty services" / « Réalisation de soins de beauté »
+- SE1 + event + weekends → "Monitored public events on weekends" / « Surveillance d'événements publics, les fins de semaine » · *France:* « Surveillance d'événements publics, le week-end »
+
 ---
 
 ## 9. Stage 3: superpowers and tools
@@ -1624,7 +1718,7 @@ The last column is what people tap at S2.4d.
 | s.teamwork | Teamwork | Travail d'équipe | I work well with others / Je travaille bien avec les autres |
 | s.time-management | Time management | Gestion du temps | I finish things on time / Je termine les choses à temps |
 
-### 10.2 Hard skills (101), by group for the S3.4 grid
+### 10.2 Hard skills (110), by group for the S3.4 grid
 
 | Group (En / Fr) | ID | En | Fr |
 |---|---|---|---|
@@ -1684,6 +1778,8 @@ The last column is what people tap at S2.4d.
 | | h.youth-activities | Youth activity leadership | Animation d'activités jeunesse |
 | | h.translation | Translation and interpreting | Traduction et interprétation |
 | | h.first-aid | First aid | Premiers soins · *France:* Premiers secours |
+| | h.animal-care | Animal care | Soins aux animaux |
+| | h.beauty-care | Hair and beauty care | Coiffure et soins de beauté |
 | Events and speaking / Événements et prise de parole | h.event-planning | Event planning | Organisation d'événements |
 | | h.fundraising | Fundraising | Collecte de fonds |
 | | h.public-speaking | Public speaking | Prise de parole en public |
@@ -1691,6 +1787,13 @@ The last column is what people tap at S2.4d.
 | Stock and upkeep / Stocks et entretien | h.stocking | Shelf stocking | Remplissage des tablettes · *France:* Mise en rayon |
 | | h.receiving | Receiving deliveries | Réception de marchandises |
 | | h.cleaning-standards | Cleaning and sanitation | Entretien et salubrité · *France:* Nettoyage et hygiène des locaux |
+| | h.packing | Packing and shipping | Emballage et expédition |
+| | h.forklift | Forklift operation | Conduite de chariot élévateur |
+| | h.deliveries | Deliveries | Livraison |
+| | h.driving | Driving | Conduite de véhicules |
+| | h.hand-tools | Hand and power tools | Outils manuels et électriques |
+| | h.gardening | Gardening and groundskeeping | Jardinage et entretien d'espaces verts |
+| | h.security-monitoring | Site monitoring and patrols | Surveillance et rondes |
 | Computers and IT / Informatique | h.documentation | Technical documentation | Documentation technique |
 | | h.windows ✱ | Windows | Windows |
 | | h.macos ✱ | macOS | macOS |

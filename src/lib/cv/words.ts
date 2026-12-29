@@ -36,13 +36,13 @@ export function cvWords(state: CvState, view: CvView): CvWord[] {
 }
 
 /** What just landed on the CV: the first new or changed words, with the names beside them in a list. Undefined when nothing new is written. */
-export function landed(before: readonly CvWord[], after: readonly CvWord[]): Pick<CvWord, 'part' | 'text'> | undefined {
+export function landed(before: readonly CvWord[], after: readonly CvWord[]): (Pick<CvWord, 'part' | 'text'> & { keys: string[] }) | undefined {
   const id = (w: CvWord) => `${w.part} ${w.key} ${w.text}`;
   const had = new Set(before.map(id));
   const fresh = after.filter((w) => !had.has(id(w)));
   const first = fresh[0];
   if (!first) return undefined;
-  return { part: first.part, text: first.list ? fresh.filter((w) => w.part === first.part).map((w) => w.text).join(', ') : first.text };
+  return { part: first.part, keys: fresh.map((w) => w.key), text: first.list ? fresh.filter((w) => w.part === first.part).map((w) => w.text).join(', ') : first.text };
 }
 
 /** One short line for each part that has something in it, for the folded CV: the name, the job titles, the skills. */

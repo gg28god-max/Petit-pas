@@ -25,6 +25,7 @@ import { frScreen } from '@/lib/typography';
 import { expOf, kindSuffix } from './experience';
 import { PaperSnippet } from './paper-snippet';
 import { useSay } from './say';
+import { useDraft } from './use-draft';
 import { SkillTicks } from './skill-ticks';
 import type { StepProps } from './types';
 
@@ -206,6 +207,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const cardId = targets[cardIndex];
   const card = cardId ? cardFor(exp, cardId) : undefined;
   const answer = exp?.cards.find((c) => c.cardId === cardId);
+  useDraft({ card: cardId });
   const picks = answer?.picks ?? {};
   const used = Object.values(picks).reduce((n, ids) => n + ids.length, 0);
   const row = card ? rows[card.rows[rowIndex] ?? ''] : undefined;

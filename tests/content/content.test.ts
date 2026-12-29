@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cards, decks, rows } from '@/content/generated/decks';
+import { cards, decks, rows, worldCards } from '@/content/generated/decks';
 import { kits } from '@/content/generated/kits';
 import { certificates, education, languages } from '@/content/generated/lists';
 import { samples } from '@/content/generated/samples';
@@ -38,12 +38,13 @@ describe('content shapes (zod)', () => {
 
   it('has the counts the PRD expects', () => {
     expect(decks.flatMap((d) => d.cards)).toHaveLength(76);
-    expect(cards).toHaveLength(76 + new Set(kits.flatMap((k) => [...k.cards, ...k.more])).size);
+    // Decks, then kits, then the first cards of each type of work (R-111).
+    expect(cards).toHaveLength(76 + new Set(kits.flatMap((k) => [...k.cards, ...k.more])).size + 28);
     expect(decks).toHaveLength(6);
     expect(decks.flatMap((d) => d.roles)).toHaveLength(34);
     expect(decks.flatMap((d) => d.scenes)).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('s.'))).toHaveLength(24);
-    expect(skills.filter((s) => s.id.startsWith('h.') && s.group)).toHaveLength(101);
+    expect(skills.filter((s) => s.id.startsWith('h.') && s.group)).toHaveLength(110);
     expect(skills.filter((s) => s.id.startsWith('h.') && !s.group)).toHaveLength(267);
     expect(skills.filter((s) => s.id.startsWith('k.'))).toHaveLength(156);
     expect(new Set(languages.map((l) => l.code)).size).toBe(languages.length);
@@ -53,7 +54,7 @@ describe('content shapes (zod)', () => {
     const skillIds = new Set(skills.map((s) => s.id));
     const cardIds = new Set(cards.map((c) => c.id));
     for (const c of cards) {
-      const home = [...(decks.find((d) => d.id === c.deck)?.cards ?? []), ...kits.flatMap((k) => [...k.cards, ...k.more])];
+      const home = [...(decks.find((d) => d.id === c.deck)?.cards ?? []), ...kits.flatMap((k) => [...k.cards, ...k.more]), ...Object.values(worldCards).flatMap((ids) => ids ?? [])];
       expect(home, c.id).toContain(c.id);
       for (const r of c.rows) expect(rows[r], `${c.id} row ${r}`).toBeDefined();
       for (const s of c.skills) expect(skillIds.has(s), `${c.id} skill ${s}`).toBe(true);

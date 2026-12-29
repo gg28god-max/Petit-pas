@@ -7035,6 +7035,386 @@ export const rows: Record<string, ChipRow> = {
         "proof": "scale"
       }
     ]
+  },
+  "HO2.how": {
+    "id": "HO2.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "phone",
+        "en": "by phone",
+        "fr": "par téléphone",
+        "skills": []
+      },
+      {
+        "id": "online",
+        "en": "online",
+        "fr": "en ligne",
+        "skills": []
+      },
+      {
+        "id": "desk",
+        "en": "at the front desk",
+        "fr": "à la réception",
+        "skills": []
+      }
+    ]
+  },
+  "WH2.tool": {
+    "id": "WH2.tool",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "jack",
+        "en": "a pallet jack",
+        "fr": "avec un transpalette",
+        "skills": [],
+        "label": {
+          "en": "A pallet jack",
+          "fr": "Transpalette"
+        }
+      },
+      {
+        "id": "forklift",
+        "en": "a forklift",
+        "fr": "avec un chariot élévateur",
+        "skills": [
+          "h.forklift"
+        ],
+        "label": {
+          "en": "A forklift",
+          "fr": "Chariot élévateur"
+        }
+      },
+      {
+        "id": "cart",
+        "en": "a hand truck",
+        "fr": "avec un diable",
+        "skills": [],
+        "label": {
+          "en": "A hand truck",
+          "fr": "Diable"
+        }
+      }
+    ]
+  },
+  "DL1.what": {
+    "id": "DL1.what",
+    "question": {
+      "en": "What did you deliver?",
+      "fr": "Que livriez-vous ?"
+    },
+    "chips": [
+      {
+        "id": "parcels",
+        "en": "parcels",
+        "fr": "de colis",
+        "skills": [],
+        "label": {
+          "en": "Parcels",
+          "fr": "Colis"
+        }
+      },
+      {
+        "id": "meals",
+        "en": "meals",
+        "fr": "de repas",
+        "skills": [],
+        "label": {
+          "en": "Meals",
+          "fr": "Repas"
+        }
+      },
+      {
+        "id": "groceries",
+        "en": "groceries",
+        "fr": "de courses",
+        "skills": [],
+        "label": {
+          "en": "Groceries",
+          "fr": "Courses"
+        }
+      }
+    ]
+  },
+  "DL1.how": {
+    "id": "DL1.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "car",
+        "en": "by car or van",
+        "fr": "en voiture ou en camionnette",
+        "skills": [
+          "h.driving"
+        ]
+      },
+      {
+        "id": "bike",
+        "en": "by bike",
+        "fr": "à vélo",
+        "skills": []
+      },
+      {
+        "id": "truck",
+        "en": "by truck",
+        "fr": "en camion",
+        "skills": [
+          "h.driving"
+        ]
+      },
+      {
+        "id": "foot",
+        "en": "on foot",
+        "fr": "à pied",
+        "skills": []
+      }
+    ]
+  },
+  "DL3.what": {
+    "id": "DL3.what",
+    "question": {
+      "en": "What did you check?",
+      "fr": "Que vérifiiez-vous ?"
+    },
+    "chips": [
+      {
+        "id": "safety",
+        "en": "lights, brakes and tires",
+        "fr": "éclairage, freins et pneus",
+        "skills": []
+      },
+      {
+        "id": "load",
+        "en": "the load",
+        "fr": "chargement",
+        "skills": []
+      }
+    ]
+  },
+  "TR1.what": {
+    "id": "TR1.what",
+    "question": {
+      "en": "What was it?",
+      "fr": "C’était quoi ?"
+    },
+    "chips": [
+      {
+        "id": "furniture",
+        "en": "furniture",
+        "fr": "de meubles",
+        "skills": [],
+        "label": {
+          "en": "Furniture",
+          "fr": "Meubles"
+        }
+      },
+      {
+        "id": "doors",
+        "en": "doors and windows",
+        "fr": "de portes et de fenêtres",
+        "skills": [],
+        "label": {
+          "en": "Doors and windows",
+          "fr": "Portes et fenêtres"
+        }
+      },
+      {
+        "id": "plumbing",
+        "en": "plumbing fixtures",
+        "fr": "d’appareils de plomberie",
+        "skills": [],
+        "label": {
+          "en": "Plumbing fixtures",
+          "fr": "Plomberie"
+        }
+      },
+      {
+        "id": "machines",
+        "en": "machines",
+        "fr": "de machines",
+        "skills": [],
+        "label": {
+          "en": "Machines",
+          "fr": "Machines"
+        }
+      }
+    ]
+  },
+  "CL1.where": {
+    "id": "CL1.where",
+    "question": {
+      "en": "Where?",
+      "fr": "Où ?"
+    },
+    "chips": [
+      {
+        "id": "homes",
+        "en": "private homes",
+        "fr": "de logements",
+        "skills": [],
+        "label": {
+          "en": "Private homes",
+          "fr": "Logements"
+        }
+      },
+      {
+        "id": "hotel",
+        "en": "hotel rooms",
+        "fr": "de chambres d’hôtel",
+        "skills": [],
+        "label": {
+          "en": "Hotel rooms",
+          "fr": "Chambres d’hôtel"
+        }
+      },
+      {
+        "id": "offices",
+        "en": "offices",
+        "fr": "de bureaux",
+        "skills": [],
+        "label": {
+          "en": "Offices",
+          "fr": "Bureaux"
+        }
+      },
+      {
+        "id": "public",
+        "en": "public buildings",
+        "fr": "de bâtiments publics",
+        "skills": [],
+        "label": {
+          "en": "Public buildings",
+          "fr": "Bâtiments publics"
+        }
+      }
+    ]
+  },
+  "NA1.what": {
+    "id": "NA1.what",
+    "question": {
+      "en": "What did you grow?",
+      "fr": "Que faisiez-vous pousser ?"
+    },
+    "chips": [
+      {
+        "id": "vegetables",
+        "en": "vegetables",
+        "fr": "de légumes",
+        "skills": [],
+        "label": {
+          "en": "Vegetables",
+          "fr": "Légumes"
+        }
+      },
+      {
+        "id": "fruit",
+        "en": "fruit",
+        "fr": "de fruits",
+        "skills": [],
+        "label": {
+          "en": "Fruit",
+          "fr": "Fruits"
+        }
+      },
+      {
+        "id": "flowers",
+        "en": "flowers",
+        "fr": "de fleurs",
+        "skills": [],
+        "label": {
+          "en": "Flowers",
+          "fr": "Fleurs"
+        }
+      }
+    ]
+  },
+  "BE1.what": {
+    "id": "BE1.what",
+    "question": {
+      "en": "Which ones?",
+      "fr": "Lesquels ?"
+    },
+    "chips": [
+      {
+        "id": "hair",
+        "en": "haircuts and styling",
+        "fr": "de coupes et de coiffures",
+        "skills": [],
+        "label": {
+          "en": "Haircuts and styling",
+          "fr": "Coupes et coiffures"
+        }
+      },
+      {
+        "id": "nails",
+        "en": "nail care",
+        "fr": "de manucures",
+        "skills": [],
+        "label": {
+          "en": "Nail care",
+          "fr": "Manucures"
+        }
+      },
+      {
+        "id": "makeup",
+        "en": "makeup services",
+        "fr": "de maquillages",
+        "skills": [],
+        "label": {
+          "en": "Makeup services",
+          "fr": "Maquillages"
+        }
+      }
+    ]
+  },
+  "SE1.where": {
+    "id": "SE1.where",
+    "question": {
+      "en": "Where?",
+      "fr": "Où ?"
+    },
+    "chips": [
+      {
+        "id": "store",
+        "en": "a store",
+        "fr": "d’un magasin",
+        "skills": [],
+        "label": {
+          "en": "A store",
+          "fr": "Magasin"
+        }
+      },
+      {
+        "id": "event",
+        "en": "public events",
+        "fr": "d’événements publics",
+        "skills": [],
+        "label": {
+          "en": "Public events",
+          "fr": "Événements"
+        }
+      },
+      {
+        "id": "building",
+        "en": "an office building",
+        "fr": "d’un immeuble de bureaux",
+        "skills": [],
+        "label": {
+          "en": "An office building",
+          "fr": "Immeuble de bureaux"
+        }
+      }
+    ]
   }
 };
 
@@ -8887,6 +9267,7 @@ export const cards: Card[] = [
       "often"
     ],
     "skills": [
+      "h.animal-care",
       "s.reliability",
       "s.responsibility"
     ]
@@ -10105,6 +10486,619 @@ export const cards: Card[] = [
       "h.event-planning",
       "s.teamwork"
     ]
+  },
+  {
+    "id": "HO1",
+    "deck": "shops",
+    "front": {
+      "en": "You welcomed guests when they arrived or left.",
+      "fr": "Vous accueilliez les gens à leur arrivée ou à leur départ."
+    },
+    "en": {
+      "past": "Checked",
+      "present": "Check",
+      "rest": "guests in and out[ {when}]"
+    },
+    "fr": "Accueil de la clientèle à l’arrivée et au départ[, {when}]",
+    "rows": [
+      "when"
+    ],
+    "skills": [
+      "h.phone-reception",
+      "s.customer-service",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "HO2",
+    "deck": "shops",
+    "front": {
+      "en": "You took or changed bookings.",
+      "fr": "Vous preniez ou modifiiez des réservations."
+    },
+    "en": {
+      "past": "Managed",
+      "present": "Manage",
+      "rest": "guest bookings[ {HO2.how}][ {often}]"
+    },
+    "fr": "Gestion de réservations[ {HO2.how}][, {often}]",
+    "rows": [
+      "HO2.how",
+      "often"
+    ],
+    "skills": [
+      "h.scheduling",
+      "s.customer-service",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "HO3",
+    "deck": "shops",
+    "front": {
+      "en": "You told visitors what to see, eat or do.",
+      "fr": "Vous conseilliez aux touristes quoi voir, manger ou faire."
+    },
+    "en": {
+      "past": "Recommended",
+      "present": "Recommend",
+      "rest": "local places and activities to visitors[ {when}]"
+    },
+    "fr": "Conseils aux touristes sur les lieux et les activités de la région[, {when}]",
+    "rows": [
+      "when"
+    ],
+    "skills": [
+      "s.customer-service",
+      "s.communication",
+      "s.intercultural"
+    ]
+  },
+  {
+    "id": "WH1",
+    "deck": "universal",
+    "front": {
+      "en": "You packed orders or put labels on them.",
+      "fr": "Vous emballiez ou étiquetiez des commandes."
+    },
+    "en": {
+      "past": "Packed",
+      "present": "Pack",
+      "rest": "orders for shipping[ {team}][ {often}]"
+    },
+    "fr": "Emballage et étiquetage de commandes[, {team}][, {often}]",
+    "rows": [
+      "team",
+      "often"
+    ],
+    "skills": [
+      "h.packing",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "WH2",
+    "deck": "universal",
+    "front": {
+      "en": "You loaded, unloaded or moved goods.",
+      "fr": "Vous chargiez, déchargiez ou déplaciez des marchandises."
+    },
+    "en": {
+      "past": "Loaded and unloaded",
+      "present": "Load and unload",
+      "rest": "goods[ with {WH2.tool}][ {team}]"
+    },
+    "fr": "Chargement et déchargement de marchandises[ {WH2.tool}][, {team}]",
+    "rows": [
+      "WH2.tool",
+      "team"
+    ],
+    "skills": [
+      "h.receiving",
+      "s.teamwork"
+    ]
+  },
+  {
+    "id": "WH3",
+    "deck": "universal",
+    "front": {
+      "en": "You worked on a production line.",
+      "fr": "Vous travailliez sur une chaîne de production."
+    },
+    "en": {
+      "past": "Worked",
+      "present": "Work",
+      "rest": "on a production line[ {team}][ {when}]"
+    },
+    "fr": "Travail sur une chaîne de production[, {team}][, {when}]",
+    "rows": [
+      "team",
+      "when"
+    ],
+    "skills": [
+      "s.teamwork",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "DL1",
+    "deck": "universal",
+    "front": {
+      "en": "You delivered parcels, meals or groceries.",
+      "fr": "Vous livriez des colis, des repas ou des courses."
+    },
+    "en": {
+      "past": "Delivered",
+      "present": "Deliver",
+      "rest": "{DL1.what|orders}[ {DL1.how}][ {often}]"
+    },
+    "fr": "Livraison {DL1.what|de commandes}[ {DL1.how}][, {often}]",
+    "rows": [
+      "DL1.what",
+      "DL1.how",
+      "often"
+    ],
+    "skills": [
+      "h.deliveries",
+      "s.reliability",
+      "s.time-management"
+    ]
+  },
+  {
+    "id": "DL2",
+    "deck": "universal",
+    "front": {
+      "en": "You drove people from one place to another.",
+      "fr": "Vous conduisiez des gens d’un endroit à un autre."
+    },
+    "en": {
+      "past": "Drove",
+      "present": "Drive",
+      "rest": "people safely to their destination[ {when}]"
+    },
+    "fr": "Transport de personnes en toute sécurité[, {when}]",
+    "rows": [
+      "when"
+    ],
+    "skills": [
+      "h.driving",
+      "s.customer-service",
+      "s.responsibility"
+    ]
+  },
+  {
+    "id": "DL3",
+    "deck": "universal",
+    "front": {
+      "en": "You checked a vehicle before you drove it.",
+      "fr": "Vous vérifiiez un véhicule avant de le conduire."
+    },
+    "en": {
+      "past": "Checked",
+      "present": "Check",
+      "rest": "vehicles before each trip[ ({DL3.what})]"
+    },
+    "fr": "Vérification des véhicules avant chaque trajet[ ({DL3.what})]",
+    "rows": [
+      "DL3.what"
+    ],
+    "skills": [
+      "h.driving",
+      "s.attention-to-detail",
+      "s.responsibility"
+    ]
+  },
+  {
+    "id": "DL4",
+    "deck": "universal",
+    "front": {
+      "en": "You planned a route to save time.",
+      "fr": "Vous planifiiez un trajet pour gagner du temps."
+    },
+    "en": {
+      "past": "Planned",
+      "present": "Plan",
+      "rest": "routes to save time[ {often}]"
+    },
+    "fr": "Planification de trajets pour gagner du temps[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "s.planning",
+      "s.time-management"
+    ]
+  },
+  {
+    "id": "TR1",
+    "deck": "universal",
+    "front": {
+      "en": "You built, installed or repaired something.",
+      "fr": "Vous avez construit, installé ou réparé quelque chose."
+    },
+    "en": {
+      "past": "Installed and repaired",
+      "present": "Install and repair",
+      "rest": "{TR1.what|equipment}[ {team}]"
+    },
+    "fr": "Installation et réparation {TR1.what|d’équipements}[, {team}]",
+    "rows": [
+      "TR1.what",
+      "team"
+    ],
+    "skills": [
+      "h.hand-tools",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "TR2",
+    "deck": "universal",
+    "front": {
+      "en": "You used hand tools or power tools.",
+      "fr": "Vous utilisiez des outils manuels ou électriques."
+    },
+    "en": {
+      "past": "Used",
+      "present": "Use",
+      "rest": "hand and power tools safely[ {often}]"
+    },
+    "fr": "Utilisation d’outils manuels et électriques en toute sécurité[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "h.hand-tools",
+      "s.responsibility"
+    ]
+  },
+  {
+    "id": "TR3",
+    "deck": "universal",
+    "front": {
+      "en": "You painted or finished a room.",
+      "fr": "Vous avez peint ou fini une pièce."
+    },
+    "en": {
+      "past": "Painted and finished",
+      "present": "Paint and finish",
+      "rest": "rooms and walls[ {team}]"
+    },
+    "fr": "Peinture et finition de pièces et de murs[, {team}]",
+    "rows": [
+      "team"
+    ],
+    "skills": [
+      "h.hand-tools",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "TR4",
+    "deck": "universal",
+    "front": {
+      "en": "You measured, cut or prepared materials.",
+      "fr": "Vous mesuriez, coupiez ou prépariez des matériaux."
+    },
+    "en": {
+      "past": "Measured and cut",
+      "present": "Measure and cut",
+      "rest": "materials to size[ {team}]"
+    },
+    "fr": "Mesure et coupe de matériaux[, {team}]",
+    "rows": [
+      "team"
+    ],
+    "skills": [
+      "h.hand-tools",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "CL1",
+    "deck": "shops",
+    "front": {
+      "en": "You cleaned homes, rooms or offices.",
+      "fr": "Vous nettoyiez des logements, des chambres ou des bureaux."
+    },
+    "en": {
+      "past": "Cleaned",
+      "present": "Clean",
+      "rest": "{CL1.where|rooms and shared spaces}[ {often}]"
+    },
+    "fr": "Nettoyage {CL1.where|de pièces et d’espaces communs}[, {often}]",
+    "rows": [
+      "CL1.where",
+      "often"
+    ],
+    "skills": [
+      "h.cleaning-standards",
+      "s.reliability",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "CL2",
+    "deck": "universal",
+    "front": {
+      "en": "You used cleaning products or machines safely.",
+      "fr": "Vous utilisiez des produits ou des machines de nettoyage en toute sécurité."
+    },
+    "en": {
+      "past": "Used",
+      "present": "Use",
+      "rest": "cleaning products and equipment safely[ {often}]"
+    },
+    "fr": "Utilisation de produits et d’appareils de nettoyage en toute sécurité[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "h.cleaning-standards",
+      "s.responsibility"
+    ]
+  },
+  {
+    "id": "CL3",
+    "deck": "universal",
+    "front": {
+      "en": "You refilled supplies like soap, paper or towels.",
+      "fr": "Vous remettiez du savon, du papier ou des serviettes."
+    },
+    "en": {
+      "past": "Restocked",
+      "present": "Restock",
+      "rest": "soap, paper and other supplies[ {often}]"
+    },
+    "fr": "Réapprovisionnement en savon, en papier et en autres fournitures[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "s.organization",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "NA1",
+    "deck": "universal",
+    "front": {
+      "en": "You planted, watered or harvested.",
+      "fr": "Vous plantiez, arrosiez ou récoltiez."
+    },
+    "en": {
+      "past": "Planted and harvested",
+      "present": "Plant and harvest",
+      "rest": "{NA1.what|crops}[ {team}]"
+    },
+    "fr": "Plantation et récolte {NA1.what|de végétaux}[, {team}]",
+    "rows": [
+      "NA1.what",
+      "team"
+    ],
+    "skills": [
+      "h.gardening",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "NA2",
+    "deck": "universal",
+    "front": {
+      "en": "You mowed lawns or cared for a garden.",
+      "fr": "Vous tondiez des pelouses ou entreteniez un jardin."
+    },
+    "en": {
+      "past": "Maintained",
+      "present": "Maintain",
+      "rest": "lawns and gardens[ {often}]"
+    },
+    "fr": "Entretien de pelouses et de jardins[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "h.gardening",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "NA3",
+    "deck": "universal",
+    "front": {
+      "en": "You worked outside in all kinds of weather.",
+      "fr": "Vous travailliez dehors par tous les temps."
+    },
+    "en": {
+      "past": "Worked",
+      "present": "Work",
+      "rest": "outdoors in all weather[ {team}]"
+    },
+    "fr": "Travail en plein air par tous les temps[, {team}]",
+    "rows": [
+      "team"
+    ],
+    "skills": [
+      "s.adaptability",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "AN1",
+    "deck": "caring",
+    "front": {
+      "en": "You kept cages, stalls or kennels clean.",
+      "fr": "Vous nettoyiez des cages, des enclos ou des chenils."
+    },
+    "en": {
+      "past": "Cleaned",
+      "present": "Clean",
+      "rest": "animal living areas[ {often}]"
+    },
+    "fr": "Nettoyage des espaces de vie des animaux[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "h.animal-care",
+      "h.cleaning-standards",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "AN2",
+    "deck": "caring",
+    "front": {
+      "en": "You noticed when an animal was sick or stressed.",
+      "fr": "Vous remarquiez quand un animal était malade ou stressé."
+    },
+    "en": {
+      "past": "Watched",
+      "present": "Watch",
+      "rest": "animals for signs of illness or stress[ {often}]"
+    },
+    "fr": "Repérage des signes de maladie ou de stress chez des animaux[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "h.animal-care",
+      "s.attention-to-detail",
+      "s.empathy"
+    ]
+  },
+  {
+    "id": "BE1",
+    "deck": "shops",
+    "front": {
+      "en": "You did people’s hair, nails or makeup.",
+      "fr": "Vous faisiez des coiffures, des manucures ou des maquillages."
+    },
+    "en": {
+      "past": "Provided",
+      "present": "Provide",
+      "rest": "{BE1.what|beauty services}[ {when}]"
+    },
+    "fr": "Réalisation {BE1.what|de soins de beauté}[, {when}]",
+    "rows": [
+      "BE1.what",
+      "when"
+    ],
+    "skills": [
+      "h.beauty-care",
+      "s.customer-service",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "BE2",
+    "deck": "shops",
+    "front": {
+      "en": "You asked clients what they wanted, and gave advice.",
+      "fr": "Vous demandiez aux gens ce qu’ils voulaient, et vous les conseilliez."
+    },
+    "en": {
+      "past": "Advised",
+      "present": "Advise",
+      "rest": "clients on styles and products[ {often}]"
+    },
+    "fr": "Conseils à la clientèle sur les styles et les produits[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "s.customer-service",
+      "s.active-listening",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "BE3",
+    "deck": "shops",
+    "front": {
+      "en": "You cleaned and disinfected tools between appointments.",
+      "fr": "Vous nettoyiez et désinfectiez les outils entre les rendez-vous."
+    },
+    "en": {
+      "past": "Cleaned and disinfected",
+      "present": "Clean and disinfect",
+      "rest": "tools between appointments"
+    },
+    "fr": "Nettoyage et désinfection des outils entre les rendez-vous",
+    "rows": [],
+    "skills": [
+      "h.cleaning-standards",
+      "s.responsibility"
+    ]
+  },
+  {
+    "id": "SE1",
+    "deck": "universal",
+    "front": {
+      "en": "You watched over a place or an entrance.",
+      "fr": "Vous surveilliez un lieu ou une entrée."
+    },
+    "en": {
+      "past": "Monitored",
+      "present": "Monitor",
+      "rest": "{SE1.where|buildings and entrances}[ {when}]"
+    },
+    "fr": "Surveillance {SE1.where|de bâtiments et d’entrées}[, {when}]",
+    "rows": [
+      "SE1.where",
+      "when"
+    ],
+    "skills": [
+      "h.security-monitoring",
+      "s.responsibility",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "SE2",
+    "deck": "universal",
+    "front": {
+      "en": "You did rounds to check that all was well.",
+      "fr": "Vous faisiez des rondes pour vérifier que tout allait bien."
+    },
+    "en": {
+      "past": "Patrolled",
+      "present": "Patrol",
+      "rest": "the site to spot problems early[ {when}]"
+    },
+    "fr": "Rondes de surveillance pour repérer rapidement les problèmes[, {when}]",
+    "rows": [
+      "when"
+    ],
+    "skills": [
+      "h.security-monitoring",
+      "s.reliability",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "SE3",
+    "deck": "universal",
+    "front": {
+      "en": "You wrote down what happened during your shift.",
+      "fr": {
+        "CA": "Vous notiez ce qui s’était passé pendant votre quart de travail.",
+        "FR": "Vous notiez ce qui s’était passé pendant votre service."
+      }
+    },
+    "en": {
+      "past": "Wrote",
+      "present": "Write",
+      "rest": "clear incident reports[ {often}]"
+    },
+    "fr": "Rédaction de rapports d’incident clairs[, {often}]",
+    "rows": [
+      "often"
+    ],
+    "skills": [
+      "h.report-writing",
+      "s.attention-to-detail"
+    ]
   }
 ];
 
@@ -10901,3 +11895,119 @@ export const decks: Deck[] = [
     ]
   }
 ];
+
+/** The first cards for a type of work picked at S2.2, before its deck (R-111). */
+export const worldCards: Partial<Record<string, string[]>> = {
+  "tech": [
+    "IT1",
+    "IT2",
+    "D05",
+    "D06",
+    "D11",
+    "T03"
+  ],
+  "hotels": [
+    "HO1",
+    "HO2",
+    "HO3",
+    "CL1",
+    "U07",
+    "R02"
+  ],
+  "teaching": [
+    "S04",
+    "U06",
+    "S07",
+    "C08",
+    "S03",
+    "T01"
+  ],
+  "childcare": [
+    "C01",
+    "S07",
+    "S04",
+    "C08",
+    "C05",
+    "U15"
+  ],
+  "health": [
+    "C02",
+    "C07",
+    "C05",
+    "O11",
+    "U15",
+    "U01"
+  ],
+  "warehouse": [
+    "R10",
+    "WH1",
+    "WH2",
+    "WH3",
+    "U04",
+    "U15"
+  ],
+  "driving": [
+    "DL1",
+    "DL2",
+    "DL4",
+    "DL3",
+    "U15",
+    "U05"
+  ],
+  "trades": [
+    "TR1",
+    "TR2",
+    "TR4",
+    "TR3",
+    "U15",
+    "U03"
+  ],
+  "cleaning": [
+    "CL1",
+    "CL2",
+    "CL3",
+    "U08",
+    "U15",
+    "U10"
+  ],
+  "nature": [
+    "NA1",
+    "NA2",
+    "NA3",
+    "TR2",
+    "C10",
+    "UP8"
+  ],
+  "animals": [
+    "C10",
+    "AN1",
+    "AN2",
+    "O06",
+    "U08",
+    "U15"
+  ],
+  "beauty": [
+    "BE1",
+    "BE2",
+    "O02",
+    "BE3",
+    "R02",
+    "R06"
+  ],
+  "security": [
+    "SE1",
+    "SE2",
+    "R11",
+    "SE3",
+    "U01",
+    "O01"
+  ],
+  "events": [
+    "S03",
+    "O09",
+    "D01",
+    "S09",
+    "U14",
+    "S08"
+  ]
+};

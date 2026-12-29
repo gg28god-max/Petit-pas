@@ -406,5 +406,55 @@ export const samples: Array<{ card: string; chips: string[]; en: string; frCA: s
     "en": "Helped organize a community garden",
     "frCA": "Participation à l’organisation d’un jardin communautaire",
     "frFR": "Participation à l’organisation d’un jardin partagé"
+  },
+  {
+    "card": "WH2",
+    "chips": [
+      "forklift",
+      "small"
+    ],
+    "en": "Loaded and unloaded goods with a forklift in a team of 2 to 5",
+    "frCA": "Chargement et déchargement de marchandises avec un chariot élévateur, au sein d’une équipe de 2 à 5 personnes"
+  },
+  {
+    "card": "DL1",
+    "chips": [
+      "meals",
+      "bike",
+      "daily"
+    ],
+    "en": "Delivered meals by bike daily",
+    "frCA": "Livraison de repas à vélo, au quotidien"
+  },
+  {
+    "card": "TR1",
+    "chips": [],
+    "en": "Installed and repaired equipment",
+    "frCA": "Installation et réparation d’équipements"
+  },
+  {
+    "card": "CL1",
+    "chips": [
+      "hotel",
+      "daily"
+    ],
+    "en": "Cleaned hotel rooms daily",
+    "frCA": "Nettoyage de chambres d’hôtel, au quotidien"
+  },
+  {
+    "card": "BE1",
+    "chips": [],
+    "en": "Provided beauty services",
+    "frCA": "Réalisation de soins de beauté"
+  },
+  {
+    "card": "SE1",
+    "chips": [
+      "event",
+      "weekends"
+    ],
+    "en": "Monitored public events on weekends",
+    "frCA": "Surveillance d’événements publics, les fins de semaine",
+    "frFR": "Surveillance d’événements publics, le week-end"
   }
 ];

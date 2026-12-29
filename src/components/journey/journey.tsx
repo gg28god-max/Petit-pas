@@ -4,9 +4,10 @@ import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { AnimatePresence, useReducedMotionConfig } from 'motion/react';
 import { useLocale } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { type ComponentType, useEffect, useRef } from 'react';
+import { type ComponentType, useEffect, useRef, useState } from 'react';
 import { CvMap } from '@/components/cv/cv-map';
 import { CvRail } from '@/components/cv/cv-rail';
+import { JobPanel, PanelSwitch, type PanelView } from '@/components/cv/job-panel';
 import { loadPdf } from '@/components/cv/download-panel';
 import { ContactStep, CvLangStep, MarketStep } from '@/components/steps/about-you';
 import { FoundSkillsStep, LevelUpStep, SortStep } from '@/components/steps/discover';
@@ -17,11 +18,13 @@ import { CertificatesStep, EduAnotherStep, EduLevelStep, EduSchoolStep, EduStatu
 import { KnowledgeStep, PickCanStep, PickStrongStep, PickToolsStep, PickTopicsStep, ToolGridStep } from '@/components/steps/your-skills';
 import { ConceptSheetStep } from '@/components/steps/concept-sheet';
 import { ScenarioStep, SkillListStep, ToolLadderStep } from '@/components/steps/strengths';
+import { useSay } from '@/components/steps/say';
 import type { FrameBase, StepProps } from '@/components/steps/types';
 import { BestToolsStep, BestTopicsStep } from '@/components/steps/pick-best';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
+import { jobPanel, JOB_STEPS } from '@/lib/cv/job-panel';
 import { cvParts, PART_STAGE, partOf, visitPart, type PartId } from '@/lib/cv/parts';
 import { experienceEntry, toCvView } from '@/lib/cv/view';
 import { cvWords } from '@/lib/cv/words';
@@ -29,6 +32,7 @@ import { back, current, stageDone, stagePart, stageReached } from '@/lib/journey
 import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { sectionProgress } from '@/lib/journey/section';
 import type { StepKind } from '@/lib/journey/steps';
+import { foundSkills, skillOf } from '@/lib/skills/infer';
 import { STEP_TYPE } from '@/lib/skills/types';
 import { savedPart, useStore } from '@/store/store';
 import { cn } from '@/lib/utils';
@@ -139,7 +143,14 @@ export function Journey() {
   const sectionName = cvPart ? t(`journey.part_${cvPart}`) : t(`journey.stage_${stage}`);
   const exp = state.experiences.length > 1 && cvPart && PART_STAGE[cvPart] === 2 ? state.experiences.find((e) => e.id === entry.itemId) : undefined;
   const which = exp ? experienceEntry(exp, ui, state.settings.market).title : undefined;
-  const { cvFolded, menuFolded } = state.settings;
+  // While a job is asked about, the live panel of that job is open beside its questions (R-110).
+  const say = useSay();
+  const draft = useUi((s) => s.draft);
+  const job = JOB_STEPS.has(entry.def.kind) ? jobPanel(state, entry, state.settings.cvLocale, state.settings.market, draft) : undefined;
+  const [panelView, setPanelView] = useState<PanelView>('job');
+  const { menuFolded } = state.settings;
+  const foldKey = job ? 'jobFolded' : 'cvFolded';
+  const cvFolded = state.settings[foldKey];
   const setSetting = useStore((s) => s.setSetting);
   const foldLabel = t(cvFolded ? 'app.cv_unfold' : 'app.cv_fold');
   const live = !(useReducedMotionConfig() ?? false) && !state.settings.calmMode;
@@ -178,7 +189,7 @@ export function Journey() {
     ),
     place: (
       <>
-        <CvPlace name={sectionName} which={which} onCv={Boolean(cvPart)} parts={parts} news={newsHere} lang={view.langTag} onOpen={openCv} />
+        <CvPlace name={sectionName} which={which} onCv={Boolean(cvPart)} parts={parts} news={newsHere} lang={view.langTag} tab={job?.tab} onOpen={openCv} />
         <SectionBar label={sectionName} progress={sectionProgress(state, inside)} inside={inside} which={which} left={left} next={next} />
       </>
     ),
@@ -214,6 +225,8 @@ export function Journey() {
     about: skillType ? { name: t(`journey.type_${skillType}`), means: t(`journey.type_${skillType}_is`), sign: <SkillTypes here={skillType} /> } : undefined,
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
+    noteBeside: Boolean(job) && !cvFolded && panelView === 'job',
+    stick: entry.def.kind === 'kind' || entry.def.kind === 'world',
     coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),
     ...topAt(0),
   };
@@ -221,13 +234,34 @@ export function Journey() {
   const Body = BODY[entry.def.kind];
   const props: StepProps = { entry, state, nav, frame, topAt, ui, cv: state.settings.cvLocale, market: state.settings.market };
 
+  const onCvSkills = entry.def.kind === 'flip';
+  const jobView = job ? (
+    <JobPanel
+      panel={job}
+      exp={state.experiences.find((e) => e.id === entry.itemId)}
+      fresh={news?.keys ?? []}
+      skills={
+        onCvSkills
+          ? foundSkills(state, entry.itemId ?? '')
+              .filter((id) => state.skills.some((s) => s.skillId === id && s.status === 'added'))
+              .map((id) => say(skillOf(state, id)!.name))
+          : (draft?.skills ?? [])
+      }
+      skillsOnCv={onCvSkills}
+      lang={view.langTag}
+      live={live}
+    />
+  ) : null;
+  const switcher = job ? <PanelSwitch view={panelView} paid={job.paid} onView={setPanelView} /> : null;
+
   return (
     <div
       className={cn(
         'mx-auto grid w-full grid-cols-[minmax(0,1fr)]',
-        cvFolded ? 'lg:grid-cols-[minmax(0,1fr)_16rem]' : 'lg:gap-10 lg:pr-4 xl:gap-12 xl:pr-6',
+        cvFolded ? 'lg:grid-cols-[minmax(0,1fr)_16rem]' : job ? 'lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_25rem]' : 'lg:gap-10 lg:pr-4 xl:gap-12 xl:pr-6',
         // A folded menu gives its room to the CV, so the page being built is easier to read (R-81).
         !cvFolded &&
+          !job &&
           (menuFolded
             ? 'max-w-7xl lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_30rem]'
             : 'max-w-6xl lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_21rem]'),
@@ -265,30 +299,34 @@ export function Journey() {
         className={cn(
           'sticky top-0 hidden flex-col self-start lg:flex',
           // Folded, it is a full-height bar on the right edge, the twin of the left menu (R-86).
-          cvFolded ? 'h-dvh gap-3 bg-popover/45 px-2 py-6 short:gap-1 short:py-2' : '-ml-14 max-h-dvh pt-4 short:pt-0',
+          cvFolded ? 'h-dvh gap-3 bg-popover/45 px-2 py-6 short:gap-1 short:py-2' : job ? 'h-dvh gap-4 bg-popover/45 px-3 pt-6 short:gap-1 short:pt-2 xl:px-5' : '-ml-14 max-h-dvh pt-4 short:pt-0',
         )}
       >
-        <div className={cn('flex shrink-0 items-center', !cvFolded && 'pl-20.5')}>
+        <div className={cn('flex shrink-0 items-center', job && !cvFolded ? 'gap-2' : !cvFolded && 'pl-20.5')}>
           {/* The same button folds the CV and brings it back, so the keyboard stays where it was. */}
           <button
             type="button"
             aria-label={foldLabel}
             title={foldLabel}
-            onClick={() => setSetting('cvFolded', !cvFolded)}
+            onClick={() => setSetting(foldKey, !cvFolded)}
             className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground [&_svg]:size-5"
           >
             {cvFolded ? <PanelRightOpen aria-hidden="true" /> : <PanelRightClose aria-hidden="true" />}
           </button>
           {/* Above the page, not on it: a real CV starts with the person's name. It stays put while the page scrolls. */}
-          <p aria-hidden="true" data-cv-label className="-ml-1.5 whitespace-nowrap text-base leading-5 font-bold text-foreground">
-            {t('common.your_cv')}
-          </p>
+          {job && !cvFolded ? (
+            switcher
+          ) : (
+            <p aria-hidden="true" data-cv-label className="-ml-1.5 whitespace-nowrap text-base leading-5 font-bold text-foreground">
+              {t('common.your_cv')}
+            </p>
+          )}
         </div>
         {cvFolded ? (
           <CvRail parts={parts} words={words} news={news} lang={view.langTag} live={live} onOpen={openPart} />
         ) : (
-          <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="min-h-0 overflow-y-auto rounded-t-card pb-8 [scrollbar-width:none] short:pb-3">
-            <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />
+          <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className={cn('min-h-0 overflow-y-auto rounded-t-card pb-8 [scrollbar-width:none] short:pb-3', job && (panelView === 'job' ? '-mx-3 px-3 pb-12 xl:-mx-5 xl:px-5' : '-mr-3 -ml-2 pr-2 xl:mr-0 xl:ml-0 xl:pr-0'))}>
+            {jobView && panelView === 'job' ? jobView : <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />}
           </div>
         )}
       </aside>
@@ -296,11 +334,12 @@ export function Journey() {
       <Sheet open={cvOpen} onOpenChange={setCvOpen}>
         <SheetContent side="bottom" closeLabel={t('app.close')} className="max-h-[85dvh] border-t-2 p-4">
           <SheetHeader className="p-0 pb-3">
-            <SheetTitle className="font-heading text-xl">{t('common.your_cv')}</SheetTitle>
+            <SheetTitle className={switcher ? 'sr-only' : 'font-heading text-xl'}>{t('common.your_cv')}</SheetTitle>
+            {switcher}
           </SheetHeader>
           {/* Only the CV scrolls, so the close button is always there. */}
           <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="min-h-0 overflow-y-auto rounded-card">
-            <CvMap state={state} view={view} parts={parts} onOpen={openPart} />
+            {jobView && panelView === 'job' ? jobView : <CvMap state={state} view={view} parts={parts} onOpen={openPart} />}
           </div>
         </SheetContent>
       </Sheet>

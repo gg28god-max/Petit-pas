@@ -23,6 +23,10 @@ type StepFrameProps = {
   hint?: ReactNode;
   /** What the pick just made does (R-109). Above the main button, so it is in sight wherever the page is scrolled. */
   note?: string;
+  /** The live panel beside the question says it already (R-110), so the line is only for narrow screens. */
+  noteBeside?: boolean;
+  /** Below 1024 px, `place` stays in sight while the page scrolls, so a picked card has somewhere to land. */
+  stick?: boolean;
   mood?: FolioMood;
   folds?: number;
   bird?: boolean;
@@ -74,6 +78,8 @@ export function StepFrame({
   cheer,
   hint,
   note,
+  noteBeside,
+  stick,
   mood = 'thinking',
   folds = 0,
   bird,
@@ -111,7 +117,12 @@ export function StepFrame({
   return (
     <div className="flex min-h-[calc(100dvh-var(--bar,66px))] w-full flex-col px-4 pt-3 sm:px-8 lg:pt-8 mid:pt-5 short:pt-2 lg:short:pt-3.5">
       {/* One quiet row: back, and how far you are or the name of the section. */}
-      <div className="lg:@container">
+      <div
+        className={cn(
+          'lg:@container',
+          stick && 'max-lg:sticky max-lg:top-[calc(var(--bar,66px)-3.25rem)] max-lg:z-30 max-lg:-mx-4 max-lg:bg-background max-lg:px-4 max-lg:pb-1 sm:max-lg:-mx-8 sm:max-lg:px-8 flat:static!',
+        )}
+      >
         <div className="flex min-h-12 items-center gap-3 lg:gap-1.5">
           {onBack ? (
             <Button variant="ghost" size="icon" aria-label={t('back')} title={t('back')} onClick={onBack} className="-ml-4">
@@ -197,11 +208,13 @@ export function StepFrame({
           className={cn(
             'under-bar sticky bottom-0 z-20 flat:static -mx-4 flex flex-col gap-1 px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:px-0 lg:pb-8 short:pt-2 short:pb-2',
             // Only the padding at the top is see-through once there is a line to read.
-            note ? 'bg-[linear-gradient(to_top,var(--color-background)_calc(100%-1.5rem),transparent)]' : 'bg-linear-to-t from-background from-75% to-transparent',
+            note && !noteBeside && 'bg-[linear-gradient(to_top,var(--color-background)_calc(100%-1.5rem),transparent)]',
+            note && noteBeside && 'max-lg:bg-[linear-gradient(to_top,var(--color-background)_calc(100%-1.5rem),transparent)] lg:bg-linear-to-t lg:from-background lg:from-75% lg:to-transparent',
+            !note && 'bg-linear-to-t from-background from-75% to-transparent',
           )}
         >
           <MoreBelow />
-          <p aria-live="polite" data-note className="basis-full pb-1 text-center text-sm font-medium text-balance text-foreground empty:hidden sm:text-left">
+          <p aria-live="polite" data-note className={cn('basis-full pb-1 text-center text-sm font-medium text-balance text-foreground empty:hidden sm:text-left', noteBeside && 'lg:sr-only')}>
             {note}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-1 max-sm:[&>button]:px-3 sm:-ml-4 sm:justify-start">

@@ -19,6 +19,7 @@ import type { CvState } from '@/store/schema';
 import { ChipGroup } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
+import { useDraft } from './use-draft';
 
 // One screen for picking tools or topics (R-76, R-77). Groups that fit the person's role, one open at a time, so the
 // screen stays short. No limit: the best ones for the CV are chosen on the next screen (R-78). Nothing from another line of work is offered; the search box finds it if they want it.
@@ -79,6 +80,7 @@ export function SkillPicker({
     return skill ? say(skill.name) : '';
   };
   const visible = [...added, ...listed];
+  useDraft({ skills: visible.filter((id) => picked.includes(id)).map(name) });
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   /** From the search box: picks it, and shows where it went. */
@@ -115,7 +117,7 @@ export function SkillPicker({
       {added.length ? (
         <section className="flex flex-col gap-2">
           <h2 className="font-heading text-base font-semibold">{t('journey.pick_added')}</h2>
-          <ChipGroup items={added.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_added')} />
+          <ChipGroup flies="skills" items={added.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_added')} />
         </section>
       ) : null}
 
@@ -125,7 +127,7 @@ export function SkillPicker({
             <h2 className="font-heading text-lg leading-snug font-bold">{t('journey.pick_ads')}</h2>
             <p className="mt-0.5 text-sm text-muted-foreground">{t('journey.pick_ads_hint')}</p>
           </div>
-          <ChipGroup items={inAds.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_ads')} />
+          <ChipGroup flies="skills" items={inAds.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_ads')} />
         </section>
       ) : null}
 
@@ -161,7 +163,7 @@ export function SkillPicker({
                 </button>
               </h2>
               <div id={panel} hidden={!isOpen} className="px-4 pt-4 pb-5 sm:px-5">
-                {isOpen ? <ChipGroup items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={say(g.name)} /> : null}
+                {isOpen ? <ChipGroup flies="skills" items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={say(g.name)} /> : null}
               </div>
             </section>
           );
@@ -250,7 +252,7 @@ function SkillSearch({
       </p>
       {ids.length || canAdd ? (
         <div className="flex flex-wrap gap-2">
-          {ids.length ? <ChipGroup items={ids.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={(id) => choose(() => onPick(id))} label={t('journey.pick_search_label')} /> : null}
+          {ids.length ? <ChipGroup flies="skills" items={ids.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={(id) => choose(() => onPick(id))} label={t('journey.pick_search_label')} /> : null}
           {canAdd ? (
             <Button variant="outline" onClick={() => choose(() => onOwn(text))}>
               <Plus aria-hidden="true" />

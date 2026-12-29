@@ -6,6 +6,8 @@ import { useState } from 'react';
 import { CvMini } from '@/components/cv/cv-map';
 import { ClayIcon } from '@/components/icons/clay-icon';
 import { STAGE_ICONS } from '@/components/icons/stage-icons';
+import { useTab } from '@/components/cv/job-panel';
+import type { JobPanel } from '@/lib/cv/job-panel';
 import type { CvPart } from '@/lib/cv/parts';
 import type { SectionProgress } from '@/lib/journey/section';
 import { STAGES, type Stage } from '@/lib/journey/steps';
@@ -218,16 +220,20 @@ type CvPlaceProps = {
   /** The words that just landed in this part (R-109), in the language of the CV. */
   news?: string;
   lang: string;
+  /** What was picked for the job being built (R-110). It stays here while that job is asked about. */
+  tab?: JobPanel['tab'];
   onOpen: () => void;
 };
 
 /**
  * Right under the progress bar: a tiny picture of the CV with the current part lit, and that part's name (R-79).
  * When an answer writes something there, its words take the place of "On your CV" until the next question is answered.
- * A press opens the CV map. Only below 1024 px: from there the map itself is beside the question.
+ * While a job is built, the card picked for it takes the place of the tiny CV, and stays (R-110).
+ * A press opens the CV map, or the live panel of that job. Only below 1024 px: from there the map itself is beside the question.
  */
-export function CvPlace({ name, which, onCv, parts, news, lang, onOpen }: CvPlaceProps) {
+export function CvPlace({ name, which, onCv, parts, news, lang, tab, onOpen }: CvPlaceProps) {
   const t = useMarketT();
+  const picked = useTab(tab ?? null);
   return (
     <button
       type="button"
@@ -235,7 +241,17 @@ export function CvPlace({ name, which, onCv, parts, news, lang, onOpen }: CvPlac
       onClick={onOpen}
       className="group -ml-2 inline-flex min-h-12 max-w-full cursor-pointer items-center gap-3 rounded-control px-2 py-1 text-left transition-[background-color,transform] duration-150 select-none hover:bg-card/85 active:scale-[0.98] lg:hidden"
     >
-      <CvMini parts={parts} />
+      {picked.length ? (
+        <span aria-hidden="true" data-land="tab" data-panel-mini className="flex shrink-0 gap-1 rounded-control bg-blurple p-1.5">
+          {picked.map((x) => (
+            <ClayIcon key={x.id} name={x.icon} className="size-8 drop-shadow-none" />
+          ))}
+        </span>
+      ) : (
+        <span data-land={onCv ? 'tab' : undefined} className="shrink-0">
+          <CvMini parts={parts} />
+        </span>
+      )}
       <span className="min-w-0">
         {onCv && news ? (
           <span data-news className="flex items-center gap-1.5 leading-tight font-semibold text-foreground">
@@ -244,6 +260,11 @@ export function CvPlace({ name, which, onCv, parts, news, lang, onOpen }: CvPlac
             <span lang={lang} className="truncate">
               {news}
             </span>{' '}
+          </span>
+        ) : picked.length ? (
+          <span data-picked className="block truncate leading-tight font-semibold text-foreground">
+            <span className="sr-only">{t('journey.on_cv')} </span>
+            {picked.map((x) => x.name).join(' · ')}{' '}
           </span>
         ) : onCv ? (
           <span className="block truncate leading-tight text-muted-foreground">{t('journey.on_cv')}{which ? ` · ${which}` : null} </span>

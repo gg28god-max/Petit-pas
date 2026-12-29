@@ -484,7 +484,26 @@ const canDo = [];
   readSamples(lines, 'kits');
 }
 
+// ---------- section 8.8: first cards for each type of work ----------
+
+const worldCards = {};
+{
+  const lines = block('### 8.8 ');
+  const ts = tables(lines);
+  const places = ts.find((t) => t.header[0] === 'Type of work').rows;
+  // A new card belongs to the deck of the first type of work that has it.
+  for (const row of ts.find((t) => t.header[0] === 'ID').rows) {
+    const place = places.find(([, , ids]) => ids.split(', ').includes(row[0]));
+    if (!place) fail(row[0], 'in no type of work');
+    else readCards([row], place[1]);
+  }
+  readRows(ts);
+  readSamples(lines, 'types of work');
+  for (const [id, , ids] of places) worldCards[id] = ids.split(', ');
+}
+
 // ---------- section 9.1: superpower scenarios ----------
+
 
 const scenarioLines = block('### 9.1 ');
 const [scenarioTable, scenarioDeckTable] = tables(scenarioLines);
@@ -658,6 +677,7 @@ for (const c of cards) {
 for (const r of Object.values(rows)) for (const ch of r.chips) for (const s of ch.skills) if (!skillIds.has(s)) fail(`${r.id}.${ch.id}`, `unknown skill ${s}`);
 for (const d of decks) for (const sc of d.scenes) for (const id of sc.cards) if (!cardIds.has(id)) fail(d.id, `scene names unknown card ${id}`);
 for (const sc of scenarios) for (const o of sc.options) if (!skillIds.has(o.skill)) fail(sc.id, `unknown skill ${o.skill}`);
+for (const [w, ids] of Object.entries(worldCards)) for (const id of ids) if (!cardIds.has(id)) fail(`type of work ${w}`, `unknown card ${id}`);
 for (const k of kits) {
   if (!introFields[k.id]) fail(`kit ${k.id}`, 'no intro wording in section 14');
   for (const id of [...k.cards, ...k.more, ...k.knowledge.flatMap((x) => x.usedIn)]) if (!cardIds.has(id)) fail(`kit ${k.id}`, `unknown card ${id}`);
@@ -694,7 +714,9 @@ write(
   `import type { Card, ChipRow, Deck } from '../types';\n\n` +
     `export const rows: Record<string, ChipRow> = ${json(rows)};\n\n` +
     `export const cards: Card[] = ${json(cards)};\n\n` +
-    `export const decks: Deck[] = ${json(decks)};\n`,
+    `export const decks: Deck[] = ${json(decks)};\n\n` +
+    `/** The first cards for a type of work picked at S2.2, before its deck (R-111). */\n` +
+    `export const worldCards: Partial<Record<string, string[]>> = ${json(worldCards)};\n`,
 );
 write('us-words.ts', `export const usWords: Record<string, string> = ${json(usWords)};\n`);
 write('kits.ts', `import type { CanDo, Kit } from '../types';\n\nexport const kits: Kit[] = ${json(kits)};\n\nexport const canDo: CanDo[] = ${json(canDo)};\n`);

@@ -26,7 +26,7 @@ function SkillTick({ skillId, reason, state, nav }: { skillId: string; reason?: 
         type="button"
         aria-pressed={on}
         onClick={() => {
-          if (!on) flyToCv(name.current);
+          if (!on) flyToCv(name.current, 'ticks');
           play(on ? 'tap' : 'did');
           nav.apply((d) => toggleSkill(d, skillId));
         }}

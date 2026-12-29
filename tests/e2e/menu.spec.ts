@@ -8,9 +8,10 @@ test.describe('the CV beside the question folds (R-86)', () => {
     await seed(page, at('S2.1', 'fkhhbcuv'));
     await open(page, '/en/play');
     const cv = page.getByRole('article', { name: 'Your CV' });
+    const panel = page.locator('[data-job-panel]');
     const hide = page.getByRole('button', { name: 'Hide your CV' });
     const show = page.getByRole('button', { name: 'Show your CV' });
-    await expect(cv).toBeVisible();
+    await expect(panel).toBeVisible();
     const box = (await hide.boundingBox())!;
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48);
 
@@ -18,7 +19,7 @@ test.describe('the CV beside the question folds (R-86)', () => {
     await page.keyboard.press('Enter');
     // The same button brings it back, so the keyboard stays where it was.
     await expect(show).toBeFocused();
-    await expect(cv).toHaveCount(0);
+    await expect(panel).toHaveCount(0);
     // As tall as the window, on its right edge, with every part named and this question's part lit.
     const bar = page.getByRole('complementary', { name: 'Your CV' });
     const size = page.viewportSize()!;
@@ -43,7 +44,7 @@ test.describe('the CV beside the question folds (R-86)', () => {
     await expect(bar.getByText('Optional')).toHaveCount(0);
     await expectNoAxeViolations(page);
 
-    // The kind of experience writes nothing on the CV, so nothing flies there.
+    // The kind of experience writes nothing on the CV, so nothing flies to the bar: only the live panel has a place for it.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.evaluate(() => {
       const w = window as unknown as { flown: number };
@@ -61,8 +62,12 @@ test.describe('the CV beside the question folds (R-86)', () => {
     await bar.getByRole('button', { name: /^Name and contact/ }).click();
     await expect(page).toHaveURL(/#S1\.1$/);
     await expect(bar.locator('[aria-current="step"]')).toContainText('Name and contact');
+    // Outside a job, the CV has its own choice: open here, as this person left it (R-110).
+    await expect(cv).toBeVisible();
+    await hide.click();
+    await expect(show).toBeFocused();
+    await expect(cv).toHaveCount(0);
     await show.click();
-    await expect(hide).toBeFocused();
     await expect(cv).toBeVisible();
   });
 });

@@ -908,6 +908,24 @@ export const skills: Skill[] = [
     "proper": false
   },
   {
+    "id": "h.animal-care",
+    "group": "g5",
+    "name": {
+      "en": "Animal care",
+      "fr": "Soins aux animaux"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.beauty-care",
+    "group": "g5",
+    "name": {
+      "en": "Hair and beauty care",
+      "fr": "Coiffure et soins de beauté"
+    },
+    "proper": false
+  },
+  {
     "id": "h.event-planning",
     "group": "g6",
     "name": {
@@ -973,6 +991,69 @@ export const skills: Skill[] = [
         "CA": "Entretien et salubrité",
         "FR": "Nettoyage et hygiène des locaux"
       }
+    },
+    "proper": false
+  },
+  {
+    "id": "h.packing",
+    "group": "g7",
+    "name": {
+      "en": "Packing and shipping",
+      "fr": "Emballage et expédition"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.forklift",
+    "group": "g7",
+    "name": {
+      "en": "Forklift operation",
+      "fr": "Conduite de chariot élévateur"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.deliveries",
+    "group": "g7",
+    "name": {
+      "en": "Deliveries",
+      "fr": "Livraison"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.driving",
+    "group": "g7",
+    "name": {
+      "en": "Driving",
+      "fr": "Conduite de véhicules"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.hand-tools",
+    "group": "g7",
+    "name": {
+      "en": "Hand and power tools",
+      "fr": "Outils manuels et électriques"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.gardening",
+    "group": "g7",
+    "name": {
+      "en": "Gardening and groundskeeping",
+      "fr": "Jardinage et entretien d’espaces verts"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.security-monitoring",
+    "group": "g7",
+    "name": {
+      "en": "Site monitoring and patrols",
+      "fr": "Surveillance et rondes"
     },
     "proper": false
   },

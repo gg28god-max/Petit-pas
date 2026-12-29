@@ -1184,7 +1184,7 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where and when did you help your family?');
     await page.getByRole('button', { name: 'Back' }).click();
     await page.getByRole('button', { name: 'Back' }).click();
-    await expect(page.getByRole('button', { name: 'Helping your family' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#step').getByRole('button', { name: 'Helping your family' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('every kind of place, and only the likely ones (R-95)', async ({ page, isMobile }) => {
@@ -1206,7 +1206,7 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     await expect(page).toHaveURL(/#S2\.3$/);
   });
 
-  test('a task flies into the CV, and only when movement is welcome (R-85)', async ({ page }) => {
+  test('a picked card flies to where it stays, and only when movement is welcome (R-85)', async ({ page, isMobile }) => {
     const watch = () =>
       page.evaluate(() => {
         const w = window as unknown as { flown: number };
@@ -1227,18 +1227,22 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     const yes = page.getByRole('button', { name: 'Did this', exact: true });
 
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    // The type of work only guides the next questions: it stays where it is, and one line says what it does (R-109).
+    // The type of work becomes the tab of the live panel, or its small place at the top of a phone (R-110).
     await show('S2.2');
-    const tile = page.getByRole('button', { name: 'Office and admin' });
+    const tile = page.locator('#step').getByRole('button', { name: 'Office and admin' });
     const place = () => tile.evaluate((el) => Math.round(el.getBoundingClientRect().top + window.scrollY));
     await page.waitForTimeout(400); // the question has slid in
     const top = await place();
     await expect(page.getByText('Pick the closest one, or two.')).toBeVisible();
     await tile.click();
     await expect(tile).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText('You choose which ones go on your CV.')).toBeInViewport({ ratio: 1 });
-    expect(await place()).toBe(top); // nothing moves under the tap
-    expect(await flown()).toBe(0);
+    await expect(page.getByText(isMobile ? 'You choose which ones go on your CV.' : 'You choose what goes on your CV.')).toBeInViewport({ ratio: 1 });
+    expect(Math.abs((await place()) - top)).toBeLessThanOrEqual(1); // nothing moves under the tap: a picked card is only lifted by 1 px
+    await expect.poll(flown).toBe(1);
+    await expect(page.locator('[data-flying]')).toHaveCount(0);
+    // Taking it off is not an answer, so nothing flies.
+    await tile.click();
+    expect(await flown()).toBe(1);
 
     // A job shows 4 tasks. The fifth has no room, so it doesn't pretend to go there, and the end of the round says so.
     await show('S2.5');
@@ -1262,7 +1266,7 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
 
   test('the words an answer writes on the CV show at once, until the next question is answered (R-109)', async ({ page, isMobile }) => {
     await seed(page, job('S2.3', (s) => {
-      s.settings.cvFolded = true;
+      s.settings.jobFolded = true;
       Object.assign(s.experiences[0]!, { roleId: undefined, customTitle: undefined, place: '', start: undefined, end: undefined, current: false, cards: [], sortDone: false });
     }));
     await open(page, '/en/play');
