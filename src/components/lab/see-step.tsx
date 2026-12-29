@@ -20,8 +20,17 @@ export function SeeStep() {
       useStore.getState().replace({ ...sample, settings });
     }
     const page = PAGES.find((p) => p === q.get('page')) ?? '/play';
+    router.replace(page);
+    // This step is gone by the time the page is there, so the wait does not belong to it.
     const show = q.get('show');
-    router.replace(page !== '/play' && show && /^[\w-]+$/.test(show) ? `${page}#${show}` : page);
+    let tries = 0;
+    const look = () => {
+      const part = show && document.getElementById(show);
+      // A moment more: a step moves to its own top when it opens.
+      if (part) window.setTimeout(() => part.scrollIntoView(), 500);
+      else if (show && tries++ < 50) window.setTimeout(look, 100);
+    };
+    look();
   }, [hydrated, router]);
   return null;
 }

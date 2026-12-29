@@ -1,20 +1,22 @@
 'use client';
 
-import { ArrowDown, ArrowUp, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useState } from 'react';
 import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { SENTENCE_ICONS } from '@/components/icons/sentence-icons';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
+import { SwapList } from '@/components/ui/swap-list';
 import { scenarios, scenariosByDeck, toolLadder } from '@/content/generated/skills';
 import { useMarketT } from '@/i18n/use-market-t';
 import { kitOf } from '@/lib/kits';
 import { bestOf, skillsMax } from '@/lib/skills/best';
-import { decide } from '@/lib/skills/decide';
+import { arrangeSkills, decide } from '@/lib/skills/decide';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillOf } from '@/lib/skills/infer';
 import { SkillArt } from '@/components/icons/skill-art';
 import { skillReasons } from '@/lib/skills/reasons';
 import { SKILL_TYPES, typeOfSkill, type SkillType } from '@/lib/skills/types';
+import { cn } from '@/lib/utils';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
 import { ChoiceButton, ChoiceList } from './parts';
@@ -173,16 +175,10 @@ export function SkillListStep({ state, nav, frame, ui }: StepProps) {
   const addedByType = SKILL_TYPES.map((type) => ({ type, list: added.filter((s) => typeOfSkill(s.skillId) === type) })).filter((g) => g.list.length > 0);
   const chosen = chosenSkills(state);
 
-  // The CV has one line for each type, so a skill moves among its own type.
-  const move = (skillId: string, by: -1 | 1) =>
-    nav.apply((d) => {
-      const list = d.skills.filter((s) => s.status === 'added' && typeOfSkill(s.skillId) === typeOfSkill(skillId)).sort((a, b) => a.order - b.order);
-      const i = list.findIndex((s) => s.skillId === skillId);
-      const j = i + by;
-      if (i < 0 || j < 0 || j >= list.length) return;
-      [list[i]!.order, list[j]!.order] = [list[j]!.order, list[i]!.order];
-      if (list[i]!.order === list[j]!.order) list[j]!.order += by;
-    });
+  const nameOf = (id: string) => {
+    const name = skillOf(state, id);
+    return name ? say(name.name) : id;
+  };
 
   return (
     <StepFrame {...frame} question={t('questions.S3_6')} mood="proud" onContinue={() => nav.finish()}>
@@ -207,31 +203,26 @@ export function SkillListStep({ state, nav, frame, ui }: StepProps) {
         </section>
       ) : null}
       {added.length ? (
-        <section className="flex flex-col gap-2">
+        <section id="skill-list" className="flex scroll-mt-24 flex-col gap-2">
           <h2 className="font-heading text-lg font-semibold">{t('common.your_cv')}</h2>
           <p className="text-sm text-muted-foreground">{t('journey.skills_count', { n: chosen.length, max: skillsMax(state) })}</p>
           {addedByType.map(({ type, list }) => (
             <div key={type} className="mt-2 flex flex-col gap-2">
               <TypeHeading type={type} as="h3" />
-              <ol className="flex flex-col gap-2">
-                {list.map((s, i) => {
-                  const name = skillOf(state, s.skillId);
-                  return (
-                    <li key={s.skillId} className="flex items-center gap-2 rounded-control bg-card py-1 pr-1 pl-3 shadow-raise">
-                      <span className={`min-w-0 flex-1 font-semibold break-words ${!chosen.includes(s.skillId) ? 'text-muted-foreground' : ''}`}>{name ? say(name.name) : s.skillId}</span>
-                      <Button variant="ghost" size="icon" aria-label={`${t('common.move_up')}: ${name ? say(name.name) : ''}`} disabled={i === 0} onClick={() => move(s.skillId, -1)}>
-                        <ArrowUp aria-hidden="true" />
-                      </Button>
-                      <Button variant="ghost" size="icon" aria-label={`${t('common.move_down')}: ${name ? say(name.name) : ''}`} disabled={i === list.length - 1} onClick={() => move(s.skillId, 1)}>
-                        <ArrowDown aria-hidden="true" />
-                      </Button>
-                      <Button variant="ghost" size="icon" aria-label={`${t('common.not_now')}: ${name ? say(name.name) : ''}`} onClick={() => nav.apply((d) => decide(d, s.skillId, 'notNow'))}>
-                        <X aria-hidden="true" />
-                      </Button>
-                    </li>
-                  );
-                })}
-              </ol>
+              {/* The CV has one line for each type, so a skill moves among its own type. */}
+              <SwapList
+                as="ol"
+                ids={list.map((s) => s.skillId)}
+                nameOf={nameOf}
+                onSave={(order) => nav.apply((d) => arrangeSkills(d, order))}
+                className="bg-card shadow-raise"
+                words={(id) => <span className={cn('min-w-min flex-1 basis-34 py-2 font-semibold', !chosen.includes(id) && 'text-muted-foreground')}>{nameOf(id)}</span>}
+                buttons={(id) => (
+                  <Button variant="ghost" size="icon" aria-label={`${t('common.not_now')}: ${nameOf(id)}`} onClick={() => nav.apply((d) => decide(d, id, 'notNow'))}>
+                    <X aria-hidden="true" />
+                  </Button>
+                )}
+              />
             </div>
           ))}
         </section>

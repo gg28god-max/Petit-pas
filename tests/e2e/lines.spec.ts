@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoAxeViolations, open, seed, settled, walkthrough } from './helpers';
+import { at, expectNoAxeViolations, open, seed, settled, walkthrough } from './helpers';
 
 // The lines of a job on the full CV (R-23): grab a card, or use its arrows.
 const cards = (page: Page) => page.locator('[data-line]');
-const texts = (page: Page) => page.locator('[data-line] > span[lang]').allInnerTexts();
+const texts = (page: Page) => page.locator('[data-line] span[lang]').allInnerTexts();
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state.experiences[0]);
 const firstJob = () => {
   const s = walkthrough();
@@ -120,4 +120,38 @@ test('the lines fit a narrow phone, with no accessibility problem', async ({ pag
   if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await expectNoAxeViolations(page);
+});
+
+test('the skill list (S3.6) works the same way, each skill among its own type (R-102)', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
+  await page.evaluate(
+    (state) => localStorage.setItem('petit-pas:state', JSON.stringify({ state, version: 1 })),
+    at('S3.6', undefined, (s) => {
+      s.skills = ['h.barista', 's.teamwork', 'h.pos', 's.patience', 's.empathy'].map((skillId, order) => ({ skillId, status: 'added' as const, order }));
+    }),
+  );
+  await open(page, '/en/play');
+  const group = page.locator('ol').filter({ hasText: 'Teamwork' });
+  const names = () => group.locator('[data-line] span:not([data-grip])').allInnerTexts();
+  await expect.poll(names).toEqual(['Teamwork', 'Patience', 'Empathy']);
+  await group.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 160));
+  await settled(page);
+  const at0 = (await group.locator('[data-grip]').nth(0).boundingBox())!;
+  const at1 = (await group.locator('[data-grip]').nth(1).boundingBox())!;
+  const from = { x: at0.x + 24, y: at0.y + 24 };
+  const to = { x: from.x, y: at1.y + 44 };
+  if (isMobile) await finger(page, from, to);
+  else {
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x, to.y, { steps: 12 });
+    await page.mouse.up();
+  }
+  await expect.poll(names).toEqual(['Patience', 'Teamwork', 'Empathy']);
+  await page.getByRole('button', { name: 'Move up: Empathy' }).click();
+  await expect.poll(names).toEqual(['Patience', 'Empathy', 'Teamwork']);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await expectNoAxeViolations(page);
+  await open(page, '/en/cv');
+  await expect(page.getByRole('article', { name: 'Your CV' }).getByText('Personal skills: Patience, Empathy, Teamwork')).toBeVisible();
 });
