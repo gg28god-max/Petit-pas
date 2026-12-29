@@ -162,7 +162,7 @@ export function SortDeck({
   decisions: SortDecision[];
   onChange: (decisions: SortDecision[]) => void;
   /** Called with the card when the answer is yes. Returns true when it takes over how the card leaves. */
-  onKeep?: (card: HTMLElement | null) => boolean;
+  onKeep?: (card: HTMLElement | null, decision: SortDecision) => boolean;
   className?: string;
 }) {
   const t = useTranslations('common');
@@ -180,7 +180,7 @@ export function SortDeck({
   const decide = (sort: Sort) => {
     if (!current) return;
     const card = deck.current?.querySelector<HTMLElement>(`[data-card="${current.id}"]`) ?? null;
-    setLastSort(sort !== 'not' && onKeep?.(card) ? 'flown' : sort);
+    setLastSort(sort !== 'not' && onKeep?.(card, { id: current.id, sort }) ? 'flown' : sort);
     play(CUE[sort]);
     onChange([...decisions, { id: current.id, sort }]);
   };

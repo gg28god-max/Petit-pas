@@ -90,7 +90,6 @@ function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]
             <ChoiceCard
               key={line.id}
               selected={on}
-              toCv
               disabled={full && !on}
               icon={<ClayIcon name={icon} className="size-11" />}
               badge={on ? say(skillById.get(line.skill)!.name) : undefined}
@@ -129,6 +128,7 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
       {...frame}
       question={t('questions.S2_4c')}
       hint={t('journey.pick_can_hint')}
+      note={picked.some(own) ? t('journey.picked_can') : undefined}
       ways={
         <Button variant="ghost" size="sm" onClick={() => save(picked.filter((id) => !own(id)))}>
           {t('common.not_sure')}
@@ -160,6 +160,7 @@ export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
       {...frame}
       question={t('questions.S2_4d')}
       hint={t('journey.pick_strong_hint')}
+      note={picked.length > 0 ? t('journey.picked_skills') : undefined}
       ways={
         <Button variant="ghost" size="sm" onClick={() => save([])}>
           {t('common.not_sure')}

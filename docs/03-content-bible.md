@@ -248,6 +248,10 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | intro_skills | There are three kinds of skills. | Il y a trois types de compétences. |
 | kind_hint | Paid or not, it counts. | Payée ou non, chaque expérience compte. |
 | world_hint | Pick the closest one, or two. | Choisissez le plus proche, ou deux. |
+| lines_full | Your CV shows 4 tasks here. We keep the others, and you can swap them later. | Votre CV montre 4 tâches ici. Nous gardons les autres, et vous pourrez les échanger plus tard. |
+| picked_world | This helps us suggest tasks. You choose which ones go on your CV. | Cela nous aide à proposer des tâches. Vous choisirez celles qui iront sur votre CV. |
+| picked_can | We'll ask about these tasks first. You choose which ones go on your CV. | Nous commencerons par ces tâches. Vous choisirez celles qui iront sur votre CV. |
+| picked_skills | We'll keep these. Later, you choose what goes on your CV. | Nous les gardons. Plus tard, vous choisirez ce qui ira sur votre CV. |
 | both_optional | Both are optional. | Les deux sont facultatifs. |
 | next_skills | Your skills | Vos compétences |
 | next_did | What you did there | Ce que vous y avez fait |
@@ -601,7 +605,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 |---|---|---|
 | S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Off for now (29 Dec 2026). Only before the first experience, before S2.1. One sheet with three notes (R-93): `s2_1` to `s2_3`. Hint: `intro_work` |
 | S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | Eight choices (R-94), in this order: `kind_paid`, `kind_internship`, `kind_odd`, `kind_volunteer`, `kind_family`, `kind_school`, `kind_team`, `kind_project`. Hint: `kind_hint` (R-108) |
-| S2.2 | What type of work was it? / Dans quel domaine avez-vous travaillé ? | A paid job. It asks for the kind of work, not the employer: "Where did you work?" confused people. Hint: `world_hint`. The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
+| S2.2 | What type of work was it? / Dans quel domaine avez-vous travaillé ? | A paid job. It asks for the kind of work, not the employer: "Where did you work?" confused people. Hint: `world_hint`, and `picked_world` above "Continue" once a place is picked (R-109). The places `world_…` (R-95): all 18 for a job, 12 for volunteering, 6 for a personal project. "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | What type of volunteer work was it? / Dans quel domaine avez-vous fait du bénévolat ? | The same question, for volunteering |
 | S2.2i | What type of work did you do in your internship? / Dans quel domaine avez-vous fait votre stage ? | The same question, for an internship |
 | S2.2p | What was your project about? / Sur quoi portait votre projet ? | The same question, for a personal project |

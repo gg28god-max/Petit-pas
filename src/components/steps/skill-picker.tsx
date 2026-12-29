@@ -100,6 +100,7 @@ export function SkillPicker({
       {...frame}
       question={question}
       hint={hint}
+      note={visible.some((id) => picked.includes(id)) ? t('journey.picked_skills') : undefined}
       ways={
         // Only takes back what is on this screen: picks from another job stay.
         <Button variant="ghost" size="sm" onClick={() => save(picked.filter((id) => !visible.includes(id)))}>
@@ -114,7 +115,7 @@ export function SkillPicker({
       {added.length ? (
         <section className="flex flex-col gap-2">
           <h2 className="font-heading text-base font-semibold">{t('journey.pick_added')}</h2>
-          <ChipGroup toCv items={added.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_added')} />
+          <ChipGroup items={added.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_added')} />
         </section>
       ) : null}
 
@@ -124,7 +125,7 @@ export function SkillPicker({
             <h2 className="font-heading text-lg leading-snug font-bold">{t('journey.pick_ads')}</h2>
             <p className="mt-0.5 text-sm text-muted-foreground">{t('journey.pick_ads_hint')}</p>
           </div>
-          <ChipGroup toCv items={inAds.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_ads')} />
+          <ChipGroup items={inAds.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_ads')} />
         </section>
       ) : null}
 
@@ -160,7 +161,7 @@ export function SkillPicker({
                 </button>
               </h2>
               <div id={panel} hidden={!isOpen} className="px-4 pt-4 pb-5 sm:px-5">
-                {isOpen ? <ChipGroup toCv items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={say(g.name)} /> : null}
+                {isOpen ? <ChipGroup items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={say(g.name)} /> : null}
               </div>
             </section>
           );
@@ -249,7 +250,7 @@ function SkillSearch({
       </p>
       {ids.length || canAdd ? (
         <div className="flex flex-wrap gap-2">
-          {ids.length ? <ChipGroup toCv items={ids.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={(id) => choose(() => onPick(id))} label={t('journey.pick_search_label')} /> : null}
+          {ids.length ? <ChipGroup items={ids.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={(id) => choose(() => onPick(id))} label={t('journey.pick_search_label')} /> : null}
           {canAdd ? (
             <Button variant="outline" onClick={() => choose(() => onOwn(text))}>
               <Plus aria-hidden="true" />

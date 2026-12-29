@@ -21,6 +21,8 @@ type StepFrameProps = {
   cheer?: boolean;
   /** A short line under the question (help, "There's no wrong answer"). */
   hint?: ReactNode;
+  /** What the pick just made does (R-109). Above the main button, so it is in sight wherever the page is scrolled. */
+  note?: string;
   mood?: FolioMood;
   folds?: number;
   bird?: boolean;
@@ -71,6 +73,7 @@ export function StepFrame({
   about,
   cheer,
   hint,
+  note,
   mood = 'thinking',
   folds = 0,
   bird,
@@ -190,8 +193,17 @@ export function StepFrame({
 
       {/* Other ways out on the left, the main action on the right (under each other on phones). */}
       {hasWays || onContinue ? (
-        <div className="under-bar sticky bottom-0 z-20 flat:static -mx-4 flex flex-col gap-1 bg-linear-to-t from-background from-75% to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-0 lg:pb-8 short:pt-2 short:pb-2">
+        <div
+          className={cn(
+            'under-bar sticky bottom-0 z-20 flat:static -mx-4 flex flex-col gap-1 px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:px-0 lg:pb-8 short:pt-2 short:pb-2',
+            // Only the padding at the top is see-through once there is a line to read.
+            note ? 'bg-[linear-gradient(to_top,var(--color-background)_calc(100%-1.5rem),transparent)]' : 'bg-linear-to-t from-background from-75% to-transparent',
+          )}
+        >
           <MoreBelow />
+          <p aria-live="polite" data-note className="basis-full pb-1 text-center text-sm font-medium text-balance text-foreground empty:hidden sm:text-left">
+            {note}
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-x-1 max-sm:[&>button]:px-3 sm:-ml-4 sm:justify-start">
             {ways}
             {onSkip ? (

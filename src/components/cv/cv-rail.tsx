@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { useMarketT } from '@/i18n/use-market-t';
 import type { CvPart, PartId } from '@/lib/cv/parts';
+import { partSummary, type CvWord } from '@/lib/cv/words';
 import { cn } from '@/lib/utils';
 import { StatusCircle } from './cv-map';
 
@@ -19,30 +20,53 @@ const PART_ICONS: Record<PartId, ClayIconName> = {
   certs: 'gift',
 };
 
-/** What is written so far, drawn as lines instead of words. They grow in when the first answer lands. */
-function Lines({ part, live }: { part: CvPart; live: boolean }) {
-  const line = cn('block h-1 rounded-full', live && 'transition-[width] duration-500 starting:w-0!');
-  if (!part.filled && !part.here) return null;
+/**
+ * The person's own words in this part (R-109): one short line. This question's part has a second one, for what the last
+ * answer wrote there. Until then, a blue line shows where it will go. It keeps its place, so no row moves.
+ */
+function Words({ part, summary, news, lang, live }: { part: CvPart; summary?: string; news?: string; lang: string; live: boolean }) {
+  const written = cn('block truncate leading-snug', live && 'transition-opacity duration-500 starting:opacity-0');
+  if (!summary && !part.here) return null;
   return (
-    <span aria-hidden="true" data-lines className="mt-1.5 flex flex-col gap-1.5">
-      {part.filled ? <span className={cn(line, 'bg-line/45')} style={{ width: '92%' }} /> : null}
+    <>
+      {' '}
+      {summary ? (
+        <span key={summary} lang={lang} data-words className={cn(written, part.here ? 'text-ink' : 'text-muted-foreground')}>
+          {summary}
+        </span>
+      ) : null}
       {part.here ? (
-        // The line being written now. It has a first part from the start.
-        <span className={cn(line, 'bg-blurple')} style={{ width: `${Math.round(18 + 74 * part.progress)}%` }} />
-      ) : (
-        <span className={cn(line, 'bg-line/45')} style={{ width: '64%' }} />
-      )}
-    </span>
+        <span className="flex h-5 items-center">
+          {news && news !== summary ? (
+            <span key={news} lang={lang} data-news className={cn(written, 'font-semibold')}>
+              {news}
+            </span>
+          ) : (
+            <span aria-hidden="true" data-lines className={cn('h-1 rounded-full bg-blurple', live && 'transition-[width] duration-500 starting:w-0!')} style={{ width: `${Math.round(18 + 74 * part.progress)}%` }} />
+          )}
+        </span>
+      ) : null}
+    </>
   );
 }
+
+type CvRailProps = {
+  parts: CvPart[];
+  words: CvWord[];
+  /** What the last answer wrote on the CV. */
+  news?: Pick<CvWord, 'part' | 'text'>;
+  /** The language of the CV. */
+  lang: string;
+  live: boolean;
+  onOpen: (part: PartId) => void;
+};
 
 /**
  * The folded CV (R-86): a full-height bar like the left menu, with the CV in it as a small sheet of paper, so it is
  * clear that it is the person's CV being written. One short row for each part, in the CV's own order: an icon, the
- * name, drawn lines once something is written, and how far it is. No other words. This question's part is lit, and
- * a part that can be opened is a button. It scrolls when there are too many rows.
+ * name, the person's own words once something is written, and how far it is. This question's part is lit, and a part that can be opened is a button. It scrolls when there are too many rows.
  */
-export function CvRail({ parts, live, onOpen }: { parts: CvPart[]; live: boolean; onOpen: (part: PartId) => void }) {
+export function CvRail({ parts, words, news, lang, live, onOpen }: CvRailProps) {
   const t = useMarketT();
   const list = useRef<HTMLDivElement>(null);
   const here = parts.find((p) => p.here)?.id;
@@ -70,7 +94,7 @@ export function CvRail({ parts, live, onOpen }: { parts: CvPart[]; live: boolean
               <ClayIcon name={PART_ICONS[part.id]} className={cn('size-7', !part.here && !part.filled && 'opacity-60')} />
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">{t(`journey.part_${part.id}`)}</span>
-                <Lines part={part} live={live} />
+                <Words part={part} summary={partSummary(words, part.id)} news={news?.part === part.id ? news.text : undefined} lang={lang} live={live} />
               </span>
               {part.here ? <span className="sr-only"> · {t('journey.map_here')}</span> : part.done ? <span className="sr-only"> · {t('journey.edu_done')}</span> : null}
               {part.canOpen ? <span className="sr-only"> · {part.done ? t('journey.path_again') : t('journey.path_open')}</span> : null}

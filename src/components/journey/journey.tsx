@@ -24,6 +24,7 @@ import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cvParts, PART_STAGE, partOf, visitPart, type PartId } from '@/lib/cv/parts';
 import { experienceEntry, toCvView } from '@/lib/cv/view';
+import { cvWords } from '@/lib/cv/words';
 import { back, current, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
 import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { sectionProgress } from '@/lib/journey/section';
@@ -37,6 +38,7 @@ import { SkillTypes } from './skill-types';
 import { GameLayer } from './game-layer';
 import { CvPlace, SectionBar, SectionTitle, StageBar } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
+import { useLanded } from './use-landed';
 
 // Loaded only if a lesson is shown (they are off for now: LESSONS_ON in steps.ts).
 const LessonStep = dynamic<StepProps>(() => import('@/components/steps/lesson-player').then((m) => m.LessonStep));
@@ -129,6 +131,10 @@ export function Journey() {
   const view = toCvView(state, state.settings.cvLocale, state.settings.market);
   const parts = cvParts(state, view, entry);
   const cvPart = partOf(state, entry);
+  const words = cvWords(state, view);
+  const news = useLanded(words, `${state.settings.cvLocale} ${state.settings.market}`, entry.key);
+  // The line being built is already large on the page at S2.6.
+  const newsHere = news && news.part === cvPart && entry.def.kind !== 'levelUp' ? news.text : undefined;
   // The name of the section, big, above every question (R-84). With several experiences, it also says which one.
   const sectionName = cvPart ? t(`journey.part_${cvPart}`) : t(`journey.stage_${stage}`);
   const exp = state.experiences.length > 1 && cvPart && PART_STAGE[cvPart] === 2 ? state.experiences.find((e) => e.id === entry.itemId) : undefined;
@@ -172,7 +178,7 @@ export function Journey() {
     ),
     place: (
       <>
-        <CvPlace name={sectionName} which={which} onCv={Boolean(cvPart)} parts={parts} onOpen={openCv} />
+        <CvPlace name={sectionName} which={which} onCv={Boolean(cvPart)} parts={parts} news={newsHere} lang={view.langTag} onOpen={openCv} />
         <SectionBar label={sectionName} progress={sectionProgress(state, inside)} inside={inside} which={which} left={left} next={next} />
       </>
     ),
@@ -192,6 +198,8 @@ export function Journey() {
   useEffect(() => {
     if (lastKey.current === entry.key) return;
     lastKey.current = entry.key;
+    // From the top, so the small CV on a phone shows what the last answer wrote there (R-109).
+    window.scrollTo({ top: 0, behavior: 'instant' });
     const field = window.matchMedia('(hover: hover) and (pointer: fine)').matches ? document.querySelector<HTMLElement>('#step [data-type-here]') : null;
     (field ?? document.querySelector<HTMLElement>('#step h1'))?.focus();
   }, [entry.key]);
@@ -246,6 +254,11 @@ export function Journey() {
         {cvPart ? t('journey.on_cv_part', { part: t(`journey.part_${cvPart}`) }) : null}
       </p>
 
+      {/* The words that just landed on the CV (R-109). */}
+      <p aria-live="polite" className="sr-only">
+        {news ? t('journey.on_cv_part', { part: news.text }) : null}
+      </p>
+
       {/* On every computer-sized window, the CV map sits beside the question. The gap leaves air around the "You are here" tag. */}
       <aside
         aria-label={t('common.your_cv')}
@@ -272,7 +285,7 @@ export function Journey() {
           </p>
         </div>
         {cvFolded ? (
-          <CvRail parts={parts} live={live} onOpen={openPart} />
+          <CvRail parts={parts} words={words} news={news} lang={view.langTag} live={live} onOpen={openPart} />
         ) : (
           <div role="region" aria-label={t('common.your_cv')} tabIndex={0} data-map-scroll className="min-h-0 overflow-y-auto rounded-t-card pb-8 [scrollbar-width:none] short:pb-3">
             <CvMap state={state} view={view} parts={parts} brief onOpen={openPart} />

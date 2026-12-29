@@ -60,7 +60,6 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
             small="row"
             icon={<ClayIcon name={CHOICE_ICONS[id]} className="size-11" />}
             selected={picked === id}
-            toCv
             onClick={() => nav.finish((d) => choose(experienceHere(d), id))}
           >
             {t(`journey.kind_${id}`)}
@@ -114,6 +113,7 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
       {...frame}
       question={question}
       hint={t('journey.world_hint')}
+      note={chosen.length > 0 ? t('journey.picked_world') : undefined}
       ways={
         <Button variant="ghost" size="sm" onClick={() => save([])}>
           {t('common.not_sure')}
@@ -129,7 +129,6 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
               key={id}
               small="tile"
               selected={chosen.includes(id)}
-              toCv
               disabled={!chosen.includes(id) && chosen.length >= 2}
               icon={<ClayIcon name={WORLD_ICONS[id]} className="size-11" />}
               onClick={() => toggle(id)}

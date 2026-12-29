@@ -215,14 +215,18 @@ type CvPlaceProps = {
   /** It is a part of the CV. Not for the first two questions and the last check. */
   onCv: boolean;
   parts: CvPart[];
+  /** The words that just landed in this part (R-109), in the language of the CV. */
+  news?: string;
+  lang: string;
   onOpen: () => void;
 };
 
 /**
  * Right under the progress bar: a tiny picture of the CV with the current part lit, and that part's name (R-79).
+ * When an answer writes something there, its words take the place of "On your CV" until the next question is answered.
  * A press opens the CV map. Only below 1024 px: from there the map itself is beside the question.
  */
-export function CvPlace({ name, which, onCv, parts, onOpen }: CvPlaceProps) {
+export function CvPlace({ name, which, onCv, parts, news, lang, onOpen }: CvPlaceProps) {
   const t = useMarketT();
   return (
     <button
@@ -233,7 +237,17 @@ export function CvPlace({ name, which, onCv, parts, onOpen }: CvPlaceProps) {
     >
       <CvMini parts={parts} />
       <span className="min-w-0">
-        {onCv ? <span className="block truncate leading-tight text-muted-foreground">{t('journey.on_cv')}{which ? ` · ${which}` : null} </span> : null}
+        {onCv && news ? (
+          <span data-news className="flex items-center gap-1.5 leading-tight font-semibold text-foreground">
+            <span className="sr-only">{t('journey.on_cv')} </span>
+            <Check aria-hidden="true" className="size-4 shrink-0 text-mint" strokeWidth={3.5} />
+            <span lang={lang} className="truncate">
+              {news}
+            </span>{' '}
+          </span>
+        ) : onCv ? (
+          <span className="block truncate leading-tight text-muted-foreground">{t('journey.on_cv')}{which ? ` · ${which}` : null} </span>
+        ) : null}
         <span className="block font-heading text-xl leading-tight font-bold text-foreground sm:text-2xl">{name}</span>
       </span>
       <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />

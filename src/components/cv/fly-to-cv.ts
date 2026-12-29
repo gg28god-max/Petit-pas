@@ -1,6 +1,7 @@
 import { useStore } from '@/store/store';
 
 // A picked answer flies into the part of the CV it belongs to (R-85), so people see where it goes.
+// Only answers that write something on the CV fly: the others guide the next questions, and the hint says so (R-109).
 // Only a copy moves, on top of the page: the answer itself stays, and nothing waits for the flight.
 
 const FLIGHT = 650;

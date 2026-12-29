@@ -32,17 +32,18 @@ test.describe('the CV beside the question folds (R-86)', () => {
     for (const row of await bar.getByRole('listitem').all()) {
       const [r, icon, name] = [(await row.boundingBox())!, (await row.locator('svg').first().boundingBox())!, (await row.locator('.font-bold').boundingBox())!];
       expect(r.height).toBeGreaterThanOrEqual(48);
-      expect(r.height).toBeLessThanOrEqual(56);
+      // This question's part has a second line, for what the last answer wrote.
+      expect(r.height).toBeLessThanOrEqual((await row.getAttribute('aria-current')) ? 76 : 56);
       expect(icon.x + icon.width).toBeLessThanOrEqual(name.x);
     }
-    // Drawn lines where something is written or being written, and no words but the names of the parts.
-    await expect(bar.locator('[data-part="contact"] [data-lines]')).toBeVisible();
+    // The person's own words where something is written, and a drawn line where the next ones will go (R-109).
+    await expect(bar.locator('[data-part="contact"] [data-words]')).toHaveText('Amina Diallo');
+    await expect(bar.locator('[data-part="work"] [data-words]')).toHaveText('Barista');
     await expect(bar.locator('[data-part="work"] [data-lines]')).toBeVisible();
     await expect(bar.getByText('Optional')).toHaveCount(0);
-    await expect(bar.getByText('Amina Diallo')).toHaveCount(0);
     await expectNoAxeViolations(page);
 
-    // A picked answer still shows where it goes.
+    // The kind of experience writes nothing on the CV, so nothing flies there.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.evaluate(() => {
       const w = window as unknown as { flown: number };
@@ -50,10 +51,9 @@ test.describe('the CV beside the question folds (R-86)', () => {
       new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => (w.flown += n instanceof HTMLElement && 'flying' in n.dataset ? 1 : 0)))).observe(document.body, { childList: true });
     });
     await page.getByRole('button', { name: 'Volunteering' }).click();
-    await expect.poll(() => page.evaluate(() => (window as unknown as { flown: number }).flown)).toBe(1);
-
     // The next question and a reload keep the choice.
     await expect(page).toHaveURL(/#S2\.2$/);
+    expect(await page.evaluate(() => (window as unknown as { flown: number }).flown)).toBe(0);
     await expect(show).toBeVisible();
     await page.reload();
     await expect(show).toBeVisible();

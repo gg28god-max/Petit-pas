@@ -15,6 +15,7 @@ import { cardFor, oneTimeRow } from '@/lib/cards';
 import { cardLine, cardLineParts } from '@/lib/cv/line';
 import { experienceEntry } from '@/lib/cv/view';
 import { experienceHere } from '@/lib/journey/actions';
+import { visibleCards } from '@/lib/journey/engine';
 import { levelUpCards, MAX_CHIPS, nextRound, remaining, scenesLeft, worldsFor } from '@/lib/journey/rounds';
 import { foundSkills } from '@/lib/skills/infer';
 import { skillReasons } from '@/lib/skills/reasons';
@@ -79,6 +80,13 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
       }
     });
 
+  /** The CV shows four lines for each experience. A card with no room there doesn't fly to it (R-85). */
+  const writes = ({ id, sort }: SortDecision) =>
+    !exp || visibleCards({ ...exp, cards: [...exp.cards, { cardId: id, sort, picks: {}, order: exp.cards.length, hidden: false }] }).some((c) => c.cardId === id);
+
+  /** Tasks kept, but with no room on the CV: said once the round is over, so the cards never move under a tap. */
+  const more = exp ? exp.cards.filter((c) => c.sort !== 'not' && !c.hidden).length > visibleCards(exp).length : false;
+
   const moreCards = () => {
     nav.apply((d) => {
       experienceHere(d).rounds += 1;
@@ -122,7 +130,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
       {...frame}
       stepKey={`${frame.stepKey}:${opened}`}
       question={roundDone ? t('folio.end_of_a_round') : t(`questions.S2_5${kindSuffix(exp)}`)}
-      hint={roundDone ? undefined : moment ? say(moment.title) : followsPicks ? t('journey.pick_real_hint') : t(intro)}
+      hint={roundDone ? (more ? t('journey.lines_full') : undefined) : moment ? say(moment.title) : followsPicks ? t('journey.pick_real_hint') : t(intro)}
       mood={roundDone ? 'happy' : 'thinking'}
       achieved={roundDone && round.length > 0}
       left={undefined}
@@ -170,7 +178,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
           ) : null}
         </div>
       ) : (
-        <SortDeck cards={deckCards} decisions={decisions} onChange={onChange} onKeep={flyToCv} />
+        <SortDeck cards={deckCards} decisions={decisions} onChange={onChange} onKeep={(card, d) => writes(d) && flyToCv(card)} />
       )}
     </StepFrame>
   );

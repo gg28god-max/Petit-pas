@@ -1206,7 +1206,7 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     await expect(page).toHaveURL(/#S2\.3$/);
   });
 
-  test('a picked answer flies into its part of the CV, and only when movement is welcome', async ({ page }) => {
+  test('a task flies into the CV, and only when movement is welcome (R-85)', async ({ page }) => {
     const watch = () =>
       page.evaluate(() => {
         const w = window as unknown as { flown: number };
@@ -1214,32 +1214,69 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
         new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => (w.flown += n instanceof HTMLElement && 'flying' in n.dataset ? 1 : 0)))).observe(document.body, { childList: true });
       });
     const flown = () => page.evaluate(() => (window as unknown as { flown: number }).flown);
-    const show = async (change: (s: Seed) => void) => {
+    const show = async (step: string, change: (s: Seed) => void = () => {}) => {
       await page.goto('/en/about');
-      await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state: job('S2.2', (s) => { s.experiences[0]!.worlds = []; s.experiences[0]!.decks = []; change(s); }), version: 1 }));
+      const state = job(step, (s) => {
+        Object.assign(s.experiences[0]!, step === 'S2.2' ? { worlds: [], decks: [] } : { cards: [], sortDone: false, rounds: 1 });
+        change(s);
+      });
+      await page.evaluate((value) => localStorage.setItem('petit-pas:state', value), JSON.stringify({ state, version: 1 }));
       await open(page, '/en/play');
       await watch();
     };
+    const yes = page.getByRole('button', { name: 'Did this', exact: true });
 
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await show(() => {});
+    // The type of work only guides the next questions: it stays where it is, and one line says what it does (R-109).
+    await show('S2.2');
     const tile = page.getByRole('button', { name: 'Office and admin' });
+    const place = () => tile.evaluate((el) => Math.round(el.getBoundingClientRect().top + window.scrollY));
+    await page.waitForTimeout(400); // the question has slid in
+    const top = await place();
+    await expect(page.getByText('Pick the closest one, or two.')).toBeVisible();
     await tile.click();
-    await expect.poll(flown).toBe(1);
-    await expect(page.locator('[data-flying]')).toHaveCount(0); // it cleans up after itself
     await expect(tile).toHaveAttribute('aria-pressed', 'true');
-    await tile.click(); // taking an answer back sends nothing
-    expect(await flown()).toBe(1);
+    await expect(page.getByText('You choose which ones go on your CV.')).toBeInViewport({ ratio: 1 });
+    expect(await place()).toBe(top); // nothing moves under the tap
+    expect(await flown()).toBe(0);
 
-    await show((s) => void (s.settings.calmMode = true));
-    await tile.click();
+    // A job shows 4 tasks. The fifth has no room, so it doesn't pretend to go there, and the end of the round says so.
+    await show('S2.5');
+    for (let i = 1; i <= 5; i++) {
+      await yes.click();
+      await expect.poll(flown).toBe(Math.min(i, 4));
+      await expect(page.locator('[data-flying]')).toHaveCount(0); // it cleans up after itself
+    }
+    await yes.click();
+    await expect(page.getByText('Your CV shows 4 tasks here.')).toBeVisible();
+
+    await show('S2.5', (s) => void (s.settings.calmMode = true));
+    await yes.click();
     expect(await flown()).toBe(0);
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await show(() => {});
-    await tile.click();
-    await expect(tile).toHaveAttribute('aria-pressed', 'true');
+    await show('S2.5');
+    await yes.click();
     expect(await flown()).toBe(0);
+  });
+
+  test('the words an answer writes on the CV show at once, until the next question is answered (R-109)', async ({ page, isMobile }) => {
+    await seed(page, job('S2.3', (s) => {
+      s.settings.cvFolded = true;
+      Object.assign(s.experiences[0]!, { roleId: undefined, customTitle: undefined, place: '', start: undefined, end: undefined, current: false, cards: [], sortDone: false });
+    }));
+    await open(page, '/en/play');
+    const cv = isMobile ? page.getByRole('button', { name: /^On your CV/ }) : page.locator('[data-cv-rail] [data-part="work"]');
+    await page.getByRole('textbox').first().fill('Barista');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.4$/);
+    await expect(cv).toContainText('Barista');
+    await expect(cv).toBeInViewport({ ratio: 1 });
+    await expectNoAxeViolations(page);
+    await page.getByRole('textbox').first().fill('Café du Coin');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(cv).toContainText('Café du Coin');
+    if (isMobile) await expect(cv).not.toContainText('Barista');
   });
 });
 
