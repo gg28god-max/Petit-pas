@@ -949,6 +949,21 @@ Each deck lists its world tile, cards, card-only chip rows, roles and "I'm stuck
 | C11 | You kept a busy household organized. / Vous organisiez la vie d'une maison bien remplie. | En: **Coordinated / Coordinate** · `{C11.what\|family schedules}[ for {caring.household}]`<br>Fr: `Coordination {C11.what\|des horaires familiaux}[ {caring.household}]` · *France:* `Coordination {C11.what\|des emplois du temps familiaux}[ {caring.household}]` | C11.what, caring.household | s.organization, s.planning, s.multitasking |
 | C12 | You taught someone to use a phone or computer. / Vous avez appris à quelqu'un à utiliser un téléphone ou un ordinateur. | En: **Taught / Teach** · `{C12.who\|an older relative} to use {C12.what\|a smartphone}`<br>Fr: `Initiation {C12.who\|d'une personne âgée de la famille} {C12.what\|à l'utilisation d'un téléphone intelligent}` · *France:* `Initiation {C12.who\|d'une personne âgée de la famille} {C12.what\|à l'utilisation d'un smartphone}` | C12.who, C12.what | s.patience, s.mentoring, h.tech-support |
 
+**The same cards outside the family** (PRD R-90)
+
+Used when the experience is a paid job or volunteering, unless the role is a family one (family caregiver, career break, family helper). Same card, same skills: only the words change.
+
+| ID | Card outside the family (En / Fr) | CV line | Rows |
+|---|---|---|---|
+| C02 | You helped older people with daily life. / Vous aidiez des personnes âgées au quotidien. | En: **Supported / Support** · `older adults[ with {C02.tasks}][ {often}]`<br>Fr: `Accompagnement de personnes âgées[ pour {C02.tasks}][, {often}]` | C02.tasks, often |
+| C03 | You filled in or translated papers for other people. / Vous avez rempli ou traduit des papiers pour d'autres personnes. | En: **Helped / Help** · `others with {C03.what\|official forms}`<br>Fr: `Traitement {C03.what\|de formulaires officiels} pour d'autres personnes` | C03.what |
+| C04 | You went to appointments to interpret for someone. / Vous accompagniez quelqu'un à des rendez-vous pour interpréter. | En: **Interpreted / Interpret** · `for others at {C04.where\|appointments}`<br>Fr: `Interprétation pour d'autres personnes lors {C04.where\|de rendez-vous}` | C04.where |
+| C05 | You planned and cooked meals. / Vous planifiiez et cuisiniez des repas. | En: **Planned and cooked / Plan and cook** · `meals[ {often}][, {C05.extra}]`<br>Fr: `Planification et préparation de repas[, {often}][, {C05.extra}]` | often, C05.extra |
+| C06 | You managed a budget or bills. / Vous gériez un budget ou des factures. | En: **Managed / Manage** · `a budget[ and {C06.extra}]`<br>Fr: `Gestion d'un budget[ et {C06.extra}]` | C06.extra |
+| C07 | You cared for someone who was sick or had a disability. / Vous preniez soin d'une personne malade ou en situation de handicap. | En: **Provided / Provide** · `daily care[ for people {C07.need}]`<br>Fr: `Soins quotidiens[ à des personnes {C07.need}]` | C07.need |
+| C11 | You kept schedules and appointments organized. / Vous organisiez les horaires et les rendez-vous. · *France:* Vous organisiez les emplois du temps et les rendez-vous. | En: **Coordinated / Coordinate** · `{C11.what\|schedules}`<br>Fr: `Coordination {C11.what\|des horaires}` · *France:* `Coordination {C11.what\|des emplois du temps}` | C11.what |
+| C12 | You taught someone to use a phone or computer. / Vous avez appris à quelqu'un à utiliser un téléphone ou un ordinateur. | En: **Taught / Teach** · `others to use {C12.what\|a smartphone}`<br>Fr: `Initiation {C12.what\|à l'utilisation d'un téléphone intelligent}` · *France:* `Initiation {C12.what\|à l'utilisation d'un smartphone}` | C12.what |
+
 **Card-only and deck rows**
 
 Rows marked "multi" allow up to 3 chips. They are joined as "A, B and C" / « A, B et C », with no comma before "and" (SDD section 7).

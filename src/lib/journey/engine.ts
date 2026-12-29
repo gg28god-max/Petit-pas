@@ -1,5 +1,5 @@
 import { cardLine } from '@/lib/cv/line';
-import { cards as allCards } from '@/content/generated/decks';
+import { cardFor } from '@/lib/cards';
 import type { Cursor, CvState } from '@/store/schema';
 import { asksNothing, ALL_STEPS, NEW_ITEM, LESSONS_ON, STAGES, STEPS, type Stage, type StepDef } from './steps';
 
@@ -157,7 +157,7 @@ export function canDownload(s: CvState): boolean {
 /** Lines for an experience, ready to show (used by the level-up screen and the CV model). */
 export function experienceLines(exp: CvState['experiences'][number], lang: 'en' | 'fr', market: CvState['settings']['market']) {
   return visibleCards(exp).flatMap((answer) => {
-    const card = allCards.find((c) => c.id === answer.cardId);
+    const card = cardFor(exp, answer.cardId);
     return card ? [{ answer, text: cardLine(card, { lang, market, picks: answer.picks, present: exp.current }) }] : [];
   });
 }

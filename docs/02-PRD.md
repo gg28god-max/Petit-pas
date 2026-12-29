@@ -111,6 +111,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-87 | **The question comes first** (the user's request, 26 Dec 2026). It is the most important thing to read, so its words are the largest on the page and its bubble is tall, on every screen size. When a window is short, the pictures get smaller before the question does |
 | R-88 | **A clear top of the page** (the user's request, 26 Dec 2026). From 1024 px, the section's name stands beside the back arrow, with "2 small steps left" on the right. The bar under them has one piece for each small step of the section, so the empty pieces and the words say the same thing. "Next" goes under the bar, where there is room, and its line keeps its place so the question never jumps. The arrow, the bar, Folio and the answers start on the same left edge, on every screen size |
 | R-89 | **Three types of skills** (the user's decision, 29 Dec 2026). Practical skills (what I can do), Knowledge (what I know) and Personal skills (how I work). The same names stand above every question about one type, on the skill list for everyone, and on the CV, where the first is "Tools and practical skills". "Soft skills" is explained once, because job ads use it |
+| R-90 | **Cards fit the kind of experience** (the user's decision, 29 Dec 2026). Some cards are written for helping one's own family. In a paid job or as a volunteer, the same card talks about people in general: "Supported older adults", not "an older relative". Family roles (family caregiver, career break, family helper) keep the family words |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -358,7 +359,7 @@ Inside each section: most recent first.
 | Area | Rules |
 |---|---|
 | Screens | R-01 to R-12 |
-| Journey | R-13 to R-17, R-79 to R-89 |
+| Journey | R-13 to R-17, R-79 to R-90 |
 | Discovery | R-18 to R-31, R-76 |
 | Bilingual | R-32 to R-41 |
 | Game and sound | R-42 to R-51 |

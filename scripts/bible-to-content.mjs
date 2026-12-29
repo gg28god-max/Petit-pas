@@ -365,6 +365,15 @@ function readCards(rowsOfTable, deckId) {
   });
 }
 
+/** The words a card uses outside the family (8.6): same card, same skills. */
+function readOutsideFamily(table) {
+  for (const [id, front, line, rowCell] of table?.rows ?? []) {
+    const card = cards.find((c) => c.id === id);
+    if (!card) fail(id, 'words for an unknown card');
+    else card.outsideFamily = { front: both(front, `${id} outside the family`), ...readCardLine(line, id), rows: rowCell.split(', ').map((r) => r.trim()) };
+  }
+}
+
 /** Card-only rows (decks and kits). */
 function readRows(ts) {
   for (const t of ts.filter((x) => x.header[0] === 'Row')) {
@@ -414,6 +423,7 @@ for (const [deckId, start] of DECKS) {
   const ts = tables(lines);
   const cardTable = ts.find((t) => t.header[0] === 'ID' && t.header[1].startsWith('Card front'));
   const deckCards = readCards(cardTable.rows, deckId);
+  readOutsideFamily(ts.find((t) => t.header[1]?.startsWith('Card outside the family')));
   readRows(ts);
   const roleTable = ts.find((t) => t.label?.startsWith('Roles'));
   const roles = (roleTable?.rows ?? []).map(([id, en, frCell]) => {
@@ -627,7 +637,7 @@ const skillIds = new Set(skills.map((s) => s.id));
 if (skillIds.size !== skills.length) fail('skills', 'the same ID is used twice');
 for (const d of decks) if (!worldGroups[d.id]) fail('groups for each world', `no groups for ${d.id}`);
 for (const c of cards) {
-  for (const r of c.rows) if (!rows[r]) fail(c.id, `unknown row ${r}`);
+  for (const r of [...c.rows, ...(c.outsideFamily?.rows ?? [])]) if (!rows[r]) fail(c.id, `unknown row ${r}`);
   for (const s of c.skills) if (!skillIds.has(s)) fail(c.id, `unknown skill ${s}`);
 }
 for (const r of Object.values(rows)) for (const ch of r.chips) for (const s of ch.skills) if (!skillIds.has(s)) fail(`${r.id}.${ch.id}`, `unknown skill ${s}`);

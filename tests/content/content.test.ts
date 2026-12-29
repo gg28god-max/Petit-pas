@@ -7,6 +7,7 @@ import { scenarios, scenariosByDeck, skills } from '@/content/generated/skills';
 import { Card, ChipRow, Deck, Kit, MarketItem, Scenario, Skill } from '@/content/types';
 import { pickFr } from '@/content/pick';
 import { catalogRoleById } from '@/content/roles';
+import { outsideFamily } from '@/lib/cards';
 import { cardLine } from '@/lib/cv/line';
 import { parsePattern, slotsOf } from '@/lib/pattern/parse';
 import { combos } from './combos';
@@ -66,10 +67,12 @@ describe('content shapes (zod)', () => {
 });
 
 describe('every card pattern (SDD 7.6)', () => {
-  for (const card of cards) {
+  // And the words some cards use outside the family (R-90).
+  const versions = [...cards.map((card) => ({ card, name: card.id })), ...cards.filter((c) => c.outsideFamily).map((c) => ({ card: outsideFamily(c), name: `${c.id} outside the family` }))];
+  for (const { card, name } of versions) {
     const patterns = [card.en.rest, ...(typeof card.fr === 'string' ? [card.fr] : [card.fr.CA, card.fr.FR])];
 
-    it(`${card.id}: only uses its own rows, and every gap outside [ ] has a fallback`, () => {
+    it(`${name}: only uses its own rows, and every gap outside [ ] has a fallback`, () => {
       for (const p of patterns) {
         for (const { slot, optional } of slotsOf(parsePattern(p))) {
           expect(card.rows, `${card.id} uses ${slot.row}`).toContain(slot.row);
@@ -78,14 +81,14 @@ describe('every card pattern (SDD 7.6)', () => {
       }
     });
 
-    it(`${card.id}: French never puts de, à, du, des, au or aux right before a gap`, () => {
+    it(`${name}: French never puts de, à, du, des, au or aux right before a gap`, () => {
       for (const p of patterns.slice(1)) {
         const before = p.split('{').slice(0, -1);
         for (const text of before) expect(text, `${card.id}: "${p}"`).not.toMatch(/(?:^|[\s[(])(?:de|à|du|des|au|aux)\s*\[?$|d[’']$/i);
       }
     });
 
-    it(`${card.id}: every combination of up to 3 chips reads cleanly`, () => {
+    it(`${name}: every combination of up to 3 chips reads cleanly`, () => {
       for (const picks of combos(card.rows, 3)) {
         for (const v of variants) {
           const line = cardLine(card, { ...v, picks });
@@ -136,7 +139,7 @@ describe('sample lines in the bible', () => {
 describe('French market variants', () => {
   it('every France variant differs from the Québec one', () => {
     const frs = [
-      ...cards.flatMap((c) => [c.fr, c.front.fr]),
+      ...[...cards, ...cards.map(outsideFamily)].flatMap((c) => [c.fr, c.front.fr]),
       ...Object.values(rows).flatMap((r) => r.chips.map((c) => c.fr)),
     ];
     for (const f of frs) if (typeof f !== 'string') expect(f.CA, JSON.stringify(f)).not.toBe(f.FR);

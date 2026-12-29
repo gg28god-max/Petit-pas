@@ -9,6 +9,7 @@ import { canDo, kits } from '@/content/generated/kits';
 import { introDurations, introFields, introGoals } from '@/content/generated/lists';
 import { skills } from '@/content/generated/skills';
 import { introText } from '@/lib/cv/view';
+import { outsideFamily } from '@/lib/cards';
 import { cardLine } from '@/lib/cv/line';
 import { defaultState } from '@/store/schema';
 import { combos } from '../tests/content/combos';
@@ -41,18 +42,20 @@ it('writes the content review file', () => {
   for (const group of groups) {
     out.push(`## ${pick(group.name, 'en', 'CA')} / ${pick(group.name, 'fr', 'CA')}`, '');
     for (const id of group.cards) {
-      const card = cards.find((c) => c.id === id)!;
-      out.push(`### ${card.id} · ${pick(card.front, 'en', 'CA')}`, '', `*${pick(card.front, 'fr', 'CA')}*`, '');
-      out.push('| Chips | English, past | English, current | Québec French | France French |', '|---|---|---|---|---|');
-      const all = combos(card.rows, 3);
-      const singles = all.filter((p) => Object.values(p).flat().length <= 1);
-      const several = spread(
-        all.filter((p) => Object.values(p).flat().length > 1),
-        SAMPLE,
-      );
-      for (const picks of [...singles, ...several]) out.push(line(card, picks));
-      total += singles.length + several.length;
-      out.push('');
+      const usual = cards.find((c) => c.id === id)!;
+      for (const card of usual.outsideFamily ? [usual, outsideFamily(usual)] : [usual]) {
+        out.push(`### ${card.id}${card === usual ? '' : ' (outside the family)'} · ${pick(card.front, 'en', 'CA')}`, '', `*${pick(card.front, 'fr', 'CA')}*`, '');
+        out.push('| Chips | English, past | English, current | Québec French | France French |', '|---|---|---|---|---|');
+        const all = combos(card.rows, 3);
+        const singles = all.filter((p) => Object.values(p).flat().length <= 1);
+        const several = spread(
+          all.filter((p) => Object.values(p).flat().length > 1),
+          SAMPLE,
+        );
+        for (const picks of [...singles, ...several]) out.push(line(card, picks));
+        total += singles.length + several.length;
+        out.push('');
+      }
     }
   }
 

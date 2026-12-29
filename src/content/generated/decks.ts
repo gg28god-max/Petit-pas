@@ -8617,7 +8617,23 @@ export const cards: Card[] = [
       "s.empathy",
       "s.patience",
       "s.reliability"
-    ]
+    ],
+    "outsideFamily": {
+      "front": {
+        "en": "You helped older people with daily life.",
+        "fr": "Vous aidiez des personnes âgées au quotidien."
+      },
+      "en": {
+        "past": "Supported",
+        "present": "Support",
+        "rest": "older adults[ with {C02.tasks}][ {often}]"
+      },
+      "fr": "Accompagnement de personnes âgées[ pour {C02.tasks}][, {often}]",
+      "rows": [
+        "C02.tasks",
+        "often"
+      ]
+    }
   },
   {
     "id": "C03",
@@ -8639,7 +8655,22 @@ export const cards: Card[] = [
       "h.translation",
       "s.attention-to-detail",
       "s.intercultural"
-    ]
+    ],
+    "outsideFamily": {
+      "front": {
+        "en": "You filled in or translated papers for other people.",
+        "fr": "Vous avez rempli ou traduit des papiers pour d’autres personnes."
+      },
+      "en": {
+        "past": "Helped",
+        "present": "Help",
+        "rest": "others with {C03.what|official forms}"
+      },
+      "fr": "Traitement {C03.what|de formulaires officiels} pour d’autres personnes",
+      "rows": [
+        "C03.what"
+      ]
+    }
   },
   {
     "id": "C04",
@@ -8662,7 +8693,22 @@ export const cards: Card[] = [
       "s.intercultural",
       "s.communication",
       "s.discretion"
-    ]
+    ],
+    "outsideFamily": {
+      "front": {
+        "en": "You went to appointments to interpret for someone.",
+        "fr": "Vous accompagniez quelqu’un à des rendez-vous pour interpréter."
+      },
+      "en": {
+        "past": "Interpreted",
+        "present": "Interpret",
+        "rest": "for others at {C04.where|appointments}"
+      },
+      "fr": "Interprétation pour d’autres personnes lors {C04.where|de rendez-vous}",
+      "rows": [
+        "C04.where"
+      ]
+    }
   },
   {
     "id": "C05",
@@ -8686,7 +8732,23 @@ export const cards: Card[] = [
       "h.meal-planning",
       "s.planning",
       "s.time-management"
-    ]
+    ],
+    "outsideFamily": {
+      "front": {
+        "en": "You planned and cooked meals.",
+        "fr": "Vous planifiiez et cuisiniez des repas."
+      },
+      "en": {
+        "past": "Planned and cooked",
+        "present": "Plan and cook",
+        "rest": "meals[ {often}][, {C05.extra}]"
+      },
+      "fr": "Planification et préparation de repas[, {often}][, {C05.extra}]",
+      "rows": [
+        "often",
+        "C05.extra"
+      ]
+    }
   },
   {
     "id": "C06",
@@ -8708,7 +8770,22 @@ export const cards: Card[] = [
       "h.budgeting",
       "s.organization",
       "s.responsibility"
-    ]
+    ],
+    "outsideFamily": {
+      "front": {
+        "en": "You managed a budget or bills.",
+        "fr": "Vous gériez un budget ou des factures."
+      },
+      "en": {
+        "past": "Managed",
+        "present": "Manage",
+        "rest": "a budget[ and {C06.extra}]"
+      },
+      "fr": "Gestion d’un budget[ et {C06.extra}]",
+      "rows": [
+        "C06.extra"
+      ]
+    }
   },
   {
     "id": "C07",
@@ -8730,7 +8807,22 @@ export const cards: Card[] = [
       "s.empathy",
       "s.patience",
       "s.responsibility"
-    ]
+    ],
+    "outsideFamily": {
+      "front": {
+        "en": "You cared for someone who was sick or had a disability.",
+        "fr": "Vous preniez soin d’une personne malade ou en situation de handicap."
+      },
+      "en": {
+        "past": "Provided",
+        "present": "Provide",
+        "rest": "daily care[ for people {C07.need}]"
+      },
+      "fr": "Soins quotidiens[ à des personnes {C07.need}]",
+      "rows": [
+        "C07.need"
+      ]
+    }
   },
   {
     "id": "C08",
@@ -8823,7 +8915,28 @@ export const cards: Card[] = [
       "s.organization",
       "s.planning",
       "s.multitasking"
-    ]
+    ],
+    "outsideFamily": {
+      "front": {
+        "en": "You kept schedules and appointments organized.",
+        "fr": {
+          "CA": "Vous organisiez les horaires et les rendez-vous.",
+          "FR": "Vous organisiez les emplois du temps et les rendez-vous."
+        }
+      },
+      "en": {
+        "past": "Coordinated",
+        "present": "Coordinate",
+        "rest": "{C11.what|schedules}"
+      },
+      "fr": {
+        "CA": "Coordination {C11.what|des horaires}",
+        "FR": "Coordination {C11.what|des emplois du temps}"
+      },
+      "rows": [
+        "C11.what"
+      ]
+    }
   },
   {
     "id": "C12",
@@ -8849,7 +8962,25 @@ export const cards: Card[] = [
       "s.patience",
       "s.mentoring",
       "h.tech-support"
-    ]
+    ],
+    "outsideFamily": {
+      "front": {
+        "en": "You taught someone to use a phone or computer.",
+        "fr": "Vous avez appris à quelqu’un à utiliser un téléphone ou un ordinateur."
+      },
+      "en": {
+        "past": "Taught",
+        "present": "Teach",
+        "rest": "others to use {C12.what|a smartphone}"
+      },
+      "fr": {
+        "CA": "Initiation {C12.what|à l’utilisation d’un téléphone intelligent}",
+        "FR": "Initiation {C12.what|à l’utilisation d’un smartphone}"
+      },
+      "rows": [
+        "C12.what"
+      ]
+    }
   },
   {
     "id": "IT1",

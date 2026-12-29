@@ -61,6 +61,15 @@ export const Card = z.object({
   rows: z.array(RowId).max(4), // level up still stops at 3 chips in total (R-22)
   skills: z.array(SkillId).min(1),
   noc: z.string().optional(),
+  /** The words for a paid job or volunteering, when the usual ones are about family (R-90). */
+  outsideFamily: z
+    .object({
+      front: T,
+      en: z.object({ past: text, present: text, rest: z.string() }),
+      fr: Fr,
+      rows: z.array(RowId).max(4),
+    })
+    .optional(),
 });
 export type Card = z.input<typeof Card>;
 

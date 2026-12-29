@@ -77,13 +77,13 @@ Two ways to fix them: write a second line for each card, or offer the card only 
 |---|---|
 | New cards, with detail choices | 4 (first aid, scams, recycling, forms) |
 | New skills | 1 or 2 (official forms, perhaps online safety) |
-| Second lines for existing cards | 5 |
+| Second lines for existing cards | 2 (S04, U05). The caring cards are done |
 | Short sentences to tap | 14 (9 practical, 5 knowledge). The 7 personal ones exist |
 
 ## To decide
 
 **Are food safety and first aid Knowledge or Practical skills?** We teach Knowledge with "I know food safety rules" (in the prototype), but the app files food safety under Practical skills, on the skill list and on the CV. Suggestion: food safety moves to Knowledge, and first aid stays practical, because it is something a person does. Saved CVs must keep working, so the skill keeps its ID.
 
-## Already a problem in the live app
+## Fixed since (R-90)
 
-The cards don't change with the kind of experience. A personal support worker, a paid role, sees "You helped an older relative with daily life" as the very first card, and the CV line says "Supported an older relative". The second lines above would fix this too, so they are worth writing even if path C is dropped.
+The caring cards now have a second wording for paid jobs and volunteering: C02, C03, C04, C05, C06, C07, C11 and C12 (bible 8.6). Path C can use it as it is. The work and school lines (S04, U02, U05, U14) are not changed.

@@ -8,10 +8,11 @@ import { FlipCard } from '@/components/flip/flip-card';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
-import { cards as allCards, decks, rows } from '@/content/generated/decks';
+import { decks, rows } from '@/content/generated/decks';
 import { pickFr } from '@/content/pick';
 import type { Chip as ChipT, Lang, Market } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
+import { cardFor } from '@/lib/cards';
 import { cardLine, cardLineParts } from '@/lib/cv/line';
 import { experienceEntry } from '@/lib/cv/view';
 import { experienceLines } from '@/lib/journey/engine';
@@ -26,8 +27,6 @@ import { expOf, kindSuffix } from './experience';
 import { PaperSnippet } from './paper-snippet';
 import { useSay } from './say';
 import type { StepProps } from './types';
-
-const cardById = new Map(allCards.map((c) => [c.id, c]));
 
 /** One CV line, with its meaning in the app language under it when the CV is in the other language (R-31). */
 export function LinePreview({ text, meaning, cv }: { text: string; meaning?: string; cv: Lang }) {
@@ -61,7 +60,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   });
   const roundDone = decisions.length >= round.length;
   const left = exp ? remaining(exp).length : 0;
-  const deckCards = round.map((id) => ({ id, text: say(cardById.get(id)!.front) }));
+  const deckCards = round.map((id) => ({ id, text: say(cardFor(exp, id)!.front) }));
 
   const onChange = (next: SortDecision[]) =>
     nav.apply((d) => {
@@ -153,7 +152,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const say = useSay();
   const play = useSound();
   const exp = expOf(state, entry.itemId);
-  const [targets] = useState(() => (exp ? levelUpCards(exp, (id) => (cardById.get(id)?.rows.length ?? 0) > 0) : []));
+  const [targets] = useState(() => (exp ? levelUpCards(exp, (id) => (cardFor(exp, id)?.rows.length ?? 0) > 0) : []));
   const [cardIndex, setCardIndex] = useState(0);
   const [rowIndex, setRowIndex] = useState(0);
   const [upgraded, setUpgraded] = useState(false);
@@ -161,7 +160,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const [lastLanded, setLastLanded] = useState<{ rowId?: string; seq: number }>({ seq: 0 });
 
   const cardId = targets[cardIndex];
-  const card = cardId ? cardById.get(cardId) : undefined;
+  const card = cardId ? cardFor(exp, cardId) : undefined;
   const answer = exp?.cards.find((c) => c.cardId === cardId);
   const picks = answer?.picks ?? {};
   const used = Object.values(picks).reduce((n, ids) => n + ids.length, 0);

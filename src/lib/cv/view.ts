@@ -1,6 +1,6 @@
 import enMessages from '../../../messages/en.json';
 import frMessages from '../../../messages/fr.json';
-import { cards } from '@/content/generated/decks';
+import { cardFor } from '@/lib/cards';
 import { roleById } from '@/content/roles';
 import { certificates, cvWords, education as educationLevels, introDurations, introFields, introGoals, introPatterns, languageLadder, languages as languageNames } from '@/content/generated/lists';
 import { skillLabels } from '@/content/generated/skills';
@@ -41,7 +41,6 @@ export type CvView = {
   empty: boolean;
 };
 
-const cardById = new Map(cards.map((c) => [c.id, c]));
 const messages = { en: enMessages, fr: frMessages };
 
 const word = (key: string, lang: Lang, market: Market) => {
@@ -72,7 +71,7 @@ export function experienceEntry(exp: Experience, lang: Lang, market: Market, wit
     ? exp.cards.filter((c) => c.sort !== 'not').sort((a, b) => (a.sort === b.sort ? a.order - b.order : a.sort === 'lots' ? -1 : 1))
     : visibleCards(exp);
   const bullets = answers.flatMap((a) => {
-    const card = cardById.get(a.cardId);
+    const card = cardFor(exp, a.cardId);
     return card ? [{ key: `${exp.id}:${a.cardId}`, text: cardLine(card, { lang, market, picks: a.picks, present: exp.current }), hidden: a.hidden }] : [];
   });
   return { key: exp.id, title, otherLang, subtitle: [exp.place.trim(), dates].filter(Boolean).join(' | '), bullets };
