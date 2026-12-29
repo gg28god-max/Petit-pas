@@ -15,8 +15,8 @@ type StepFrameProps = {
   /** Changes for every step, so the step animates in and focus moves to the question. */
   stepKey: string;
   question: string;
-  /** A small line above the question: the type of skill it asks about, and what that means where there is room (R-89). */
-  about?: { name: string; means: string };
+  /** The type of skill the question asks about, and what that means (R-89). `sign` shows it above Folio; the words go with the question for screen readers. */
+  about?: { name: string; means: string; sign: ReactNode };
   /** The CV just got a name: Folio moves (R-97). */
   cheer?: boolean;
   /** A short line under the question (help, "There's no wrong answer"). */
@@ -138,6 +138,14 @@ export function StepFrame({
           {/* Folio asks the question: the character on the left, the words in a bubble on the stage's own
               gradient. It is the one bright thing above the answers, and its words are the largest on the page (R-87). White text: 4.5:1 or more. */}
           {/* The sizes follow the room there is, so it still fits when the menu and the CV are both beside it. */}
+          {about ? (
+            <div className="-mb-3 short:-mb-1">
+              {about.sign}
+              <p id={aboutId} className="sr-only">
+                {about.name} · {about.means}
+              </p>
+            </div>
+          ) : null}
           <div className="@container">
             <div className="flex items-end gap-4 sm:@md:gap-6 short:gap-4">
               {/* Folio's picture has a little air on its left. Moved by that much, it stands on the same edge as the rest (R-88). */}
@@ -157,12 +165,6 @@ export function StepFrame({
                 <Folio mood={cheer ? 'happy' : mood} folds={folds} bird={bird} celebrate={achieved || cheer} size={96} className="size-16 -translate-x-[5%] sm:@md:size-32 mid:size-28! short:size-20! tiny:size-16!" />
               )}
               <div className="bg-stage relative mb-2 flex min-w-0 flex-1 flex-col justify-center rounded-panel px-5 py-5 text-white shadow-float before:absolute before:bottom-5 before:-left-1.5 before:size-4 before:rotate-45 before:bg-[var(--stage-from)] sm:@md:mb-4 sm:@md:min-h-40 sm:@md:px-8 sm:@md:py-7 mid:min-h-0! mid:py-5! short:mb-1! short:px-6! short:py-4! tiny:py-3!">
-                {about ? (
-                  <p id={aboutId} className="mb-1 text-sm font-semibold text-white sm:@md:text-base mid:text-sm! short:mb-0">
-                    {about.name}
-                    <span className="hidden sm:@md:inline"> · {about.means}</span>
-                  </p>
-                ) : null}
                 <h1 ref={questionRef} tabIndex={-1} aria-describedby={about ? aboutId : undefined} className={cn(
                     'text-xl leading-tight text-balance outline-none @xs:text-2xl short:text-2xl! tiny:text-xl!',
                     // A long question goes one size down, so it never pushes the answers away.

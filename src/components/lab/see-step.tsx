@@ -1,0 +1,25 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from '@/i18n/navigation';
+import { sampleAt } from '@/lib/lab/sample';
+import { useStore } from '@/store/store';
+
+const PAGES = ['/play', '/path', '/cv'] as const;
+
+/** Reads ?at=S2.4b&job=support&page=/play, loads the sample CV and goes there. */
+export function SeeStep() {
+  const router = useRouter();
+  const hydrated = useStore((s) => s.hydrated);
+  useEffect(() => {
+    if (!hydrated) return;
+    const q = new URLSearchParams(window.location.search);
+    const sample = sampleAt(q.get('at') ?? 'S2.1', q.get('job') ?? undefined);
+    if (sample) {
+      const { settings } = useStore.getState();
+      useStore.getState().replace({ ...sample, settings });
+    }
+    router.replace(PAGES.find((p) => p === q.get('page')) ?? '/play');
+  }, [hydrated, router]);
+  return null;
+}

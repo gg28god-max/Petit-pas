@@ -11,6 +11,7 @@ import { useMarketT } from '@/i18n/use-market-t';
 import { kitOf } from '@/lib/kits';
 import { bestOf } from '@/lib/skills/best';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillOf } from '@/lib/skills/infer';
+import { SkillArt } from '@/components/icons/skill-art';
 import { SKILL_TYPES, typeOfSkill, type SkillType } from '@/lib/skills/types';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
@@ -147,9 +148,12 @@ export function ToolLadderStep({ state, nav, frame, topAt }: StepProps) {
 function TypeHeading({ type, as: Tag }: { type: SkillType; as: 'h2' | 'h3' }) {
   const t = useMarketT();
   return (
-    <div className="flex flex-wrap items-baseline gap-x-2">
-      <Tag className="font-heading text-lg font-semibold">{t(`journey.type_${type}`)}</Tag>
-      <p className="text-sm text-muted-foreground">{t(`journey.type_${type}_is`)}</p>
+    <div className="flex items-center gap-3">
+      <SkillArt type={type} className="size-14" />
+      <div className="min-w-0">
+        <Tag className="font-heading text-lg leading-tight font-semibold">{t(`journey.type_${type}`)}</Tag>
+        <p className="text-base text-muted-foreground">{t(`journey.type_${type}_is`)}</p>
+      </div>
     </div>
   );
 }

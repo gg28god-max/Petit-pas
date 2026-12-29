@@ -33,6 +33,7 @@ import { savedPart, useStore } from '@/store/store';
 import { cn } from '@/lib/utils';
 import { useUi } from '@/store/ui-store';
 import { SectionParty } from './section-party';
+import { SkillTypes } from './skill-types';
 import { GameLayer } from './game-layer';
 import { CvPlace, SectionBar, SectionTitle, StageBar } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
@@ -202,7 +203,7 @@ export function Journey() {
     cheer,
     bird: stage === 7,
     left: leftText,
-    about: skillType ? { name: t(`journey.type_${skillType}`), means: t(`journey.type_${skillType}_is`) } : undefined,
+    about: skillType ? { name: t(`journey.type_${skillType}`), means: t(`journey.type_${skillType}_is`), sign: <SkillTypes here={skillType} /> } : undefined,
     onBack: canBack ? nav.back : undefined,
     onSkip: nav.skip,
     coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),
