@@ -95,17 +95,13 @@ function useSteadyToggle() {
   };
 }
 
-/** Stages that repeat, with a line about adding another one. */
-const REPEATS = { 2: 'road_more.s2_end', 4: 'road_more.s4_end' } as const;
-
-/** A small step that opens (R-92): what we ask, an example, and what it becomes on the CV. */
-function DeepStep({ stage, n, icon, open, onToggle }: { stage: Stage; n: number; icon: ClayIconName; open: boolean; onToggle: () => void }) {
+/** A small step (R-92): a drawing and its name. A tap shows one example, and nothing else. */
+function SmallStep({ stage, n, icon, open, onToggle }: { stage: Stage; n: number; icon: ClayIconName; open: boolean; onToggle: () => void }) {
   const t = useMarketT();
   const toggle = useSteadyToggle();
   const id = useId();
-  // Some stages have a fourth step; every stage has these three, so the keys are typed with them.
-  const step = `s${stage}_${n as 1 | 2 | 3}` as const;
-  const key = `road_more.${step}` as const;
+  // Some stages have more steps, but every stage has these two, so the keys are typed with them.
+  const step = `s${stage}_${n as 1 | 2}` as const;
   return (
     <li>
       <button
@@ -116,34 +112,25 @@ function DeepStep({ stage, n, icon, open, onToggle }: { stage: Stage; n: number;
         className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-control p-2 text-left hover:bg-accent"
       >
         <ClayIcon name={icon} className="size-12" />
-        <span className="min-w-0 flex-1">
-          <span className="block leading-snug font-bold">{t(`road.${step}`)}</span>
-          <span className="block leading-snug text-muted-foreground">{t(`road.${step}_more`)}</span>
+        <span className="min-w-0 flex-1 leading-snug font-bold">
+          {t(`road.${step}`)}
+          {/* The three skill types are not clear by their names alone. */}
+          {stage === 3 && n <= 3 ? <span className="block font-normal text-muted-foreground">{t(`road.s3_${n as 1 | 2 | 3}_more`)}</span> : null}
         </span>
         <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 text-muted-foreground', open && 'rotate-180')} />
       </button>
       {open ? (
-        <dl id={id} className="road-card mt-1 mb-2 flex flex-col gap-3 sm:pl-16">
-          <div>
-            <dt className="text-sm font-semibold text-muted-foreground">{t('road_more.ask')}</dt>
-            <dd className="leading-snug">{t(`${key}_ask`)}</dd>
-          </div>
-          <div>
-            <dt className="text-sm font-semibold text-muted-foreground">{t('road_more.example')}</dt>
-            <dd className="leading-snug">{t(`${key}_example`)}</dd>
-          </div>
-          {/* A little piece of the CV paper: what the answer turns into. Stages 0 and 7 add nothing to the CV itself. */}
-          <div className="on-light rounded-control bg-paper px-4 py-3 text-ink">
-            <dt className="text-sm font-semibold text-muted-foreground">{t(stage === 0 || stage === 7 ? 'road_more.you_get' : 'road_more.on_cv')}</dt>
-            <dd className="leading-snug font-bold wrap-anywhere">{t(`${key}_cv`)}</dd>
-          </div>
-        </dl>
+        // A little piece of the CV paper.
+        <div id={id} className="road-card on-light mt-1 mb-2 rounded-control bg-paper px-4 py-3 text-ink sm:ml-16">
+          <p className="text-sm font-semibold text-muted-foreground">{t('road_more.example')}</p>
+          <p className="leading-snug font-bold wrap-anywhere">{t(`road_more.${step}_cv`)}</p>
+        </div>
       ) : null}
     </li>
   );
 }
 
-/** What a stage is about, right under its stop (R-91): one sentence, then its small steps with a drawing each. */
+/** What a stage is about, right under its stop (R-91): one sentence, then its small steps. */
 function StopPanel({ stage, look, id, onOpen }: { stage: Stage; look: Look; id: string; onOpen: () => void }) {
   const t = useMarketT();
   const [step, setStep] = useState<number | null>(null);
@@ -152,10 +139,9 @@ function StopPanel({ stage, look, id, onOpen }: { stage: Stage; look: Look; id: 
       <p className="font-semibold text-balance">{t(`journey.about_${stage}`)}</p>
       <ul className="mt-3 flex flex-col gap-1 sm:mt-4">
         {ROAD_ICONS[stage].map((icon, i) => (
-          <DeepStep key={i} stage={stage} n={i + 1} icon={icon} open={step === i} onToggle={() => setStep(step === i ? null : i)} />
+          <SmallStep key={i} stage={stage} n={i + 1} icon={icon} open={step === i} onToggle={() => setStep(step === i ? null : i)} />
         ))}
       </ul>
-      {stage === 2 || stage === 4 ? <p className="mt-3 text-muted-foreground">{t(REPEATS[stage])}</p> : null}
       {/* The next step has the main button at the foot of the page. */}
       {look === 'done' || look === 'open' ? (
         <Button variant="outline" className="mt-4 w-full bg-accent hover:bg-accent/80" onClick={onOpen}>

@@ -369,151 +369,69 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | type_personal_is | How I work | Ma façon de travailler |
 | milestone | Milestone | Étape clé |
 
-**Roadmap details** (what each stop opens: three or four small steps, PRD R-91. `s2_1` is the first line of stage 2, `s2_1_more` the line under it. The three skill types keep their names from `type_`)
+**Roadmap details** (the small steps each stop opens, PRD R-91: a drawing and a name, nothing more. `s2_1` is the first step of stage 2. Only the three skill types have a second line, `_more`, because their names are not clear alone)
 
 | Key | English | Français |
 |---|---|---|
 | s0_1 | Where you'll apply | Où vous postulez |
-| s0_1_more | Canada, France or somewhere else. | Au Canada, en France ou ailleurs. |
 | s0_2 | The language of your CV | La langue de votre CV |
-| s0_2_more | English or French. You can switch later. | Français ou anglais. Vous pourrez changer plus tard. |
-| s0_3 | Your privacy | Votre vie privée |
-| s0_3_more | Your CV stays on this device. | Votre CV reste sur cet appareil. |
 | s1_1 | Your name | Votre nom |
-| s1_1_more | It goes at the top of your CV. | Il va tout en haut de votre CV. |
 | s1_2 | Your city | Votre ville |
-| s1_2_more | No full address needed. | Pas besoin d'adresse complète. |
 | s1_3 | Phone and email | Téléphone et courriel · *France:* Téléphone et e-mail |
-| s1_3_more | So employers can reach you. | Pour qu'on puisse vous joindre. |
 | s2_1 | Something you've done | Une expérience |
-| s2_1_more | A job, volunteering, school or family. | Emploi, bénévolat, école ou famille. |
 | s2_2 | Where and when | Où et quand |
-| s2_2_more | Rough dates are fine. | Des dates approximatives suffisent. |
 | s2_3 | What you did there | Ce que vous y avez fait |
-| s2_3_more | Tap what's true for you. We write the lines. | Touchez ce qui est vrai pour vous. On écrit les lignes. |
-| s2_4 | Your skills get a name | Vos compétences ont un nom |
-| s2_4_more | You choose the ones to keep. | Vous choisissez celles à garder. |
+| s2_4 | The skills it shows | Les compétences que ça montre |
 | s3_1 | Practical skills | Compétences pratiques |
-| s3_1_more | What I can do, like making a schedule. | Ce que je sais faire, comme préparer un horaire. · *France:* Ce que je sais faire, comme préparer un planning. |
+| s3_1_more | What I can do | Ce que je sais faire |
 | s3_2 | Knowledge | Connaissances |
-| s3_2_more | What I know, like safety rules. | Ce que je connais, comme les règles de sécurité. |
+| s3_2_more | What I know | Ce que je connais |
 | s3_3 | Personal skills | Compétences personnelles |
-| s3_3_more | How I work, like staying calm. | Ma façon de travailler, comme garder mon calme. |
+| s3_3_more | How I work | Ma façon de travailler |
 | s3_4 | Your skill list | Votre liste de compétences |
-| s3_4_more | You choose what to show. | Vous choisissez quoi montrer. |
 | s4_1 | Your highest level | Votre plus haut niveau |
-| s4_1_more | Finished or not, it counts. | Terminé ou non, ça compte. |
 | s4_2 | Your school | Votre établissement |
-| s4_2_more | The program is optional. | Le programme est facultatif. |
 | s4_3 | The year | L'année |
-| s4_3_more | When you finished, or plan to. | Celle de la fin, même prévue. |
 | s5_1 | Languages you speak | Les langues que vous parlez |
-| s5_1_more | Even a little. | Même un peu. |
 | s5_2 | How well | Votre niveau |
-| s5_2_more | From the basics to your first language. | Des bases à votre langue maternelle. |
 | s5_3 | Certificates | Vos certificats |
-| s5_3_more | First aid or a driver's licence, for example. | Secourisme ou permis de conduire, par exemple. |
 | s6_1 | Your experience | Votre expérience |
-| s6_1_more | Summed up in a few words. | Résumée en quelques mots. |
 | s6_2 | Two personal skills | Deux compétences personnelles |
-| s6_2_more | The ones that fit you best. | Celles qui vous ressemblent le plus. |
 | s6_3 | What you're looking for | Ce que vous cherchez |
-| s6_3_more | A full-time job or an internship, for example. | Un emploi à temps plein ou un stage, par exemple. |
 | s7_1 | A last check | Une dernière vérification |
-| s7_1_more | We show you what's missing. | On vous montre ce qui manque. |
 | s7_2 | Your CV as a PDF | Votre CV en PDF |
-| s7_2_more | Ready to send. | Prêt à envoyer. |
 | s7_3 | Plain text | Texte brut |
-| s7_3_more | To paste into online forms. | À coller dans les formulaires en ligne. |
 
-**Roadmap, one level deeper** (opens under a small step, PRD R-92: what we ask, an example, what it becomes on the CV. One example person, a babysitter, for every stage, except s3_2: the app asks about knowledge only for some jobs, so that row says so and uses IT support. In stages 0 and 7 the last part is "What you get". The `_cv` words of stages 1 to 6 are exactly what the app writes: `tests/unit/road.test.ts` checks them)
+**Roadmap, one level deeper** (opens under a small step, PRD R-92: one example, nothing more. One example person, a babysitter, for every stage. The app asks about knowledge only for some jobs, so s3_2 comes from IT support. The `_cv` words of stages 1 to 6 are exactly what the app writes: `tests/unit/road.test.ts` checks them)
 
 | Key | English | Français |
 |---|---|---|
-| ask | What we ask | Ce qu'on vous demande |
 | example | Example | Exemple |
-| you_get | What you get | Ce que vous obtenez |
-| on_cv | On your CV | Sur votre CV |
-| s0_1_ask | Where are you applying? | Où allez-vous postuler ? |
-| s0_1_example | In Canada. | Au Canada. · *France:* En France. |
-| s0_1_cv | Letter-size pages, and diplomas from Canada to choose from | Des pages au format lettre et un choix de diplômes d'ici · *France:* Des pages au format A4 et un choix de diplômes français |
-| s0_2_ask | Which language for your CV? | Dans quelle langue sera votre CV ? |
-| s0_2_example | In English. | En français. |
-| s0_2_cv | Titles in English: Work Experience, Skills, Education | Des titres en français : Expérience professionnelle, Compétences, Formation |
-| s0_3_ask | Nothing. No account, no tracking. | Rien. Pas de compte, pas de suivi. |
-| s0_3_example | You stop today and come back tomorrow, on the same device. | Vous arrêtez aujourd'hui et revenez demain, sur le même appareil. |
-| s0_3_cv | Everything is where you left it | Tout est resté en place |
-| s1_1_ask | What name do you want on your CV? | Quel nom voulez-vous sur votre CV ? |
-| s1_1_example | My name is Amina Diallo. | Je m'appelle Amina Diallo. |
+| s0_1_cv | Canada | Canada · *France:* France |
+| s0_2_cv | English | Français |
 | s1_1_cv | Amina Diallo | Amina Diallo |
-| s1_2_ask | Which city do you live in? | Dans quelle ville habitez-vous ? |
-| s1_2_example | I live in Montréal. | J'habite à Montréal. · *France:* J'habite à Lyon. |
 | s1_2_cv | Montréal, QC | Montréal, QC · *France:* Lyon |
-| s1_3_ask | What is your phone number? And your email? | Quel est votre numéro ? Et votre courriel ? · *France:* Quel est votre numéro ? Et votre adresse e-mail ? |
-| s1_3_example | My number, and an email with my name. | Mon numéro et un courriel avec mon nom. · *France:* Mon numéro et une adresse e-mail avec mon nom. |
 | s1_3_cv | 514-555-0123 \| amina.diallo@example.com | 514-555-0123 \| amina.diallo@example.com · *France:* 06 12 34 56 78 \| amina.diallo@example.com |
-| s2_1_ask | What kind of experience is it? What was your role? | Quel genre d'expérience est-ce ? Quel était votre rôle ? |
-| s2_1_example | A paid job, looking after children. | Un emploi payé, en garde d'enfants. · *France:* Un emploi rémunéré, en garde d'enfants. |
 | s2_1_cv | Babysitter | Gardienne d'enfants ou Gardien d'enfants · *France:* Baby-sitter |
-| s2_2_ask | Where was it? When did it start and end? | C'était où ? Quand est-ce que ça a commencé et fini ? |
-| s2_2_example | For a local family, from 2023 to 2025. | Pour une famille du quartier, de 2023 à 2025. |
 | s2_2_cv | Local family, 2023 – 2025 | Famille du quartier, 2023 à 2025 · *France:* Famille du quartier, 2023 – 2025 |
-| s2_3_ask | Did you do this? Then one or two details. | Avez-vous fait ceci ? Puis un ou deux détails. |
-| s2_3_example | Yes, I looked after children: 2 or 3, with meals and homework. | Oui, je gardais des enfants : 2 ou 3, avec les repas et les devoirs. |
 | s2_3_cv | Cared for 2 or 3 children, including meals and homework | Garde de 2 ou 3 enfants : repas et devoirs |
-| s2_4_ask | We name a skill you showed. Do you want it on your CV? | On nomme une compétence que vous avez montrée. La voulez-vous sur votre CV ? |
-| s2_4_example | Yes, keep it. | Oui, je la garde. |
 | s2_4_cv | Childcare | Garde d'enfants |
-| s2_end | Then add another experience, or move on. | Ensuite, ajoutez une autre expérience ou passez à la suite. |
-| s3_1_ask | What have you used or done, even once? How well do you know it? | Qu'avez-vous déjà utilisé ou fait, même une fois ? À quel point le connaissez-vous ? |
-| s3_1_example | Homework help. I can do it on my own. | L'aide aux devoirs. Je me débrouille sans aide. |
 | s3_1_cv | Homework help | Aide aux devoirs |
-| s3_2_ask | For some jobs only: what did you need to know? | Pour certains emplois seulement : que fallait-il savoir ? |
-| s3_2_example | In IT support, I had to keep people's information private. | En soutien informatique, je devais protéger les renseignements des gens. · *France:* En support informatique, je devais protéger les données des gens. |
 | s3_2_cv | Protecting personal information | Protection des renseignements personnels · *France:* Protection des données personnelles |
-| s3_3_ask | What would you do in this situation? Has it happened to you for real? | Que feriez-vous dans cette situation ? L'avez-vous déjà vécue ? |
-| s3_3_example | Someone is upset. I stay calm and explain what happens next. | Une personne est contrariée. Je reste calme et j'explique la suite. |
 | s3_3_cv | Calm under pressure | Sang-froid |
-| s3_4_ask | Which skills do you want on your CV? | Quelles compétences voulez-vous sur votre CV ? |
-| s3_4_example | Childcare and homework help. I keep both. | Garde d'enfants et aide aux devoirs. Je garde les deux. |
-| s3_4_cv | Tools and practical skills: Childcare, Homework help | Outils et compétences pratiques : garde d'enfants, aide aux devoirs |
-| s4_1_ask | What is the highest level you've reached, or are working on? | Quel est votre plus haut niveau, atteint ou en cours ? |
-| s4_1_example | I finished high school. | J'ai terminé mes études secondaires. · *France:* J'ai terminé le lycée. |
+| s3_4_cv | Childcare, Homework help | Garde d'enfants, aide aux devoirs |
 | s4_1_cv | High school diploma | Diplôme d'études secondaires (DES) · *France:* Baccalauréat |
-| s4_2_ask | Which school? Which program, if you want to add it? | Quel établissement ? Quel programme, si vous voulez l'ajouter ? |
-| s4_2_example | Maple High School. No program. | L'École des Érables. Pas de programme. · *France:* Le Lycée des Tilleuls. Pas de programme. |
 | s4_2_cv | Maple High School | École des Érables · *France:* Lycée des Tilleuls |
-| s4_3_ask | Is it finished, still going, or did you take some courses? Which year? | C'est terminé, en cours ou suivi en partie ? En quelle année ? |
-| s4_3_example | Finished in 2023. | Terminé en 2023. |
-| s4_3_cv | Maple High School, 2023 | École des Érables, 2023 · *France:* Lycée des Tilleuls, 2023 |
-| s4_end | Then add another school, or move on. | Ensuite, ajoutez un autre établissement ou passez à la suite. |
-| s5_1_ask | Which languages do you speak? | Quelles langues parlez-vous ? |
-| s5_1_example | English, and some Spanish. | Le français, et un peu l'espagnol. |
+| s4_3_cv | 2023 | 2023 |
 | s5_1_cv | English, Spanish | Français, Espagnol |
-| s5_2_ask | How well do you speak each one? | À quel point parlez-vous chaque langue ? |
-| s5_2_example | In Spanish, I get by in everyday conversations. | En espagnol, je me débrouille dans les conversations courantes. |
 | s5_2_cv | Spanish: Intermediate | Espagnol : intermédiaire |
-| s5_3_ask | Any certificates? It's fine to have none. | Avez-vous des certificats ? C'est correct de ne pas en avoir. · *France:* Avez-vous des certificats ? Ce n'est pas grave si vous n'en avez pas. |
-| s5_3_example | Yes, a babysitting course. | Oui, un cours pour garder des enfants. · *France:* Oui, une formation aux premiers secours. |
 | s5_3_cv | Babysitting course | Cours de gardiens avertis · *France:* PSC1 (prévention et secours civiques) |
-| s6_1_ask | How would you sum up your experience? For how long? | Comment résumer votre expérience ? Pendant combien de temps ? |
-| s6_1_example | I looked after children for 2 years. | J'ai gardé des enfants pendant 2 ans. |
 | s6_1_cv | 1 to 2 years of caregiving experience with children… | 1 à 2 ans d'expérience auprès d'enfants… |
-| s6_2_ask | Which two personal skills fit you best? | Quelles sont les deux compétences personnelles qui vous ressemblent le plus ? |
-| s6_2_example | I do what I say, and I stay calm. | Je fais ce que je dis et je garde mon calme. |
 | s6_2_cv | Strengths: reliability and calm under pressure | Atouts : fiabilité et sang-froid |
-| s6_3_ask | What are you looking for? | Que cherchez-vous ? |
-| s6_3_example | A part-time job. | Un emploi à temps partiel. |
 | s6_3_cv | Looking for a part-time job | À la recherche d'un emploi à temps partiel |
-| s7_1_ask | Nothing new. We go over your CV with you. | Rien de nouveau. On relit votre CV avec vous. |
-| s7_1_example | Only two skills? Add one, or leave it like that. | Seulement deux compétences ? Ajoutez-en une ou laissez comme ça. |
-| s7_1_cv | A CV with nothing important missing | Un CV où rien d'important ne manque |
-| s7_2_ask | Nothing. You tap one button. | Rien. Vous touchez un bouton. |
-| s7_2_example | You attach the file to an email. | Vous joignez le fichier à un courriel. · *France:* Vous joignez le fichier à un e-mail. |
+| s7_1_cv | Your phone number is there | Votre numéro de téléphone est là |
 | s7_2_cv | Amina-Diallo-CV-EN.pdf | Amina-Diallo-CV-FR.pdf |
-| s7_3_ask | Nothing. You tap one button. | Rien. Vous touchez un bouton. |
-| s7_3_example | A job site asks you to paste your CV. | Un site d'emploi vous demande de coller votre CV. |
-| s7_3_cv | The same words, with no layout | Les mêmes mots, sans mise en page |
+| s7_3_cv | To paste into an online job form | À coller dans un formulaire en ligne |
 
 
 ---

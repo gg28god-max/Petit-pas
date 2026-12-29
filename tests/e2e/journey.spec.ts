@@ -772,25 +772,25 @@ test.describe('roadmap (R-13)', () => {
 });
 
 test.describe('roadmap, one level deeper (R-92)', () => {
-  test('a small step of Work Experience opens to a question, an example and the CV line', async ({ page }) => {
+  test('a small step of Work Experience shows one example', async ({ page }) => {
     await seed(page, at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2'])));
     await open(page, '/en/path');
     const road = page.getByRole('navigation', { name: 'Your path' });
     await road.getByRole('button', { name: /^Work Experience/ }).click();
     const did = road.getByRole('button', { name: /^What you did there/ });
-    const name = road.getByRole('button', { name: /^Your skills get a name/ });
+    const name = road.getByRole('button', { name: /^The skills it shows/ });
     await expect(did).toHaveAttribute('aria-expanded', 'false');
     await did.focus();
     await page.keyboard.press('Enter');
     await expect(road.getByText('Cared for 2 or 3 children, including meals and homework')).toBeVisible();
-    await expect(road.getByRole('term')).toHaveText(['What we ask', 'Example', 'On your CV']);
+    await expect(road.getByText('Example', { exact: true })).toHaveCount(1);
     await expectNoAxeViolations(page);
     // One at a time, and a second tap closes it.
     await name.click();
     await expect(did).toHaveAttribute('aria-expanded', 'false');
     await expect(road.getByText('Childcare', { exact: true })).toBeVisible();
     await name.click();
-    await expect(road.getByRole('term')).toHaveCount(0);
+    await expect(road.getByText('Example', { exact: true })).toHaveCount(0);
     await expect(page).toHaveURL(/\/en\/path$/);
   });
 
@@ -806,12 +806,12 @@ test.describe('roadmap, one level deeper (R-92)', () => {
       for (const step of await road.locator('ul > li > button').all()) {
         await step.click();
         await expect(step).toHaveAttribute('aria-expanded', 'true');
-        await expect(road.getByRole('definition')).toHaveCount(3);
+        await expect(road.getByText('Exemple', { exact: true })).toHaveCount(1);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
         steps++;
       }
     }
-    expect(steps).toBe(26);
+    expect(steps).toBe(25);
   });
 });
 

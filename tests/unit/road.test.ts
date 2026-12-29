@@ -57,10 +57,6 @@ describe('the example on the roadmap is what the app really writes', () => {
       const lines = cv.split('\n');
       const name = (id: string) => plain(pick(skillById.get(id)!.name, lang, market));
 
-      const { sections, paper } = toCvView(s, lang, market);
-      expect(paper).toBe(ca ? 'LETTER' : 'A4');
-      for (const id of ['work', 'skills', 'education']) expect(example('s0_2')).toContain(sections.find((x) => x.id === id)!.heading);
-
       expect(lines[0]).toBe(example('s1_1').toLocaleUpperCase(lang));
       expect(lines[1]).toBe(`${example('s1_2')} | ${example('s1_3')}`);
 
@@ -69,11 +65,11 @@ describe('the example on the roadmap is what the app really writes', () => {
       expect(kits.find((k) => k.id === 'it')!.knowledge.map((k) => k.skill)).toContain('k.privacy');
       expect(pendingSuggestions(s)).toContain('s.calm-under-pressure');
       expect(example('s3_3')).toBe(name('s.calm-under-pressure'));
-      expect(lines).toContain(example('s3_4'));
+      const list = example('s3_4').toLocaleLowerCase(lang);
+      expect(lines.some((l) => l.toLocaleLowerCase(lang).endsWith(list))).toBe(true);
 
       expect(lines).toContain(example('s4_1'));
-      expect(lines).toContain(example('s4_3').replace(', 2023', ' | 2023'));
-      expect(example('s4_3')).toContain(example('s4_2'));
+      expect(lines).toContain(`${example('s4_2')} | ${example('s4_3')}`);
 
       for (const language of example('s5_1').split(', ')) expect(lines.some((l) => l.startsWith(language))).toBe(true);
       expect(lines).toContain(example('s5_2'));
