@@ -54,16 +54,14 @@ describe('what is left, and what comes next (R-80)', () => {
 
   it('counts from the first question while a section is being introduced (R-83)', () => {
     const s = defaultState('en');
-    expect(sectionProgress(at(s, 'S2.0a'))).toEqual(sectionProgress(at(s, 'S2.1', 'new')));
     expect(sectionProgress(at(s, 'S2.0'))).toEqual(sectionProgress(at(s, 'S2.1', 'new')));
     expect(sectionProgress(at(s, 'S3.0'))).toEqual(sectionProgress(at(s, 'S3.1')));
   });
 
   it('introduces Work Experience once, and Skills until it is done (R-83)', () => {
     const ids = (s: CvState) => timeline(s).map((e) => e.def.id);
-    expect(ids(defaultState('en'))).toEqual(expect.arrayContaining(['S2.0a', 'S2.0', 'S3.0']));
+    expect(ids(defaultState('en'))).toEqual(expect.arrayContaining(['S2.0', 'S3.0']));
     expect(ids(job())).not.toContain('S2.0');
-    expect(ids(job())).not.toContain('S2.0a');
     const done = job();
     done.progress.completed = ['stage-3'];
     expect(ids(done)).not.toContain('S3.0');

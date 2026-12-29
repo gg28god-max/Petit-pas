@@ -76,16 +76,16 @@ function ConceptCard({ stage, n, icon }: { stage: 2 | 3; n: 1 | 2 | 3; icon: Cla
   );
 }
 
-/** S2.0a and S3.0: the three ideas of a section on three cards that flip, before its first question (R-93). It asks nothing. */
+/** S2.0 and S3.0: the three ideas of a section on three cards that flip, before its first question (R-93). It asks nothing. */
 export function ConceptCardsStep({ entry, nav, frame }: StepProps) {
   const t = useMarketT();
-  const work = entry.def.kind === 'workParts';
+  const work = entry.def.kind === 'workIntro';
   const stage = work ? 2 : 3;
   return (
     <StepFrame
       {...frame}
       onSkip={undefined}
-      question={t(work ? 'questions.S2_0a' : 'questions.S3_0')}
+      question={t(work ? 'questions.S2_0' : 'questions.S3_0')}
       hint={t(work ? 'journey.intro_cards' : 'journey.intro_skills')}
       onContinue={() => nav.finish()}
     >

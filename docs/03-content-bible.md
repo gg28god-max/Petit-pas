@@ -227,8 +227,6 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | on_cv_part | On your CV: {part} | Sur votre CV : {part} |
 | steps_left | {n, plural, one {Last small step} other {# small steps left}} | {n, plural, one {Dernier petit pas} other {Encore # petits pas}} |
 | next_up | Next: {name} | Ensuite : {name} |
-| intro_work | A job, volunteering, school or family: paid or not, it counts. We'll add it to your CV together. | Emploi, bénévolat, école ou famille : payé ou non, ça compte. On l'ajoute ensemble à votre CV. |
-| intro_work_go | I have one in mind | J'en ai une en tête |
 | intro_cards | Tap a card. | Touchez une carte. |
 | intro_skills | Three kinds of skills. Tap a card. | Trois types de compétences. Touchez une carte. |
 | world_hint | Pick one or two. | Choisissez-en un ou deux. |
@@ -551,8 +549,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 
 | Step | Folio asks (EN / FR) | Answers |
 |---|---|---|
-| S2.0a | Each experience has three parts. / Chaque expérience a trois parties. | Only before the first experience, just before S2.0. Three cards that flip (R-93): `s2_1` to `s2_3`. Hint: `intro_cards` |
-| S2.0 | Let's start with something you've done. / Commençons par quelque chose que vous avez fait. | A short intro, only before the first experience, with a drawing. Hint: `intro_work`. "I have one in mind" / « J'en ai une en tête » · "I'm not sure" / « Je ne sais pas trop » |
+| S2.0 | Each experience has three parts. / Chaque expérience a trois parties. | Only before the first experience, before S2.1. Three cards that flip (R-93): `s2_1` to `s2_3`. Hint: `intro_cards` |
 | S2.1 | What kind of experience do you want to add? / Quel genre d'expérience voulez-vous ajouter ? | A paid job / Un emploi payé · Volunteering / Du bénévolat · Something else: school, a team, family, a personal project / Autre chose : école, équipe, famille, projet personnel |
 | S2.2 | Where did you work? / Où avez-vous travaillé ? | A paid job. Hint: `world_hint`. The deck tiles (section 8). "Not sure" / « Je ne sais pas trop » → universal deck |
 | S2.2v | Where did you volunteer? / Où avez-vous fait du bénévolat ? | The same question, for volunteering |

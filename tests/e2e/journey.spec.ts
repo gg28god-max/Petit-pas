@@ -41,18 +41,14 @@ test.describe('first steps (stages 0 and 1)', () => {
     await page.getByRole('textbox').fill('amina.diallo@example.com');
     await page.getByRole('button', { name: 'Continue' }).click();
     // The next section introduces itself before its first question (R-83).
-    await expect(page).toHaveURL(/#S2\.0a$/);
-    await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.0$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let’s start with something you’ve done.');
-    await page.getByRole('button', { name: 'I have one in mind' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Each experience has three parts.');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.1$/);
     await page.goBack();
     await expect(page).toHaveURL(/#S2\.0$/);
 
     // The browser's Back button goes to the previous step, and saved answers come back.
-    await page.goBack();
-    await expect(page).toHaveURL(/#S2\.0a$/);
     await page.goBack();
     await expect(page).toHaveURL(/#S1\.4$/);
     await expect(page.getByRole('textbox')).toHaveValue('amina.diallo@example.com');
@@ -963,7 +959,6 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
   const screens: [string, string, () => Seed][] = [
     ['welcome back', '/fr', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
     ['roadmap', '/fr/path', () => at('S3.1', undefined, (s) => (s.progress.completed = ['stage-0', 'stage-1', 'stage-2']))],
-    ['work cards', '/fr/play', () => at('S2.0a', undefined, (s) => void (s.experiences = []))],
     ['work intro', '/fr/play', () => at('S2.0', undefined, (s) => void (s.experiences = []))],
     ['skills intro', '/en/play', () => at('S3.0', undefined, (s) => void (s.progress.completed = []))],
     ['experience kind', '/en/play', () => at('S2.1', BARISTA)],
@@ -1005,7 +1000,7 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
 });
 
 test.describe('three ideas on cards that flip (R-93)', () => {
-  const work = () => at('S2.0a', undefined, (s) => void (s.experiences = []));
+  const work = () => at('S2.0', undefined, (s) => void (s.experiences = []));
   const skills = () => at('S3.0', undefined, (s) => void (s.progress.completed = []));
 
   test('a tap or a key turns a card, and nobody has to', async ({ page }) => {
@@ -1023,7 +1018,7 @@ test.describe('three ideas on cards that flip (R-93)', () => {
     await cards.nth(1).click();
     await expect(cards.nth(1)).toHaveAccessibleName('Where and when');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/#S2\.0$/);
+    await expect(page).toHaveURL(/#S2\.1$/);
   });
 
   test('the words of each card fit, on small and large screens', async ({ page, isMobile }) => {

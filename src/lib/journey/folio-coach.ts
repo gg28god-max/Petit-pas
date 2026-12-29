@@ -103,13 +103,6 @@ const TIPS: Record<StepKind, TipEntry> = {
       fr: 'amina.diallo@example.com',
     },
   },
-  workParts: {
-    sketch: 'lightbulb',
-    tip: {
-      en: 'One small question at a time. A guess is fine for the dates.',
-      fr: 'Une petite question à la fois. Pour les dates, une approximation suffit.',
-    },
-  },
   workIntro: {
     sketch: 'lightbulb',
     tip: {
