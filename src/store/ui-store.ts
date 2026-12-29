@@ -13,9 +13,12 @@ type UiStore = {
   setCvOpen: (open: boolean) => void;
   toast: { id: number; text: string } | null; // XP and other short messages
   showToast: (text: string) => void;
-  /** The milestone just reached, and the step that says so (R-97). It goes with the next move. */
-  win: { milestone: number; at: string } | null;
-  setWin: (win: { milestone: number; at: string } | null) => void;
+  /** The section just finished (R-97). It ends by itself, with a tap or a key, or with the next move. */
+  party: { stage: number } | null;
+  setParty: (stage: number | null) => void;
+  /** The step where Folio moves because the CV just got a name (R-97). */
+  cheerAt: string | null;
+  setCheerAt: (stepKey: string | null) => void;
   /** Pages in the last PDF made (R-57). Null until one is made. */
   pageCount: number | null;
   setPageCount: (n: number) => void;
@@ -31,8 +34,16 @@ export const useUi = create<UiStore>()((set) => ({
   setCvOpen: (cvOpen) => set({ cvOpen }),
   toast: null,
   showToast: (text) => set({ toast: { id: next++, text } }),
-  win: null,
-  setWin: (win) => set({ win }),
+  party: null,
+  setParty: (stage) => {
+    const party = stage === null ? null : { stage };
+    set({ party });
+    if (!party) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => set((s) => (s.party === party ? { party: null } : s)), still ? 1500 : 2750);
+  },
+  cheerAt: null,
+  setCheerAt: (cheerAt) => set({ cheerAt }),
   pageCount: null,
   setPageCount: (pageCount) => set({ pageCount }),
 }));

@@ -26,10 +26,6 @@ declare const messages: {
     "before_the_flip": "Ready? Here’s what recruiters would call it.",
     "not_sure_it_counts": "Imagine someone else did exactly this. Would you call it a skill?",
     "not_quite_lessons": "Close! Here’s the trick.",
-    "milestone_1": "Your CV has a name. That’s a real start.",
-    "milestone_2": "First section done. Nice work.",
-    "milestone_3": "Halfway there. Your CV already says a lot.",
-    "milestone_4": "Ready to fly. You did this, one small step at a time.",
     "stopping": "That’s plenty for today. All saved.",
     "calm_mode_on": "Calm mode is on. Same steps, less noise."
   },
@@ -157,6 +153,7 @@ declare const messages: {
     "next_skills": "Your skills",
     "next_did": "What you did there",
     "map_here": "You are here",
+    "section_done": "Done: {name}",
     "map_last": "We’ll write this last",
     "map_optional": "Optional",
     "map_add_later": "Add later",

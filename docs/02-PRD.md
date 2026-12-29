@@ -118,7 +118,7 @@ The start screen has one sentence and one main button. The roadmap has its own s
 | R-94 | **Eight kinds of experience** (the user's request, 29 Dec 2026). S2.1 offers eight plain choices instead of three: a paid job, an internship or placement, self-employed or odd jobs, volunteering, helping your family, a school project, a team or a club, a personal project. "I'm not sure" stays. The next questions use the words of the answer. For family, school and teams, the place (S2.2) is not asked, because the answer already says it. Self-employment, family, school, teams and personal projects get a few suggested roles at S2.3 |
 | R-95 | **Every kind of place** (the user's request, 29 Dec 2026). S2.2 offers 18 clear places instead of 10, one idea each, with "Something else" last. Added: hotels, technology, tutoring and camps, childcare, delivery, cleaning, animals, beauty, security. Only the likely ones are shown: 12 for volunteering, 6 for a personal project. Still one or two. **Each place has its own words in the CV's intro.** Before, warehouses, hotels or babysitting borrowed the words of a bigger group ("customer service in shops, cafés and restaurants", "with children and older adults"), which was not true |
 | R-96 | **Folio stands still** (the user's request, 29 Dec 2026). Folio never moves while people read or answer: no loop, no lean towards the mouse, no jump when tapped. Folio moves for about two seconds, once, only when the person achieves something: a round of cards is done, a CV line is finished, the card flips to the recruiter's words, a milestone, the CV is ready. Never with reduced motion or calm mode. The light bulb on Folio and the small white dots in the background are gone. Tapping Folio still opens the tip |
-| R-97 | **Good news without a pop-up** (the user's request, 29 Dec 2026). A milestone is one short line in Folio's bubble, above the next question, and Folio moves (R-96). It covers nothing, there is nothing to close, and it goes with the next answer. After every step, the focus moves on by itself: on computers, a step that is one typed field has the cursor in it, so people type at once and press Enter. On phones the keyboard doesn't open by itself |
+| R-97 | **A party for each finished section** (the user's requests, 29 Dec 2026). When a section from 1 to 7 is finished for the first time, the question area clears for under three seconds: a big Folio jumps three times, with a turn in the air, among pencil stars and bits of paper. Under Folio: a check and the section's name, no other words. It is part of the page: no card, nothing to close. A tap or any key skips it, and the next question is already there with the focus in it. Reduced motion: a still, happy Folio for a second and a half. Calm mode: nothing. When the CV gets its name, only the small Folio moves. After every step, the focus moves on by itself: on computers, a step that is one typed field has the cursor in it. On phones the keyboard doesn't open by itself. A pop-up, then a line above the question, were tried and dropped |
 
 **Lessons are off for now (the user's decision, 22 Dec 2026):** people come to build a CV, so the journey goes straight to it. R-15 and R-16 apply again if they come back.
 
@@ -129,15 +129,15 @@ The lessons in this table are not shown for now (see above). Step and lesson IDs
 | Stage | Steps | What lands on the CV |
 |---|---|---|
 | **0 Start** (paper) | S0.1 Start screen with the app language, then Folio's hello with the privacy line · S0.2 Where are you applying? (Canada / France / Somewhere else) · S0.3 CV language (English / French) · Lesson L1 | Paper size and CV language |
-| **1 Name and contact** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. **Milestone 1** when the name appears |
+| **1 Name and contact** (sky) | Lesson L2 · S1.1 Name · S1.2 City · S1.3 Phone · S1.4 Email | Name and contact. Folio moves when the name appears |
 | **2 Work Experience** (coral) | Lesson L3 · S2.0 Short intro with three cards (R-83, R-93) · then for each experience: S2.1 Kind (eight choices, R-94) · S2.2 Pick your world · S2.3 Role · S2.4 Place and dates · with a role kit, "Your skills" (R-77): S2.4b Tools, S2.4e Topics, S2.4f and S2.4g Your best ones (R-78), S2.4c What you can do, S2.4d What people count on you for · Lesson L4 (first time) · S2.5 Sort the deck · Lesson L5 (first time) · S2.6 Level up, one step per card · S2.7 Flip: skills from this experience · S2.8 Another experience? | Experience entries and lines. Skills found |
-| **3 Skills** (mint) | Lesson L6 · S3.0 Short intro with three cards (R-83, R-93) · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.4b Your best tools (R-78), S3.5, S3.5b What you needed to know, S3.5e Your best topics (R-78), S3.5c–S3.5d two situations, S3.6. S3.4 is left out when S2.4b was answered, S3.5b when S2.4e was | Skills. **Milestone 3** at the end |
+| **3 Skills** (mint) | Lesson L6 · S3.0 Short intro with three cards (R-83, R-93) · S3.1–S3.3 Superpower tiles (3 scenarios) · S3.4 Tools you've used · S3.5 How well? (a deck of tools) · S3.6 Your skill list. With a role kit (R-76): S3.4, S3.4b Your best tools (R-78), S3.5, S3.5b What you needed to know, S3.5e Your best topics (R-78), S3.5c–S3.5d two situations, S3.6. S3.4 is left out when S2.4b was answered, S3.5b when S2.4e was | Skills |
 | **4 Education** (sunny) | S4.1 Level reached · S4.2 School and program · S4.3 Status and year · S4.4 Another? | Education |
 | **5 Languages and Certifications** (lilac) | S5.1 Languages · S5.2 How well? (a deck) · S5.3 Certificates | Languages, certifications |
 | **6 Profile** (peach) | Lesson L8 · S6.1 Sentence 1 · S6.2 Sentence 2 · S6.3 Review | Profile |
-| **7 Download** (mint tint) | Lesson L7 · S7.1 Friendly checklist · S7.2 Download, copy, save | **Milestone 4.** Confetti, once |
+| **7 Download** (mint tint) | Lesson L7 · S7.1 Friendly checklist · S7.2 Download, copy, save | Confetti, once |
 
-- **Milestone 2** comes when stage 1 is finished.
+- Each finished section has a short party (R-97).
 - **Size:** 33 steps (plus 2 short intros, and 8 lessons when they are on) for a CV with one experience. Each extra experience adds about 8 steps. At 30 to 60 seconds a step, that is 25 to 40 minutes over one to five sittings. This is a design goal to test.
 
 ---
@@ -252,8 +252,8 @@ The full text is in the content bible. This is the inventory, so nothing is miss
 | R-43 | Step streak counts finished steps in one sitting. It shows at 3, 5 and 10 in a row. After 10 minutes away it quietly resets. It is never shown as broken |
 | R-44 | "Days you showed up" counts days with at least one finished step. It only goes up |
 | R-45 | Folio gains a fold and a colour for each finished stage from 1 to 6, and becomes an origami bird at stage 7 |
-| R-46 | Four milestones only: first step (the name on the CV), first stage, halfway (stage 3), ready to send (stage 7) |
-| R-47 | Calm mode hides XP, streaks, milestone lines and confetti. The path and the growing CV stay |
+| R-46 | The name on the CV and each finished section are celebrated, once each (R-97). Confetti only at the end (stage 7) |
+| R-47 | Calm mode hides XP, streaks, section parties and confetti. The path and the growing CV stay |
 | R-48 | Confetti appears once, when the CV is ready, for under 2 seconds |
 | R-49 | No hearts, lives, leaderboards, countdowns, guilt messages or paid boosts |
 | R-50 | Sound is off at first visit. The switch is always on screen (top bar or left menu) and in the settings. The choice is remembered |
@@ -334,7 +334,7 @@ Inside each section: most recent first.
 | 8 lessons | More CV layouts | Paywall at download |
 | 6 decks, 76 task cards, the four-move loop | Second wordings for starter-deck cards | Photo, age or similar fields |
 | 24 soft skills, 59 hard skills | Tailoring to a job ad | Selling or sharing personal data |
-| XP, step streak, days you showed up, 4 milestones, Folio's folds | Cover letters | AI-written text |
+| XP, step streak, days you showed up, section parties, Folio's folds | Cover letters | AI-written text |
 | Sound, calm mode, reduce-motion switch | Accounts and sync | Leaderboards |
 | Live preview, one CV layout, PDF, plain-text copy | Interests section | |
 | Save a copy, open a copy, erase | More languages and countries | |

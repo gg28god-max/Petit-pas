@@ -83,10 +83,6 @@ Decks: `universal`, `shops`, `office`, `digital`, `school`, `caring`. Cards: `U0
 | Before the flip | thinking | Ready? Here's what recruiters would call it. | Prêt ou prête ? Voici comment on appelle ça en recrutement. |
 | "Not sure it counts" | thinking | Imagine someone else did exactly this. Would you call it a skill? | Imaginez qu'une autre personne ait fait exactement ça. Diriez-vous que c'est une compétence ? |
 | Not quite (lessons) | thinking | Close! Here's the trick. | Presque ! Voici l'astuce. |
-| Milestone 1 | happy | Your CV has a name. That's a real start. | Votre CV a un nom. C'est un vrai départ. |
-| Milestone 2 | proud | First section done. Nice work. | Première section terminée. Beau travail. |
-| Milestone 3 | proud | Halfway there. Your CV already says a lot. | À mi-chemin. Votre CV en dit déjà beaucoup. |
-| Milestone 4 | proud | Ready to fly. You did this, one small step at a time. | Prêt à s'envoler. Vous l'avez fait, un petit pas à la fois. |
 | Stopping | cosy | That's plenty for today. All saved. | C'est très bien pour aujourd'hui. Tout est enregistré. |
 | Calm mode on | cosy | Calm mode is on. Same steps, less noise. | Mode calme activé. Mêmes étapes, moins de bruit. |
 
@@ -234,6 +230,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | next_skills | Your skills | Vos compétences |
 | next_did | What you did there | Ce que vous y avez fait |
 | map_here | You are here | Vous êtes ici |
+| section_done | Done: {name} | Terminé : {name} |
 | map_last | We'll write this last | On l'écrira à la fin |
 | map_optional | Optional | Facultatif |
 | map_add_later | Add later | À ajouter plus tard |

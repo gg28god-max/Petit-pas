@@ -39,7 +39,9 @@ export function useNav(): Nav {
     if (out.stageDone !== undefined) play(out.stageDone === 7 ? 'cvReady' : 'sectionDone');
     else if (out.xp > 0) play('lineLands');
     if (calm) return; // R-47: no points, streaks or banners in calm mode
-    if (out.milestone) ui.setWin({ milestone: out.milestone, at: current(savedPart(useStore.getState())).key });
+    // The two welcome questions are not a section.
+    if (out.stageDone) ui.setParty(out.stageDone);
+    else if (out.milestone) ui.setCheerAt(current(savedPart(useStore.getState())).key);
     else if (out.streak) {
       play('streak');
       ui.showToast(t('common.streak', { n: out.streak }));
@@ -48,7 +50,8 @@ export function useNav(): Nav {
 
   const move = (fn: (d: CvState) => Outcome | void, push = true) => {
     const box: { out?: Outcome } = {};
-    useUi.getState().setWin(null);
+    useUi.getState().setParty(null);
+    useUi.getState().setCheerAt(null);
     apply((d) => {
       box.out = fn(d) ?? undefined;
     });

@@ -1,7 +1,7 @@
 'use client';
 
 import { PanelRightClose, PanelRightOpen } from 'lucide-react';
-import { useReducedMotionConfig } from 'motion/react';
+import { AnimatePresence, useReducedMotionConfig } from 'motion/react';
 import { useLocale } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { type ComponentType, useEffect, useRef } from 'react';
@@ -32,6 +32,7 @@ import { STEP_TYPE } from '@/lib/skills/types';
 import { savedPart, useStore } from '@/store/store';
 import { cn } from '@/lib/utils';
 import { useUi } from '@/store/ui-store';
+import { SectionParty } from './section-party';
 import { GameLayer } from './game-layer';
 import { CvPlace, SectionBar, SectionTitle, StageBar } from './stage-bar';
 import { STEP_CHANGE, useCvState, useNav } from './use-journey';
@@ -176,9 +177,14 @@ export function Journey() {
     ),
   });
 
-  // Good news about the CV is one line above the next question: nothing to close (R-97). Not in calm mode (R-47).
-  const reachedNow = useUi((s) => s.win);
-  const win = reachedNow?.at === entry.key && !state.settings.calmMode ? t(`folio.milestone_${reachedNow.milestone}` as 'folio.milestone_1') : undefined;
+  // A finished section: Folio's party takes the place of the question for a moment (R-97). Not in calm mode (R-47).
+  const party = useUi((s) => s.party);
+  const partyName = party ? (party.stage === 7 ? t('questions.S7_2') : t(`journey.stage_${party.stage}` as 'journey.stage_1')) : undefined;
+  const cheer = useUi((s) => s.cheerAt) === entry.key;
+  useEffect(() => {
+    // Ready before the first party, so Folio never arrives late.
+    new Image().src = '/folio/pencil/victory-jump.webp';
+  }, []);
 
   // A new step takes the focus: its text field where there is a keyboard, so people can type at once, or else its question.
   const lastKey = useRef(entry.key);
@@ -193,7 +199,7 @@ export function Journey() {
   const frame: FrameBase = {
     stepKey: entry.key,
     folds,
-    win,
+    cheer,
     bird: stage === 7,
     left: leftText,
     about: skillType ? { name: t(`journey.type_${skillType}`), means: t(`journey.type_${skillType}_is`) } : undefined,
@@ -218,13 +224,20 @@ export function Journey() {
             : 'max-w-6xl lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_21rem]'),
       )}
     >
-      <main id="main" className={`stage-${stage} mx-auto w-full max-w-2xl min-w-0`}>
+      <main
+        id="main"
+        className={cn(
+          `stage-${stage} relative mx-auto w-full max-w-2xl min-w-0 [&>:not([data-party])]:transition-opacity [&>:not([data-party])]:duration-200`,
+          partyName && '[&>:not([data-party])]:opacity-0',
+        )}
+      >
         {/* Key by step, so each step starts with fresh local state. */}
         <Body key={entry.key} {...props} />
+        <AnimatePresence>{partyName ? <SectionParty key="party" name={partyName} /> : null}</AnimatePresence>
       </main>
 
       <p aria-live="polite" className="sr-only">
-        {win}
+        {partyName ? t('journey.section_done', { name: partyName }) : null}
       </p>
 
       {/* Outside the step, so it stays put: read out only when the part of the CV changes. */}

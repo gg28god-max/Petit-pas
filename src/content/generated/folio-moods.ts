@@ -23,10 +23,6 @@ export const folioMoods = {
   "before_the_flip": "thinking",
   "not_sure_it_counts": "thinking",
   "not_quite_lessons": "thinking",
-  "milestone_1": "happy",
-  "milestone_2": "proud",
-  "milestone_3": "proud",
-  "milestone_4": "proud",
   "stopping": "cosy",
   "calm_mode_on": "cosy"
 } as const;

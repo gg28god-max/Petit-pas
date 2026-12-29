@@ -6,7 +6,7 @@ import { useStore } from '@/store/store';
 import { useUi } from '@/store/ui-store';
 
 /**
- * Points, streaks and confetti (SDD 9.3, R-42 to R-48). A milestone is said by Folio, above the question (R-97). Calm mode hides all of it (R-47).
+ * Points, streaks and confetti (SDD 9.3, R-42 to R-48). A finished section has its own party (section-party.tsx, R-97). Calm mode hides all of it (R-47).
  * Confetti only once, at milestone 4, and never with reduced motion.
  */
 export function GameLayer() {
@@ -14,7 +14,7 @@ export function GameLayer() {
   const calm = useStore((s) => s.settings.calmMode);
   const confettiShown = useStore((s) => s.progress.confettiShown);
   const toast = useUi((s) => s.toast);
-  const ready = useUi((s) => s.win?.milestone === 4);
+  const ready = useUi((s) => s.party?.stage === 7);
 
   // A toast goes away by itself after a short while. It is never the only way to learn anything.
   useEffect(() => {

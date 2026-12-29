@@ -28,9 +28,9 @@ test.describe('first steps (stages 0 and 1)', () => {
 
     await page.getByRole('textbox').fill('Amina Diallo');
     await page.getByRole('button', { name: 'Continue' }).click();
-    // The good news is a line above the next question, with nothing to close (R-97).
-    const win = page.locator('[data-win]');
-    await expect(win).toHaveText('Your CV has a name. That’s a real start.');
+    // The CV has a name: only the small Folio moves, and there is nothing to close (R-97).
+    const party = page.locator('[data-party]');
+    await expect(party).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Close' })).toHaveCount(0);
     // On computers, the cursor is already in the field. On phones, the keyboard doesn't open by itself.
     await expect(isMobile ? page.getByRole('heading', { level: 1 }) : page.getByRole('textbox')).toBeFocused();
@@ -40,7 +40,6 @@ test.describe('first steps (stages 0 and 1)', () => {
     await expect(page.getByText('Never put it on a CV.')).toBeVisible();
     await page.getByRole('textbox').fill('Montréal, QC');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(win).toHaveCount(0);
     await page.getByRole('textbox').fill('514-555-0123');
     await page.keyboard.press('Enter');
     await page.getByRole('textbox').fill('amina.diallo@example.com');
@@ -48,7 +47,9 @@ test.describe('first steps (stages 0 and 1)', () => {
     // The next section introduces itself before its first question (R-83).
     await expect(page).toHaveURL(/#S2\.0$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Each experience has three parts.');
-    await expect(win).toHaveText('First section done. Nice work.');
+    // The section is done: a party that ends by itself.
+    await expect(party).toHaveText('Name and contact');
+    await expect(party).toHaveCount(0);
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.1$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
@@ -660,7 +661,7 @@ test.describe('ready to fly (stage 7)', () => {
     const bytes = await (await download.createReadStream()).toArray();
     const head = Buffer.concat(bytes).subarray(0, 5).toString();
     expect(head).toBe('%PDF-');
-    await expect(page.locator('[data-win]')).toHaveText('Ready to fly. You did this, one small step at a time.');
+    await expect(page.locator('[data-party]')).toHaveText('Your CV is ready.');
     await expect(page.getByText('1 page')).toBeVisible();
   });
 
@@ -1199,5 +1200,33 @@ test.describe('Folio stands still (R-96)', () => {
     await open(page, '/en/play');
     await expect(folio).toHaveAttribute('data-moving', 'true');
     await expect(folio).toHaveAttribute('data-moving', 'false', { timeout: 6000 });
+  });
+});
+
+test.describe('a party for each finished section (R-97)', () => {
+  const lastOfContact = (calm: boolean) =>
+    at('S1.4', undefined, (s) => {
+      s.settings.calmMode = calm;
+    });
+
+  test('any key skips it, and the next question already has the focus', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await seed(page, lastOfContact(false));
+    await open(page, '/en/play');
+    await page.getByRole('textbox').press('Enter');
+    const party = page.locator('[data-party]');
+    await expect(party).toHaveText('Name and contact');
+    await expect(page.getByText('Done: Name and contact')).toBeAttached();
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+    await page.keyboard.press('Shift');
+    await expect(party).toHaveCount(0, { timeout: 1200 });
+  });
+
+  test('there is none in calm mode', async ({ page }) => {
+    await seed(page, lastOfContact(true));
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2/);
+    await expect(page.locator('[data-party]')).toHaveCount(0);
   });
 });

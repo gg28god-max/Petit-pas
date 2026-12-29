@@ -25,10 +25,6 @@
     "before_the_flip": "Prêt ou prête? Voici comment on appelle ça en recrutement.",
     "not_sure_it_counts": "Imaginez qu’une autre personne ait fait exactement ça. Diriez-vous que c’est une compétence?",
     "not_quite_lessons": "Presque! Voici l’astuce.",
-    "milestone_1": "Votre CV a un nom. C’est un vrai départ.",
-    "milestone_2": "Première section terminée. Beau travail.",
-    "milestone_3": "À mi-chemin. Votre CV en dit déjà beaucoup.",
-    "milestone_4": "Prêt à s’envoler. Vous l’avez fait, un petit pas à la fois.",
     "stopping": "C’est très bien pour aujourd’hui. Tout est enregistré.",
     "calm_mode_on": "Mode calme activé. Mêmes étapes, moins de bruit."
   },
@@ -157,6 +153,7 @@
     "next_skills": "Vos compétences",
     "next_did": "Ce que vous y avez fait",
     "map_here": "Vous êtes ici",
+    "section_done": "Terminé : {name}",
     "map_last": "On l’écrira à la fin",
     "map_optional": "Facultatif",
     "map_add_later": "À ajouter plus tard",
