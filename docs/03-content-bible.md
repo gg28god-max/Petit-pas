@@ -440,7 +440,6 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | pick_used_hint | Pick as many as you like. Once is enough. | Choisissez-en autant que vous voulez. Même une seule fois, ça compte. |
 | pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
 | pick_strong_hint | Pick up to 3. Job ads often call these "soft skills". | Choisissez-en jusqu'à 3. Les offres d'emploi parlent souvent de « savoir-être ». |
-| pick_real_hint | Did you do this here? | L'avez-vous fait ici ? |
 | missed_title | Did we miss something? | On a oublié quelque chose ? |
 | missed_hint | Think back to one of these moments. | Repensez à un de ces moments. |
 | one_time | Think of one time you did this. | Pensez à une fois où vous l'avez fait. |

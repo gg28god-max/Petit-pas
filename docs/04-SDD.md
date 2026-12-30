@@ -677,7 +677,7 @@ Run on PDFs downloaded by Playwright, read back with `pdfjs-dist` (T-47):
 | CV ready | Confetti once, under 2 s (`canvas-confetti`, about 80 pieces, `disableForReducedMotion: true`). Folio folds into a bird, 600 ms | No confetti. The bird fades in | cvReady |
 
 - **Calm mode** removes XP floats, streaks, banners and confetti (R-47, R-48).
-- **Keyboard shortcuts for the deck** work only while the deck has focus: ← Not me, → Did this, ↑ Did this a lot!, U Undo (R-19, R-21). The three big buttons are always on screen.
+- **Keyboard shortcuts for the deck** work only while the deck has focus: ← Not me, → Did this, ↑ Did this a lot!, U Undo (R-19, R-21). The three big buttons are always on screen. Undo is over the card but not part of it, so it stays still while the card is dragged.
 
 ---
 

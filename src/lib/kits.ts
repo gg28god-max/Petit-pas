@@ -57,15 +57,20 @@ export const toolsAnswered = (state: Pick<CvState, 'experiences' | 'progress'>):
 export const topicsAnswered = (state: Pick<CvState, 'experiences' | 'progress' | 'knowledge'>): boolean =>
   stepAnswered(state, 'S2.4e') || (stepAnswered(state, 'S2.4b') && state.knowledge.length > 0);
 
-/** Picks from another job. On the first job asked, what its other kits list; on a later one, everything this kit doesn't list. */
-export function picksElsewhere(state: Jobs & Pick<CvState, 'toolPicks' | 'knowledge'>, index: number, kind: 'tools' | 'topics'): string[] {
+type Picks = Jobs & Pick<CvState, 'toolPicks' | 'knowledge' | 'progress'>;
+
+/** Picks from another job. On the first job asked, what its other jobs list; on a later one, everything this kit doesn't list. */
+export function picksElsewhere(state: Picks, index: number, kind: 'tools' | 'topics'): string[] {
   const here = kitForRole(state.experiences[index]?.roleId);
   if (!asksStrengths(state, index)) return [...state.toolPicks, ...state.knowledge];
-  return state.experiences.flatMap((e) => kitForRole(e.roleId) ?? []).filter((k) => k !== here).flatMap((k) => k[kind].flatMap((g) => g.skills));
+  const others = state.experiences.filter((e, i) => i !== index && kitForRole(e.roleId) !== here);
+  // A job without a kit has its tools picked at S3.4 only: before that, a till or a pan can only come from this screen's search box.
+  const asked = others.filter((e) => kitForRole(e.roleId) || state.progress.completed.includes('S3.4'));
+  return asked.length ? (kind === 'tools' ? toolGroups : topicGroups)({ experiences: asked }).flatMap((g) => g.skills) : [];
 }
 
 /** The tools or topics picked for this job, in the order of its screen: found or typed ones first, then the groups. */
-export function picksHere(state: Jobs & Pick<CvState, 'toolPicks' | 'knowledge'>, index: number, kind: 'tools' | 'topics'): string[] {
+export function picksHere(state: Picks, index: number, kind: 'tools' | 'topics'): string[] {
   if (!asksKitSkills(state, index)) return [];
   const picks = kind === 'tools' ? state.toolPicks : state.knowledge;
   const listed = kitGroups(state.experiences[index], kind).flatMap((g) => g.skills);

@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUp, Check, Undo2, X } from 'lucide-react';
+import { Check, CheckCheck, Undo2, X } from 'lucide-react';
 import {
   AnimatePresence,
   motion,
@@ -124,14 +124,14 @@ function TopCard({
       {!reduce ? (
         <>
           {/* Pile labels with words and icons, so the direction is never colour alone (R-73). */}
-          <motion.span style={{ opacity: didOpacity }} aria-hidden="true" className="absolute top-5 left-4 inline-flex -rotate-6 items-center gap-1 on-light rounded-control bg-mint px-3 py-1 font-bold">
+          <motion.span style={{ opacity: didOpacity }} aria-hidden="true" className="absolute top-5 left-16 inline-flex -rotate-6 items-center gap-1 on-light rounded-control bg-mint px-3 py-1 font-bold">
             <Check className="size-5" strokeWidth={3} /> {t('sort_did')}
           </motion.span>
           <motion.span style={{ opacity: notOpacity }} aria-hidden="true" className="absolute top-5 right-4 inline-flex rotate-6 items-center gap-1 rounded-control bg-accent px-3 py-1 font-bold shadow-raise">
             <X className="size-5" strokeWidth={3} /> {t('sort_not_me')}
           </motion.span>
           <motion.span style={{ opacity: lotsOpacity }} aria-hidden="true" className="absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 on-light rounded-control bg-sunny px-3 py-1 font-bold">
-            <ArrowUp className="size-5" strokeWidth={3} /> {t('sort_lots')}
+            <CheckCheck className="size-5" strokeWidth={3} /> {t('sort_lots')}
           </motion.span>
         </>
       ) : null}
@@ -139,16 +139,17 @@ function TopCard({
   );
 }
 
-const ACTION_BUTTON_BASE =
-  'group inline-flex min-h-12 min-w-12 flex-col items-center gap-1.5 short:gap-1 rounded-xl px-1 py-0.5 cursor-pointer transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40';
-
-const ACTION_CIRCLE_BASE =
-  'inline-flex size-[54px] items-center justify-center rounded-full short:size-11 shadow-[0_6px_14px_rgba(4,6,22,0.46)] transition-transform duration-150 group-hover:scale-105 group-active:scale-95';
+/** The three answers look the same, so none is pushed. The icon's colour is the one of its pile label. */
+const ANSWERS = [
+  { sort: 'not', label: 'sort_not_me', Icon: X, tone: 'text-muted-foreground' },
+  { sort: 'did', label: 'sort_did', Icon: Check, tone: 'text-mint' },
+  { sort: 'lots', label: 'sort_lots', Icon: CheckCheck, tone: 'text-sunny' },
+] as const;
 
 /**
  * The sort deck (S2.5): swipe right "Did this", left "Not me", up "Did this a lot!" (R-19).
- * Three compact, equal-sized borderless circular buttons sit centered under the card (each >= 48x48);
- * arrow keys and U work while the deck has focus (R-21).
+ * Three equal buttons, together as wide as the card, with their words inside. Undo sits on the card's corner, so it takes no room.
+ * Arrow keys and U work while the deck has focus (R-21).
  * With reduced motion there is no dragging, only the buttons and a fade.
  */
 export function SortDeck({
@@ -188,6 +189,8 @@ export function SortDeck({
   const undo = () => {
     if (decisions.length === 0) return;
     setLastSort(undefined);
+    // Nothing left to undo: the button goes, and the keyboard stays on the deck.
+    if (decisions.length === 1) deck.current?.focus();
     play('undo');
     onChange(decisions.slice(0, -1));
   };
@@ -208,7 +211,7 @@ export function SortDeck({
   };
 
   return (
-    <div className={cn('flex flex-col items-center gap-4 short:gap-3', className)}>
+    <div className={cn('flex flex-col items-center gap-5 short:gap-4', className)}>
       <div
         ref={deck}
         role="group"
@@ -234,47 +237,36 @@ export function SortDeck({
             </motion.div>
           ) : null}
         </AnimatePresence>
+        {index > 0 && current ? (
+          <button
+            type="button"
+            onClick={undo}
+            aria-label={t('undo')}
+            title={t('undo')}
+            className="absolute top-0 left-1 z-10 grid size-12 place-items-center rounded-card text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Undo2 aria-hidden="true" className="size-5" />
+          </button>
+        ) : null}
       </div>
 
-      {/* Centered borderless 54px circular dock with "Did this" aligned directly under the card center */}
-      <div className="relative mt-1 flex w-full max-w-[24rem] flex-col items-center gap-2 sm:flex-row sm:items-start sm:justify-center">
-        <div data-enough className="grid w-[258px] max-w-full grid-cols-3 items-start">
-          <button type="button" className={ACTION_BUTTON_BASE} onClick={() => decide('not')} disabled={!current}>
-            <span className={cn(ACTION_CIRCLE_BASE, 'bg-[#262c63] text-[#e2e8ff]')}>
-              <X aria-hidden="true" className="size-5" strokeWidth={2.5} />
-            </span>
-            <span className="text-xs font-medium whitespace-nowrap text-[#d4dcff]">{t('sort_not_me')}</span>
+      <div data-enough className="grid w-full max-w-[24rem] grid-cols-3 gap-2 short:max-w-[30rem]">
+        {ANSWERS.map(({ sort, label, Icon, tone }) => (
+          <button
+            key={sort}
+            type="button"
+            onClick={() => decide(sort)}
+            disabled={!current}
+            className="edge flex min-h-16 flex-col items-center justify-center gap-1 rounded-control bg-card px-1 py-2 text-center text-sm leading-tight font-semibold sm:text-[0.9375rem] hover:bg-accent short:min-h-12 short:flex-row short:gap-2 short:py-1"
+          >
+            <Icon aria-hidden="true" className={cn('size-5 shrink-0', tone)} strokeWidth={3} />
+            {t(label)}
           </button>
-
-          <button type="button" className={ACTION_BUTTON_BASE} onClick={() => decide('did')} disabled={!current}>
-            <span className={cn(ACTION_CIRCLE_BASE, 'bg-primary text-white')}>
-              <Check aria-hidden="true" className="size-5" strokeWidth={2.6} />
-            </span>
-            <span className="text-xs font-semibold whitespace-nowrap text-white">{t('sort_did')}</span>
-          </button>
-
-          <button type="button" className={ACTION_BUTTON_BASE} onClick={() => decide('lots')} disabled={!current}>
-            <span className={cn(ACTION_CIRCLE_BASE, 'bg-[#fff7e6] text-[#1a2155]')}>
-              <ArrowUp aria-hidden="true" className="size-5" strokeWidth={2.5} />
-            </span>
-            <span className="text-xs font-medium whitespace-nowrap text-[#ffe7a8]">{t('sort_lots')}</span>
-          </button>
-        </div>
-
-        {/* Independent Undo button tucked cleanly on the far left on wider screens, centered neatly below on narrow phones */}
-        <button
-          type="button"
-          onClick={undo}
-          disabled={decisions.length === 0}
-          aria-label={t('undo')}
-          title={t('undo')}
-          className="-my-1 inline-flex size-12 items-center justify-center rounded-full bg-[#23285c] text-[#d4dcff] shadow-[0_5px_12px_rgba(4,6,22,0.42)] transition hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-30 sm:absolute sm:top-2 sm:left-0"
-        >
-          <Undo2 aria-hidden="true" className="size-4" strokeWidth={2.1} />
-        </button>
+        ))}
       </div>
 
-      <p aria-live="polite" className="text-center text-xs font-medium text-muted-foreground short:sr-only">
+      {/* The card's corner shows where they are. This says it out loud. */}
+      <p aria-live="polite" className="sr-only">
         {left > 0 ? t('left_small', { n: left }) : null}
       </p>
     </div>

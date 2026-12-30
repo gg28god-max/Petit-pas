@@ -108,6 +108,28 @@ test.describe('discovery (stage 2)', () => {
     }
   });
 
+  test('the answers line up with the card, and undo is a tap away (R-19, R-21)', async ({ page }) => {
+    await seed(page, fresh());
+    await open(page, '/en/play');
+    const deck = page.locator('[aria-roledescription="deck"]');
+    const undo = page.getByRole('button', { name: 'Undo last card' });
+    await expect(undo).toBeHidden();
+    await settled(page);
+    const boxes = await Promise.all(['Not me', 'Did this', 'Did this a lot!'].map(async (name) => (await page.getByRole('button', { name, exact: true }).boundingBox())!));
+    const card = (await deck.boundingBox())!;
+    expect(Math.abs(boxes[0]!.x - card.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(boxes[2]!.x + boxes[2]!.width - card.x - card.width)).toBeLessThanOrEqual(1);
+    for (const box of boxes) expect([Math.round(box.width), Math.round(box.height)]).toEqual([Math.round(boxes[0]!.width), Math.round(boxes[0]!.height)]);
+    const first = (await deck.getAttribute('aria-label'))!;
+    await page.getByRole('button', { name: 'Did this', exact: true }).click();
+    await expect(deck).not.toHaveAttribute('aria-label', first);
+    await expectNoAxeViolations(page);
+    await undo.click();
+    await expect(deck).toHaveAttribute('aria-label', first);
+    await expect(undo).toBeHidden();
+    await expect(deck).toBeFocused();
+  });
+
   test('the skills found: the reason under each, one tap to add, and nothing lost (R-102)', async ({ page }) => {
     await seed(page, at('S2.7', BARISTA, (s) => (s.skills = [])));
     await open(page, '/en/play');
@@ -386,7 +408,6 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(page).toHaveURL(/#S2\.5$/);
-    await expect(page.getByText('Did you do this here?')).toBeVisible();
     await expect(page.locator('[aria-roledescription="deck"]')).toContainText('You asked people questions');
     // The answer buttons are in reach without scrolling, on a short laptop screen too.
     const button = (await page.getByRole('button', { name: 'Did this', exact: true }).boundingBox())!;

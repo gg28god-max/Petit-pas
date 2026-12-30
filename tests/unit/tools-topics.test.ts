@@ -5,7 +5,7 @@ import { GROUP_ICONS } from '@/components/icons/group-icons';
 import { toCvView, toPlainText } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
 import { timeline } from '@/lib/journey/engine';
-import { toolGroups, topicsAnswered } from '@/lib/kits';
+import { picksElsewhere, picksHere, toolGroups, topicsAnswered } from '@/lib/kits';
 import { pendingSuggestions, skillOf } from '@/lib/skills/infer';
 import { cleanOwn, nextOwnId, searchSkills } from '@/lib/skills/search';
 import { CvState, defaultState, type Experience } from '@/store/schema';
@@ -23,6 +23,27 @@ const groupId = (name: string) => skillGroups.find((g) => g.name.en === name)!.i
 const inGroup = (name: string) => skills.filter((s) => s.group === groupId(name)).map((s) => s.id);
 const shown = (s: CvState) => toolGroups(s).flatMap((g) => g.skills);
 const first = (text: string) => searchSkills(text).ids[0];
+
+describe('one job’s tools stay off another job’s screen (R-77)', () => {
+  const cafe = job('a', undefined, { decks: ['shops'] });
+  const dev = job('b', 'software-dev');
+  const after = (completed: string[], ...toolPicks: string[]) => {
+    const s = person(cafe, dev);
+    s.toolPicks = toolPicks;
+    s.progress.completed = completed;
+    return s;
+  };
+
+  it('never shows the tills of a café job, picked in stage 3, as added for a developer job', () => {
+    const s = after(['S3.4', 'stage-3'], 'h.cash-handling', 'h.payment-processing', 'h.python');
+    expect(picksElsewhere(s, 1, 'tools')).toEqual(expect.arrayContaining(['h.cash-handling', 'h.payment-processing']));
+    expect(picksHere(s, 1, 'tools')).toEqual(['h.python']);
+  });
+
+  it('keeps showing a tool found with the search box of this screen', () => {
+    expect(picksHere(after(['S2.4b#b'], 'h.cash-handling'), 1, 'tools')).toEqual(['h.cash-handling']);
+  });
+});
 
 describe('tools and topics fit the role', () => {
   const unrelated = ['Money and tills', 'Food', 'Caring and community', 'Stock and upkeep', 'Events and speaking'].flatMap(inGroup);

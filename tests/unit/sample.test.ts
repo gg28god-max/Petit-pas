@@ -15,6 +15,8 @@ describe('review links (/see)', () => {
   it('open the first questions about a job with nothing picked', () => {
     const job = sampleAt('S2.3')!.experiences[0]!;
     expect([job.roleId, job.customTitle, job.cards.length]).toEqual([undefined, undefined, 0]);
+    const { toolPicks, tools, skills, certificates } = sampleAt('S2.3')!;
+    expect([toolPicks, tools, skills, certificates], 'nothing of the sample café job is left').toEqual([[], [], [], []]);
     expect(sampleAt('S2.2')!.experiences[0]!.worlds).toBeUndefined();
     expect(sampleAt('S2.1')!.experiences[0]!.choice).toBeUndefined();
   });

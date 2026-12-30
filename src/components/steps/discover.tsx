@@ -121,7 +121,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   };
 
   const scenes = exp ? scenesLeft(exp) : [];
-  // After "Your skills" (R-77), the cards look for real examples of what was picked.
+  // After "Your skills" (R-77), the cards follow the picks, not the place: the question is enough.
   const kit = kitForRole(exp?.roleId);
   const followsPicks = Boolean(kit && [...kit.cards, ...kit.more].some((id) => state.canDo.includes(id)));
   const intro = `folio.deck_intro_${deckIds[0]}` as 'folio.deck_intro_shops';
@@ -131,7 +131,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
       {...frame}
       stepKey={`${frame.stepKey}:${opened}`}
       question={roundDone ? t('folio.end_of_a_round') : t(`questions.S2_5${kindSuffix(exp)}`)}
-      hint={roundDone ? (more ? t('journey.lines_full') : undefined) : moment ? say(moment.title) : followsPicks ? t('journey.pick_real_hint') : t(intro)}
+      hint={roundDone ? (more ? t('journey.lines_full') : undefined) : moment ? say(moment.title) : followsPicks ? undefined : t(intro)}
       mood={roundDone ? 'happy' : 'thinking'}
       achieved={roundDone && round.length > 0}
       left={undefined}

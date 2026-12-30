@@ -41,7 +41,7 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, t
     if (full && stepId === 'S2.4e') s.knowledge = groups.topics.flatMap((g) => g.skills.slice(0, 4)).slice(0, 12);
     s.canDo = answered('S2.4c') ? kit.cards.slice(0, 2) : [];
     s.countOn = answered('S2.4d') ? kit.strengths.slice(0, 2) : [];
-    if (stepId.startsWith('S2.4')) Object.assign(s.experiences.at(def.per === 'experience' ? -1 : 0)!, { cards: [], rounds: 1, sortDone: false });
+    if (stepId.startsWith('S2.4') || stepId === 'S2.5') Object.assign(s.experiences.at(def.per === 'experience' ? -1 : 0)!, { cards: [], rounds: 1, sortDone: false });
   }
   const target = def.per === 'experience' && jobs > 1 ? s.experiences.at(-1)! : s.experiences[0]!;
   // Something for the spelling check to find (R-104).
@@ -54,6 +54,8 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, t
   if (early !== -1) {
     const exp = target;
     Object.assign(exp, { roleId: undefined, customTitle: undefined, place: '', start: undefined, end: undefined, current: false, cards: [], stuck: [], rounds: 1, sortDone: false });
+    // Nor any skill of the sample's café job.
+    if (!kit) Object.assign(s, { toolPicks: [], tools: [], ownTools: [], knowledge: [], skills: [], best: [], canDo: [], countOn: [], scenarioAnswers: [], certificates: [] });
     if (early < 2) Object.assign(exp, { worlds: undefined, decks: [] });
     if (early < 1) Object.assign(exp, { choice: undefined, kind: undefined });
   }
