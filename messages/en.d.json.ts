@@ -353,7 +353,7 @@ declare const messages: {
     "pick_search_count": "{n, plural, =0 {No match. You can add your own.} one {1 match.} other {# matches.}}",
     "pick_own": "Add “{text}”",
     "pick_ads": "Often in job ads",
-    "pick_ads_hint": "Pick only what you’ve really used.",
+    "pick_ads_hint": "Often in job ads. Pick only what you’ve really used.",
     "pick_added": "You added",
     "pick_count": "{n, plural, one {1 picked} other {# picked}}",
     "best_hint": "Your CV has room for {n}. Pick the ones you could talk about in an interview.",

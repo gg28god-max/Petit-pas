@@ -97,6 +97,7 @@ test('skills picked on this screen show in the panel, with a word on what happen
   const panel = page.locator('aside [data-job-panel]');
   const line = (id: string) => panel.locator(`[data-skill-line="${id}"] > p`).first();
   await expect(panel.locator('[data-spot]')).toHaveText('Your picks go here');
+  await page.getByRole('button', { name: /^Design and prototypes/ }).click();
   await page.getByRole('button', { name: 'Figma', exact: true }).click();
   // The pick is written in the CV's own line, with the places left (R-113).
   await expect(panel.locator('[data-cv-skills] h3')).toHaveText('Skills');
@@ -150,6 +151,7 @@ test('more picks than the CV has room for: said at once, and the best 8 can be c
   await expect(panel.locator('[data-places]')).toHaveText('Full: 8 of 8 places');
   await expect(choose).toHaveCount(0);
   if (isMobile) await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /^Building for the web/ }).click();
   await page.getByRole('button', { name: 'JavaScript', exact: true }).click(); // the ninth, not saved yet
   await expect(page.getByText('You picked 9. Your CV has room for 8.')).toBeAttached();
   await openPanel();
@@ -166,6 +168,7 @@ test('more picks than the CV has room for: said at once, and the best 8 can be c
 
   // Back on the same question, every pick kept, and the CV line has the chosen ones.
   await expect(page).toHaveURL(/#S2\.4b$/);
+  await page.getByRole('button', { name: /^Building for the web/ }).click();
   await expect(page.locator('#step').getByRole('button', { name: 'JavaScript', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await openPanel();
   await expect(names).toHaveText(['Figma', 'JavaScript']);

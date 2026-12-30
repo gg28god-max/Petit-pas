@@ -300,7 +300,7 @@ test.describe('role kits (R-76)', () => {
   });
 
   for (const [roleId, card, name, tools] of [
-    ['software-dev', 'DV1', 'Programming languages', ['HTML and CSS', 'TypeScript', 'C#', 'C++']],
+    ['software-dev', 'DV1', 'Programming languages', ['Python', 'Java', 'JavaScript', 'HTML and CSS']],
     ['qa-tester', 'QA1', 'Test cases and bugs', ['Jira', 'Microsoft Excel', 'Azure DevOps', 'TestRail']],
     ['data-analyst', 'DA1', 'Spreadsheets and lists', ['Microsoft Excel', 'Google Sheets', 'Power Query']],
     ['sales-rep', 'SA1', 'Client databases (CRM)', ['Customer databases (CRM)', 'Salesforce', 'HubSpot']],
@@ -338,17 +338,23 @@ test.describe('role kits (R-76)', () => {
     await expectNoAxeViolations(page);
     // Every group starts closed, so the whole list shows.
     await expect(page.locator('main h2 button[aria-expanded="true"]')).toHaveCount(0);
-    // What job ads ask for most stands first, in sight, and is not repeated in its group (R-101).
-    const ads = page.getByRole('group', { name: 'Often in job ads' });
-    expect(await ads.getByRole('button').allTextContents()).toEqual(['Figma', 'HTML and CSS', 'JavaScript', 'Adobe XD', 'Adobe Photoshop', 'Adobe Illustrator']);
-    await ads.getByRole('button', { name: 'Figma', exact: true }).click();
+    // What job ads often ask for has a star, comes first in its group, and is named on the closed group (R-101).
+    await expect(page.locator('[data-star-note]')).toHaveText('Often in job ads. Pick only what you’ve really used.');
+    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toContainText('Figma, Adobe XD');
     await page.getByRole('button', { name: /^Design and prototypes/ }).click();
-    await expect(page.getByRole('button', { name: 'Figma', exact: true })).toHaveCount(1);
+    const design = page.getByRole('group', { name: 'Design and prototypes' }).getByRole('button');
+    expect((await design.allTextContents()).slice(0, 2)).toEqual(['Figma', 'Adobe XD']);
+    await expect(design.nth(1)).toHaveAccessibleDescription('Often in job ads. Pick only what you’ve really used.');
+    await expect(page.getByRole('button', { name: 'Sketch', exact: true })).toHaveAccessibleDescription('');
+    await expect(page.getByRole('group', { name: 'Design and prototypes' }).locator('svg.lucide-star')).toHaveCount(2);
+    await design.first().click();
+    // The check takes the star's place.
+    await expect(page.getByRole('group', { name: 'Design and prototypes' }).locator('svg.lucide-star')).toHaveCount(1);
     await page.getByRole('button', { name: 'Sketch', exact: true }).click();
     // One group open at a time. The closed one says what was picked in it.
     await page.getByRole('button', { name: /^Images and motion/ }).click();
     await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toContainText('Sketch1 picked');
+    await expect(page.getByRole('button', { name: /^Design and prototypes/ })).toContainText('Figma, Sketch2 picked');
     await page.getByRole('button', { name: 'Canva', exact: true }).click();
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();
@@ -512,11 +518,8 @@ test.describe('role kits (R-76)', () => {
     const names = ['HTML and CSS', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'C++', 'C', 'PHP', 'Go', 'Kotlin', 'Swift', 'Rust', 'Ruby'];
     await page.getByRole('button', { name: /^Programming languages/ }).click();
     const list = page.getByRole('group', { name: 'Programming languages' });
-    // Three of them stand above, with what job ads ask for (R-101).
-    const ads = page.getByRole('group', { name: 'Often in job ads' });
-    const inAds = ['JavaScript', 'Python', 'Java'];
-    for (const name of names) await (inAds.includes(name) ? ads : list).getByRole('button', { name, exact: true }).click();
-    await expect(page.getByRole('button', { name: /^Programming languages/ })).toContainText('11 picked');
+    for (const name of names) await list.getByRole('button', { name, exact: true }).click();
+    await expect(page.getByRole('button', { name: /^Programming languages/ })).toContainText('14 picked');
     await expect(list.getByRole('button', { name: 'Dart' })).toBeEnabled();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'None of these' }).click();
@@ -534,6 +537,8 @@ test.describe('role kits (R-76)', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Which tools are your best?');
     const best = page.getByRole('group', { name: 'Which tools are your best?' });
     await expect(best.getByRole('button')).toHaveText(names); // only what they picked
+    await expect(best.locator('svg.lucide-star')).toHaveCount(3); // the star helps to choose, too (R-101)
+    await expect(best.getByRole('button', { name: 'Python' })).toHaveAccessibleDescription('Often in job ads');
     await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
     await expectNoAxeViolations(page);
     await best.getByRole('button', { name: 'Rust' }).click();

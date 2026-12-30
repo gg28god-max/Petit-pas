@@ -3,7 +3,7 @@
 import { Check } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { flyToCv, type Place } from '@/components/cv/fly-to-cv';
-import { Chip } from '@/components/ui/chip';
+import { Chip, StarMark } from '@/components/ui/chip';
 import { cn } from '@/lib/utils';
 
 /**
@@ -171,6 +171,16 @@ export function ChoiceList({ children, label }: { children: ReactNode; label?: s
   );
 }
 
+/** One quiet line that says what the star on a chip means (R-101). */
+export function StarNote({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <p id={id} data-star-note className="flex items-start gap-2 text-sm text-muted-foreground">
+      <StarMark className="mt-0.5" />
+      {children}
+    </p>
+  );
+}
+
 /** Toggle chips for "pick any" questions. */
 export function ChipGroup<T extends string>({
   items,
@@ -180,6 +190,8 @@ export function ChipGroup<T extends string>({
   label,
   max,
   full: isFull,
+  starred,
+  starNote,
 }: {
   items: Array<{ id: T; label: string }>;
   /** Where a picked chip goes in the live panel (R-110). */
@@ -190,14 +202,18 @@ export function ChipGroup<T extends string>({
   max?: number;
   /** No more can be picked, when the limit is counted across several groups. */
   full?: boolean;
+  /** Chips with a small star, and the ID of the line that says what it means. */
+  starred?: readonly T[];
+  starNote?: string;
 }) {
   const full = isFull || (max !== undefined && selected.length >= max);
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {items.map((item) => {
         const on = selected.includes(item.id);
+        const star = starred?.includes(item.id);
         return (
-          <Chip key={item.id} selected={on} disabled={!on && full} onClick={(e) => void (flies && !on && flyToCv(e.currentTarget, flies))} onSelectedChange={() => onToggle(item.id)}>
+          <Chip key={item.id} star={star} aria-describedby={star ? starNote : undefined} selected={on} disabled={!on && full} onClick={(e) => void (flies && !on && flyToCv(e.currentTarget, flies))} onSelectedChange={() => onToggle(item.id)}>
             {item.label}
           </Chip>
         );

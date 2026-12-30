@@ -331,7 +331,7 @@
     "pick_search_count": "{n, plural, =0 {Aucun résultat. Vous pouvez ajouter le vôtre.} one {1 résultat.} other {# résultats.}}",
     "pick_own": "Ajouter « {text} »",
     "pick_ads": "Souvent dans les offres d’emploi",
-    "pick_ads_hint": "Choisissez seulement ce que vous avez vraiment utilisé.",
+    "pick_ads_hint": "Souvent dans les offres d’emploi. Choisissez seulement ce que vous avez vraiment utilisé.",
     "pick_added": "Vous avez ajouté",
     "pick_count": "{n, plural, one {1 choix} other {# choix}}",
     "best_hint": "Votre CV a de la place pour {n}. Choisissez ceux dont vous pourriez parler en entrevue.",

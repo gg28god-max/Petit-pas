@@ -1,7 +1,7 @@
 'use client';
 
 import { Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { useMarketT } from '@/i18n/use-market-t';
@@ -9,7 +9,7 @@ import { bestMax, chosenBest, inGroupOrder, picksInAds, saveBest, suggestBest, t
 import { skillOf } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
-import { ChipGroup } from './parts';
+import { ChipGroup, StarNote } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
 import { useDraft, useKeep } from './use-draft';
@@ -24,6 +24,9 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
   const [suggested, setSuggested] = useState(false);
   const full = best.length >= max;
   const items = inGroupOrder(state, kind).map((id) => ({ id, label: say(skillOf(state, id)!.name) }));
+
+  const inAds = picksInAds(state, kind);
+  const note = useId();
 
   useDraft({ skills: best });
   useKeep((d) => saveBest(d, kind, best));
@@ -61,9 +64,12 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
       </div>
       {/* One calm line: what the suggestion did, or how to swap. */}
       <p role="status" className={full ? 'text-sm text-muted-foreground' : 'sr-only'}>
-        {full ? t(suggested ? (picksInAds(state, kind).length ? 'journey.best_suggested_ads' : 'journey.best_suggested') : 'journey.best_full') : ''}
+        {full ? t(suggested ? (inAds.length ? 'journey.best_suggested_ads' : 'journey.best_suggested') : 'journey.best_full') : ''}
       </p>
+      {inAds.length ? <StarNote id={note}>{t('journey.pick_ads')}</StarNote> : null}
       <ChipGroup
+        starred={inAds}
+        starNote={note}
         flies="skills"
         items={items}
         selected={best}

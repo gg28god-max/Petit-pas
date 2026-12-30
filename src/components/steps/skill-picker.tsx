@@ -9,6 +9,7 @@ import { ClayIcon } from '@/components/icons/clay-icon';
 import { GROUP_ICONS } from '@/components/icons/group-icons';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
+import { StarMark } from '@/components/ui/chip';
 import type { Lang, PickGroup } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { bestMax, picksOf, tooMany } from '@/lib/skills/best';
@@ -17,7 +18,7 @@ import { cleanOwn, nextOwnId, OWN_MAX, searchSkills } from '@/lib/skills/search'
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
 import type { CvState } from '@/store/schema';
-import { ChipGroup } from './parts';
+import { ChipGroup, StarNote } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
 import { useDraft, useKeep } from './use-draft';
@@ -52,7 +53,7 @@ export function SkillPicker({
   none,
 }: Pick<StepProps, 'state' | 'nav' | 'frame'> & {
   groups: PickGroup[];
-  /** Tools of these groups that job ads often ask for (R-101): shown first, in sight, and not repeated in their group. */
+  /** Tools of these groups that job ads often ask for (R-101): first in their group, with a small star. */
   inAds?: string[];
   /** Picks that belong to another job's screen: not shown here, and never touched. */
   elsewhere?: string[];
@@ -66,10 +67,11 @@ export function SkillPicker({
   const say = useSay();
   const play = useSound();
   const baseId = useId();
+  const note = `${baseId}-star`;
   const [picked, setPicked] = useState<string[]>([...state.toolPicks, ...state.knowledge]);
   const [own, setOwn] = useState<OwnTools>(state.ownTools);
   const listed = useMemo(() => allGroups.flatMap((g) => g.skills), [allGroups]);
-  const groups = allGroups.map((g) => ({ ...g, skills: g.skills.filter((id) => !inAds.includes(id)) })).filter((g) => g.skills.length > 0);
+  const groups = allGroups.map((g) => ({ ...g, skills: [...inAds.filter((id) => g.skills.includes(id)), ...g.skills.filter((id) => !inAds.includes(id))] }));
   // Picked, but in no group here: found with the search box, or typed. Kept on screen when tapped off, so it can be tapped back.
   const [added, setAdded] = useState<string[]>(() => picked.filter((id) => id.startsWith(prefix) && !listed.includes(id) && !elsewhere?.includes(id)));
   // Every group starts closed: an open one filled the screen, and people missed the groups under it.
@@ -128,18 +130,13 @@ export function SkillPicker({
       ) : null}
 
       {inAds.length ? (
-        <section data-in-ads className="flex flex-col gap-3">
-          <div>
-            <h2 className="font-heading text-lg leading-snug font-bold">{t('journey.pick_ads')}</h2>
-            <p className="mt-0.5 text-sm text-muted-foreground">{t('journey.pick_ads_hint')}</p>
-          </div>
-          <ChipGroup flies="skills" items={inAds.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={t('journey.pick_ads')} />
-        </section>
+        <StarNote id={note}>{t('journey.pick_ads_hint')}</StarNote>
       ) : null}
 
       <div className="flex flex-col gap-3">
         {groups.map((g, i) => {
           const mine = g.skills.filter((id) => picked.includes(id));
+          const starred = g.skills.filter((id) => inAds.includes(id));
           const isOpen = open === i;
           const panel = `${baseId}-${i}`;
           return (
@@ -161,15 +158,20 @@ export function SkillPicker({
                   {GROUP_ICONS[g.name.en] ? <ClayIcon name={GROUP_ICONS[g.name.en]!} className="size-11" /> : null}
                   <span className="min-w-0 flex-1">
                     <span className="block font-heading text-lg leading-snug font-bold">{say(g.name)}</span>
-                    {/* What is inside, or what was picked, so a closed group still says something. */}
-                    {isOpen ? null : <span className="mt-1 block truncate font-sans text-sm font-normal tracking-normal text-muted-foreground">{(mine.length ? mine : g.skills.slice(0, PREVIEW)).map(name).join(', ')}</span>}
+                    {/* What was picked, or what job ads often ask for, or a taste of the rest, so a closed group still says something. */}
+                    {isOpen ? null : (
+                      <span className="mt-1 flex items-center gap-1.5 font-sans text-sm font-normal tracking-normal text-muted-foreground">
+                        {!mine.length && starred.length ? <StarMark className="size-3.5" /> : null}
+                        <span className="truncate">{(mine.length ? mine : starred.length ? starred : g.skills.slice(0, PREVIEW)).map(name).join(', ')}</span>
+                      </span>
+                    )}
                   </span>
                   {mine.length ? <span className="shrink-0 rounded-pill bg-primary px-2.5 py-1 font-sans text-sm font-semibold tracking-normal text-primary-foreground">{t('journey.pick_count', { n: mine.length })}</span> : null}
                   <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 transition-transform', isOpen && 'rotate-180')} />
                 </button>
               </h2>
               <div id={panel} hidden={!isOpen} className="px-4 pt-4 pb-5 sm:px-5">
-                {isOpen ? <ChipGroup flies="skills" items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={say(g.name)} /> : null}
+                {isOpen ? <ChipGroup flies="skills" items={g.skills.map((id) => ({ id, label: name(id) }))} selected={picked} onToggle={toggle} label={say(g.name)} starred={starred} starNote={note} /> : null}
               </div>
             </section>
           );

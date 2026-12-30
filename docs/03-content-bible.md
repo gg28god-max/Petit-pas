@@ -423,7 +423,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | pick_search_count | {n, plural, =0 {No match. You can add your own.} one {1 match.} other {# matches.}} | {n, plural, =0 {Aucun résultat. Vous pouvez ajouter le vôtre.} one {1 résultat.} other {# résultats.}} |
 | pick_own | Add "{text}" | Ajouter « {text} » |
 | pick_ads | Often in job ads | Souvent dans les offres d'emploi |
-| pick_ads_hint | Pick only what you've really used. | Choisissez seulement ce que vous avez vraiment utilisé. |
+| pick_ads_hint | Often in job ads. Pick only what you've really used. | Souvent dans les offres d'emploi. Choisissez seulement ce que vous avez vraiment utilisé. |
 | pick_added | You added | Vous avez ajouté |
 | pick_count | {n, plural, one {1 picked} other {# picked}} | {n, plural, one {1 choix} other {# choix}} |
 | best_hint | Your CV has room for {n}. Pick the ones you could talk about in an interview. | Votre CV a de la place pour {n}. Choisissez ceux dont vous pourriez parler en entrevue. · *France:* Votre CV a de la place pour {n}. Choisissez ceux dont vous pourriez parler en entretien. |
@@ -1326,7 +1326,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | UP8.what | What was it? / Qu'est-ce que c'était ? | cleanup: neighbourhood cleanups → de corvées de nettoyage de quartier (label: Des corvées de nettoyage) · *France:* de ramassages de déchets dans le quartier (label: Des ramassages de déchets) · garden: a community garden → d'un jardin communautaire (label: Un jardin communautaire) · *France:* d'un jardin partagé (label: Un jardin partagé) · trees: tree plantings → de plantations d'arbres (label: Des plantations d'arbres) · repair: repair and swap events → d'ateliers de réparation et d'échange (label: Des ateliers de réparation et d'échange) | |
 | UP8.size | For how many people? / Pour combien de personnes ? | few: fewer than 20 people → moins de 20 personnes · mid: 20 to 50 people → 20 à 50 personnes · many: more than 50 people → plus de 50 personnes | mid, many: proof (scale) |
 
-**Often in job ads** (S2.4b and S3.4, PRD R-101). Up to 6 tools for each role, from its kit, the most asked for first, with where the order comes from. Two roles of one kit can differ: ads for web developers lead with JavaScript, ads for software developers with Python. They stand above the groups and are not repeated inside them. A role gets a row only with real numbers behind it. Never say that a tool helps someone get hired: we only know how often ads ask for it.
+**Often in job ads** (S2.4b and S3.4, PRD R-101). Up to 6 tools for each role, from its kit, the most asked for first, with where the order comes from. Two roles of one kit can differ: ads for web developers lead with JavaScript, ads for software developers with Python. Each one stands first in its own group, with a small star, and one line under the search field says what the star means. The star is on "pick your best" too (S3.4b). A role gets a row only with real numbers behind it. Never say that a tool helps someone get hired: we only know how often ads ask for it.
 
 | Role | In job ads | Where it comes from |
 |---|---|---|
