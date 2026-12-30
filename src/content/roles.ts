@@ -69,7 +69,7 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   cook: {
     gloss: { en: 'Cook meals and run a kitchen station', fr: 'Préparer et cuire les plats en cuisine' },
     aliases: {
-      en: ['chef', 'line cook', 'grill', 'frying', 'cooking', 'fast food cook', 'kitchen'],
+      en: ['chef', 'head chef', 'sous chef', 'line cook', 'grill', 'frying', 'cooking', 'fast food cook', 'kitchen'],
       fr: ['cuisine', 'chef', 'cuisson', 'plaque', 'restauration rapide'],
     },
     decks: ['shops'],
@@ -412,8 +412,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     fr: { f: 'Boulangère', m: 'Boulanger' },
     gloss: { en: 'Bake bread, pastries or cakes', fr: 'Préparer et cuire pains et viennoiseries' },
     aliases: {
-      en: ['pastry', 'bakery', 'bread', 'cakes', 'patisserie', 'dough'],
-      fr: ['boulangerie', 'patisserie', 'patissiere', 'patissier', 'pain', 'gateaux'],
+      en: ['pastry chef', 'pastry cook', 'pastry', 'bakery', 'bread', 'cakes', 'patisserie', 'dough'],
+      fr: ['boulangerie', 'patisserie', 'patissiere', 'patissier', 'chef patissier', 'cheffe patissiere', 'pain', 'gateaux'],
     },
     decks: ['shops'],
     skills: ['h.food-prep', 'h.food-safety', 's.attention-to-detail', 's.time-management'],
@@ -791,8 +791,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     fr: { f: 'Développeuse logiciel', m: 'Développeur logiciel' },
     gloss: { en: 'Write, test and maintain code for apps or systems', fr: 'Écrire, tester et maintenir du code informatique' },
     aliases: {
-      en: ['programmer', 'software engineer', 'coder', 'python', 'javascript', 'full stack', 'backend', 'mobile dev', 'app developer'],
-      fr: ['programmeuse', 'programmeur', 'developpement', 'code', 'logiciel', 'ingenieur logiciel', 'python', 'fullstack'],
+      en: ['programmer', 'software engineer', 'coder', 'python', 'javascript', 'full stack', 'backend', 'mobile dev', 'app developer', 'machine learning', 'ai', 'devops', 'embedded'],
+      fr: ['programmeuse', 'programmeur', 'developpement', 'code', 'logiciel', 'ingenieur logiciel', 'python', 'fullstack', 'apprentissage automatique', 'ingenieur ia', 'ingenieure ia'],
     },
     decks: ['digital'],
     skills: ['h.software-dev', 'h.javascript', 'h.python', 'h.html-css', 'h.version-control', 'h.software-testing', 's.problem-solving'],

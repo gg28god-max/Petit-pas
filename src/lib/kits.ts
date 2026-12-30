@@ -1,13 +1,28 @@
 import { kits } from '@/content/generated/kits';
 import { skillGroups, skills, worldGroups } from '@/content/generated/skills';
-import type { Kit, PickGroup } from '@/content/types';
-import type { CvState } from '@/store/schema';
+import type { Kit, PickGroup, Specialty } from '@/content/types';
+import { closestJob, sameJob } from '@/lib/roles/match';
+import type { CvState, Experience } from '@/store/schema';
 
 // Role kits (R-76, SDD 9.5): cards, tools, knowledge and situations written for one role.
 
 const byRole = new Map(kits.flatMap((k) => k.roles.map((role) => [role, k] as const)));
 
 export const kitForRole = (roleId: string | undefined): Kit | undefined => (roleId ? byRole.get(roleId) : undefined);
+
+/** The specialty of this job (R-115): "Android developer" inside "Software developer". */
+export const specialtyOf = (exp: Pick<Experience, 'roleId' | 'focus'> | undefined): Specialty | undefined =>
+  exp?.focus ? kitForRole(exp.roleId)?.specialties.find((x) => x.id === exp.focus && x.role === exp.roleId) : undefined;
+
+/** The kit's tools or topics for this job. A specialty changes only the order: its own first, and the groups that have them. */
+export function kitGroups(exp: Pick<Experience, 'roleId' | 'focus'> | undefined, kind: 'tools' | 'topics'): PickGroup[] {
+  const groups = kitForRole(exp?.roleId)?.[kind] ?? [];
+  const first = specialtyOf(exp)?.[kind] ?? [];
+  if (!first.length) return groups;
+  const rank = (id: string) => (first.includes(id) ? first.indexOf(id) : first.length);
+  const best = (g: PickGroup) => Math.min(...g.skills.map(rank));
+  return groups.map((g) => ({ ...g, skills: [...g.skills].sort((a, b) => rank(a) - rank(b)) })).sort((a, b) => best(a) - best(b));
+}
 
 /** The kit used in stage 3: the first experience whose role has one. */
 export function kitOf(state: Pick<CvState, 'experiences'>): Kit | undefined {
@@ -53,7 +68,7 @@ export function picksElsewhere(state: Jobs & Pick<CvState, 'toolPicks' | 'knowle
 export function picksHere(state: Jobs & Pick<CvState, 'toolPicks' | 'knowledge'>, index: number, kind: 'tools' | 'topics'): string[] {
   if (!asksKitSkills(state, index)) return [];
   const picks = kind === 'tools' ? state.toolPicks : state.knowledge;
-  const listed = (kitForRole(state.experiences[index]?.roleId)?.[kind] ?? []).flatMap((g) => g.skills);
+  const listed = kitGroups(state.experiences[index], kind).flatMap((g) => g.skills);
   const other = picksElsewhere(state, index, kind);
   return [...picks.filter((id) => !listed.includes(id) && !other.includes(id)), ...listed.filter((id) => picks.includes(id))];
 }
@@ -80,14 +95,20 @@ export function toolGroups(state: Jobs): PickGroup[] {
       name: skillGroups.find((g) => g.id === id)!.name,
       skills: skills.filter((s) => s.group === id).map((s) => s.id),
     }));
-  return mergeGroups(jobs.flatMap((e) => kitForRole(e?.roleId)?.tools ?? (e?.decks.length ? e.decks : ['universal']).flatMap(ofWorld)));
+  return mergeGroups(jobs.flatMap((e) => (kitForRole(e?.roleId) ? kitGroups(e, 'tools') : (e?.decks.length ? e.decks : ['universal']).flatMap(ofWorld))));
 }
 
-/** The tools job ads ask for most, for these roles (R-101). Empty when we have no numbers. */
-export const toolsInAds = (state: Jobs): string[] => [...new Set(state.experiences.flatMap((e) => kitForRole(e.roleId)?.inAds[e.roleId!] ?? []))];
+/** The job is the role itself, or a longer title for it ("Senior software developer"): then the role's numbers are true for it. */
+const isRole = (e: Experience): boolean => {
+  const typed = e.customTitle?.en?.trim() || e.customTitle?.fr?.trim();
+  return !specialtyOf(e) && (!typed || sameJob(closestJob(typed), { roleId: e.roleId! }));
+};
+
+/** The tools job ads ask for most, for these roles (R-101). Empty when we have no numbers: a specialty or another title has none of its own, and its role's would mislead. */
+export const toolsInAds = (state: Jobs): string[] => [...new Set(state.experiences.flatMap((e) => (isRole(e) ? (kitForRole(e.roleId)?.inAds[e.roleId!] ?? []) : [])))];
 
 /** Every topic group of this person's roles. */
-export const topicGroups = (state: Jobs): PickGroup[] => mergeGroups(state.experiences.flatMap((e) => kitForRole(e.roleId)?.topics ?? []));
+export const topicGroups = (state: Jobs): PickGroup[] => mergeGroups(state.experiences.flatMap((e) => kitGroups(e, 'topics')));
 
 /** True when the person said yes to a task that uses this knowledge. */
 export function knowledgeBacked(state: Pick<CvState, 'experiences'>, skillId: string): boolean {

@@ -5,7 +5,7 @@ import { useId, useState } from 'react';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { useMarketT } from '@/i18n/use-market-t';
-import { bestMax, chosenBest, inGroupOrder, picksInAds, saveBest, suggestBest, type BestKind } from '@/lib/skills/best';
+import { bestMax, chosenBest, inGroupOrder, picksInAds, picksInFocus, saveBest, suggestBest, type BestKind } from '@/lib/skills/best';
 import { skillOf } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
@@ -64,7 +64,7 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
       </div>
       {/* One calm line: what the suggestion did, or how to swap. */}
       <p role="status" className={full ? 'text-sm text-muted-foreground' : 'sr-only'}>
-        {full ? t(suggested ? (inAds.length ? 'journey.best_suggested_ads' : 'journey.best_suggested') : 'journey.best_full') : ''}
+        {full ? t(suggested ? (picksInFocus(state, kind).length ? 'journey.best_suggested_focus' : inAds.length ? 'journey.best_suggested_ads' : 'journey.best_suggested') : 'journey.best_full') : ''}
       </p>
       {inAds.length ? <StarNote id={note}>{t('journey.pick_ads')}</StarNote> : null}
       <ChipGroup

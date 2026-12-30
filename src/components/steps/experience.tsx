@@ -13,7 +13,7 @@ import { useMarketT } from '@/i18n/use-market-t';
 import { blankExperience, experienceHere } from '@/lib/journey/actions';
 import { CHOICE_IDS, choiceOf, choose, rolesForChoice, type Choice } from '@/lib/journey/kinds';
 import { decksOf, pickedWorlds, worldsToShow, type WorldId } from '@/lib/journey/worlds';
-import { findExactRole, suggestRolesFromCards } from '@/lib/roles/match';
+import { closestJob, findExactJob, jobByIds, jobOf, keepsTyped, sameJob, suggestRolesFromCards, type JobMatch } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience, YearMonth } from '@/store/schema';
 import { ChoiceButton, ChoiceCard, ChoiceList, TextField } from './parts';
@@ -151,26 +151,33 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
   const t = useMarketT();
   const exp = expOf(state, entry.itemId);
   const afterTasks = entry.def.kind === 'roleAfter';
-  const suggestions = afterTasks ? suggestRolesFromCards(exp, 5) : rolesForChoice(exp);
-  const [roleId, setRoleId] = useState<string | undefined>(exp?.roleId);
-  const [customText, setCustomText] = useState(exp?.customTitle?.[cv] ?? '');
+  const suggestions = (afterTasks ? suggestRolesFromCards(exp, 5) : rolesForChoice(exp))?.map(jobOf);
+  // The typed title and the closest job are two answers (R-114): one is for the CV, the other for the questions.
+  const own = exp?.customTitle;
+  const [saved] = useState(own?.[cv]?.trim() || own?.[cv === 'en' ? 'fr' : 'en']?.trim() || '');
+  const [text, setText] = useState(saved);
+  // undefined: not chosen, so the clear one is picked for them. null: "None of these".
+  const [chosen, setChosen] = useState<JobMatch | null | undefined>(() => jobByIds(exp ?? {}) ?? (saved ? null : undefined));
+  const [wants, setWants] = useState<boolean | undefined>(saved ? true : undefined);
   const [form, setForm] = useState<'f' | 'm'>(exp?.titleForm ?? 'f');
+  const job = chosen === undefined ? closestJob(text) : chosen;
+  const typed = Boolean(text.trim()) && (job ? (wants ?? keepsTyped(text, job)) : true);
 
-  const canSave = Boolean(roleId || customText.trim());
+  const canSave = Boolean(job || text.trim());
   const question = afterTasks ? t('journey.role_after_question') : t(`questions.S2_3${kindSuffix(exp)}`);
 
   const write = (e: Experience) => {
-    const resolvedId = roleId ?? findExactRole(customText)?.id;
-    if (resolvedId) {
-      e.roleId = resolvedId;
-      e.customTitle = undefined;
-      e.titleForm = form;
-    } else {
-      e.roleId = undefined;
-      e.customTitle = { ...e.customTitle, [cv]: customText.trim() };
-    }
+    e.roleId = job?.roleId;
+    e.focus = job?.focus;
+    e.titleForm = findExactJob(text)?.form ?? form;
+    // The other language's version goes with the same words only.
+    if (!typed) e.customTitle = undefined;
+    else if (text.trim() !== saved) e.customTitle = { [cv]: text.trim() };
     if (!afterTasks) e.nameLater = false;
   };
+  const now = { customTitle: exp?.customTitle, titleForm: form } as Experience;
+  write(now);
+  useDraft({ role: canSave ? { roleId: now.roleId, focus: now.focus, customTitle: now.customTitle, titleForm: now.titleForm } : {} });
   useKeep((d) => canSave && write(experienceHere(d)));
 
   const save = () => {
@@ -185,6 +192,7 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
       const e = experienceHere(d);
       e.nameLater = true;
       e.roleId = undefined;
+      e.focus = undefined;
       e.customTitle = undefined;
     });
 
@@ -210,17 +218,25 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
         ui={ui}
         cv={cv}
         market={market}
-        roleId={roleId}
-        customText={customText}
+        text={text}
+        job={job}
+        typed={typed}
         form={form}
-        onSelectRole={(id) => {
-          setRoleId(id);
-          setCustomText('');
+        onText={(value) => {
+          setText(value);
+          setChosen(undefined);
+          setWants(undefined);
         }}
-        onClearRole={() => setRoleId(undefined)}
-        onCustomChange={(text) => {
-          setCustomText(text);
-          setRoleId(undefined);
+        onJob={(next) => {
+          // Tapping the picked one again keeps it; another job starts from the usual title.
+          if (!next || !sameJob(next, job ?? undefined)) setWants(undefined);
+          setChosen(next);
+        }}
+        onTyped={setWants}
+        onClear={() => {
+          setText('');
+          setChosen(undefined);
+          setWants(undefined);
         }}
         onFormChange={setForm}
         onSubmit={save}

@@ -3183,10 +3183,26 @@ export const skills: Skill[] = [
     "proper": true
   },
   {
+    "id": "h.jetpack-compose",
+    "name": {
+      "en": "Jetpack Compose",
+      "fr": "Jetpack Compose"
+    },
+    "proper": true
+  },
+  {
     "id": "h.xcode",
     "name": {
       "en": "Xcode",
       "fr": "Xcode"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.swiftui",
+    "name": {
+      "en": "SwiftUI",
+      "fr": "SwiftUI"
     },
     "proper": true
   },

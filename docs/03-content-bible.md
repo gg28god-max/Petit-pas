@@ -348,9 +348,12 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | role_search_hint | Not sure? Type what you did. | Vous hésitez ? Écrivez vos tâches. |
 | role_search_placeholder | e.g. cashier, washed dishes | ex. vaisselle, livraison |
 | role_matches_label | Suggested roles | Rôles suggérés |
+| role_on_cv | Your CV will say | Votre CV indiquera |
+| role_closest | Which job is closest? | Quel emploi s'en rapproche le plus ? |
+| role_closest_hint | It decides which questions you get. | Il décide des questions que nous vous posons. |
+| role_none | None of these | Aucun de ceux-là |
+| role_swap | Use "{text}" instead | Mettre plutôt « {text} » |
 | role_matches_count | {n, plural, =0 {No matching roles yet. You can use your own words.} one {1 matching role.} other {# matching roles.}} | {n, plural, =0 {Aucun rôle trouvé. Vous pouvez garder vos propres mots.} one {1 rôle trouvé.} other {# rôles trouvés.}} |
-| role_use_custom | Use "{text}" as my role | Garder « {text} » comme rôle |
-| role_recruiter_hint | Recruiters often search for: | En recrutement, on cherche souvent : |
 | role_name_later | Help me name it later | M'aider à le nommer plus tard |
 | role_after_question | Based on what you did, which role fits best? | Selon ce que vous avez fait, quel rôle correspond le mieux ? |
 | role_after_hint | Pick one, search another, or use your own words. | Choisissez-en un, cherchez-en un autre ou écrivez le vôtre. |
@@ -430,6 +433,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | best_count | {n} of {max} chosen | {n} sur {max} choisis |
 | best_suggest | Suggest for me | Aidez-moi |
 | best_suggested | A mix from each group. Change anything you like. | Un mélange de chaque groupe. Changez ce que vous voulez. |
+| best_suggested_focus | Closest to your job first, then a mix. Change anything you like. | D'abord ce qui se rapproche de votre emploi, puis un mélange. Changez ce que vous voulez. |
 | best_suggested_ads | Often in job ads first, then a mix. Change anything you like. | D'abord ce que demandent souvent les offres d'emploi, puis un mélange. Changez ce que vous voulez. |
 | best_full | All set. To swap, take one off first. The others stay saved. | C'est complet. Pour changer, retirez-en un d'abord. Les autres restent enregistrés. |
 | pick_topics_hint | Pick as many as you like. The basics count. | Choisissez-en autant que vous voulez. Les bases comptent. |
@@ -1334,6 +1338,17 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | software-dev | h.python, h.aws, h.java, h.sql, h.azure, h.javascript | [O*NET OnLine](https://www.onetonline.org/link/demand/15-1252.00), "In Demand" skills for 15-1252.00 Software Developers, read 29 Dec 2026. Lightcast job postings, United States, July 2025 to June 2026. Share of postings: Python 31%, AWS 26%, Java 24%, SQL 23%, Azure 20%, JavaScript 19%. Next: Kubernetes 15%, Git and Docker 14% |
 | webdev | h.javascript, h.react, h.html-css, h.aws, h.java, h.typescript | [O*NET OnLine](https://www.onetonline.org/link/demand/15-1254.00), "In Demand" skills for 15-1254.00 Web Developers, read 29 Dec 2026. Lightcast job postings, United States, July 2025 to June 2026. Share of postings: JavaScript 42%, React 32%, CSS 29%, HTML 21%, AWS 28%, Java 25%, TypeScript 22%. Python and SQL also have 22%: O*NET lists TypeScript first. RESTful API (26%) is a topic here, not a tool |
 
+**Specialties** (S2.3, PRD R-115). A more specific title inside a role that has a kit. It has the role's questions; only the order changes: the tools and topics below, and their groups, come first. The order is our own choice, not numbers, so a specialty never shows the job-ads star. "Also written" holds whole titles, small letters without accents, used by the search and never shown.
+
+| Specialty | Role | Title (En) | Title (Fr: feminine · masculine) | What it is (En / Fr) | Also written | Tools first | Topics first |
+|---|---|---|---|---|---|---|---|
+| android | software-dev | Android developer | Développeuse Android · Développeur Android | Build apps for Android phones and tablets / Créer des applications pour téléphones et tablettes Android | android engineer, android dev, android programmer, android app developer, kotlin developer, ingenieure android, ingenieur android, programmeuse android, programmeur android, dev android | h.kotlin, h.java, h.android-studio, h.jetpack-compose, h.sqlite, h.firebase | k.mobile-guidelines, k.apis, k.oop, k.design-patterns |
+| ios | software-dev | iOS developer | Développeuse iOS · Développeur iOS | Build apps for iPhone and iPad / Créer des applications pour iPhone et iPad | ios engineer, ios dev, ios programmer, ios app developer, iphone developer, swift developer, ingenieure ios, ingenieur ios, programmeuse ios, programmeur ios, dev ios | h.swift, h.xcode, h.swiftui, h.sqlite, h.firebase | k.mobile-guidelines, k.apis, k.oop, k.design-patterns |
+| mobile | software-dev | Mobile developer | Développeuse mobile · Développeur mobile | Build apps for phones and tablets / Créer des applications pour téléphones et tablettes | mobile engineer, mobile dev, mobile programmer, mobile app developer, app developer, react native developer, flutter developer, developpeuse d applications mobiles, developpeur d applications mobiles, programmeuse mobile, programmeur mobile, dev mobile | h.react-native, h.flutter, h.kotlin, h.swift, h.android-studio, h.xcode | k.mobile-guidelines, k.apis, k.oop |
+| frontend | webdev | Front-end developer | Développeuse front-end · Développeur front-end | Build the part of a website people see and use / Créer la partie d'un site que les gens voient et utilisent | frontend developer, front end engineer, frontend engineer, front end dev, frontend dev, react developer, ui developer, developpeuse frontend, developpeur frontend, developpeuse frontale, developpeur frontal, integratrice web, integrateur web | h.html-css, h.javascript, h.typescript, h.react, h.vue, h.tailwind | k.responsive, k.accessibility, k.web-performance, k.seo |
+| backend | software-dev | Back-end developer | Développeuse back-end · Développeur back-end | Build the part that stores data and runs behind a site or an app / Créer la partie qui garde les données et fait fonctionner un site ou une application | backend developer, back end engineer, backend engineer, back end dev, backend dev, node developer, api developer, server side developer, developpeuse backend, developpeur backend, developpeuse dorsale, developpeur dorsal | h.sql, h.postgresql, h.nodejs, h.python, h.java, h.docker | k.apis, k.databases, k.data-modelling, k.security, k.architecture |
+| games | software-dev | Game developer | Développeuse de jeux vidéo · Développeur de jeux vidéo | Build video games / Créer des jeux vidéo | game dev, game programmer, games developer, video game developer, gameplay programmer, unity developer, unreal developer, developpeuse de jeux, developpeur de jeux, programmeuse de jeux, programmeur de jeux | h.unity, h.unreal-engine, h.godot, h.csharp, h.cpp | k.algorithms, k.oop, k.debugging |
+
 **Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. Every group starts closed. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
 
 | Kit | Tool group (En / Fr) | Tools |
@@ -1358,7 +1373,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | dev | Databases / Bases de données | h.sql, h.postgresql, h.mysql, h.sqlite, h.sql-server, h.oracle-database, h.mongodb, h.redis, h.firebase, h.supabase, h.elasticsearch |
 | dev | Code and teamwork / Code et travail d'équipe | h.version-control, h.github, h.gitlab, h.bitbucket, h.vs-code, h.visual-studio, h.intellij, h.jira, h.confluence, h.postman, h.figma, h.storybook |
 | dev | Cloud and going live / Infonuagique et mise en ligne · *France:* Cloud et mise en ligne | h.docker, h.aws, h.azure, h.google-cloud, h.kubernetes, h.terraform, h.github-actions, h.jenkins, h.vercel, h.netlify, h.linux |
-| dev | Mobile apps and games / Applications mobiles et jeux | h.react-native, h.flutter, h.android-studio, h.xcode, h.unity, h.unreal-engine, h.godot |
+| dev | Mobile apps and games / Applications mobiles et jeux | h.react-native, h.flutter, h.android-studio, h.jetpack-compose, h.xcode, h.swiftui, h.unity, h.unreal-engine, h.godot |
 | dev | Testing / Tests | h.browser-tools, h.jest, h.vitest, h.cypress, h.playwright, h.selenium, h.junit, h.pytest |
 | dev | AI assistants / Assistants IA | h.github-copilot, h.claude-code, h.cursor, h.chatgpt, h.claude, h.gemini |
 | qa | Test cases and bugs / Cas de test et bogues · *France:* Cas de test et bugs | h.jira, h.ms-excel, h.azure-devops, h.testrail, h.zephyr, h.xray, h.confluence, h.bugzilla, h.linear, h.trello |
@@ -1414,7 +1429,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | ux | From idea to screen / De l'idée à l'écran | k.user-flows (UX1 UX2), k.info-architecture (UX1), k.interaction (UX2), k.design-systems (UX4), k.ux-writing (UX1 UX5), k.mobile-guidelines (UX1 UX4) |
 | ux | Working with a team / Travail en équipe | k.design-thinking (UX1 UX2 UX3), k.handoff (UX2 UX4), k.agile (UX2 UX5) |
 | dev | Writing code / Écriture de code | k.algorithms (DV1 DV2), k.oop (DV1 DV3), k.clean-code (DV1 DV3), k.debugging (DV2), k.design-patterns (DV1 DV3) |
-| dev | Web and apps / Web et applications | k.responsive (DV1 DV5), k.accessibility (DV1 DV5), k.http (DV1 DV2), k.apis (DV1 DV3), k.graphql (DV1 DV3), k.web-performance (DV1 DV5), k.seo (DV1) |
+| dev | Web and apps / Web et applications | k.responsive (DV1 DV5), k.accessibility (DV1 DV5), k.http (DV1 DV2), k.apis (DV1 DV3), k.graphql (DV1 DV3), k.web-performance (DV1 DV5), k.seo (DV1), k.mobile-guidelines (DV1 DV5) |
 | dev | Data and security / Données et sécurité | k.databases (DV1 DV3), k.data-modelling (DV1), k.security (DV1 DV3), k.web-security (DV1 DV3), k.access (DV1), k.privacy (DV1) |
 | dev | How teams build / Travail en équipe | k.lifecycle (DV1 DV2 DV4), k.agile (DV1 DV4), k.code-review (DV3 DV4), k.tests (DV2 DV5), k.tdd (DV1 DV2) |
 | dev | Bigger systems / Grands systèmes | k.architecture (DV1 DV3), k.microservices (DV1 DV3), k.cloud (DV1), k.cicd (DV4) |
@@ -2036,7 +2051,7 @@ What someone knows, used by the role kits (section 8.7). It is suggested only wh
 | k.research-ethics | Research ethics | Éthique de la recherche |
 | k.environmental-justice | Environmental justice | Justice environnementale |
 
-### 10.6 More tools for the role kits (267)
+### 10.6 More tools for the role kits (269)
 
 Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 groups of section 10.2.
 
@@ -2078,7 +2093,9 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.react-native ✱ | React Native | React Native |
 | h.flutter ✱ | Flutter | Flutter |
 | h.android-studio ✱ | Android Studio | Android Studio |
+| h.jetpack-compose ✱ | Jetpack Compose | Jetpack Compose |
 | h.xcode ✱ | Xcode | Xcode |
+| h.swiftui ✱ | SwiftUI | SwiftUI |
 | h.unity ✱ | Unity | Unity |
 | h.unreal-engine ✱ | Unreal Engine | Unreal Engine |
 | h.godot ✱ | Godot | Godot |

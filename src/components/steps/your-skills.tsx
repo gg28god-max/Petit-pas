@@ -9,7 +9,7 @@ import { canDo } from '@/content/generated/kits';
 import { skills as allSkills } from '@/content/generated/skills';
 import type { T } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { kitForRole, kitOf, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
+import { kitForRole, kitGroups, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
 import { skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
@@ -35,15 +35,13 @@ const indexOf = ({ state, entry }: Pick<StepProps, 'state' | 'entry'>) => state.
 /** S2.4b: the tools of this role, in groups. */
 export function PickToolsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
-  const kit = kitHere({ state, entry });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} inAds={toolsInAds({ experiences: state.experiences.filter((e) => e.id === entry.itemId) })} elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kitGroups(expOf(state, entry.itemId), 'tools')} inAds={toolsInAds({ experiences: state.experiences.filter((e) => e.id === entry.itemId) })} elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
 }
 
 /** S2.4e: the topics of this role, in groups. */
 export function PickTopicsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
-  const kit = kitHere({ state, entry });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.topics ?? []} elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'topics')} prefix="k." question={t('questions.S2_4e')} hint={t('journey.pick_topics_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kitGroups(expOf(state, entry.itemId), 'topics')} elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'topics')} prefix="k." question={t('questions.S2_4e')} hint={t('journey.pick_topics_hint')} none={t('journey.know_none')} />;
 }
 
 /** S3.4: tools used, even once, when they were not asked before the cards. Only the groups that go with the person's jobs. */
@@ -58,7 +56,7 @@ export function KnowledgeStep({ state, nav, frame }: StepProps) {
   const t = useMarketT();
   const [groups] = useState(() => {
     const options = knowledgeOptions(state);
-    return (kitOf(state)?.topics ?? []).map((g) => ({ ...g, skills: g.skills.filter((id) => options.includes(id)) })).filter((g) => g.skills.length > 0);
+    return kitGroups(state.experiences.find((e) => kitForRole(e.roleId)), 'topics').map((g) => ({ ...g, skills: g.skills.filter((id) => options.includes(id)) })).filter((g) => g.skills.length > 0);
   });
   return <SkillPicker state={state} nav={nav} frame={frame} groups={groups} prefix="k." question={t('questions.S3_5b')} hint={t('journey.know_hint')} none={t('journey.know_none')} />;
 }

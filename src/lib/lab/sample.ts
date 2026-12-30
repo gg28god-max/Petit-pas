@@ -1,20 +1,24 @@
 import walkthrough from '../../../tests/fixtures/walkthrough.json';
 import { stepKey, timeline } from '@/lib/journey/engine';
-import { kitForRole } from '@/lib/kits';
+import { kitForRole, kitGroups } from '@/lib/kits';
+import { closestJob, keepsTyped, type ClosestJob } from '@/lib/roles/match';
 import { ALL_STEPS } from '@/lib/journey/steps';
 import { CvState, type CvState as State } from '@/store/schema';
 
 /** Sample jobs in "Computers and technology"; the others are in "Art, design and media". */
 const TECH = new Set(['support', 'webdev', 'software-dev', 'qa-tester', 'data-analyst']);
 
-/** A sample CV opened on one step, so a review link shows a change at once. `job` is a role with its own skills: "support", "ux-designer". `jobs`: how many of them. `full`: more tools or topics already picked than the CV has room for. */
-export function sampleAt(stepId: string, job?: string, jobs = 1, full = false): State | null {
+/** A sample CV opened on one step, so a review link shows a change at once. `job` is a role with its own skills: "support", "ux-designer". `jobs`: how many of them. `full`: more tools or topics already picked than the CV has room for. `title`: a typed job title, "Android developer" (R-114). */
+export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, title = ''): State | null {
   const def = ALL_STEPS.find((d) => d.id === stepId);
+  const closest: ClosestJob | undefined = title ? (closestJob(title) ?? (job ? { roleId: job } : undefined)) : undefined;
+  job ??= closest?.roleId;
   const kit = kitForRole(job);
   if (!def || (job && !kit)) return null;
   const s = CvState.parse(structuredClone(walkthrough));
   const first = s.experiences[0]!;
   if (kit) {
+    const groups = { tools: kitGroups({ roleId: job, focus: closest?.focus }, 'tools'), topics: kitGroups({ roleId: job, focus: closest?.focus }, 'topics') };
     const cards = kit.cards.map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
     s.certificates = []; // the sample's own goes with its café job
     s.experiences = Array.from({ length: Math.min(Math.max(Math.trunc(jobs) || 1, 1), 5) }, (_, i) => ({ ...first, id: i ? `${first.id}${i}` : first.id, decks: ['digital'], worlds: [TECH.has(job!) ? 'tech' : 'digital'], roleId: job, current: false, cards }));
@@ -26,15 +30,15 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false): 
     s.skills = [];
     s.tools = [];
     // Something to choose from on "pick your best".
-    s.toolPicks = stepId === 'S3.4b' ? kit.tools.flatMap((g) => g.skills.slice(0, 2)) : [];
-    s.knowledge = stepId === 'S3.5e' ? kit.topics.flatMap((g) => g.skills) : [];
+    s.toolPicks = stepId === 'S3.4b' ? groups.tools.flatMap((g) => g.skills.slice(0, 2)) : [];
+    s.knowledge = stepId === 'S3.5e' ? groups.topics.flatMap((g) => g.skills) : [];
     s.scenarioAnswers = [];
     // Inside a job, the skill questions before this one are answered, and the tasks not yet: what a person has there.
     const answered = (id: string) => def.stage === 2 && ALL_STEPS.findIndex((d) => d.id === id) < ALL_STEPS.indexOf(def);
-    if (answered('S2.4b')) s.toolPicks = kit.tools.flatMap((g) => g.skills.slice(0, 1)).slice(0, 5);
-    if (answered('S2.4e')) s.knowledge = kit.topics.flatMap((g) => g.skills.slice(0, 1)).slice(0, 3);
-    if (full && stepId === 'S2.4b') s.toolPicks = kit.tools.flatMap((g) => g.skills.slice(0, 3)).slice(0, 12);
-    if (full && stepId === 'S2.4e') s.knowledge = kit.topics.flatMap((g) => g.skills.slice(0, 4)).slice(0, 12);
+    if (answered('S2.4b')) s.toolPicks = groups.tools.flatMap((g) => g.skills.slice(0, 1)).slice(0, 5);
+    if (answered('S2.4e')) s.knowledge = groups.topics.flatMap((g) => g.skills.slice(0, 1)).slice(0, 3);
+    if (full && stepId === 'S2.4b') s.toolPicks = groups.tools.flatMap((g) => g.skills.slice(0, 3)).slice(0, 12);
+    if (full && stepId === 'S2.4e') s.knowledge = groups.topics.flatMap((g) => g.skills.slice(0, 4)).slice(0, 12);
     s.canDo = answered('S2.4c') ? kit.cards.slice(0, 2) : [];
     s.countOn = answered('S2.4d') ? kit.strengths.slice(0, 2) : [];
     if (stepId.startsWith('S2.4')) Object.assign(s.experiences.at(def.per === 'experience' ? -1 : 0)!, { cards: [], rounds: 1, sortDone: false });
@@ -53,6 +57,7 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false): 
     if (early < 2) Object.assign(exp, { worlds: undefined, decks: [] });
     if (early < 1) Object.assign(exp, { choice: undefined, kind: undefined });
   }
+  if (title) Object.assign(target, { roleId: closest?.roleId, focus: closest?.focus, customTitle: keepsTyped(title, closest) ? { [s.settings.cvLocale]: title } : undefined });
   const itemId = def.per === 'experience' ? target.id : def.per === 'education' ? s.education[0]?.id : undefined;
   s.progress.cursor = itemId ? { stepId, itemId } : { stepId };
   s.progress.returnTo = undefined;

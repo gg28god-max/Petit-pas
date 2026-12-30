@@ -111,6 +111,19 @@ export type Scenario = z.input<typeof Scenario>;
 export const PickGroup = z.object({ name: T, skills: z.array(SkillId).min(1) });
 export type PickGroup = z.infer<typeof PickGroup>;
 
+/** A more specific title inside a role with a kit (R-115): the same questions, with its own tools and topics first. */
+export const Specialty = z.object({
+  id: z.string().regex(/^[a-z-]+$/),
+  role: z.string(),
+  en: z.string(),
+  fr: z.object({ f: Fr, m: Fr }),
+  gloss: T,
+  also: z.array(z.string()).min(1), // whole titles people type, never shown
+  tools: z.array(SkillId).min(1),
+  topics: z.array(SkillId).min(1),
+});
+export type Specialty = z.infer<typeof Specialty>;
+
 // A role kit (R-76): the cards, tools, knowledge and situations written for one role.
 export const Kit = z.object({
   id: z.string().regex(/^[a-z-]+$/),
@@ -121,6 +134,7 @@ export const Kit = z.object({
   more: z.array(CardId), // the start of the next round
   tools: z.array(PickGroup).min(1), // S2.4b
   inAds: z.record(z.string(), z.array(SkillId).min(1).max(6)), // R-101: for each role, the tools job ads ask for most, the most common first; no entry without real numbers
+  specialties: z.array(Specialty),
   topics: z.array(PickGroup).min(1), // S2.4e
   knowledge: z.array(z.object({ skill: SkillId, usedIn: z.array(CardId).min(1) })), // every topic, and the cards that use it
   scenarios: z.array(z.string()).length(2),

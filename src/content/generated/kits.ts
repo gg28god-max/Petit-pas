@@ -155,6 +155,7 @@ export const kits: Kit[] = [
       }
     ],
     "inAds": {},
+    "specialties": [],
     "topics": [
       {
         "name": {
@@ -499,6 +500,7 @@ export const kits: Kit[] = [
         "h.illustrator"
       ]
     },
+    "specialties": [],
     "topics": [
       {
         "name": {
@@ -883,7 +885,9 @@ export const kits: Kit[] = [
           "h.react-native",
           "h.flutter",
           "h.android-studio",
+          "h.jetpack-compose",
           "h.xcode",
+          "h.swiftui",
           "h.unity",
           "h.unreal-engine",
           "h.godot"
@@ -938,6 +942,248 @@ export const kits: Kit[] = [
         "h.typescript"
       ]
     },
+    "specialties": [
+      {
+        "id": "android",
+        "role": "software-dev",
+        "en": "Android developer",
+        "fr": {
+          "f": "Développeuse Android",
+          "m": "Développeur Android"
+        },
+        "gloss": {
+          "en": "Build apps for Android phones and tablets",
+          "fr": "Créer des applications pour téléphones et tablettes Android"
+        },
+        "also": [
+          "android engineer",
+          "android dev",
+          "android programmer",
+          "android app developer",
+          "kotlin developer",
+          "ingenieure android",
+          "ingenieur android",
+          "programmeuse android",
+          "programmeur android",
+          "dev android"
+        ],
+        "tools": [
+          "h.kotlin",
+          "h.java",
+          "h.android-studio",
+          "h.jetpack-compose",
+          "h.sqlite",
+          "h.firebase"
+        ],
+        "topics": [
+          "k.mobile-guidelines",
+          "k.apis",
+          "k.oop",
+          "k.design-patterns"
+        ]
+      },
+      {
+        "id": "ios",
+        "role": "software-dev",
+        "en": "iOS developer",
+        "fr": {
+          "f": "Développeuse iOS",
+          "m": "Développeur iOS"
+        },
+        "gloss": {
+          "en": "Build apps for iPhone and iPad",
+          "fr": "Créer des applications pour iPhone et iPad"
+        },
+        "also": [
+          "ios engineer",
+          "ios dev",
+          "ios programmer",
+          "ios app developer",
+          "iphone developer",
+          "swift developer",
+          "ingenieure ios",
+          "ingenieur ios",
+          "programmeuse ios",
+          "programmeur ios",
+          "dev ios"
+        ],
+        "tools": [
+          "h.swift",
+          "h.xcode",
+          "h.swiftui",
+          "h.sqlite",
+          "h.firebase"
+        ],
+        "topics": [
+          "k.mobile-guidelines",
+          "k.apis",
+          "k.oop",
+          "k.design-patterns"
+        ]
+      },
+      {
+        "id": "mobile",
+        "role": "software-dev",
+        "en": "Mobile developer",
+        "fr": {
+          "f": "Développeuse mobile",
+          "m": "Développeur mobile"
+        },
+        "gloss": {
+          "en": "Build apps for phones and tablets",
+          "fr": "Créer des applications pour téléphones et tablettes"
+        },
+        "also": [
+          "mobile engineer",
+          "mobile dev",
+          "mobile programmer",
+          "mobile app developer",
+          "app developer",
+          "react native developer",
+          "flutter developer",
+          "developpeuse d applications mobiles",
+          "developpeur d applications mobiles",
+          "programmeuse mobile",
+          "programmeur mobile",
+          "dev mobile"
+        ],
+        "tools": [
+          "h.react-native",
+          "h.flutter",
+          "h.kotlin",
+          "h.swift",
+          "h.android-studio",
+          "h.xcode"
+        ],
+        "topics": [
+          "k.mobile-guidelines",
+          "k.apis",
+          "k.oop"
+        ]
+      },
+      {
+        "id": "frontend",
+        "role": "webdev",
+        "en": "Front-end developer",
+        "fr": {
+          "f": "Développeuse front-end",
+          "m": "Développeur front-end"
+        },
+        "gloss": {
+          "en": "Build the part of a website people see and use",
+          "fr": "Créer la partie d’un site que les gens voient et utilisent"
+        },
+        "also": [
+          "frontend developer",
+          "front end engineer",
+          "frontend engineer",
+          "front end dev",
+          "frontend dev",
+          "react developer",
+          "ui developer",
+          "developpeuse frontend",
+          "developpeur frontend",
+          "developpeuse frontale",
+          "developpeur frontal",
+          "integratrice web",
+          "integrateur web"
+        ],
+        "tools": [
+          "h.html-css",
+          "h.javascript",
+          "h.typescript",
+          "h.react",
+          "h.vue",
+          "h.tailwind"
+        ],
+        "topics": [
+          "k.responsive",
+          "k.accessibility",
+          "k.web-performance",
+          "k.seo"
+        ]
+      },
+      {
+        "id": "backend",
+        "role": "software-dev",
+        "en": "Back-end developer",
+        "fr": {
+          "f": "Développeuse back-end",
+          "m": "Développeur back-end"
+        },
+        "gloss": {
+          "en": "Build the part that stores data and runs behind a site or an app",
+          "fr": "Créer la partie qui garde les données et fait fonctionner un site ou une application"
+        },
+        "also": [
+          "backend developer",
+          "back end engineer",
+          "backend engineer",
+          "back end dev",
+          "backend dev",
+          "node developer",
+          "api developer",
+          "server side developer",
+          "developpeuse backend",
+          "developpeur backend",
+          "developpeuse dorsale",
+          "developpeur dorsal"
+        ],
+        "tools": [
+          "h.sql",
+          "h.postgresql",
+          "h.nodejs",
+          "h.python",
+          "h.java",
+          "h.docker"
+        ],
+        "topics": [
+          "k.apis",
+          "k.databases",
+          "k.data-modelling",
+          "k.security",
+          "k.architecture"
+        ]
+      },
+      {
+        "id": "games",
+        "role": "software-dev",
+        "en": "Game developer",
+        "fr": {
+          "f": "Développeuse de jeux vidéo",
+          "m": "Développeur de jeux vidéo"
+        },
+        "gloss": {
+          "en": "Build video games",
+          "fr": "Créer des jeux vidéo"
+        },
+        "also": [
+          "game dev",
+          "game programmer",
+          "games developer",
+          "video game developer",
+          "gameplay programmer",
+          "unity developer",
+          "unreal developer",
+          "developpeuse de jeux",
+          "developpeur de jeux",
+          "programmeuse de jeux",
+          "programmeur de jeux"
+        ],
+        "tools": [
+          "h.unity",
+          "h.unreal-engine",
+          "h.godot",
+          "h.csharp",
+          "h.cpp"
+        ],
+        "topics": [
+          "k.algorithms",
+          "k.oop",
+          "k.debugging"
+        ]
+      }
+    ],
     "topics": [
       {
         "name": {
@@ -964,7 +1210,8 @@ export const kits: Kit[] = [
           "k.apis",
           "k.graphql",
           "k.web-performance",
-          "k.seo"
+          "k.seo",
+          "k.mobile-guidelines"
         ]
       },
       {
@@ -1088,6 +1335,13 @@ export const kits: Kit[] = [
         "skill": "k.seo",
         "usedIn": [
           "DV1"
+        ]
+      },
+      {
+        "skill": "k.mobile-guidelines",
+        "usedIn": [
+          "DV1",
+          "DV5"
         ]
       },
       {
@@ -1350,6 +1604,7 @@ export const kits: Kit[] = [
       }
     ],
     "inAds": {},
+    "specialties": [],
     "topics": [
       {
         "name": {
@@ -1713,6 +1968,7 @@ export const kits: Kit[] = [
       }
     ],
     "inAds": {},
+    "specialties": [],
     "topics": [
       {
         "name": {
@@ -2013,6 +2269,7 @@ export const kits: Kit[] = [
       }
     ],
     "inAds": {},
+    "specialties": [],
     "topics": [
       {
         "name": {
@@ -2359,6 +2616,7 @@ export const kits: Kit[] = [
       }
     ],
     "inAds": {},
+    "specialties": [],
     "topics": [
       {
         "name": {
@@ -2776,6 +3034,7 @@ export const kits: Kit[] = [
       }
     ],
     "inAds": {},
+    "specialties": [],
     "topics": [
       {
         "name": {

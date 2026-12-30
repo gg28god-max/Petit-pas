@@ -143,8 +143,12 @@ test.describe('discovery (stage 2)', () => {
     );
     await open(page, '/en/play');
     await page.getByLabel('Your role, or what you did').fill('drove a van');
-    await expect(page.getByText('Recruiters often search for:')).toBeVisible();
-    await page.getByRole('button', { name: /Delivery driver/ }).click();
+    await page.getByRole('group', { name: 'Which job is closest?' }).getByRole('button', { name: /Delivery driver/ }).click();
+    // A description becomes the job's title, and the person can switch (R-114).
+    await expect(page.locator('[data-title-pick]')).toHaveText('Delivery driver');
+    await page.getByRole('button', { name: 'Use “drove a van” instead' }).click();
+    await expect(page.locator('[data-title-pick]')).toHaveText('drove a van');
+    await page.getByRole('button', { name: 'Use “Delivery driver” instead' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.4$/);
 
@@ -394,6 +398,46 @@ test.describe('role kits (R-76)', () => {
     // Back shows the picks again.
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(page.getByRole('button', { name: 'I listen well' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('a specific title stays on the CV, and the closest job keeps its questions (R-114)', async ({ page }) => {
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state.experiences[0]);
+    await seed(page, at('S2.3', BARISTA, (s) => {
+      s.experiences = [{ ...s.experiences[0]!, decks: ['digital'], worlds: ['tech'], roleId: undefined, customTitle: undefined, nameLater: false, cards: [], sortDone: false, rounds: 1 }];
+      Object.assign(s, { toolPicks: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [] });
+    }));
+    await open(page, '/en/play');
+    const field = page.getByLabel('Your role, or what you did');
+    const closest = page.getByRole('group', { name: 'Which job is closest?' });
+    await field.fill('DevOps engineer');
+    await expect(page.locator('[data-title-pick]')).toHaveText('DevOps engineer');
+    await closest.getByRole('button', { name: /^Software developer/ }).click();
+    await expect(page.locator('[data-title-pick]')).toHaveText('DevOps engineer');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.4$/);
+    expect(await saved()).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'DevOps engineer' } });
+    // Back shows both answers. "None of these" is an answer too, and it stays.
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(field).toHaveValue('DevOps engineer');
+    await expect(closest.getByRole('button', { name: /^Software developer/ })).toHaveAttribute('aria-pressed', 'true');
+    await closest.getByRole('button', { name: 'None of these' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.4$/);
+    expect((await saved()).roleId).toBeUndefined();
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(closest.getByRole('button', { name: 'None of these' })).toHaveAttribute('aria-pressed', 'true');
+
+    // A specialty needs no second question, and its own tools come first (R-115).
+    await field.fill('Android developer');
+    await expect(closest).toBeHidden();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.4b$/);
+    expect(await saved()).toMatchObject({ roleId: 'software-dev', focus: 'android' });
+    await page.getByRole('button', { name: /^Programming languages/ }).click();
+    await expect(page.locator('#step button[aria-pressed]').first()).toHaveText('Kotlin');
+    await expect(page.getByText('Often in job ads')).toBeHidden();
   });
 
   test('a sales representative is found by a short name, and gets sales tools, topics and cards', async ({ page }) => {

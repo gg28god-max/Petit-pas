@@ -1,8 +1,12 @@
 import { cards as allCards, decks as allDecks, rows as allRows } from '@/content/generated/decks';
 import { pickEn, pickFr } from '@/content/pick';
 import { catalogRoleById, roleCatalog, UNIVERSAL_STARTERS, type CatalogRole } from '@/content/roles';
-import type { DeckId, Fr, Lang, Market } from '@/content/types';
+import { kits } from '@/content/generated/kits';
+import type { DeckId, Fr, Lang, Market, Role, Specialty, T } from '@/content/types';
 import type { Experience } from '@/store/schema';
+
+/** Anything with a job title in both languages: a role, or a specialty of one. */
+type Titled = Pick<Role, 'en' | 'fr'>;
 
 export type RoleMatch = {
   role: CatalogRole;
@@ -63,7 +67,7 @@ function frForms(value: Fr): string[] {
   return typeof value === 'string' ? [value] : [value.CA, value.FR];
 }
 
-function canonicalStrings(role: CatalogRole): string[] {
+function canonicalStrings(role: Titled): string[] {
   return [
     role.en,
     ...frForms(role.fr.f),
@@ -94,7 +98,7 @@ function scorePhrase(q: string, qTokens: string[], target: string, base: number)
   for (const qt of qTokens) {
     const exact = tTokens.some((tt) => tt === qt);
     const prefix = !exact && qt.length >= 3 && tTokens.some((tt) => tt.startsWith(qt));
-    const fuzzy = !exact && !prefix && qt.length >= 5 && tTokens.some((tt) => tt.length >= 4 && withinOneEdit(qt, tt));
+    const fuzzy = !exact && !prefix && qt.length >= 5 && tTokens.some((tt) => tt.length >= 4 && tt[0] === qt[0] && withinOneEdit(qt, tt));
     if (exact) hits += 1;
     else if (prefix) hits += 0.8;
     else if (fuzzy) hits += 0.65;
@@ -107,6 +111,8 @@ function scorePhrase(q: string, qTokens: string[], target: string, base: number)
   const coverage = hits / Math.max(qTokens.length, tTokens.length);
   return Math.round(base * 0.65 * ratio + 6 * coverage);
 }
+
+const bestScore = (q: string, qTokens: string[], targets: string[], base: number) => Math.max(0, ...targets.map((x) => scorePhrase(q, qTokens, x, base)));
 
 /** Return the catalog role if the query is an exact normalized match to any canonical EN or FR title. */
 export function findExactRole(query: string): CatalogRole | undefined {
@@ -131,14 +137,8 @@ export function searchRoles(
 
   const results: RoleMatch[] = [];
   for (const role of roleCatalog) {
-    let bestCanonical = 0;
-    for (const c of canonicalStrings(role)) {
-      bestCanonical = Math.max(bestCanonical, scorePhrase(q, qTokens, c, 60));
-    }
-    let bestAlias = 0;
-    for (const a of aliasStrings(role)) {
-      bestAlias = Math.max(bestAlias, scorePhrase(q, qTokens, a, 46));
-    }
+    const bestCanonical = bestScore(q, qTokens, canonicalStrings(role), 60);
+    const bestAlias = bestScore(q, qTokens, aliasStrings(role), 46);
     const baseScore = Math.max(bestCanonical, bestAlias);
     if (baseScore < 18) continue;
 
@@ -156,6 +156,108 @@ export function searchRoles(
   return results
     .sort((a, b) => b.score - a.score || a.role.en.localeCompare(b.role.en))
     .slice(0, limit);
+}
+
+/** The job whose questions fit best (R-114): a role, or a specialty of one (R-115). */
+export type ClosestJob = { roleId: string; focus?: string };
+export type JobMatch = ClosestJob & Titled & { gloss: T };
+
+const specialties: Specialty[] = kits.flatMap((k) => k.specialties);
+export const jobOf = (x: CatalogRole | Specialty): JobMatch =>
+  'role' in x ? { roleId: x.role, focus: x.id, en: x.en, fr: x.fr, gloss: x.gloss } : { roleId: x.id, en: x.en, fr: x.fr, gloss: x.gloss };
+export const sameJob = (a: ClosestJob | undefined, b: ClosestJob | undefined): boolean => a?.roleId === b?.roleId && a?.focus === b?.focus;
+
+/** The title and meaning of a saved job. */
+export function jobByIds({ roleId, focus }: Partial<ClosestJob>): JobMatch | undefined {
+  const found = specialties.find((x) => x.id === focus && x.role === roleId) ?? catalogRoleById(roleId);
+  return found && jobOf(found);
+}
+
+/** Words every specialty shares: "engineer" alone must not bring "Android developer" to a DevOps engineer. */
+const SHARED = new Set(['developer', 'engineer', 'dev', 'programmer', 'app', 'apps', 'applications', 'side', 'end', 'developpeuse', 'developpeur', 'programmeuse', 'programmeur', 'ingenieure', 'ingenieur', 'web']);
+const ownWords = new Map(specialties.map((x) => [x, [...canonicalStrings(x), ...x.also].flatMap(tokensOf).filter((w) => !SHARED.has(w))]));
+
+/** `searchRoles`, with the specialties among the results. A plain role comes first when both fit as well. */
+export function searchJobs(query: string, options: { decks?: DeckId[]; kind?: Experience['kind']; limit?: number } = {}): JobMatch[] {
+  const q = normalizeText(query);
+  const qTokens = tokensOf(query);
+  const limit = options.limit ?? 5;
+  const telling = qTokens.filter((w) => !SHARED.has(w));
+  const roles = searchRoles(query, options).map((m) => ({ job: jobOf(m.role), score: m.score }));
+  const special =
+    q.length < 2
+      ? []
+      : specialties.flatMap((x) => {
+          if (telling.length && !telling.some((w) => ownWords.get(x)!.some((own) => own.startsWith(w)))) return [];
+          const score = Math.max(bestScore(q, qTokens, canonicalStrings(x), 60), bestScore(q, qTokens, x.also, 46));
+          const near = catalogRoleById(x.role)?.decks.some((d) => options.decks?.includes(d));
+          return score < 18 ? [] : [{ job: jobOf(x), score: score + (near ? 7 : 0) + (options.kind === 'paid' ? 4 : 0) - 1 }];
+        });
+  return [...roles, ...special].sort((a, b) => b.score - a.score).slice(0, limit).map((x) => x.job);
+}
+
+/** "Back-end", "back end" and "backend" are the same word. */
+const squash = (text: string) => normalizeText(text).replaceAll(' ', '');
+
+/** The job with exactly this title, in either language, and the form that was typed. */
+export function findExactJob(text: string): { job: JobMatch; form?: 'f' | 'm' } | undefined {
+  const q = squash(text);
+  if (!q) return undefined;
+  const found = findExactRole(text) ?? specialties.find((x) => canonicalStrings(x).map(squash).includes(q));
+  if (!found) return undefined;
+  const is = (form: 'f' | 'm') => frForms(found.fr[form]).map(squash).includes(q);
+  return { job: jobOf(found), form: is('f') === is('m') ? undefined : is('f') ? 'f' : 'm' };
+}
+
+/** Words a job title ends with in English ("pastry chef") or starts with in French (« chef pâtissier »). Not "department" or "helped a customer". */
+const TITLE_END = /(?:er|or|ist|ian|eer|ess|man|woman|assistant|accountant|attendant|consultant|agent|superintendent|chef|cook|nurse|guard|clerk|aide|host|coach|guide|lead|head|tech|intern|pilot|volunteer|representative|associate|specialist|professional|architect|apprentice)$/;
+const TITLE_START = /^(?:.+(?:eur|euse|rice|ier|iere|ien|ienne|iste|logue)|agente?|aide|commis|preposee?|cheffe?|adjointe?|assistante?|consultante?|gerante?|chargee?|surveillante?|enseignante?|stagiaire|benevole|architecte|responsable|directrice|apprentie?)$/;
+const DID_IT = /^(?:.+ed|drove|sold|made|took|ran|taught|did|was|were|built|wrote|cut|kept|led|gave|grew|fed|i|je|j)$/;
+
+/** Is this a job title ("Pastry chef"), or a few words about what they did ("washed dishes")? */
+export function looksLikeTitle(text: string): boolean {
+  const words = normalizeText(text).split(' ');
+  return !DID_IT.test(words[0]!) && (TITLE_END.test(words.at(-1)!) || TITLE_START.test(words[0]!));
+}
+
+/**
+ * The closest job for a typed title, only when there is no doubt: the same title, a specialty named in it ("Senior Android
+ * developer"), an everyday name of one job ("head chef"), or a longer version of a title we know ("night nurse", « infirmière de nuit »). Otherwise the person chooses (R-114).
+ */
+export function closestJob(text: string): JobMatch | undefined {
+  const exact = findExactJob(text);
+  if (exact) return exact.job;
+  const q = normalizeText(text);
+  const longest = <X>(found: { x: X; title: string }[]) => found.sort((a, b) => b.title.length - a.title.length)[0]?.x;
+  const special = longest(
+    specialties.flatMap((x) => [...canonicalStrings(x), ...x.also].filter((title) => ` ${q} `.includes(` ${title} `)).map((title) => ({ x, title }))),
+  );
+  if (special) return jobOf(special);
+  // An everyday title we wrote for one job only: "head chef", "store clerk".
+  const everyday = q.includes(' ') ? roleCatalog.filter((x) => [...x.aliases.en, ...x.aliases.fr].map(normalizeText).includes(q)) : [];
+  if (everyday.length === 1) return jobOf(everyday[0]!);
+  const role = longest(
+    roleCatalog.flatMap((x) => {
+      const [en, ...fr] = canonicalStrings(x) as [string, ...string[]];
+      return [...(q.endsWith(` ${en}`) ? [en] : []), ...fr.filter((title) => q.startsWith(`${title} `))].map((title) => ({ x, title }));
+    }),
+  );
+  return role && jobOf(role);
+}
+
+/**
+ * What the CV says (R-114): the typed title, or the job's own? A real title is kept ("Pastry chef"). A description ("drove a van"),
+ * a part of the job's title ("developer") or a one-word everyday name for it ("waiter") becomes the job's title. The person can switch.
+ */
+export function keepsTyped(text: string, job: ClosestJob | undefined): boolean {
+  const q = normalizeText(text);
+  if (!q) return false;
+  const found = job && jobByIds(job);
+  if (!found) return true;
+  const titles = canonicalStrings(found);
+  if (titles.map(squash).includes(squash(text))) return false;
+  const everyday = !q.includes(' ') && (catalogRoleById(found.roleId)?.aliases ?? { en: [], fr: [] });
+  return looksLikeTitle(text) && !titles.some((x) => ` ${x} `.includes(` ${q} `)) && !(everyday && [...everyday.en, ...everyday.fr].map(normalizeText).includes(q));
 }
 
 const cardMap = new Map(allCards.map((c) => [c.id, c]));
@@ -249,7 +351,7 @@ export function starterRolesFor(deckIds: DeckId[], kind?: Experience['kind']): C
 }
 
 /** Display title of a role in a given language and market. */
-export function roleLabel(role: CatalogRole, lang: Lang, market: Market, form?: 'f' | 'm'): string {
+export function roleLabel(role: Titled, lang: Lang, market: Market, form?: 'f' | 'm'): string {
   if (lang === 'en') return pickEn(role.en, market);
   if (form) return pickFr(role.fr[form], market);
   const f = pickFr(role.fr.f, market);

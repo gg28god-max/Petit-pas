@@ -42,6 +42,8 @@ export const Experience = z.object({
   decks: z.array(DeckId).max(2).default([]),
   worlds: z.array(z.string()).max(2).optional(), // S2.2 tiles picked (maps onto decks)
   roleId: z.string().optional(),
+  focus: z.string().optional(), // a specialty of the role: "android" (R-115)
+  // The title as typed. With a roleId too, it is the title on the CV, and the role is the closest job, for the questions (R-114).
   customTitle: z.object({ en: z.string(), fr: z.string() }).partial().optional(),
   titleForm: z.enum(['f', 'm']).default('f'), // R-40
   nameLater: z.boolean().optional(), // Pick role after sorting the task deck

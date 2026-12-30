@@ -168,7 +168,9 @@ function mayPart(state: CvState, entry: Entry, lang: Lang, market: Market, draft
 
 export function jobPanel(state: CvState, entry: Entry, lang: Lang, market: Market, draft?: Draft | null): JobPanel {
   const kind = entry.def.kind;
-  const exp = state.experiences.find((e) => e.id === entry.itemId);
+  const saved = state.experiences.find((e) => e.id === entry.itemId);
+  // The title being typed is on the paper at once, and the closest job shows the tasks it leads to (R-114).
+  const exp = saved && draft?.role ? { ...saved, roleId: undefined, focus: undefined, customTitle: undefined, ...draft.role } : saved;
   const worlds = draft?.worlds?.filter(isWorld) ?? pickedWorlds(exp);
   const choice = choiceOf(exp);
   const view = exp && experienceEntry(exp, lang, market);

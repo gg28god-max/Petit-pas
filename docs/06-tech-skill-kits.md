@@ -336,6 +336,10 @@ The words are ours. We used Canada's job profiles (OaSIS 2025, called SIPeC in F
 
 UX designers, software developers and web developers see a small star on the tools often in job ads, each role with its own list. The order comes from the share of job postings that name each tool: [O*NET, "In Demand" skills for Web and Digital Interface Designers](https://www.onetonline.org/link/demand/15-1255.00), [Software Developers](https://www.onetonline.org/link/demand/15-1252.00) and [Web Developers](https://www.onetonline.org/link/demand/15-1254.00) (United States, July 2025 to June 2026). Limits: the first list mixes web and UX designers, none is Canadian or French, and they cover software only, so topics have no star.
 
+### Specialties (R-115)
+
+Android, iOS, mobile, front-end, back-end and game developers use the web and software kit, in another order: their own tools and topics come first (list in the content bible, 8.7). Jetpack Compose and SwiftUI were added to the tools, and "iOS and Android design guidelines" to the developer topics. This order is our own judgement, not numbers: O*NET has no separate job for any of them. A working Android, iOS or game developer should review it.
+
 ## 8. Still to do
 
 1. A native French reader, for Québec and France wording (`reports/content-review.md`).

@@ -8,6 +8,7 @@ import { inNorthAmerica, pick, pickEn, pickFr } from '@/content/pick';
 import type { Lang, Market } from '@/content/types';
 import { formatRange } from '@/lib/dates';
 import { visibleCards } from '@/lib/journey/engine';
+import { specialtyOf } from '@/lib/kits';
 import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
 import { chosenSkills, skillById, skillOf } from '@/lib/skills/infer';
 import { frTypography } from '@/lib/typography';
@@ -52,8 +53,9 @@ const word = (key: string, lang: Lang, market: Market) => {
 const typo = (text: string, lang: Lang, market: Market) => (lang === 'fr' ? frTypography(text, market) : text);
 
 function roleTitle(exp: Experience, lang: Lang, market: Market): { title: string; otherLang?: boolean } {
-  if (exp.roleId) {
-    const role = roleById(exp.roleId, exp.decks);
+  const own = Boolean(exp.customTitle?.en?.trim() || exp.customTitle?.fr?.trim());
+  if (exp.roleId && !own) {
+    const role = specialtyOf(exp) ?? roleById(exp.roleId, exp.decks);
     if (role) return { title: lang === 'en' ? pickEn(role.en, market) : pickFr(role.fr[exp.titleForm], market) };
   }
   const typed = exp.customTitle;
