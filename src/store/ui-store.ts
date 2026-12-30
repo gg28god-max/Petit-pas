@@ -23,6 +23,9 @@ type UiStore = {
   dismissNotice: (id: NoticeId) => void;
   cvOpen: boolean; // the "Your CV" sheet on narrow screens
   setCvOpen: (open: boolean) => void;
+  /** The open menu (R-117). Kept here because changing the app language rebuilds the page, and the menu must stay open. */
+  menu: { kind: 'menu' | 'settings'; path: string; app: boolean } | null;
+  setMenu: (menu: UiStore['menu']) => void;
   /** What is picked on this screen and not saved yet, so the live panel shows it at once (R-110). */
   draft: Draft | null;
   setDraft: (draft: Draft | null) => void;
@@ -47,6 +50,8 @@ export const useUi = create<UiStore>()((set) => ({
   dismissNotice: (id) => set((s) => ({ notices: s.notices.filter((n) => n !== id) })),
   cvOpen: false,
   setCvOpen: (cvOpen) => set({ cvOpen }),
+  menu: null,
+  setMenu: (menu) => set({ menu }),
   draft: null,
   setDraft: (draft) => set({ draft }),
   toast: null,

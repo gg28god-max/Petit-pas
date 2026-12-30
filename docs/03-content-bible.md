@@ -204,6 +204,15 @@ Folio never addresses the user with an adjective.
 | questions | Questions | Questions |
 | your_cv | Your CV | Votre CV |
 | settings | Settings | Réglages |
+| menu_market | Where you're applying | Où vous postulez |
+| menu_market_hint | Sets the paper size, dates and wording. | Définit le format de papier, les dates et le vocabulaire. |
+| menu_copy | Keep a copy | Garder une copie |
+| menu_copy_hint | It's one small file. Open it on another phone or computer to carry on there. | C'est un petit fichier. Ouvrez-le sur un autre téléphone ou ordinateur pour continuer. |
+| menu_app | This app | Cette application |
+| menu_app_more | Language, sound, calm mode | Langue, son, mode calme |
+| menu_language | Language | Langue |
+| calm_hint | Same steps, without points or confetti. | Mêmes étapes, sans points ni confettis. |
+| motion_device | Your device already asks for this. | Votre appareil le demande déjà. |
 | not_found | This page doesn't exist. | Cette page n'existe pas. |
 | back_home | Back to the start | Retour à l'accueil |
 

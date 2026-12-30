@@ -151,7 +151,8 @@ petit-pas/
    ├─ SkipLink ("Skip to the step" / « Aller à l'étape »)
    ├─ AppShell. From 1024 px, a left menu: logo · Questions · Your path · Your CV · language · sound (R-50) · Settings. It folds to icons (R-81, `settings.menuFolded`; folded on a first visit, R-99)
    │          Below that, a top bar: logo · language · sound · Menu (the same places, then the settings)
-   │          Settings: Save a copy · Open a copy · Calm mode · Reduce motion · Volume · About · Erase
+   │          Settings, in groups (R-117, `settings-sheet.tsx`): Your CV (language, market) · Keep a copy (save, open) ·
+   │          This app (language, sound, volume when sound is on, calm mode, reduce motion) · About · Erase
    ├─ Notices (role="status"): storage problems, "updated from your other tab"
    └─ page
       ├─ play → Journey

@@ -157,3 +157,81 @@ test.describe('a calm first screen (R-99)', () => {
     await expect(page.getByRole('button', { name: 'Hide your CV' })).toBeVisible();
   });
 });
+
+test.describe('the menu in groups (R-117)', () => {
+  const menuButton = /^(Menu|Settings|Réglages)$/;
+
+  test('starts at the title, keeps the close button in view, and names every group', async ({ page, isMobile }) => {
+    await seed(page, at('S1.1'));
+    await page.setViewportSize(isMobile ? { width: 360, height: 640 } : { width: 1280, height: 640 });
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: menuButton }).click();
+    const menu = page.getByRole('dialog');
+    await expect(menu.getByRole('heading', { level: 2 })).toBeFocused();
+    await expect(menu.getByRole('region', { name: 'Your CV' })).toBeVisible();
+    await expect(menu.getByRole('region', { name: 'Keep a copy' })).toBeVisible();
+    // On phones, the app's own settings wait for a tap. On computers they are open.
+    const app = menu.getByRole('button', { name: /^This app/ });
+    if (isMobile) {
+      await expect(app).toHaveAttribute('aria-expanded', 'false');
+      await app.click();
+      await expect(app).toHaveAttribute('aria-expanded', 'true');
+    }
+    await expect(menu.getByText('Same steps, without points or confetti.')).toBeVisible();
+    await expectNoAxeViolations(page);
+    // At the very end, the close button is still there.
+    await menu.getByRole('button', { name: 'Erase everything on this device' }).scrollIntoViewIfNeeded();
+    await expect(menu.getByRole('button', { name: 'Close' })).toBeInViewport({ ratio: 1 });
+    // Nothing sticks out sideways.
+    const out = await menu.evaluate((el) => [...el.querySelectorAll('button:not([role="switch"]), a, select, p, h3')].filter((x) => x.getBoundingClientRect().right > window.innerWidth || x.scrollWidth > x.clientWidth + 1).map((x) => x.textContent));
+    expect(out).toEqual([]);
+    await menu.getByRole('button', { name: 'Close' }).click();
+    await expect(menu).toHaveCount(0);
+  });
+
+  test('changes the country and the CV language without leaving the question', async ({ page }) => {
+    await seed(page, at('S1.1'));
+    await open(page, '/en/play');
+    await expect(page).toHaveURL(/#S1\.1$/);
+    const address = page.url();
+    await page.getByRole('button', { name: menuButton }).click();
+    const country = page.getByRole('combobox', { name: /Where you.re applying/ });
+    await expect(country).toHaveValue('CA');
+    await country.selectOption('US');
+    // American wording at once, in the menu too.
+    await expect(page.getByRole('region', { name: 'Your resume' })).toBeVisible();
+    await country.selectOption('FR');
+    await page.getByRole('group', { name: 'CV language' }).getByRole('button', { name: 'Français' }).click();
+    const settings = await page.evaluate(() => JSON.parse(localStorage.getItem('petit-pas:state')!).state.settings);
+    expect(settings).toMatchObject({ market: 'FR', cvLocale: 'fr', uiLocale: 'en' });
+    expect(page.url()).toBe(address);
+  });
+
+  test('shows the volume only with sound on, and says when the device already asks for less motion', async ({ page, isMobile }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await seed(page, at('S1.1'));
+    await open(page, '/en/play');
+    await page.getByRole('button', { name: menuButton }).click();
+    const menu = page.getByRole('dialog');
+    if (isMobile) await menu.getByRole('button', { name: /^This app/ }).click();
+    await expect(menu.getByRole('slider')).toHaveCount(0);
+    await menu.getByRole('switch', { name: 'Sound' }).click();
+    await expect(menu.getByRole('slider', { name: 'Volume' })).toBeVisible();
+    const motion = menu.getByRole('switch', { name: 'Reduce motion' });
+    await expect(motion).toBeChecked();
+    await expect(motion).toBeDisabled();
+    await expect(motion).toHaveAccessibleDescription('Your device already asks for this.');
+    // The app language changes, and the menu stays open where the person was.
+    await menu.getByRole('group', { name: 'App language' }).getByRole('button', { name: 'Français' }).click();
+    await expect(page).toHaveURL(/\/fr\/play/);
+    await expect(page.getByRole('dialog').getByText('Votre appareil le demande déjà.')).toBeVisible();
+    // Closed once, it stays closed, in both languages.
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.getByRole('link', { name: 'English' }).click();
+    await expect(page).toHaveURL(/\/en\/play/);
+    await page.locator('html[lang="en"]').waitFor();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('body')).not.toHaveCSS('pointer-events', 'none');
+  });
+});

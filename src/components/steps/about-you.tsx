@@ -2,21 +2,14 @@
 
 import { useState } from 'react';
 import { ClayIcon } from '@/components/icons/clay-icon';
-import { Flag, type FlagName, languageFlag } from '@/components/icons/flag';
+import { Flag, languageFlag } from '@/components/icons/flag';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { useMarketT } from '@/i18n/use-market-t';
 import { looksLikeInsuranceNumber, looksPlayfulEmail } from '@/lib/text-checks';
-import type { Market } from '@/store/schema';
+import { MARKETS } from '@/components/icons/markets';
 import { ChoiceButton, ChoiceList, TextField, Tip } from './parts';
 import { questionKey, type StepProps } from './types';
-
-const MARKETS: Array<{ id: Market; key: 'journey.market_ca' | 'journey.market_us' | 'journey.market_fr' | 'journey.market_other'; flag?: FlagName }> = [
-  { id: 'CA', key: 'journey.market_ca', flag: 'ca' },
-  { id: 'US', key: 'journey.market_us', flag: 'us' },
-  { id: 'FR', key: 'journey.market_fr', flag: 'fr' },
-  { id: 'OTHER', key: 'journey.market_other' },
-];
 
 /** S0.2: where the person is applying. Sets paper size, wording and lists (R-32, R-54, R-105). */
 export function MarketStep({ entry, state, nav, frame }: StepProps) {

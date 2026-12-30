@@ -53,7 +53,7 @@ function Slider({
           data-slot="slider-thumb"
           key={index}
           aria-label={thumbLabel}
-          className="relative block size-7 shrink-0 rounded-full bg-sunny select-none after:absolute after:-inset-2.5 disabled:pointer-events-none disabled:opacity-50"
+          className="relative block size-7 shrink-0 rounded-full bg-white shadow-press select-none after:absolute after:-inset-2.5 disabled:pointer-events-none disabled:opacity-50"
         />
       ))}
     </SliderPrimitive.Root>

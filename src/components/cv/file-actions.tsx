@@ -28,14 +28,14 @@ export function SaveCopyButton({ className, variant = 'outline' }: { className?:
 }
 
 /** "Open a copy" (R-63): checks the file, asks before replacing, then replaces. */
-export function OpenCopyButton({ className }: { className?: string }) {
+export function OpenCopyButton({ className, variant = 'outline' }: { className?: string; variant?: 'outline' | 'ghost' }) {
   const t = useMarketT();
   const input = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<CvState | null>(null);
   const [bad, setBad] = useState(false);
   return (
     <>
-      <Button variant="outline" className={className} onClick={() => input.current?.click()}>
+      <Button variant={variant} className={className} onClick={() => input.current?.click()}>
         <FolderOpen aria-hidden="true" />
         {t('common.open_copy')}
       </Button>
