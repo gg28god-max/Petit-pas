@@ -95,34 +95,81 @@ test('skills picked on this screen show in the panel, with a word on what happen
   }));
   await open(page, '/en/play');
   const panel = page.locator('aside [data-job-panel]');
+  const line = (id: string) => panel.locator(`[data-skill-line="${id}"] > p`).first();
   await expect(panel.locator('[data-spot]')).toHaveText('Your picks go here');
   await page.getByRole('button', { name: 'Figma', exact: true }).click();
-  await expect(panel.locator('[data-picks="tools"] h3')).toHaveText('Tools you’ve used');
-  await expect(panel.locator('[data-picks="tools"] li')).toHaveText(['Figma']);
+  // The pick is written in the CV's own line, with the places left (R-113).
+  await expect(panel.locator('[data-cv-skills] h3')).toHaveText('Skills');
+  await expect(line('tools')).toHaveText('Tools and practical skills: Figma');
+  await expect(panel.locator('[data-places]')).toHaveText('1 of 8 places');
   await expect(panel).toContainText('Later, you choose what goes on your CV.');
   await page.getByRole('button', { name: 'Continue' }).click();
 
-  // Each kind of pick has its own list, and the ones before stay.
+  // Each kind of skill has its own line, and the ones before stay.
   await expect(page).toHaveURL(/#S2\.4e$/);
-  await expect(panel.locator('[data-picks] h3')).toHaveText(['Tools you’ve used', 'Topics you know']);
-  await expect(panel.locator('[data-picks="tools"] li')).toHaveText(['Figma']);
+  await expect(panel.locator('[data-skill-line]')).toHaveCount(2);
+  await expect(line('tools')).toHaveText('Tools and practical skills: Figma');
   await expect(panel.locator('[data-spot]')).toHaveText('Your picks go here');
   await page.getByRole('button', { name: /^Design principles/ }).click();
   await page.getByRole('button', { name: 'Usability principles', exact: true }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page).toHaveURL(/#S2\.4c$/);
-  await expect(panel.locator('[data-picks] h3')).toHaveText(['Tools you’ve used', 'Topics you know', 'Things you can do']);
-  await page.locator('#step [role=group] button').first().click();
+  await expect(line('topics')).toHaveText('Knowledge: Usability principles');
+  // "I can…" is never printed: it shows the task it can become.
+  await page.getByRole('button', { name: 'I can sketch a screen' }).click();
+  await expect(panel.locator('[data-may] li')).toHaveText(['Sketch screen layouts before development']);
+  await expect(panel.locator('[data-may]')).toContainText('Next, you say which ones you really did.');
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page).toHaveURL(/#S2\.4d$/);
   await page.locator('#step [role=group] button').first().click();
-  await expect(panel.locator('[data-picks] h3')).toHaveText(['Tools you’ve used', 'Topics you know', 'Things you can do', 'What people count on you for']);
+  await expect(panel.locator('[data-skill-line]')).toHaveCount(3);
+  await expect(panel.locator('[data-may] li')).toHaveCount(1);
+  await expect(panel.locator('[data-places]')).toHaveText('1 of 3 places');
   await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Continue' }).click();
   // Still there under the tasks.
   await expect(page).toHaveURL(/#S2\.5$/);
-  await expect(panel.locator('[data-picks] li').first()).toHaveText('Figma');
-  await expect(panel.locator('[data-picks]')).toHaveCount(4);
+  await expect(line('tools')).toHaveText('Tools and practical skills: Figma');
+  await expect(panel.locator('[data-skill-line]')).toHaveCount(3);
+});
+
+test('more picks than the CV has room for: said at once, and the best 8 can be chosen there and then (R-113)', async ({ page, isMobile }) => {
+  await seed(page, at('S2.4b', 'fkhhbcuv', (s) => {
+    s.experiences = [{ ...s.experiences[0]!, roleId: 'ux-designer', worlds: ['digital'], decks: ['digital'], cards: [], sortDone: false, rounds: 1 }];
+    Object.assign(s, { toolPicks: ['h.figma', 'h.sketch', 'h.framer', 'h.indesign', 'h.blender', 'h.hotjar', 'h.miro', 'h.maze'], ownTools: [], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [], best: [] });
+  }));
+  await open(page, '/en/play');
+  const openPanel = async () => {
+    if (isMobile) await page.locator('button:has([data-panel-mini])').click();
+  };
+  const panel = page.locator(isMobile ? '[role=dialog] [data-job-panel]' : 'aside [data-job-panel]');
+  const names = panel.locator('[data-skill-line="tools"] [data-skill-name]');
+  const choose = panel.getByRole('button', { name: 'Choose your 8' });
+
+  await openPanel();
+  await expect(panel.locator('[data-places]')).toHaveText('Full: 8 of 8 places');
+  await expect(choose).toHaveCount(0);
+  if (isMobile) await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'JavaScript', exact: true }).click(); // the ninth, not saved yet
+  await expect(page.getByText('You picked 9. Your CV has room for 8.')).toBeAttached();
+  await openPanel();
+  await expect(names).toHaveCount(8);
+  await expect(panel).toContainText('You picked 9. This is a mix of 8. We keep the others.');
+  await expectNoAxeViolations(page);
+
+  await choose.click();
+  await expect(page).toHaveURL(/#S2\.4f$/);
+  await expect(page.locator('#step h1')).toBeFocused();
+  await page.locator('#step').getByRole('button', { name: 'JavaScript', exact: true }).click();
+  await page.locator('#step').getByRole('button', { name: 'Figma', exact: true }).click();
+  await page.getByRole('button', { name: 'Save and go back' }).click();
+
+  // Back on the same question, every pick kept, and the CV line has the chosen ones.
+  await expect(page).toHaveURL(/#S2\.4b$/);
+  await expect(page.locator('#step').getByRole('button', { name: 'JavaScript', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await openPanel();
+  await expect(names).toHaveText(['Figma', 'JavaScript']);
+  await expect(panel).toContainText('You picked 9. These are the ones you chose.');
 });
 
 test('with several jobs, each has a tab: look at one, change an answer, and come back (R-112)', async ({ page, isMobile }) => {
@@ -144,7 +191,7 @@ test('with several jobs, each has a tab: look at one, change an answer, and come
   await page.getByRole('button', { name: 'Usability principles', exact: true }).click();
   await openPanel();
   await expect(tab('UX / UI designer')).toHaveAttribute('aria-pressed', 'true');
-  await expect(panel.locator('[data-picks="topics"] li')).toHaveText(['Usability principles']);
+  await expect(panel.locator('[data-skill-line="topics"] [data-skill-name]')).toHaveText(['Usability principles']);
 
   // The other job, as it stands. The question on the page stays, and its job is marked.
   await tab('Barista').click();
@@ -164,7 +211,7 @@ test('with several jobs, each has a tab: look at one, change an answer, and come
   await page.getByRole('button', { name: 'Save and go back' }).click();
   await expect(page).toHaveURL(/#S2\.4e$/);
   await openPanel();
-  await expect(panel.locator('[data-picks="topics"] li')).toHaveText(['Usability principles']);
+  await expect(panel.locator('[data-skill-line="topics"] [data-skill-name]')).toHaveText(['Usability principles']);
   await tab('Barista').click();
   await expect(panel.locator('[data-panel-about]')).toContainText('Café du Parc');
   if (isMobile) return;
@@ -173,5 +220,5 @@ test('with several jobs, each has a tab: look at one, change an answer, and come
   await page.getByRole('button', { name: /^Design principles/ }).click();
   await page.getByRole('button', { name: 'Visual design principles', exact: true }).click();
   await expect(tab('UX / UI designer')).toHaveAttribute('aria-pressed', 'true');
-  await expect(panel.locator('[data-picks="topics"] li')).toHaveCount(2);
+  await expect(panel.locator('[data-skill-line="topics"] [data-skill-name]')).toHaveCount(2);
 });

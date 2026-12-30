@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { cards, worldCards } from '@/content/generated/decks';
 import { roleCatalog } from '@/content/roles';
+import { skills } from '@/content/generated/skills';
+import { toCvView } from '@/lib/cv/view';
 import { jobCard, jobEdits, jobPanel, jobTabs, type JobPanel } from '@/lib/cv/job-panel';
 import { current } from '@/lib/journey/engine';
 import { nextRound } from '@/lib/journey/rounds';
@@ -43,28 +45,66 @@ describe('the live panel of a job (R-110)', () => {
     }
   });
 
-  it('keeps every pick, each under its own name (tools, topics, what they can do, strengths)', () => {
-    const at = (step: string, draft?: Draft, jobs = 1) => {
-      const s = sampleAt(step, 'ux-designer', jobs)!;
-      s.experiences[0]!.roleId = 'ux-designer';
-      Object.assign(s, { toolPicks: ['h.figma', 'h.excel'], knowledge: ['k.usability'], canDo: [], countOn: [] });
-      return s.experiences.map((e) => jobPanel(s, { ...current(s), itemId: e.id }, 'en', 'CA', draft));
-    };
-    const [topics] = at('S2.4e', { skills: [] });
-    expect(topics!.picks.map((l) => [l.heading, l.names.length, l.here])).toEqual([['panel_tools', 1, false], ['panel_topics', 0, true]]);
-    expect(at('S2.5')[0]!.picks.map((l) => l.id)).toEqual(['tools', 'topics']);
-    const s = sampleAt('S2.4b', 'ux-designer')!;
-    const best = { ...current(s), def: { ...current(s).def, kind: 'bestTools' as const } };
-    expect(jobPanel(s, best, 'en', 'CA', { skills: ['Figma'] }).picks[0]).toMatchObject({ heading: 'panel_best_tools', names: ['Figma'], here: true });
-    // A second job of the same kind is not asked again, so the picks stay with the first one.
-    expect(at('S2.5', undefined, 2)[1]!.picks).toEqual([]);
+  // A UX job, asked about on one screen, with these picks.
+  const ux = (step: string, picks: Partial<CvState>, draft?: Draft, jobs = 1) => {
+    const s = sampleAt(step, 'ux-designer', jobs)!;
+    s.experiences[0]!.roleId = 'ux-designer';
+    Object.assign(s, { toolPicks: [], ownTools: [], tools: [], knowledge: [], canDo: [], countOn: [], best: [], skills: [] }, picks);
+    return s.experiences.map((e) => jobPanel(s, { ...current(s), itemId: e.id }, 'en', 'CA', draft));
+  };
+  const words = (p: JobPanel) => p.skills?.lines.map((l) => `${l.label} ${l.names.map((n) => n.text).join(', ')}`);
+
+  it('shows the picks as the lines of the CV, with the places left (R-113)', () => {
+    const [topics] = ux('S2.4e', { toolPicks: ['h.figma', 'h.excel'] }, { skills: ['h.figma', 'h.excel', 'k.usability'] });
+    expect(topics!.skills!.heading).toBe('Skills');
+    expect(topics!.skills!.lines).toMatchObject([
+      { id: 'tools', label: 'Tools and practical skills:', here: false, over: null },
+      { id: 'topics', label: 'Knowledge:', here: true, shown: 1, max: 8, over: null },
+    ]);
+    expect(topics!.skills!.lines[1]!.names.map((n) => n.text)).toEqual(['Usability principles']);
+    // Before the first pick, only the line that is asked about.
+    expect(ux('S2.4b', {}, { skills: [] })[0]!.skills!.lines).toMatchObject([{ id: 'tools', names: [], here: true }]);
+    // "Later, you choose…" is not said where they are choosing.
+    expect([topics!.skills!.later, ux('S3.4b', {})[0]!.skills!.later]).toEqual([true, false]);
+    // Before the questions about skills, nothing.
+    expect(ux('S2.3', {})[0]!.skills).toBeNull();
+  });
+
+  it('prints exactly what the CV will print', () => {
+    const s = sampleAt('S2.4d', 'ux-designer')!;
+    const ids = ['h.figma', 'h.sketch', 'k.usability', 's.empathy'];
+    Object.assign(s, { toolPicks: ids.slice(0, 2), ownTools: [], tools: [], knowledge: [ids[2]], countOn: [ids[3]], best: [], skills: [] });
+    for (const lang of ['en', 'fr'] as const) {
+      const lines = words(jobPanel(s, current(s), lang, 'CA'));
+      const yes = { ...s, skills: ids.map((skillId, order) => ({ skillId, order, status: 'added' as const })) };
+      expect(lines).toEqual(toCvView(yes, lang, 'CA').sections.find((x) => x.id === 'skills')!.lines.map((l) => l.text));
+    }
+  });
+
+  it('says when there is no more room, and opens the question there and then (R-113)', () => {
+    const topics = skills.filter((x) => x.id.startsWith('k.')).slice(0, 12).map((x) => x.id);
+    const at = (more: Partial<CvState> = {}, step = 'S2.4e') => ux(step, { knowledge: topics, ...more })[0]!.skills!.lines.find((l) => l.id === 'topics');
+    expect(at()).toMatchObject({ shown: 8, max: 8, picked: 12, over: 'mix', choose: 'S2.4g' });
+    expect(at({ best: topics.slice(0, 5) })).toMatchObject({ shown: 5, over: 'kept', choose: 'S2.4g' });
+    expect(at({ knowledge: topics.slice(0, 8) })).toMatchObject({ shown: 8, over: null, choose: undefined });
+    // On the other screens the line is plain: one thing at a time.
+    expect(at({}, 'S2.4d')).toMatchObject({ shown: 8, here: false, choose: undefined });
+  });
+
+  it('shows the tasks "I can…" can become, and never prints the sentence (R-113)', () => {
+    const now = ux('S2.4c', {}, { canDo: ['UX1'] })[0]!;
+    expect(now.may).toMatchObject({ here: true, more: 0 });
+    expect(now.may!.lines).toHaveLength(1);
+    expect(now.may!.lines[0]!.text).not.toMatch(/^I can/);
+    // Once the cards ask about them, they are lines or they are not.
+    expect(ux('S2.5', { canDo: ['UX1'] })[0]!.may).toBeNull();
   });
 
   it('has a tab for each experience, and opens only questions that job has (R-112)', () => {
     const s = sampleAt('S2.4e', 'ux-designer', 2)!;
     const [cafe, design] = s.experiences.map((e) => e.id) as [string, string];
     expect(jobTabs(s, 'en', 'CA').map((x) => x.title)).toEqual(['Barista', 'UX / UI designer']);
-    expect(jobCard(s, cafe, 'en', 'CA')).toMatchObject({ title: 'Barista', spot: null, leads: [], picks: [] });
+    expect(jobCard(s, cafe, 'en', 'CA')).toMatchObject({ title: 'Barista', spot: null, leads: [] });
     expect(jobEdits(s, cafe)).toMatchObject({ title: 'S2.3', where: 'S2.4', lines: 'S2.6', tools: undefined });
     expect(jobEdits(s, design)).toMatchObject({ tools: 'S2.4b', topics: 'S2.4e', lines: undefined });
     Object.assign(s.experiences[1]!, { choice: undefined, kind: undefined, roleId: undefined });

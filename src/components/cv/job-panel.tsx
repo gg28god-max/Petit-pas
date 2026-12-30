@@ -1,14 +1,14 @@
 'use client';
 
 import { Check, Pencil } from 'lucide-react';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react';
 import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
-import { SkillArt } from '@/components/icons/skill-art';
+import { Button } from '@/components/ui/button';
 import { CHOICE_ICONS, WORLD_ICONS } from '@/components/steps/experience';
 import { useSay } from '@/components/steps/say';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor } from '@/lib/cards';
-import type { JobEdits, JobPanel as Panel, JobTab, PickList } from '@/lib/cv/job-panel';
+import type { JobEdits, JobPanel as Panel, JobTab, SkillLine } from '@/lib/cv/job-panel';
 import { cn } from '@/lib/utils';
 import type { Experience } from '@/store/schema';
 
@@ -70,45 +70,70 @@ function Changeable({ name, onChange, className, children }: { name: string; onC
   );
 }
 
-/** One list of picks under its own name, with the small drawing of its type of skill. */
-function PickedList({ list, arrive, onChange }: { list: PickList; arrive: string | false; onChange?: () => void }) {
+/** The picks that are new since the last look at this screen, so the panel can light them. Opening a screen is not news. */
+function useNew(screen: string, ids: string[] | null): string[] {
+  const now = `${screen} ${JSON.stringify(ids)}`;
+  const [seen, setSeen] = useState<{ now: string; screen: string; ids: string[] | null; fresh: string[] }>({ now, screen, ids, fresh: [] });
+  if (seen.now === now) return seen.fresh;
+  const before = seen.screen === screen ? seen.ids : null;
+  const fresh = before && ids ? ids.filter((id) => !before.includes(id)) : [];
+  setSeen({ now, screen, ids, fresh }); // before anything is drawn
+  return fresh;
+}
+
+const LIT = 'rounded-md bg-blurple box-decoration-clone px-1.5 py-0.5 font-semibold text-white';
+
+/** How full a line is: dots, and the same in words. */
+function Places({ n, max }: { n: number; max: number }) {
   const t = useMarketT();
-  const say = useSay();
   return (
-    <section data-picks={list.id} data-land={list.here ? 'skills' : undefined} data-list-here={list.here || undefined} className={cn('relative -mx-3 -my-2 rounded-control px-3 py-2', onChange && 'pr-11 transition-colors hover:bg-line/12')}>
-      <h3 className="mb-2 flex items-center gap-2 font-sans text-[0.9375rem] leading-snug font-semibold tracking-normal">
-        {list.type ? <SkillArt type={list.type} className="size-5" /> : null}
-        {t(`journey.${list.heading}`)}
-      </h3>
-      {list.names.length && list.id === 'can' ? (
-        // Whole sentences, so every tap shows: two of them can lead to the same skill.
-        <ul className="flex flex-col gap-1.5">
-          {list.names.map((n) => {
-            const text = typeof n === 'string' ? n : say(n);
-            return (
-              <li key={text} className={cn('flex gap-2.5', arrive)}>
-                <Mark as="dot" />
-                <span className="min-w-0">{text}</span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : list.names.length ? (
-        <ul className="flex flex-wrap gap-1.5">
-          {list.names.map((n) => {
-            const name = typeof n === 'string' ? n : say(n);
-            return (
-              <li key={name} className={cn('rounded-lg bg-lilac-tint px-2.5 py-1 text-sm font-semibold text-blurple-dark', arrive)}>
-                {name}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <Spot inset>{t('journey.panel_skills_empty')}</Spot>
-      )}
-      {onChange ? <ChangeButton name={t(`journey.${list.heading}`)} onChange={onChange} /> : null}
-    </section>
+    <p data-places className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-semibold text-blurple-dark">
+      <span aria-hidden="true" className="flex gap-1">
+        {Array.from({ length: max }, (_, i) => (
+          <span key={i} className={cn('size-2.25 rounded-full', i < n ? 'bg-blurple' : 'bg-blurple/25')} />
+        ))}
+      </span>
+      {n >= max ? t('journey.panel_places_full', { max }) : t('journey.panel_places', { n, max })}
+    </p>
+  );
+}
+
+/** One of the CV's skill lines (R-113). A new pick lights up inside it, so people see the words their tap wrote. */
+function CvSkillLine({ line, fresh, lang, onChange, onChoose }: { line: SkillLine; fresh: string[]; lang: string; onChange?: () => void; onChoose?: () => void }) {
+  const t = useMarketT();
+  const empty = line.names.length === 0;
+  return (
+    <div
+      data-skill-line={line.id}
+      data-land={line.here ? 'skills' : undefined}
+      data-line-here={line.here || undefined}
+      className={cn('relative -mx-3 rounded-control px-3', line.here && !empty ? 'bg-lilac-tint py-2.5' : 'py-1', onChange && 'min-h-12 py-2 pr-11 transition-colors hover:bg-line/12')}
+    >
+      <p lang={lang} className="break-words">
+        <b className="font-bold">{line.label}</b>{' '}
+        {line.names.map((n, i) => (
+          <Fragment key={n.id}>
+            {i ? ', ' : null}
+            <span data-skill-name className={cn(fresh.includes(n.id) && LIT)}>
+              {n.text}
+            </span>
+          </Fragment>
+        ))}
+      </p>
+      {empty ? (
+        <div className="mt-1.5">
+          <Spot inset>{t('journey.panel_skills_empty')}</Spot>
+        </div>
+      ) : null}
+      {line.here ? <Places n={line.shown} max={line.max} /> : null}
+      {line.over && line.here ? <p className="mt-1 text-sm text-muted-foreground">{t(line.over === 'mix' ? 'journey.panel_mix' : 'journey.panel_kept', { n: line.picked, max: line.max })}</p> : null}
+      {onChoose ? (
+        <Button size="sm" className="mt-2.5" onClick={onChoose}>
+          {t('journey.panel_choose_best', { max: line.max })}
+        </Button>
+      ) : null}
+      {onChange ? <ChangeButton name={t(`journey.type_${line.type}`)} onChange={onChange} /> : null}
+    </div>
   );
 }
 
@@ -184,6 +209,8 @@ function JobTabButton({ job, on, here, small, many, onShow }: { job: JobTab; on:
 
 type JobPanelProps = {
   panel: Panel;
+  /** The question on screen. */
+  step: string;
   /** Every experience, once there are several. */
   tabs: JobTab[];
   /** The experience the question on screen is about. */
@@ -205,19 +232,19 @@ type JobPanelProps = {
  * clearly belongs to that pick. The words are the CV's own; one spot is lit, where the next answer goes; a green check
  * marks what the last answer wrote.
  */
-export function JobPanel({ panel, tabs, here, onShow, edits, onEdit, exp, fresh, lang, live }: JobPanelProps) {
+export function JobPanel({ panel, step, tabs, here, onShow, edits, onEdit, exp, fresh, lang, live }: JobPanelProps) {
   const t = useMarketT();
   const say = useSay();
-  const { spot, title, place, dates, lines, leads, picks } = panel;
+  const { spot, title, place, dates, lines, leads, skills, may } = panel;
   const ref = useRef<HTMLDivElement>(null);
   // The part asked about now stays in sight inside the panel, however much is above it. The page itself never moves.
-  const listHere = picks.find((l) => l.here);
+  const lit = useNew(step, panel.picked);
   const looking = Boolean(edits);
-  const follow = `${spot} ${listHere?.id} ${listHere?.names.length} ${lines.length} ${panel.lineHere} ${exp?.id}`;
+  const follow = `${step} ${panel.picked?.length} ${lines.length} ${panel.lineHere} ${exp?.id}`;
   useEffect(() => {
     const box = ref.current?.closest('[data-map-scroll]');
     if (looking && box) box.scrollTop = 0;
-    const el = ref.current?.querySelector('[data-list-here]') ?? ref.current?.querySelector('[data-spot]');
+    const el = ref.current?.querySelector('[data-line-here]') ?? ref.current?.querySelector('[data-spot]');
     if (!box || !el) return;
     const [a, b] = [el.getBoundingClientRect(), box.getBoundingClientRect()];
     const top = a.top - b.top + box.scrollTop;
@@ -240,7 +267,7 @@ export function JobPanel({ panel, tabs, here, onShow, edits, onEdit, exp, fresh,
         <div className="-mb-2.5">
           <JobTabs tabs={tabs} shown={exp?.id} here={here} onShow={onShow} />
         </div>
-      ) : (
+      ) : panel.skillsOnly ? null : (
       <div
         data-land="tab"
         className={cn(
@@ -261,7 +288,7 @@ export function JobPanel({ panel, tabs, here, onShow, edits, onEdit, exp, fresh,
       </div>
       )}
 
-      <div className="on-light relative rounded-card rounded-tl-[10px] bg-card px-5.5 py-6 shadow-float">
+      <div className={cn('on-light relative rounded-card bg-card px-5.5 py-6 shadow-float', !panel.skillsOnly && 'rounded-tl-[10px]')}>
         {edits ? (
           // Another job, as it stands. Each part opens its own question; what is missing says so in the same words as when it is asked.
           <div className="flex flex-col gap-1">
@@ -368,14 +395,46 @@ export function JobPanel({ panel, tabs, here, onShow, edits, onEdit, exp, fresh,
           </>
         )}
 
-        {picks.length ? (
-          <div className={cn('flex flex-col gap-5', (title || place || dates || lines.length > 0) && 'mt-5 border-t border-line/20 pt-4')}>
-            {picks.map((list) => (
-              <PickedList key={list.id} list={list} arrive={arrive} onChange={list.id === 'cv' ? undefined : change(list.id)} />
-            ))}
-            {/* Said once, under all the lists. Skills ticked for the CV are not "for later". */}
-            {spot === 'skills' && !leads.length && picks[0]!.id !== 'cv' ? <p className="text-sm text-muted-foreground">{t('journey.picked_skills')}</p> : null}
+        {may ? (
+          <div data-may data-land={may.here ? 'skills' : undefined} data-line-here={may.here || undefined} className="mt-4">
+            {may.lines.length ? (
+              <>
+                <ul className="flex flex-col gap-2 text-muted-foreground">
+                  {may.lines.map((l) => (
+                    <li key={l.id} className="flex gap-2.5">
+                      <Mark as="quiet" />
+                      <span lang={lang} className="min-w-0 break-words">
+                        <span className={cn(lit.includes(l.id) && LIT)}>{l.text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2.5 text-sm text-muted-foreground">
+                  {may.more ? `${t('journey.panel_may_more', { n: may.more })} ` : null}
+                  {t('journey.panel_may')}
+                </p>
+              </>
+            ) : (
+              <Spot>{t('journey.panel_first')}</Spot>
+            )}
           </div>
+        ) : null}
+
+        {skills ? (
+          <section data-cv-skills data-land={skills.all ? 'skills' : undefined} data-line-here={skills.all || undefined} className={cn(!panel.skillsOnly && 'mt-6')}>
+            <h3 lang={lang} className="border-b-[1.5px] border-ink pb-1 font-sans text-[1.0625rem] leading-tight font-bold tracking-normal">
+              {skills.heading}
+            </h3>
+            {skills.heading !== t('journey.part_skills') ? <p className="mt-1 text-sm text-muted-foreground italic">{t('journey.part_skills')}</p> : null}
+            <div className="mt-2 flex flex-col gap-1.5">
+              {skills.lines.map((line) => {
+                const { choose } = line;
+                return <CvSkillLine key={line.id} line={line} fresh={lit} lang={lang} onChange={change(line.id)} onChoose={choose && !looking ? () => onEdit(choose) : undefined} />;
+              })}
+              {skills.lines.length ? null : <Spot inset>{t('journey.panel_skills_empty')}</Spot>}
+            </div>
+            {spot === 'skills' && skills.later && !skills.lines.some((l) => l.here && l.over) ? <p className="mt-3 text-sm text-muted-foreground">{t('journey.picked_skills')}</p> : null}
+          </section>
         ) : null}
         {leads.length ? (
           <div data-leads className="mt-5 border-t border-line/20 pt-4">
@@ -400,7 +459,7 @@ export function JobPanel({ panel, tabs, here, onShow, edits, onEdit, exp, fresh,
 export type PanelView = 'job' | 'cv';
 
 /** "This job" or "Full CV": two words, the one shown is underlined. */
-export function PanelSwitch({ view, paid, onView }: { view: PanelView; paid: boolean; onView: (view: PanelView) => void }) {
+export function PanelSwitch({ view, paid, skillsOnly, onView }: { view: PanelView; paid: boolean; skillsOnly: boolean; onView: (view: PanelView) => void }) {
   const t = useMarketT();
   return (
     <div role="group" aria-label={t('common.your_cv')} className="flex min-w-0 gap-5">
@@ -412,7 +471,7 @@ export function PanelSwitch({ view, paid, onView }: { view: PanelView; paid: boo
           onClick={() => onView(id)}
           className="group min-h-12 cursor-pointer rounded-sm text-base font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-pressed:text-foreground"
         >
-          <span className="border-b-2 border-transparent pb-1.5 group-aria-pressed:border-blurple-soft">{t(id === 'cv' ? 'journey.panel_full' : paid ? 'journey.panel_job' : 'journey.panel_exp')}</span>
+          <span className="border-b-2 border-transparent pb-1.5 group-aria-pressed:border-blurple-soft">{t(id === 'cv' ? 'journey.panel_full' : skillsOnly ? 'journey.part_skills' : paid ? 'journey.panel_job' : 'journey.panel_exp')}</span>
         </button>
       ))}
     </div>

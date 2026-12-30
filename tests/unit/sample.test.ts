@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { current } from '@/lib/journey/engine';
 import { STEPS } from '@/lib/journey/steps';
 import { sampleAt } from '@/lib/lab/sample';
+import { tooMany } from '@/lib/skills/best';
 
 describe('review links (/see)', () => {
   it('open the sample CV on the step asked for', () => {
@@ -31,5 +32,13 @@ describe('review links (/see)', () => {
     expect([topics.knowledge.length, topics.canDo.length, topics.countOn.length]).toEqual([0, 0, 0]);
     const sort = sampleAt('S2.5', 'ux-designer')!;
     expect([sort.knowledge.length, sort.canDo.length, sort.countOn.length]).toEqual([3, 2, 2]);
+  });
+
+  it('can open a pick list with more picks than the CV has room for', () => {
+    for (const job of ['ux-designer', 'support']) {
+      expect(tooMany(sampleAt('S2.4b', job, 1, true)!, 'tools'), job).toBe(true);
+      expect(tooMany(sampleAt('S2.4e', job, 1, true)!, 'topics'), job).toBe(true);
+      expect(tooMany(sampleAt('S2.4b', job)!, 'tools'), job).toBe(false);
+    }
   });
 });

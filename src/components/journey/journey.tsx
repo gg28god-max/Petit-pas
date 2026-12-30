@@ -245,13 +245,15 @@ export function Journey() {
     <JobPanel
       panel={looked ? jobCard(state, looked, state.settings.cvLocale, state.settings.market) : job}
       // The job asked about shows a pick at once, before it is saved.
-      tabs={state.experiences.length > 1 ? jobTabs(state, state.settings.cvLocale, state.settings.market).map((x) => (x.id === entry.itemId ? { ...x, tab: job.tab } : x)) : []}
+      step={looked ?? entry.key}
+      tabs={state.experiences.length > 1 && !job.skillsOnly ? jobTabs(state, state.settings.cvLocale, state.settings.market).map((x) => (x.id === entry.itemId ? { ...x, tab: job.tab } : x)) : []}
       here={entry.itemId}
       onShow={(id) => setLook({ id, now })}
       edits={looked ? jobEdits(state, looked) : undefined}
       onEdit={(stepId) => {
         setCvOpen(false);
-        if (looked) nav.go((d) => changeAnswer(d, stepId, looked));
+        const itemId = looked ?? entry.itemId;
+        if (itemId) nav.go((d) => changeAnswer(d, stepId, itemId));
       }}
       exp={state.experiences.find((e) => e.id === (looked ?? entry.itemId))}
       fresh={looked ? [] : (news?.keys ?? [])}
@@ -259,7 +261,7 @@ export function Journey() {
       live={live}
     />
   ) : null;
-  const switcher = job ? <PanelSwitch view={panelView} paid={job.paid} onView={setPanelView} /> : null;
+  const switcher = job ? <PanelSwitch view={panelView} paid={job.paid} skillsOnly={job.skillsOnly} onView={setPanelView} /> : null;
 
   return (
     <div

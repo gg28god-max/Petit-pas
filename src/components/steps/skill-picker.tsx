@@ -11,6 +11,7 @@ import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import type { Lang, PickGroup } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
+import { bestMax, picksOf, tooMany } from '@/lib/skills/best';
 import { skillOf } from '@/lib/skills/infer';
 import { cleanOwn, nextOwnId, OWN_MAX, searchSkills } from '@/lib/skills/search';
 import { useSound } from '@/lib/sound/use-sound';
@@ -80,7 +81,11 @@ export function SkillPicker({
     return skill ? say(skill.name) : '';
   };
   const visible = [...added, ...listed];
-  useDraft({ skills: visible.filter((id) => picked.includes(id)).map(name) });
+  useDraft({ skills: picked, own });
+  // More than the CV has room for: said at once, so the question about the best ones is no surprise.
+  const kind = prefix === 'h.' ? 'tools' : 'topics';
+  const asPicked = { ...state, toolPicks: picked.filter((id) => !id.startsWith('k.')), knowledge: picked.filter((id) => id.startsWith('k.')), ownTools: own };
+  const many = tooMany(asPicked, kind) && !picksOf(state, kind).some((id) => state.best.includes(id));
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   /** From the search box: picks it, and shows where it went. */
@@ -103,7 +108,7 @@ export function SkillPicker({
       {...frame}
       question={question}
       hint={hint}
-      note={visible.some((id) => picked.includes(id)) ? t('journey.picked_skills') : undefined}
+      note={visible.some((id) => picked.includes(id)) ? (many ? t('journey.picked_many', { n: picksOf(asPicked, kind).length, max: bestMax(asPicked, kind) }) : t('journey.picked_skills')) : undefined}
       ways={
         // Only takes back what is on this screen: picks from another job stay.
         <Button variant="ghost" size="sm" onClick={() => save(picked.filter((id) => !visible.includes(id)))}>

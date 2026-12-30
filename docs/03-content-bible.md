@@ -262,22 +262,23 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | panel_first | Your first task goes here | Votre première tâche ira ici |
 | panel_next | Your next task goes here | Votre prochaine tâche ira ici |
 | panel_room | Room for {n} more after this | Encore de la place pour {n} après celle-ci |
-| panel_tools | Tools you've used | Outils que vous avez utilisés |
-| panel_topics | Topics you know | Sujets que vous connaissez |
-| panel_can | Things you can do | Ce que vous savez faire |
-| panel_strong | What people count on you for | Ce qu'on apprécie chez vous |
-| panel_best_tools | Your best tools | Vos meilleurs outils |
-| panel_best_topics | Topics you know best | Sujets que vous connaissez le mieux |
-| panel_cv | Skills for your CV | Compétences pour votre CV |
 | panel_tabs | Your experiences | Vos expériences |
 | panel_new | New | Nouvelle |
 | panel_change | Change | Modifier |
 | panel_tasks | Your tasks | Vos tâches |
 | save_return | Save and go back | Enregistrer et revenir |
 | panel_skills_empty | Your picks go here | Vos choix iront ici |
+| panel_places | {n} of {max} places | {n, plural, one {# place} other {# places}} sur {max} |
+| panel_places_full | Full: {max} of {max} places | Complet : {max} places sur {max} |
+| panel_mix | You picked {n}. This is a mix of {max}. We keep the others. | Vous en avez choisi {n}. Voici un mélange de {max}. Nous gardons les autres. |
+| panel_kept | You picked {n}. These are the ones you chose. We keep the others. | Vous en avez choisi {n}. Voici ceux que vous avez retenus. Nous gardons les autres. |
+| panel_choose_best | Choose your {max} | Choisir vos {max} |
+| panel_may | Next, you say which ones you really did. | Ensuite, vous direz lesquelles vous avez vraiment faites. |
+| panel_may_more | And {n} more. | Et {n} de plus. |
 | picked_world | This helps us suggest tasks. You choose which ones go on your CV. | Cela nous aide à proposer des tâches. Vous choisirez celles qui iront sur votre CV. |
 | picked_can | We'll ask about these tasks first. You choose which ones go on your CV. | Nous commencerons par ces tâches. Vous choisirez celles qui iront sur votre CV. |
 | picked_skills | We'll keep these. Later, you choose what goes on your CV. | Nous les gardons. Plus tard, vous choisirez ce qui ira sur votre CV. |
+| picked_many | You picked {n}. Your CV has room for {max}. You'll choose your best later. | Vous en avez choisi {n}. Votre CV a de la place pour {max}. Vous choisirez les meilleurs plus tard. |
 | both_optional | Both are optional. | Les deux sont facultatifs. |
 | next_skills | Your skills | Vos compétences |
 | next_did | What you did there | Ce que vous y avez fait |
@@ -650,8 +651,8 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.4o | Where and when did you do this activity? / Où et quand avez-vous fait cette activité ? | The same question, for something else |
 | S2.4b | Which tools have you used? / Quels outils avez-vous déjà utilisés ? | Only with a role kit: the kit's tool groups (section 8.7), one open at a time, as many as they like. The search box finds every tool in sections 10.2 and 10.6, and takes a tool we don't have |
 | S2.4e | What have you learned about? / Quels sujets connaissez-vous un peu ? | Only with a role kit: the kit's topic groups (section 8.7), as many as they like. Comes right after S2.4b |
-| S2.4f | Which tools are your best? / Quels sont vos meilleurs outils ? | Asked at S3.4b, after all the jobs, and only with more tools picked than the CV has room for: those tools, up to 8 with one job or 6 with more, and "Suggest for me" |
-| S2.4g | Which topics do you know best? / Quels sujets connaissez-vous le mieux ? | Asked at S3.5e, after all the jobs, and only with more topics picked than the CV has room for: those topics, up to 8 with one job, 6 with two or 4 with more, and "Suggest for me" |
+| S2.4f | Which tools are your best? / Quels sont vos meilleurs outils ? | Asked at S3.4b, after all the jobs, or here from "Choose your 8" in the live panel (R-113), and only with more tools picked than the CV has room for: those tools, up to 8 with one job or 6 with more, and "Suggest for me" |
+| S2.4g | Which topics do you know best? / Quels sujets connaissez-vous le mieux ? | Asked at S3.5e, after all the jobs, or here from "Choose your 8" in the live panel (R-113), and only with more topics picked than the CV has room for: those topics, up to 8 with one job, 6 with two or 4 with more, and "Suggest for me" |
 | S2.4c | What can you do, even a little? / Que savez-vous faire, même un peu ? | Only with a role kit: the sentences in section 8.7, plus "I'm not sure" |
 | S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
 | S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck. After a round, with cards left: `missed_title`, `missed_hint` and the titles of the "I'm stuck" scenes that still have new cards, at most four (R-106) |

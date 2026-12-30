@@ -1,7 +1,7 @@
 import { placeKnown } from './kinds';
 import type { LessonId } from '@/content/types';
 import { asksKitSkills, asksStrengths, kitForRole, kitOf, knowledgeOptions, toolsAnswered, topicsAnswered } from '@/lib/kits';
-import { asksBest, bestOf, tooMany } from '@/lib/skills/best';
+import { asksBest, bestOf, choosingNow, choseEarly, tooMany } from '@/lib/skills/best';
 import type { CvState } from '@/store/schema';
 
 // The journey as data (SDD section 9.1). Order follows PRD section 5.2, lessons placed as in SDD 9.1.
@@ -100,9 +100,9 @@ export const ALL_STEPS: StepDef[] = [
   // "Your skills" (R-77), with a role kit: know, can do, be. Then the cards follow what was picked.
   { id: 'S2.4b', stage: 2, kind: 'pickTools', per: 'experience', when: asksKitSkills },
   { id: 'S2.4e', stage: 2, kind: 'pickTopics', per: 'experience', when: asksKitSkills },
-  // The best ones for the CV (R-78). Asked at S3.4b and S3.5e, once all the jobs are in; here only for a job added or opened again after that.
-  { id: 'S2.4f', stage: 2, kind: 'bestTools', per: 'experience', when: (s, i) => asksBest(s, i, 'tools') },
-  { id: 'S2.4g', stage: 2, kind: 'bestTopics', per: 'experience', when: (s, i) => asksBest(s, i, 'topics') },
+  // The best ones for the CV (R-78). Asked at S3.4b and S3.5e, once all the jobs are in; here only for a job added or opened again after that, or from the live panel (R-113).
+  { id: 'S2.4f', stage: 2, kind: 'bestTools', per: 'experience', when: (s, i) => asksBest(s, i, 'tools') || choosingNow(s, i, 'tools') },
+  { id: 'S2.4g', stage: 2, kind: 'bestTopics', per: 'experience', when: (s, i) => asksBest(s, i, 'topics') || choosingNow(s, i, 'topics') },
   { id: 'S2.4c', stage: 2, kind: 'pickCan', per: 'experience', when: asksKitSkills },
   { id: 'S2.4d', stage: 2, kind: 'pickStrong', per: 'experience', when: asksStrengths },
   { ...lesson('L4', 2, first), per: 'experience' },
@@ -122,11 +122,11 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S3.3', stage: 3, kind: 'scenario', scenario: 2, when: noKit },
   { id: 'S3.4', stage: 3, kind: 'toolGrid', when: (s) => !toolsAnswered(s) },
   // Every job is in, so the app knows how much room the CV has (R-78). Only when there are more picks than that.
-  { id: 'S3.4b', stage: 3, kind: 'bestTools', when: (s) => tooMany(s, 'tools') },
+  { id: 'S3.4b', stage: 3, kind: 'bestTools', when: (s) => tooMany(s, 'tools') && !choseEarly(s, 'tools') },
   { id: 'S3.5', stage: 3, kind: 'toolLadder', when: (s) => bestOf(s, 'tools').length > 0 },
   // With a role kit (R-76): tools, then knowledge (unless they were picked at S2.4b and S2.4e), then the kit's two situations.
   { id: 'S3.5b', stage: 3, kind: 'knowledge', when: (s) => !topicsAnswered(s) && knowledgeOptions(s).length > 0 },
-  { id: 'S3.5e', stage: 3, kind: 'bestTopics', when: (s) => tooMany(s, 'topics') },
+  { id: 'S3.5e', stage: 3, kind: 'bestTopics', when: (s) => tooMany(s, 'topics') && !choseEarly(s, 'topics') },
   { id: 'S3.5c', stage: 3, kind: 'scenario', scenario: 0, when: hasKit },
   { id: 'S3.5d', stage: 3, kind: 'scenario', scenario: 1, when: hasKit },
   { id: 'S3.6', stage: 3, kind: 'skillList' },

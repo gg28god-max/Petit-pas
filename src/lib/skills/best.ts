@@ -1,5 +1,5 @@
 import { skills } from '@/content/generated/skills';
-import { asksKitSkills, kitForRole, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
+import { asksKitSkills, kitForRole, picksHere, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
 // "Pick your best" (PRD R-78). People tap as many tools and topics as they like; then, once all their jobs are in,
@@ -106,4 +106,20 @@ export function saveBest(d: CvState, kind: BestKind, ids: readonly string[]): vo
     if (found) found.status = 'added';
     else d.skills.push({ skillId: id, status: 'added', order: Math.max(-1, ...d.skills.map((x) => x.order)) + 1 });
   }
+}
+
+const CHOOSE: Record<BestKind, string> = { tools: 'S2.4f', topics: 'S2.4g' };
+export const chooseStep = (kind: BestKind): string => CHOOSE[kind];
+
+/** "Choose your 8" was pressed in the live panel (R-113): the question is open now, before stage 3. */
+export const choosingNow = (s: CvState, index: number, kind: BestKind): boolean =>
+  Boolean(s.progress.fix) && s.progress.cursor.stepId === CHOOSE[kind] && s.progress.cursor.itemId === s.experiences[index]?.id && tooMany(s, kind);
+
+/** Chosen that way already, and no later job added tools or topics since: stage 3 doesn't ask again. */
+export function choseEarly(s: CvState, kind: BestKind): boolean {
+  if (!picksOf(s, kind).some((id) => s.best.includes(id))) return false;
+  const at = s.experiences.findLastIndex((e) => s.progress.completed.includes(`${CHOOSE[kind]}#${e.id}`));
+  if (at === -1) return false;
+  const before = new Set(s.experiences.slice(0, at + 1).flatMap((_, i) => picksHere(s, i, kind)));
+  return s.experiences.every((_, i) => i <= at || picksHere(s, i, kind).every((id) => before.has(id)));
 }

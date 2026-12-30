@@ -131,8 +131,10 @@ export function introText(state: CvState, lang: Lang, market: Market, variant = 
   return typo(sentences.join(' '), lang, market);
 }
 
-function skillsLines(state: CvState, lang: Lang, market: Market): CvLine[] {
-  const chosen = chosenSkills(state);
+export type SkillKind = 'hard' | 'knowledge' | 'soft';
+
+/** The CV's three skill lines, name by name. The live panel shows them while they are being picked (R-113). */
+export function skillNames(state: CvState, chosen: readonly string[], lang: Lang, market: Market): Array<{ kind: SkillKind; label: string; names: Array<{ id: string; text: string }> }> {
   const basics = new Set(state.tools.filter((t) => t.ladder === 'help').map((t) => t.skillId));
   const name = (id: string, first: boolean) => {
     const s = skillOf(state, id);
@@ -141,15 +143,21 @@ function skillsLines(state: CvState, lang: Lang, market: Market): CvLine[] {
     if (lang === 'fr' && !s.proper && !first) n = n.charAt(0).toLocaleLowerCase('fr') + n.slice(1);
     return basics.has(id) ? `${n} ${messages[lang].journey.basics}` : n;
   };
-  const prefix = { hard: 'h.', knowledge: 'k.', soft: 's.' };
-  const line = (kind: keyof typeof prefix) => {
-    const ids = chosen.filter((id) => id.startsWith(prefix[kind]));
-    if (ids.length === 0) return [];
-    const list = ids.map((id, i) => name(id, i === 0 && lang === 'en')).join(', ');
-    return [{ key: kind, text: typo(`${pick(skillLabels[kind], lang, market)} ${list}`, lang, market) }];
-  };
-  return [...line('hard'), ...line('knowledge'), ...line('soft')];
+  const prefix: Record<SkillKind, string> = { hard: 'h.', knowledge: 'k.', soft: 's.' };
+  return (['hard', 'knowledge', 'soft'] as const).map((kind) => ({
+    kind,
+    label: typo(pick(skillLabels[kind], lang, market), lang, market),
+    names: chosen.filter((id) => id.startsWith(prefix[kind])).map((id, i) => ({ id, text: name(id, i === 0 && lang === 'en') })),
+  }));
 }
+
+const skillsLines = (state: CvState, lang: Lang, market: Market): CvLine[] =>
+  skillNames(state, chosenSkills(state), lang, market)
+    .filter((line) => line.names.length > 0)
+    .map(({ kind, label, names }) => ({ key: kind, text: typo(`${label} ${names.map((n) => n.text).join(', ')}`, lang, market) }));
+
+/** The CV's own heading for its skills. */
+export const skillsHeading = (lang: Lang, market: Market): string => word('h_skills', lang, market);
 
 function languageLines(state: CvState, lang: Lang, market: Market): CvLine[] {
   if (state.languages.length < 2) return [];

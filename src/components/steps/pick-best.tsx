@@ -25,7 +25,7 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
   const full = best.length >= max;
   const items = inGroupOrder(state, kind).map((id) => ({ id, label: say(skillOf(state, id)!.name) }));
 
-  useDraft({ skills: items.filter((x) => best.includes(x.id)).map((x) => x.label) });
+  useDraft({ skills: best });
   useKeep((d) => saveBest(d, kind, best));
 
   return (

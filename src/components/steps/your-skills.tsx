@@ -118,8 +118,7 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
   });
   const [picked, setPicked] = useState<string[]>(state.canDo);
   const own = (id: string) => lines.some((l) => l.id === id);
-  const say = useSay();
-  useDraft({ canDo: picked, skills: lines.filter((l) => picked.includes(l.id)).map((l) => say(l.text)) });
+  useDraft({ canDo: picked });
   useKeep((d) => void (d.canDo = picked));
   const save = (ids: string[]) => nav.finish((d) => void (d.canDo = ids));
   return (
@@ -150,8 +149,7 @@ export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
   const first = kit?.strengths ?? [];
   const lines = [...first.map((id) => skillById.get(id)!), ...peopleSkills.filter((s) => !first.includes(s.id))].map((s) => ({ id: s.id, text: s.says!, skill: s.id }));
   const [picked, setPicked] = useState<string[]>(state.countOn);
-  const say = useSay();
-  useDraft({ skills: picked.map((id) => say(skillById.get(id)!.name)) });
+  useDraft({ skills: picked });
   useKeep((d) => void (d.countOn = picked));
   const save = (ids: string[]) =>
     nav.finish((d: CvState) => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { kits } from '@/content/generated/kits';
-import { blankExperience, skip } from '@/lib/journey/actions';
-import { timeline } from '@/lib/journey/engine';
+import { blankExperience, changeAnswer, finish, goBack, skip } from '@/lib/journey/actions';
+import { current, timeline } from '@/lib/journey/engine';
 import { bestMax, bestOf, chosenBest, saveBest, skillsMax, suggestBest } from '@/lib/skills/best';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample } from '@/lib/skills/infer';
 import { CvState, defaultState } from '@/store/schema';
@@ -182,6 +182,37 @@ describe('pick your best (R-78)', () => {
     s.toolPicks = [...s.toolPicks, ux[0]!];
     expect(timeline(s).filter((e) => e.def.id === 'S2.4f').map((e) => e.itemId)).toEqual(['job0', 'job1']);
     expect(chosenBest(s, 'tools')).toEqual(s.best.filter((id) => s.toolPicks.includes(id)));
+  });
+
+  it('can be opened early from the live panel, and is not asked twice (R-113)', () => {
+    const s = person('software-dev');
+    s.toolPicks = TOOLS;
+    expect(ids(s)).not.toContain('S2.4f');
+    s.progress.cursor = { stepId: 'S2.4b', itemId: 'job0' };
+    changeAnswer(s, 'S2.4f', 'job0');
+    expect(current(s)).toMatchObject({ def: { id: 'S2.4f' }, itemId: 'job0' });
+    s.best = TOOLS.slice(0, 5);
+    finish(s);
+    expect(current(s)).toMatchObject({ def: { id: 'S2.4b' }, itemId: 'job0' });
+    expect(ids(s)).not.toContain('S2.4f');
+    expect(ids(s)).not.toContain('S3.4b');
+    expect(bestOf(s, 'tools')).toHaveLength(5);
+
+    // A later job adds a tool: there is something new to choose, so stage 3 asks.
+    s.experiences.push({ ...blankExperience('job1'), decks: ['office'], roleId: 'ux-designer' });
+    expect(ids(s)).not.toContain('S3.4b');
+    s.toolPicks = [...s.toolPicks, kits.find((k) => k.id === 'ux')!.tools[0]!.skills.find((id) => !dev.tools.some((g) => g.skills.includes(id)))!];
+    expect(ids(s)).toContain('S3.4b');
+  });
+
+  it('opened early and left without choosing, it is still asked later', () => {
+    const s = person('software-dev');
+    s.toolPicks = TOOLS;
+    s.progress.cursor = { stepId: 'S2.4b', itemId: 'job0' };
+    changeAnswer(s, 'S2.4f', 'job0');
+    goBack(s);
+    expect(current(s).def.id).toBe('S2.4b');
+    expect(ids(s)).toContain('S3.4b');
   });
 
   it('leaves out a saved tool the app no longer has', () => {

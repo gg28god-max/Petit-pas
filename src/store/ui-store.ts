@@ -1,13 +1,15 @@
 'use client';
 
 import { create } from 'zustand';
+import type { CvState } from './schema';
 
 // Runtime-only state: never saved.
 export type NoticeId = 'notice_private' | 'notice_full' | 'notice_other_tab' | 'notice_broken' | 'notice_safari';
 
 export type Draft = {
   worlds?: string[]; // S2.2
-  skills?: string[]; // S2.4b to S2.4g: names, in the language of the app
+  skills?: string[]; // S2.4b, S2.4e: every tool and topic picked. S2.4d, and "pick your best": the ones chosen
+  own?: CvState['ownTools']; // S2.4b: tools typed on this screen
   canDo?: string[]; // S2.4c
   card?: string; // S2.6: the task getting its details
 };

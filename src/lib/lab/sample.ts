@@ -7,8 +7,8 @@ import { CvState, type CvState as State } from '@/store/schema';
 /** Sample jobs in "Computers and technology"; the others are in "Art, design and media". */
 const TECH = new Set(['support', 'webdev', 'software-dev', 'qa-tester', 'data-analyst']);
 
-/** A sample CV opened on one step, so a review link shows a change at once. `job` is a role with its own skills: "support", "ux-designer". `jobs`: how many of them. */
-export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
+/** A sample CV opened on one step, so a review link shows a change at once. `job` is a role with its own skills: "support", "ux-designer". `jobs`: how many of them. `full`: more tools or topics already picked than the CV has room for. */
+export function sampleAt(stepId: string, job?: string, jobs = 1, full = false): State | null {
   const def = ALL_STEPS.find((d) => d.id === stepId);
   const kit = kitForRole(job);
   if (!def || (job && !kit)) return null;
@@ -33,6 +33,8 @@ export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
     const answered = (id: string) => def.stage === 2 && ALL_STEPS.findIndex((d) => d.id === id) < ALL_STEPS.indexOf(def);
     if (answered('S2.4b')) s.toolPicks = kit.tools.flatMap((g) => g.skills.slice(0, 1)).slice(0, 5);
     if (answered('S2.4e')) s.knowledge = kit.topics.flatMap((g) => g.skills.slice(0, 1)).slice(0, 3);
+    if (full && stepId === 'S2.4b') s.toolPicks = kit.tools.flatMap((g) => g.skills.slice(0, 3)).slice(0, 12);
+    if (full && stepId === 'S2.4e') s.knowledge = kit.topics.flatMap((g) => g.skills.slice(0, 4)).slice(0, 12);
     s.canDo = answered('S2.4c') ? kit.cards.slice(0, 2) : [];
     s.countOn = answered('S2.4d') ? kit.strengths.slice(0, 2) : [];
     if (stepId.startsWith('S2.4')) Object.assign(s.experiences.at(def.per === 'experience' ? -1 : 0)!, { cards: [], rounds: 1, sortDone: false });

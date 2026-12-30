@@ -1,5 +1,4 @@
-import { canDo as sentences } from '@/content/generated/kits';
-import type { Lang, Market, T } from '@/content/types';
+import type { Lang, Market } from '@/content/types';
 import { cardFor } from '@/lib/cards';
 import { timeline, visibleCards, type Entry } from '@/lib/journey/engine';
 import { choiceOf, type Choice } from '@/lib/journey/kinds';
@@ -9,10 +8,11 @@ import { ALL_STEPS, type StepKind } from '@/lib/journey/steps';
 import type { CvState } from '@/store/schema';
 import type { Draft } from '@/store/ui-store';
 import { asksStrengths, kitForRole, picksHere } from '@/lib/kits';
-import { foundSkills, skillOf } from '@/lib/skills/infer';
+import { bestMax, bestOf, chooseStep, picksOf, tooMany } from '@/lib/skills/best';
 import type { SkillType } from '@/lib/skills/types';
 import { formatRange } from '@/lib/dates';
-import { experienceEntry } from './view';
+import { cardLine } from './line';
+import { experienceEntry, skillNames, skillsHeading } from './view';
 
 // The live panel (R-110): the job being built, beside its questions. What was picked is the tab of the paper, the words
 // already on the CV are on the paper, and one spot is lit: where the next answer goes.
@@ -20,16 +20,24 @@ import { experienceEntry } from './view';
 /** The lit spot. */
 export type Spot = 'pick' | 'title' | 'where' | 'task' | 'line' | 'skills' | null;
 
-/** One list of picks: what the person said they used, know or can do, under a name that says which. */
-export type PickList = {
-  id: 'tools' | 'topics' | 'can' | 'strong' | 'cv';
-  heading: 'panel_tools' | 'panel_topics' | 'panel_can' | 'panel_strong' | 'panel_best_tools' | 'panel_best_topics' | 'panel_cv';
-  /** The type of skill (R-89), for its small drawing. The skills for the CV can be of any type. */
-  type?: SkillType;
-  /** Names in the app's language, or texts to say in it. */
-  names: Array<string | T>;
+/** One of the CV's skill lines, as it will print, with what is picked so far (R-113). */
+export type SkillLine = {
+  id: 'tools' | 'topics' | 'strong';
+  /** The type of skill (R-89): its name in the app. */
+  type: SkillType;
+  /** In the language of the CV. */
+  label: string;
+  names: Array<{ id: string; text: string }>;
   /** Asked about on this screen. */
   here: boolean;
+  /** How many of the picks are in the line, how many the CV has room for, and how many were picked. */
+  shown: number;
+  max: number;
+  picked: number;
+  /** More picks than room. The line shows a mix, or the ones chosen. */
+  over: 'mix' | 'kept' | null;
+  /** The question that chooses the best ones, while its picks are being made. */
+  choose?: string;
 };
 
 export type JobPanel = {
@@ -47,8 +55,14 @@ export type JobPanel = {
   lineHere?: string;
   /** Tasks this job will be asked about first, as card IDs. */
   leads: string[];
-  /** Every pick made for this job, from the first question about skills to the end of the job. */
-  picks: PickList[];
+  /** The CV's Skills section, from the first question about skills to the end of the job. */
+  skills: { heading: string; lines: SkillLine[]; all: boolean; /** They choose what goes on the CV later, not here. */ later: boolean } | null;
+  /** What the "I can…" picks can become: CV lines, once the person says they really did them. */
+  may: { lines: Array<{ id: string; text: string }>; more: number; here: boolean } | null;
+  /** The picks of this screen, to tell which one is new. Null while the screen opens. */
+  picked: string[] | null;
+  /** Stage 3 is about the person, not about one job: only the Skills section. */
+  skillsOnly: boolean;
   /** Lines the CV still has room for after the lit one. */
   room: number;
 };
@@ -76,43 +90,80 @@ const SPOTS: Partial<Record<StepKind, Spot>> = {
   levelUp: 'line',
 };
 
-/** While the job title, the place and the "I can…" sentences are asked, the panel says which tasks they lead to. */
-const LEADING = new Set<StepKind>(['world', 'role', 'placeDates', 'pickCan']);
+/** While the job title and the place are asked, the panel says which tasks they lead to. */
+const LEADING = new Set<StepKind>(['world', 'role', 'placeDates']);
 const BEFORE_WHERE = new Set<StepKind>(['kind', 'world', 'role']);
 
-const LIST_HERE: Partial<Record<StepKind, PickList['id']>> = {
+const LINE_HERE: Partial<Record<StepKind, SkillLine['id']>> = {
   pickTools: 'tools',
   bestTools: 'tools',
   pickTopics: 'topics',
   bestTopics: 'topics',
-  pickCan: 'can',
   pickStrong: 'strong',
-  flip: 'cv',
 };
+const STRONG = 3;
+const LINE_KIND = { tools: 'hard', topics: 'knowledge', strong: 'soft' } as const;
+const LINE_TYPE = { tools: 'practical', topics: 'knowledge', strong: 'personal' } as const;
 
-/** What was picked stays in the panel, each list under its own name. The list asked about now is there even when it is empty. */
-function pickLists(state: CvState, entry: Entry, draft?: Draft | null): PickList[] {
-  const kind = entry.def.kind;
+/** The state as it will be once what is on the screen is saved. */
+function withDraft(state: CvState, kind: StepKind, draft?: Draft | null): CvState {
+  const ids = draft?.skills;
+  if (!ids) return state;
+  if (kind === 'pickStrong') return { ...state, countOn: ids };
+  if (LINE_HERE[kind] && !kind.startsWith('best')) return { ...state, toolPicks: ids.filter((id) => !id.startsWith('k.')), knowledge: ids.filter((id) => id.startsWith('k.')), ownTools: draft.own ?? state.ownTools };
+  return state;
+}
+
+/**
+ * The Skills section as the CV will print it: the picks, and what is on the CV already. It is the same section for every
+ * job, so the places left are counted for the whole CV. Nothing here is saved: the person still says yes in stage 3.
+ */
+function skillsPart(state: CvState, entry: Entry, lang: Lang, market: Market, draft?: Draft | null): JobPanel['skills'] {
+  const { kind, stage } = entry.def;
   const index = state.experiences.findIndex((e) => e.id === entry.itemId);
-  const exp = state.experiences[index];
-  /** A skill has a name; an "I can…" pick is a card, and shows as its sentence. */
-  const nameOf = (id: string) => skillOf(state, id)?.name ?? sentences.find((c) => c.card === id)?.text;
-  const kitCards = [...(kitForRole(exp?.roleId)?.cards ?? []), ...(kitForRole(exp?.roleId)?.more ?? [])];
-  const added = new Set(state.skills.filter((s) => s.status === 'added').map((s) => s.skillId));
-  const lists: Array<Pick<PickList, 'id' | 'heading' | 'type'> & { ids: string[] }> = [
-    { id: 'cv', heading: 'panel_cv', ids: kind === 'flip' && exp ? foundSkills(state, exp.id).filter((id) => added.has(id)) : [] },
-    { id: 'tools', heading: kind === 'bestTools' ? 'panel_best_tools' : 'panel_tools', type: 'practical', ids: picksHere(state, index, 'tools') },
-    { id: 'topics', heading: kind === 'bestTopics' ? 'panel_best_topics' : 'panel_topics', type: 'knowledge', ids: picksHere(state, index, 'topics') },
-    { id: 'can', heading: 'panel_can', type: 'practical', ids: kitCards.filter((id) => state.canDo.includes(id)) },
-    { id: 'strong', heading: 'panel_strong', type: 'personal', ids: asksStrengths(state, index) ? state.countOn : [] },
-  ];
-  return lists
-    .map(({ ids, ...list }) => {
-      const here = LIST_HERE[kind] === list.id;
-      const names: Array<string | T> = here && draft?.skills ? draft.skills : [...new Set(ids)].flatMap((id) => nameOf(id) ?? []);
-      return { ...list, here, names: [...new Set(names)] };
-    })
-    .filter((l) => l.here || l.names.length > 0);
+  const s = withDraft(state, kind, draft);
+  const mine = picksHere(s, index, 'tools').length + picksHere(s, index, 'topics').length + (asksStrengths(s, index) ? s.countOn.length : 0);
+  if (stage !== 3 && !LINE_HERE[kind] && kind !== 'flip' && !mine) return null;
+
+  const added = [...s.skills].sort((a, b) => a.order - b.order).filter((x) => x.status === 'added').map((x) => x.skillId);
+  const declined = new Set(s.skills.filter((x) => x.status !== 'added').map((x) => x.skillId));
+  const line = (id: SkillLine['id']) => {
+    const here = LINE_HERE[kind] === id;
+    if (id === 'strong') return { id, here, picks: s.countOn, shown: s.countOn, max: STRONG, over: null };
+    const picks = picksOf(s, id);
+    const choosing = here && kind.startsWith('best');
+    const over = !choosing && tooMany(s, id) ? (picks.some((x) => s.best.includes(x)) ? ('kept' as const) : ('mix' as const)) : null;
+    const choose = over && here && stage === 2 && !s.progress.fix ? chooseStep(id) : undefined;
+    return { id, here, picks, shown: choosing ? (draft?.skills ?? []) : bestOf(s, id), max: bestMax(s, id), over, choose };
+  };
+  const lines = (['tools', 'topics', 'strong'] as const).map(line).map(({ picks, shown, ...rest }) => {
+    const prefix = rest.id === 'tools' ? 'h.' : rest.id === 'topics' ? 'k.' : 's.';
+    const ids = [...shown.filter((id) => !declined.has(id) || rest.here), ...added.filter((id) => id.startsWith(prefix) && !picks.includes(id))];
+    const { label, names } = skillNames(s, ids, lang, market).find((x) => x.kind === LINE_KIND[rest.id])!;
+    return { ...rest, type: LINE_TYPE[rest.id], label, names, shown: shown.length, picked: picks.length };
+  });
+  return { heading: skillsHeading(lang, market), lines: lines.filter((l) => l.here || l.names.length > 0), all: kind === 'flip', later: stage !== 3 && kind !== 'flip' && !kind.startsWith('best') };
+}
+
+const MAY = 3;
+
+/** "I can sketch a screen" → "Sketched screen layouts before development": where those picks lead, before the cards ask about them. */
+function mayPart(state: CvState, entry: Entry, lang: Lang, market: Market, draft?: Draft | null): JobPanel['may'] {
+  const { kind } = entry.def;
+  const here = kind === 'pickCan';
+  const exp = state.experiences.find((e) => e.id === entry.itemId);
+  if (!exp || !(here || kind === 'pickStrong')) return null;
+  const kit = kitForRole(exp.roleId);
+  const cards = new Set([...(kit?.cards ?? []), ...(kit?.more ?? [])]);
+  const lines = (draft?.canDo ?? state.canDo)
+    .filter((id) => cards.has(id) && !exp.cards.some((c) => c.cardId === id))
+    .flatMap((id) => {
+      const card = cardFor(exp, id);
+      return card ? [{ id, text: cardLine(card, { lang, market, picks: {}, present: exp.current }) }] : [];
+    });
+  if (!here && !lines.length) return null;
+  const show = here ? lines.length : MAY;
+  return { lines: lines.slice(0, show), more: Math.max(0, lines.length - show), here };
 }
 
 export function jobPanel(state: CvState, entry: Entry, lang: Lang, market: Market, draft?: Draft | null): JobPanel {
@@ -146,7 +197,10 @@ export function jobPanel(state: CvState, entry: Entry, lang: Lang, market: Marke
     thenWhere: BEFORE_WHERE.has(kind) && !place && !dates,
     lineHere: kind === 'levelUp' ? draft?.card : undefined,
     leads: leads.filter((id) => cardFor(exp, id)),
-    picks: pickLists(state, entry, draft),
+    skills: skillsPart(state, entry, lang, market, draft),
+    may: mayPart(state, entry, lang, market, draft),
+    picked: kind === 'flip' ? state.skills.filter((x) => x.status === 'added').map((x) => x.skillId) : (draft?.canDo ?? draft?.skills ?? null),
+    skillsOnly: entry.def.stage === 3,
     room: Math.max(0, LINES - lines.length - 1),
   };
 }
@@ -167,7 +221,7 @@ export function jobCard(state: CvState, itemId: string, lang: Lang, market: Mark
 }
 
 /** The question behind each part of a job, so one answer can be changed from its tab. Only questions this job has. */
-export type JobEdits = Partial<Record<'title' | 'where' | 'lines' | 'more' | Exclude<PickList['id'], 'cv'>, string>>;
+export type JobEdits = Partial<Record<'title' | 'where' | 'lines' | 'more' | SkillLine['id'], string>>;
 
 export function jobEdits(state: CvState, itemId: string): JobEdits {
   const exp = state.experiences.find((e) => e.id === itemId);
@@ -182,7 +236,6 @@ export function jobEdits(state: CvState, itemId: string): JobEdits {
     more: step('S2.5'),
     tools: step('S2.4b'),
     topics: step('S2.4e'),
-    can: step('S2.4c'),
     strong: step('S2.4d'),
   };
 }
