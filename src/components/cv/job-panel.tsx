@@ -1,13 +1,14 @@
 'use client';
 
 import { Check } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
+import { SkillArt } from '@/components/icons/skill-art';
 import { CHOICE_ICONS, WORLD_ICONS } from '@/components/steps/experience';
 import { useSay } from '@/components/steps/say';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor } from '@/lib/cards';
-import type { JobPanel as Panel } from '@/lib/cv/job-panel';
+import type { JobPanel as Panel, PickList } from '@/lib/cv/job-panel';
 import { cn } from '@/lib/utils';
 import type { Experience } from '@/store/schema';
 
@@ -37,9 +38,9 @@ function Mark({ as }: { as: 'fresh' | 'here' | 'dot' | 'quiet' }) {
 }
 
 /** The one lit spot: where the next answer goes. */
-function Spot({ children, land = 'spot', big, lang }: { children: ReactNode; land?: string; big?: boolean; lang?: string }) {
+function Spot({ children, big, inset, lang }: { children: ReactNode; big?: boolean; inset?: boolean; lang?: string }) {
   return (
-    <div data-land={land} data-spot className={cn('-mx-3 flex gap-2.5 rounded-control bg-lilac-tint px-3 py-2.5 font-semibold text-blurple-dark', big && 'text-lg leading-snug')}>
+    <div data-land="spot" data-spot className={cn('flex gap-2.5 rounded-control bg-lilac-tint px-3 py-2.5 font-semibold text-blurple-dark', !inset && '-mx-3', big && 'text-lg leading-snug')}>
       <Mark as="here" />
       <span lang={lang} className="min-w-0 break-words">
         {children}
@@ -48,15 +49,52 @@ function Spot({ children, land = 'spot', big, lang }: { children: ReactNode; lan
   );
 }
 
+/** One list of picks under its own name, with the small drawing of its type of skill. */
+function PickedList({ list, arrive }: { list: PickList; arrive: string | false }) {
+  const t = useMarketT();
+  const say = useSay();
+  return (
+    <section data-picks={list.id} data-land={list.here ? 'skills' : undefined} data-list-here={list.here || undefined} className="-mx-3 -my-2 rounded-control px-3 py-2">
+      <h3 className="mb-2 flex items-center gap-2 font-sans text-[0.9375rem] leading-snug font-semibold tracking-normal">
+        {list.type ? <SkillArt type={list.type} className="size-5" /> : null}
+        {t(`journey.${list.heading}`)}
+      </h3>
+      {list.names.length && list.id === 'can' ? (
+        // Whole sentences, so every tap shows: two of them can lead to the same skill.
+        <ul className="flex flex-col gap-1.5">
+          {list.names.map((n) => {
+            const text = typeof n === 'string' ? n : say(n);
+            return (
+              <li key={text} className={cn('flex gap-2.5', arrive)}>
+                <Mark as="dot" />
+                <span className="min-w-0">{text}</span>
+              </li>
+            );
+          })}
+        </ul>
+      ) : list.names.length ? (
+        <ul className="flex flex-wrap gap-1.5">
+          {list.names.map((n) => {
+            const name = typeof n === 'string' ? n : say(n);
+            return (
+              <li key={name} className={cn('rounded-lg bg-lilac-tint px-2.5 py-1 text-sm font-semibold text-blurple-dark', arrive)}>
+                {name}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <Spot inset>{t('journey.panel_skills_empty')}</Spot>
+      )}
+    </section>
+  );
+}
+
 type JobPanelProps = {
   panel: Panel;
   exp?: Experience;
   /** Keys of the words the last answer wrote (R-109). */
   fresh: readonly string[];
-  /** Names picked on this screen, or ticked for the CV. */
-  skills: string[];
-  /** These skills are on the CV already, not only kept for later. */
-  skillsOnCv: boolean;
   /** The language of the CV. */
   lang: string;
   live: boolean;
@@ -67,17 +105,30 @@ type JobPanelProps = {
  * clearly belongs to that pick. The words are the CV's own; one spot is lit, where the next answer goes; a green check
  * marks what the last answer wrote.
  */
-export function JobPanel({ panel, exp, fresh, skills, skillsOnCv, lang, live }: JobPanelProps) {
+export function JobPanel({ panel, exp, fresh, lang, live }: JobPanelProps) {
   const t = useMarketT();
   const say = useSay();
+  const { spot, title, place, dates, lines, leads, picks } = panel;
+  const ref = useRef<HTMLDivElement>(null);
+  // The part asked about now stays in sight inside the panel, however much is above it. The page itself never moves.
+  const listHere = picks.find((l) => l.here);
+  const follow = `${spot} ${listHere?.id} ${listHere?.names.length} ${lines.length} ${panel.lineHere}`;
+  useEffect(() => {
+    const box = ref.current?.closest('[data-map-scroll]');
+    const el = ref.current?.querySelector('[data-list-here]') ?? ref.current?.querySelector('[data-spot]');
+    if (!box || !el) return;
+    const [a, b] = [el.getBoundingClientRect(), box.getBoundingClientRect()];
+    const top = a.top - b.top + box.scrollTop;
+    // From the top whenever it fits, so the pick and the job title are in sight too.
+    box.scrollTop = Math.max(0, Math.min(top + a.height + 24 - b.height, top - 12));
+  }, [follow]);
   const tab = useTab(panel.tab);
-  const { spot, title, place, dates, lines, leads } = panel;
   const arrive = live && 'transition-opacity delay-300 duration-300 starting:opacity-0';
   const isFresh = (what: string) => Boolean(exp && fresh.includes(`${exp.id}:${what}`));
   const about = isFresh('about');
 
   return (
-    <div data-job-panel className="text-[0.9375rem] leading-[1.45] text-ink">
+    <div ref={ref} data-job-panel className="text-[0.9375rem] leading-[1.45] text-ink">
       <div
         data-land="tab"
         className={cn(
@@ -156,8 +207,17 @@ export function JobPanel({ panel, exp, fresh, skills, skillsOnCv, lang, live }: 
           </ul>
         ) : null}
 
+        {picks.length ? (
+          <div className={cn('flex flex-col gap-5', (title || place || dates || lines.length > 0) && 'mt-5 border-t border-line/20 pt-4')}>
+            {picks.map((list) => (
+              <PickedList key={list.id} list={list} arrive={arrive} />
+            ))}
+            {/* Said once, under all the lists. Skills ticked for the CV are not "for later". */}
+            {spot === 'skills' && !leads.length && picks[0]!.id !== 'cv' ? <p className="text-sm text-muted-foreground">{t('journey.picked_skills')}</p> : null}
+          </div>
+        ) : null}
         {leads.length ? (
-          <div data-land="leads" data-leads className="mt-5 border-t border-line/20 pt-4">
+          <div data-leads className="mt-5 border-t border-line/20 pt-4">
             <p className="font-semibold">{t('journey.panel_leads')}</p>
             <ul className="mt-1.5 flex flex-col gap-1.5 text-muted-foreground">
               {leads.map((id) => (
@@ -171,23 +231,6 @@ export function JobPanel({ panel, exp, fresh, skills, skillsOnCv, lang, live }: 
           </div>
         ) : null}
 
-        {spot === 'skills' ? (
-          <div data-land="skills" className={cn((title || place || dates || lines.length > 0) && 'mt-5 border-t border-line/20 pt-4')}>
-            <p className="mb-2 font-semibold">{t(skillsOnCv ? 'journey.panel_skills_cv' : 'journey.panel_skills')}</p>
-            {skills.length ? (
-              <ul data-panel-skills className="flex flex-wrap gap-1.5">
-                {skills.map((name) => (
-                  <li key={name} className={cn('rounded-lg bg-lilac-tint px-2.5 py-1 text-sm font-semibold text-blurple-dark', arrive)}>
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <Spot>{t('journey.panel_skills_empty')}</Spot>
-            )}
-            {skillsOnCv ? null : <p className="mt-3 text-sm text-muted-foreground">{t('journey.picked_skills')}</p>}
-          </div>
-        ) : null}
       </div>
     </div>
   );

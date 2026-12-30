@@ -97,6 +97,30 @@ test('skills picked on this screen show in the panel, with a word on what happen
   const panel = page.locator('aside [data-job-panel]');
   await expect(panel.locator('[data-spot]')).toHaveText('Your picks go here');
   await page.getByRole('button', { name: 'Figma', exact: true }).click();
-  await expect(panel.locator('[data-panel-skills] li')).toHaveText(['Figma']);
+  await expect(panel.locator('[data-picks="tools"] h3')).toHaveText('Tools you’ve used');
+  await expect(panel.locator('[data-picks="tools"] li')).toHaveText(['Figma']);
   await expect(panel).toContainText('Later, you choose what goes on your CV.');
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  // Each kind of pick has its own list, and the ones before stay.
+  await expect(page).toHaveURL(/#S2\.4e$/);
+  await expect(panel.locator('[data-picks] h3')).toHaveText(['Tools you’ve used', 'Topics you know']);
+  await expect(panel.locator('[data-picks="tools"] li')).toHaveText(['Figma']);
+  await expect(panel.locator('[data-spot]')).toHaveText('Your picks go here');
+  await page.getByRole('button', { name: /^Design principles/ }).click();
+  await page.getByRole('button', { name: 'Usability principles', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page).toHaveURL(/#S2\.4c$/);
+  await expect(panel.locator('[data-picks] h3')).toHaveText(['Tools you’ve used', 'Topics you know', 'Things you can do']);
+  await page.locator('#step [role=group] button').first().click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page).toHaveURL(/#S2\.4d$/);
+  await page.locator('#step [role=group] button').first().click();
+  await expect(panel.locator('[data-picks] h3')).toHaveText(['Tools you’ve used', 'Topics you know', 'Things you can do', 'What people count on you for']);
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Continue' }).click();
+  // Still there under the tasks.
+  await expect(page).toHaveURL(/#S2\.5$/);
+  await expect(panel.locator('[data-picks] li').first()).toHaveText('Figma');
+  await expect(panel.locator('[data-picks]')).toHaveCount(4);
 });

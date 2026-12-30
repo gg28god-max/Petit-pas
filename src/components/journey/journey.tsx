@@ -18,7 +18,6 @@ import { CertificatesStep, EduAnotherStep, EduLevelStep, EduSchoolStep, EduStatu
 import { KnowledgeStep, PickCanStep, PickStrongStep, PickToolsStep, PickTopicsStep, ToolGridStep } from '@/components/steps/your-skills';
 import { ConceptSheetStep } from '@/components/steps/concept-sheet';
 import { ScenarioStep, SkillListStep, ToolLadderStep } from '@/components/steps/strengths';
-import { useSay } from '@/components/steps/say';
 import type { FrameBase, StepProps } from '@/components/steps/types';
 import { BestToolsStep, BestTopicsStep } from '@/components/steps/pick-best';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -32,7 +31,6 @@ import { back, current, stageDone, stagePart, stageReached } from '@/lib/journey
 import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { sectionProgress } from '@/lib/journey/section';
 import type { StepKind } from '@/lib/journey/steps';
-import { foundSkills, skillOf } from '@/lib/skills/infer';
 import { STEP_TYPE } from '@/lib/skills/types';
 import { savedPart, useStore } from '@/store/store';
 import { cn } from '@/lib/utils';
@@ -147,7 +145,6 @@ export function Journey() {
   const exp = state.experiences.length > 1 && cvPart && PART_STAGE[cvPart] === 2 ? state.experiences.find((e) => e.id === entry.itemId) : undefined;
   const which = exp ? experienceEntry(exp, ui, state.settings.market).title : undefined;
   // While a job is asked about, the live panel of that job is open beside its questions (R-110).
-  const say = useSay();
   const draft = useUi((s) => s.draft);
   const job = JOB_STEPS.has(entry.def.kind) ? jobPanel(state, entry, state.settings.cvLocale, state.settings.market, draft) : undefined;
   const [panelView, setPanelView] = useState<PanelView>('job');
@@ -237,20 +234,11 @@ export function Journey() {
   const Body = BODY[entry.def.kind];
   const props: StepProps = { entry, state, nav, frame, topAt, ui, cv: state.settings.cvLocale, market: state.settings.market };
 
-  const onCvSkills = entry.def.kind === 'flip';
   const jobView = job ? (
     <JobPanel
       panel={job}
       exp={state.experiences.find((e) => e.id === entry.itemId)}
       fresh={news?.keys ?? []}
-      skills={
-        onCvSkills
-          ? foundSkills(state, entry.itemId ?? '')
-              .filter((id) => state.skills.some((s) => s.skillId === id && s.status === 'added'))
-              .map((id) => say(skillOf(state, id)!.name))
-          : (draft?.skills ?? [])
-      }
-      skillsOnCv={onCvSkills}
       lang={view.langTag}
       live={live}
     />

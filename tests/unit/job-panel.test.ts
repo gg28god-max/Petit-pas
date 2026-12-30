@@ -43,6 +43,22 @@ describe('the live panel of a job (R-110)', () => {
     }
   });
 
+  it('keeps every pick, each under its own name (tools, topics, what they can do, strengths)', () => {
+    const at = (step: string, draft?: Draft, jobs = 1) => {
+      const s = sampleAt(step, 'ux-designer', jobs)!;
+      Object.assign(s, { toolPicks: ['h.figma', 'h.excel'], knowledge: ['k.usability'], canDo: [], countOn: [] });
+      return s.experiences.map((e) => jobPanel(s, { ...current(s), itemId: e.id }, 'en', 'CA', draft));
+    };
+    const [topics] = at('S2.4e', { skills: [] });
+    expect(topics!.picks.map((l) => [l.heading, l.names.length, l.here])).toEqual([['panel_tools', 1, false], ['panel_topics', 0, true]]);
+    expect(at('S2.5')[0]!.picks.map((l) => l.id)).toEqual(['tools', 'topics']);
+    const s = sampleAt('S2.4b', 'ux-designer')!;
+    const best = { ...current(s), def: { ...current(s).def, kind: 'bestTools' as const } };
+    expect(jobPanel(s, best, 'en', 'CA', { skills: ['Figma'] }).picks[0]).toMatchObject({ heading: 'panel_best_tools', names: ['Figma'], here: true });
+    // A second job of the same kind is not asked again, so the picks stay with the first one.
+    expect(at('S2.5', undefined, 2)[1]!.picks).toEqual([]);
+  });
+
   it('never says a type of work the person did not pick', () => {
     expect(panel('S2.3', (s) => void Object.assign(job(s), { worlds: undefined, decks: ['digital'] })).tab).toEqual({ choice: 'paid' });
   });

@@ -42,6 +42,22 @@ export const toolsAnswered = (state: Pick<CvState, 'experiences' | 'progress'>):
 export const topicsAnswered = (state: Pick<CvState, 'experiences' | 'progress' | 'knowledge'>): boolean =>
   stepAnswered(state, 'S2.4e') || (stepAnswered(state, 'S2.4b') && state.knowledge.length > 0);
 
+/** Picks from another job. On the first job asked, what its other kits list; on a later one, everything this kit doesn't list. */
+export function picksElsewhere(state: Jobs & Pick<CvState, 'toolPicks' | 'knowledge'>, index: number, kind: 'tools' | 'topics'): string[] {
+  const here = kitForRole(state.experiences[index]?.roleId);
+  if (!asksStrengths(state, index)) return [...state.toolPicks, ...state.knowledge];
+  return state.experiences.flatMap((e) => kitForRole(e.roleId) ?? []).filter((k) => k !== here).flatMap((k) => k[kind].flatMap((g) => g.skills));
+}
+
+/** The tools or topics picked for this job, in the order of its screen: found or typed ones first, then the groups. */
+export function picksHere(state: Jobs & Pick<CvState, 'toolPicks' | 'knowledge'>, index: number, kind: 'tools' | 'topics'): string[] {
+  if (!asksKitSkills(state, index)) return [];
+  const picks = kind === 'tools' ? state.toolPicks : state.knowledge;
+  const listed = (kitForRole(state.experiences[index]?.roleId)?.[kind] ?? []).flatMap((g) => g.skills);
+  const other = picksElsewhere(state, index, kind);
+  return [...picks.filter((id) => !listed.includes(id) && !other.includes(id)), ...listed.filter((id) => picks.includes(id))];
+}
+
 /** Groups with no skill shown twice, and none left empty. Two groups with the same name become one. */
 function mergeGroups(groups: PickGroup[]): PickGroup[] {
   const seen = new Set<string>();

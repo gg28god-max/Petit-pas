@@ -7,7 +7,7 @@ export type NoticeId = 'notice_private' | 'notice_full' | 'notice_other_tab' | '
 
 export type Draft = {
   worlds?: string[]; // S2.2
-  skills?: string[]; // S2.4b to S2.4d: names, in the language of the app
+  skills?: string[]; // S2.4b to S2.4g: names, in the language of the app
   canDo?: string[]; // S2.4c
   card?: string; // S2.6: the task getting its details
 };

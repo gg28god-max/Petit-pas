@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import type { Place } from '@/components/cv/fly-to-cv';
 import { ClayIcon } from '@/components/icons/clay-icon';
 import { SENTENCE_ICONS } from '@/components/icons/sentence-icons';
 import { StepFrame } from '@/components/shell/step-frame';
@@ -10,7 +9,7 @@ import { canDo } from '@/content/generated/kits';
 import { skills as allSkills } from '@/content/generated/skills';
 import type { T } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { asksStrengths, kitForRole, kitOf, knowledgeOptions, toolGroups, toolsInAds } from '@/lib/kits';
+import { kitForRole, kitOf, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
 import { skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import type { CvState } from '@/store/schema';
@@ -31,26 +30,20 @@ const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter
 
 const kitHere = ({ state, entry }: Pick<StepProps, 'state' | 'entry'>) => kitForRole(expOf(state, entry.itemId)?.roleId);
 
-/** Picks from another job. On the first job asked, what its other kits list; on a later one, everything this kit doesn't list. */
-function elsewhere({ state, entry }: Pick<StepProps, 'state' | 'entry'>, kind: 'tools' | 'topics'): string[] {
-  const here = kitHere({ state, entry });
-  const index = state.experiences.findIndex((e) => e.id === entry.itemId);
-  if (!asksStrengths(state, index)) return [...state.toolPicks, ...state.knowledge];
-  return state.experiences.flatMap((e) => kitForRole(e.roleId) ?? []).filter((k) => k !== here).flatMap((k) => k[kind].flatMap((g) => g.skills));
-}
+const indexOf = ({ state, entry }: Pick<StepProps, 'state' | 'entry'>) => state.experiences.findIndex((e) => e.id === entry.itemId);
 
 /** S2.4b: the tools of this role, in groups. */
 export function PickToolsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const kit = kitHere({ state, entry });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} inAds={toolsInAds({ experiences: state.experiences.filter((e) => e.id === entry.itemId) })} elsewhere={elsewhere({ state, entry }, 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.tools ?? []} inAds={toolsInAds({ experiences: state.experiences.filter((e) => e.id === entry.itemId) })} elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
 }
 
 /** S2.4e: the topics of this role, in groups. */
 export function PickTopicsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const kit = kitHere({ state, entry });
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.topics ?? []} elsewhere={elsewhere({ state, entry }, 'topics')} prefix="k." question={t('questions.S2_4e')} hint={t('journey.pick_topics_hint')} none={t('journey.know_none')} />;
+  return <SkillPicker state={state} nav={nav} frame={frame} groups={kit?.topics ?? []} elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'topics')} prefix="k." question={t('questions.S2_4e')} hint={t('journey.pick_topics_hint')} none={t('journey.know_none')} />;
 }
 
 /** S3.4: tools used, even once, when they were not asked before the cards. Only the groups that go with the person's jobs. */
@@ -73,7 +66,7 @@ export function KnowledgeStep({ state, nav, frame }: StepProps) {
 type Line = { id: string; text: T; skill: string };
 
 /** Plain sentences to tap. A tapped one shows the name recruiters use, so people learn it without having to know it first. */
-function SentencePicker({ lines, first, picked, max, flies, onToggle }: { flies: Place; lines: Line[]; first: number; picked: string[]; max?: number; onToggle: (id: string) => void }) {
+function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]; first: number; picked: string[]; max?: number; onToggle: (id: string) => void }) {
   const t = useMarketT();
   const say = useSay();
   const play = useSound();
@@ -92,7 +85,7 @@ function SentencePicker({ lines, first, picked, max, flies, onToggle }: { flies:
             <ChoiceCard
               key={line.id}
               selected={on}
-              flies={flies}
+              flies="skills"
               disabled={full && !on}
               icon={<ClayIcon name={icon} className="size-11" />}
               badge={on ? say(skillById.get(line.skill)!.name) : undefined}
@@ -125,7 +118,8 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
   });
   const [picked, setPicked] = useState<string[]>(state.canDo);
   const own = (id: string) => lines.some((l) => l.id === id);
-  useDraft({ canDo: picked });
+  const say = useSay();
+  useDraft({ canDo: picked, skills: lines.filter((l) => picked.includes(l.id)).map((l) => say(l.text)) });
   const save = (ids: string[]) => nav.finish((d) => void (d.canDo = ids));
   return (
     <StepFrame
@@ -141,7 +135,7 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(picked)}
       continueDisabled={!picked.some(own)}
     >
-      <SentencePicker flies="leads" lines={lines} first={PAGE} picked={picked} onToggle={(id) => setPicked((p) => toggled(p, id))} />
+      <SentencePicker lines={lines} first={PAGE} picked={picked} onToggle={(id) => setPicked((p) => toggled(p, id))} />
     </StepFrame>
   );
 }
@@ -175,7 +169,7 @@ export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(picked)}
       continueDisabled={picked.length === 0}
     >
-      <SentencePicker flies="skills" lines={lines} first={PAGE} picked={picked} max={MAX_STRENGTHS} onToggle={(id) => setPicked((p) => toggled(p, id))} />
+      <SentencePicker lines={lines} first={PAGE} picked={picked} max={MAX_STRENGTHS} onToggle={(id) => setPicked((p) => toggled(p, id))} />
     </StepFrame>
   );
 }

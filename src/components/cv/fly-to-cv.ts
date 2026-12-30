@@ -2,7 +2,7 @@ import { useStore } from '@/store/store';
 
 // A picked answer flies into the part of the CV it belongs to (R-85), so people see where it goes.
 // An answer flies only to a place where it then stays: words on the CV (R-109), or, in the live panel of a job, the
-// tab, the tasks it leads to and the skills kept for later (R-110).
+// tab and the lists of skills kept for later (R-110).
 // Only a copy moves, on top of the page: the answer itself stays, and nothing waits for the flight.
 
 const FLIGHT = 650;
@@ -14,7 +14,6 @@ const ON_CV = ['aside [data-land="fresh"]', 'aside [data-land="spot"]', 'aside [
 const PLACES = {
   cv: ON_CV,
   tab: ['[data-land="tab"]'],
-  leads: ['[data-land="leads"]'],
   skills: ['[data-land="skills"]'],
   /** Skills ticked for the CV: their list in the panel, or the lit part. */
   ticks: ['[data-land="skills"]', ...ON_CV],
