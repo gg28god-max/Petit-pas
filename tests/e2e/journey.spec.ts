@@ -91,8 +91,8 @@ test.describe('discovery (stage 2)', () => {
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('u');
     for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowRight']) await page.keyboard.press(key);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('That’s a round. More cards, or that’s enough?');
-    await page.getByRole('button', { name: 'That’s enough for now' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Did you do anything else?');
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await expect(page).toHaveURL(/#S2\.6$/);
     await page.getByRole('button', { name: '50 to 100' }).click();
     await expect(page.getByText('Serve 50 to 100 customers a day').first()).toBeVisible();
@@ -183,7 +183,7 @@ test.describe('discovery (stage 2)', () => {
     const deck = page.locator('[aria-roledescription="deck"]');
     await deck.focus();
     for (const key of ['ArrowRight', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'ArrowLeft']) await page.keyboard.press(key);
-    await page.getByRole('button', { name: 'That’s enough for now' }).click();
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await expect(page).toHaveURL(/#S2\.5b$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Based on what you did, which role fits best?');
   });
@@ -300,7 +300,7 @@ test.describe('role kits (R-76)', () => {
     await expect(deck).toContainText('You figured out why a computer, an app or an account wasn’t working.');
     await deck.focus();
     for (const key of ['ArrowUp', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowRight']) await page.keyboard.press(key);
-    await page.getByRole('button', { name: 'That’s enough for now' }).click();
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await expect(page).toHaveURL(/#S2\.6$/);
     await page.getByRole('button', { name: 'Wi-Fi and network' }).click();
     await page.getByRole('button', { name: 'Family and friends' }).click();
@@ -321,8 +321,7 @@ test.describe('role kits (R-76)', () => {
       await deck.focus();
       await page.keyboard.press('ArrowRight');
     }
-    await page.getByRole('button', { name: 'Show me more' }).click();
-    await expect(deck).toContainText('You wrote a guide or notes');
+    await expect(page.getByRole('list', { name: 'Did you do anything else?' }).getByRole('button').first()).toContainText('You wrote a guide or notes');
   });
 
   for (const [roleId, card, name, tools] of [

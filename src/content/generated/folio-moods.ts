@@ -16,8 +16,6 @@ export const folioMoods = {
   "deck_intro_school": "thinking",
   "deck_intro_caring": "thinking",
   "deck_intro_universal": "thinking",
-  "during_sorting": "happy",
-  "end_of_a_round": "happy",
   "level_up_start": "thinking",
   "line_upgraded": "happy",
   "not_quite_lessons": "thinking",

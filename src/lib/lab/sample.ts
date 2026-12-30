@@ -44,6 +44,8 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, t
     if (stepId.startsWith('S2.4') || stepId === 'S2.5') Object.assign(s.experiences.at(def.per === 'experience' ? -1 : 0)!, { cards: [], rounds: 1, sortDone: false });
   }
   const target = def.per === 'experience' && jobs > 1 ? s.experiences.at(-1)! : s.experiences[0]!;
+  // The list after the cards, with room left on the CV (R-116).
+  if (full && stepId === 'S2.5' && kit) Object.assign(target, { cards: kit.cards.map((cardId, order) => ({ cardId, sort: order < 3 ? 'lots' : 'not', picks: {}, order, hidden: false })), sortDone: true });
   // Something for the spelling check to find (R-104).
   if (stepId === 'S7.1') {
     s.experiences[0]!.place = 'Resturant Chez Paul';

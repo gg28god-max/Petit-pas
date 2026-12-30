@@ -36,6 +36,12 @@ describe('review links (/see)', () => {
     expect([sort.knowledge.length, sort.canDo.length, sort.countOn.length]).toEqual([3, 2, 2]);
   });
 
+  it('can open the list after the task cards, with room left on the CV (R-116)', () => {
+    const exp = sampleAt('S2.5', 'ux-designer', 1, true)!.experiences[0]!;
+    expect([exp.sortDone, exp.cards.filter((c) => c.sort !== 'not').length]).toEqual([true, 3]);
+    expect(sampleAt('S2.5', 'ux-designer')!.experiences[0]!.sortDone).toBe(false);
+  });
+
   it('can open a pick list with more picks than the CV has room for', () => {
     for (const job of ['ux-designer', 'support']) {
       expect(tooMany(sampleAt('S2.4b', job, 1, true)!, 'tools'), job).toBe(true);

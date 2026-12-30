@@ -3,25 +3,46 @@ import { at, expectNoAxeViolations, open, seed } from './helpers';
 
 const BARISTA = 'fkhhbcuv';
 
-test.describe('remembering more (R-106 to R-108)', () => {
-  test('coming back to the cards offers moments, and one opens a short round', async ({ page }) => {
-    await seed(page, at('S2.5', BARISTA));
+test.describe('remembering more (R-107, R-108, R-116)', () => {
+  test('after the cards, other tasks are a short list to tick (R-116)', async ({ page }) => {
+    await seed(page, at('S2.5', BARISTA, (s) => {
+      s.experiences = [{ ...s.experiences[0]!, cards: [], sortDone: false, rounds: 1 }];
+    }));
     await open(page, '/en/play');
-    const missed = page.getByRole('region', { name: 'Did we miss something?' });
-    await expect(missed).toBeVisible();
-    await expect(missed.getByRole('button')).toHaveCount(4);
-    await expect(page.getByRole('button', { name: 'That’s enough for now' })).toBeVisible();
+    const deck = page.locator('[aria-roledescription="deck"]');
+    await deck.focus();
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft']) await page.keyboard.press(key);
+
+    const title = page.getByRole('heading', { level: 1 });
+    await expect(title).toHaveText('Did you do anything else?');
+    await expect(title).toBeFocused();
+    const tasks = page.getByRole('list', { name: 'Did you do anything else?' }).getByRole('button');
+    await expect(tasks).toHaveCount(5);
+    await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeEnabled();
     await expectNoAxeViolations(page);
 
-    await missed.getByRole('button', { name: 'The rush' }).click(); // R01, R02 and R04 are sorted: only R09 is left
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Did you do this at this job?');
-    await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
-    await expect(page.locator('#step').getByText('The rush')).toBeVisible();
-    await page.getByRole('button', { name: 'Did this', exact: true }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('That’s a round. More cards, or that’s enough?');
-    await expect(missed.getByRole('button', { name: 'The rush' })).toHaveCount(0);
-    await page.getByRole('button', { name: 'That’s enough for now' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(/That’s a round/);
+    const saved = () => page.evaluate(() => (JSON.parse(localStorage.getItem('petit-pas:state')!) as { state: { experiences: { cards: { sort: string }[] }[] } }).state.experiences[0]!.cards.filter((c) => c.sort !== 'not').length);
+    const full = page.getByText('Your CV shows 4 tasks here.');
+    const second = (await tasks.nth(1).textContent())!;
+    await tasks.nth(1).click();
+    await expect(tasks.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(tasks).toHaveCount(5); // nothing moves under a tap
+    await expect.poll(saved).toBe(4);
+    await expect(full).toBeHidden();
+    await tasks.nth(2).click();
+    await expect(full).toBeVisible();
+    await tasks.nth(2).click();
+    await expect.poll(saved).toBe(4);
+    await page.getByRole('button', { name: 'Show me more' }).click();
+    await expect(tasks).toHaveCount(10);
+
+    // Coming back, even after a reload, shows the list and what was ticked.
+    await page.reload();
+    await expect(title).toHaveText('Did you do anything else?');
+    await expect(tasks.first()).toHaveText(second);
+    await expect(tasks.first()).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await expect(page).toHaveURL(/#S2\.6$/);
   });
 
   test('asks for one real time when the question is about one event', async ({ page }) => {

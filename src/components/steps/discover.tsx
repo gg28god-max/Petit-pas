@@ -1,7 +1,7 @@
 'use client';
 
 import { Plus } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { flyToCv } from '@/components/cv/fly-to-cv';
 import { type SortDecision, SortDeck } from '@/components/deck/sort-deck';
 import { StepFrame } from '@/components/shell/step-frame';
@@ -9,24 +9,25 @@ import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { rows } from '@/content/generated/decks';
 import { pickEn, pickFr } from '@/content/pick';
-import type { Chip as ChipT, Lang, Market, Scene } from '@/content/types';
+import type { Chip as ChipT, Lang, Market } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor, oneTimeRow } from '@/lib/cards';
 import { cardLine, cardLineParts } from '@/lib/cv/line';
 import { experienceEntry } from '@/lib/cv/view';
 import { experienceHere } from '@/lib/journey/actions';
 import { visibleCards } from '@/lib/journey/engine';
-import { levelUpCards, MAX_CHIPS, nextRound, remaining, scenesLeft, worldsFor } from '@/lib/journey/rounds';
+import { addedTasks, levelUpCards, MAX_CHIPS, MORE_TASKS, nextRound, remaining, scenesLeft, worldsFor } from '@/lib/journey/rounds';
 import { foundSkills } from '@/lib/skills/infer';
 import { skillReasons } from '@/lib/skills/reasons';
 import { kitForRole } from '@/lib/kits';
 import { useSound } from '@/lib/sound/use-sound';
 import { frScreen } from '@/lib/typography';
+import type { CardAnswer, Experience } from '@/store/schema';
 import { expOf, kindSuffix } from './experience';
 import { PaperSnippet } from './paper-snippet';
 import { useSay } from './say';
 import { useDraft } from './use-draft';
-import { SkillTicks } from './skill-ticks';
+import { SkillTicks, TickRow } from './skill-ticks';
 import type { StepProps } from './types';
 
 /** One CV line, with its meaning in the app language under it when the CV is in the other language (R-31). */
@@ -42,7 +43,50 @@ export function LinePreview({ text, meaning, cv }: { text: string; meaning?: str
 }
 
 /**
- * S2.5: the sort deck in rounds (R-19 to R-21, R-27, R-28). Every choice is saved at once.
+ * "Did you do anything else?" (R-116): the next tasks as a short list to tick, after the cards. A tick is saved at once.
+ * Coming back shows what was ticked here, still ticked.
+ */
+function MoreTasks({ exp, canDo, nav, writes }: { exp: Experience; canDo: string[]; nav: StepProps['nav']; writes: (d: SortDecision) => boolean }) {
+  const t = useMarketT();
+  const say = useSay();
+  const play = useSound();
+  const queue = remaining({ ...exp, canDo });
+  // The list stays still while the person taps: it only grows, from its end.
+  const [ids, setIds] = useState<string[]>(() => [...addedTasks({ ...exp, canDo }), ...queue.slice(0, MORE_TASKS)]);
+  /** Answers taken off here: a second tap brings back their details too. */
+  const off = useRef(new Map<string, CardAnswer>());
+  const next = queue.filter((id) => !ids.includes(id)).slice(0, MORE_TASKS);
+
+  const tap = (id: string, words: Element | null) => {
+    const answer = exp.cards.find((c) => c.cardId === id);
+    if (answer) off.current.set(id, answer);
+    else if (writes({ id, sort: 'did' })) flyToCv(words);
+    play(answer ? 'tap' : 'did');
+    nav.apply((d) => {
+      const e = experienceHere(d);
+      if (answer) e.cards = e.cards.filter((c) => c.cardId !== id);
+      else e.cards.push({ cardId: id, sort: 'did', picks: {}, hidden: false, ...off.current.get(id), order: Math.max(-1, ...e.cards.map((c) => c.order)) + 1 });
+    });
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <ul data-enough aria-label={t('questions.S2_5m')} className="flex w-full flex-col gap-2">
+        {ids.map((id) => (
+          <TickRow key={id} title={say(cardFor(exp, id)!.front)} on={exp.cards.some((c) => c.cardId === id)} onTap={(words) => tap(id, words)} />
+        ))}
+      </ul>
+      {next.length ? (
+        <Button variant="ghost" onClick={() => setIds([...ids, ...next])}>
+          {t('common.show_more')}
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * S2.5: the task cards, then a short list of other tasks (R-19 to R-21, R-27, R-28, R-116). Every choice is saved at once.
  * S2.5c: the same deck with a kit's own cards, when the role was named after sorting (R-76).
  */
 export function SortStep({ entry, state, nav, frame }: StepProps) {
@@ -51,14 +95,10 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   const exp = expOf(state, entry.itemId);
   const deckIds = worldsFor({ decks: exp?.decks ?? [], roleId: exp?.roleId });
   const kitCards = entry.def.id === 'S2.5c' ? kitForRole(exp?.roleId)?.cards : undefined;
-  // Coming back to cards already sorted opens on the end of the round: more cards are offered, never required.
+  // Coming back to cards already sorted opens on the list after them: more tasks are offered, never required.
   const back = !kitCards && Boolean(exp?.sortDone && exp.cards.length);
   const [round, setRound] = useState<string[]>(() => back ? [] : kitCards ?? (exp ? nextRound({ ...exp, canDo: state.canDo }) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
   const [stuckOpen, setStuckOpen] = useState(false);
-  /** The moment picked at the end of a round (R-106). */
-  const [moment, setMoment] = useState<Scene>();
-  /** Counts the rounds opened here, so each one starts like a new screen and the keyboard follows. */
-  const [opened, setOpened] = useState(0);
 
   const answers = exp?.cards ?? [];
   const decisions: SortDecision[] = round.flatMap((id) => {
@@ -66,7 +106,6 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
     return a ? [{ id, sort: a.sort }] : [];
   });
   const roundDone = decisions.length >= round.length;
-  const left = exp ? remaining(exp).length : 0;
   const deckCards = round.map((id) => ({ id, text: say(cardFor(exp, id)!.front) }));
 
   const onChange = (next: SortDecision[]) =>
@@ -75,6 +114,8 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
       if (next.length > decisions.length) {
         const added = next[next.length - 1]!;
         e.cards.push({ cardId: added.id, sort: added.sort, picks: {}, order: e.cards.length, hidden: false });
+        // The cards are done: a reload opens on the list, not on new cards.
+        e.sortDone = next.length >= round.length;
       } else {
         const removed = decisions[decisions.length - 1];
         e.cards = e.cards.filter((c) => c.cardId !== removed?.id);
@@ -87,28 +128,6 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
 
   /** Tasks kept, but with no room on the CV: said once the round is over, so the cards never move under a tap. */
   const more = exp ? exp.cards.filter((c) => c.sort !== 'not' && !c.hidden).length > visibleCards(exp).length : false;
-
-  const moreCards = () => {
-    nav.apply((d) => {
-      experienceHere(d).rounds += 1;
-    });
-    const e = experienceHere(structuredClone(state));
-    setRound(nextRound({ ...e, canDo: state.canDo, rounds: (exp?.rounds ?? 1) + 1 }));
-    setMoment(undefined);
-    setOpened((n) => n + 1);
-  };
-
-  /** "Did we miss something?" (R-106): a short round with that moment's cards. */
-  const missedMoment = (scene: Scene) => {
-    nav.apply((d) => {
-      const e = experienceHere(d);
-      e.rounds += 1;
-      e.stuck = scene.cards;
-    });
-    setRound(scene.cards);
-    setMoment(scene);
-    setOpened((n) => n + 1);
-  };
 
   const stuckScene = (cardIds: string[]) => {
     const fresh = cardIds.filter((id) => !answers.some((a) => a.cardId === id));
@@ -129,21 +148,24 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   return (
     <StepFrame
       {...frame}
-      stepKey={`${frame.stepKey}:${opened}`}
-      question={roundDone ? t('folio.end_of_a_round') : t(`questions.S2_5${kindSuffix(exp)}`)}
-      hint={roundDone ? (more ? t('journey.lines_full') : undefined) : moment ? say(moment.title) : followsPicks ? undefined : t(intro)}
+      // The list starts like a new screen, so the keyboard follows.
+      stepKey={roundDone ? `${frame.stepKey}:more` : frame.stepKey}
+      question={roundDone ? t('questions.S2_5m') : t(`questions.S2_5${kindSuffix(exp)}`)}
+      hint={roundDone ? t('journey.more_tasks_hint') : followsPicks ? undefined : t(intro)}
+      note={roundDone && more ? t('journey.lines_full') : undefined}
       mood={roundDone ? 'happy' : 'thinking'}
       achieved={roundDone && round.length > 0}
       left={undefined}
       ways={
-        !roundDone && !moment && scenes.length > 0 ? (
+        !roundDone && scenes.length > 0 ? (
           <Button variant="ghost" size="sm" onClick={() => setStuckOpen((o) => !o)} aria-expanded={stuckOpen}>
             {t('common.im_stuck')}
           </Button>
         ) : undefined
       }
+      // Nothing has to be ticked, so "Continue" is already the way to skip.
+      onSkip={roundDone ? undefined : frame.onSkip}
       onContinue={roundDone ? () => nav.finish((d) => void (experienceHere(d).sortDone = true)) : undefined}
-      continueLabel={left > 0 ? t('common.enough') : t('common.continue')}
     >
       {stuckOpen && !roundDone ? (
         <div className="flex flex-col gap-2 rounded-card bg-card p-3 shadow-raise">
@@ -155,29 +177,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
         </div>
       ) : null}
       {roundDone ? (
-        <div className="flex flex-col items-center gap-3">
-          <p className="text-lg font-semibold">{t('folio.during_sorting', { n: left })}</p>
-          {left > 0 ? (
-            <Button size="lg" variant="secondary" onClick={moreCards}>
-              {t('common.show_more')}
-            </Button>
-          ) : null}
-          {scenes.length > 0 ? (
-            <section id="missed" aria-labelledby="missed-title" className="mt-5 w-full text-center">
-              <h2 id="missed-title" className="font-heading text-xl font-semibold">
-                {t('journey.missed_title')}
-              </h2>
-              <p className="mt-1 text-muted-foreground">{t('journey.missed_hint')}</p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
-                {scenes.map((scene) => (
-                  <Button key={scene.title.en} variant="outline" className="h-auto min-h-12 py-2 whitespace-normal" onClick={() => missedMoment(scene)}>
-                    {say(scene.title)}
-                  </Button>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </div>
+        exp ? <MoreTasks exp={exp} canDo={state.canDo} nav={nav} writes={writes} /> : null
       ) : (
         <SortDeck cards={deckCards} decisions={decisions} onChange={onChange} onKeep={(card, d) => writes(d) && flyToCv(card)} />
       )}

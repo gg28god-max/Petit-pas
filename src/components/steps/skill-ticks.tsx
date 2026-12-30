@@ -12,27 +12,19 @@ import type { CvState } from '@/store/schema';
 import { useSay } from './say';
 import type { StepProps } from './types';
 
-/** One skill, the answer behind it, and one tap to put it on the CV or take it off (R-25, R-102). */
-function SkillTick({ skillId, reason, state, nav }: { skillId: string; reason?: string | T; state: CvState; nav: StepProps['nav'] }) {
-  const say = useSay();
-  const play = useSound();
-  const name = useRef<HTMLSpanElement>(null);
-  const skill = skillOf(state, skillId);
-  const on = state.skills.some((s) => s.skillId === skillId && s.status === 'added');
-  if (!skill) return null;
+/** One thing to say yes to: a round tick and its words. The whole row is the button. */
+export function TickRow({ on, onTap, title, sub }: { on: boolean; onTap: (words: Element | null) => void; title: string; sub?: string }) {
+  const words = useRef<HTMLSpanElement>(null);
   return (
     <li>
       <button
         type="button"
         aria-pressed={on}
-        onClick={() => {
-          if (!on) flyToCv(name.current, 'ticks');
-          play(on ? 'tap' : 'did');
-          nav.apply((d) => toggleSkill(d, skillId));
-        }}
+        onClick={() => onTap(words.current)}
         className={cn(
           'edge group flex min-h-16 w-full cursor-pointer items-start gap-4 rounded-card bg-card p-4 text-left transition-colors duration-150 select-none hover:bg-accent',
           on && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
+          !sub && 'items-center',
         )}
       >
         <span
@@ -42,18 +34,35 @@ function SkillTick({ skillId, reason, state, nav }: { skillId: string; reason?: 
           {on ? <Check className="size-4" strokeWidth={3.5} /> : null}
         </span>
         <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-          <span ref={name} className="text-lg leading-snug font-bold">
-            {say(skill.name)}
+          <span ref={words} className={cn('leading-snug', sub ? 'text-lg font-bold' : 'text-base font-semibold sm:text-lg')}>
+            {title}
           </span>
           {/* The space keeps the two apart when a screen reader says the button's name. */}{' '}
-          {reason ? (
-            <span className={cn('text-sm leading-snug', on ? 'text-primary-foreground' : 'text-muted-foreground')}>
-              {typeof reason === 'string' ? reason : say(reason)}
-            </span>
-          ) : null}
+          {sub ? <span className={cn('text-sm leading-snug', on ? 'text-primary-foreground' : 'text-muted-foreground')}>{sub}</span> : null}
         </span>
       </button>
     </li>
+  );
+}
+
+/** One skill, the answer behind it, and one tap to put it on the CV or take it off (R-25, R-102). */
+function SkillTick({ skillId, reason, state, nav }: { skillId: string; reason?: string | T; state: CvState; nav: StepProps['nav'] }) {
+  const say = useSay();
+  const play = useSound();
+  const skill = skillOf(state, skillId);
+  const on = state.skills.some((s) => s.skillId === skillId && s.status === 'added');
+  if (!skill) return null;
+  return (
+    <TickRow
+      on={on}
+      title={say(skill.name)}
+      sub={typeof reason === 'object' ? say(reason) : reason}
+      onTap={(words) => {
+        if (!on) flyToCv(words, 'ticks');
+        play(on ? 'tap' : 'did');
+        nav.apply((d) => toggleSkill(d, skillId));
+      }}
+    />
   );
 }
 

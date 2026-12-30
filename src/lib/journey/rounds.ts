@@ -14,6 +14,8 @@ import { pickedWorlds, WORLD_DECKS } from './worlds';
 
 export const FIRST_ROUND = 6;
 export const LATER_ROUND = 8;
+/** Tasks shown at a time in the list after the cards (R-116). */
+export const MORE_TASKS = 5;
 
 const deckCards = (id: DeckId) => decks.find((d) => d.id === id)?.cards ?? [];
 
@@ -136,6 +138,12 @@ export function remaining(exp: RoundInput): string[] {
 /** The cards of a new round. */
 export function nextRound(exp: RoundInput & { rounds: number }): string[] {
   return remaining(exp).slice(0, exp.rounds <= 1 ? kitFirst(exp).length || FIRST_ROUND : LATER_ROUND);
+}
+
+/** Tasks said yes to outside the first cards: the ones ticked in the list after them (R-116). */
+export function addedTasks(exp: QueueInput & Pick<Experience, 'cards'>): string[] {
+  const first = nextRound({ ...exp, cards: [], stuck: [], rounds: 1 });
+  return exp.cards.filter((c) => c.sort !== 'not' && !c.hidden && !first.includes(c.cardId)).map((c) => c.cardId);
 }
 
 /** Cards that will be levelled up (R-22, R-23): "a lot" first, at most 4, only cards with rows. */

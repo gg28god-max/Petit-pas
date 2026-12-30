@@ -6,7 +6,7 @@ import { scenesLeft } from '@/lib/journey/rounds';
 const shop = decks.find((d) => d.id === 'shops')!;
 const sorted = (ids: string[]) => ids.map((cardId) => ({ cardId }));
 
-describe('"Did we miss something?" (R-106)', () => {
+describe('the moments behind "I’m stuck" (R-27)', () => {
   it('offers only moments with cards not sorted yet, and only those cards', () => {
     const [first, second] = shop.scenes;
     const left = scenesLeft({ decks: ['shops'], cards: sorted([...first!.cards, second!.cards[0]!]) });

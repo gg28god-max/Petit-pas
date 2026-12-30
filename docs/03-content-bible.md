@@ -103,8 +103,6 @@ Used in English when the person is applying in the United States. Whole words on
 | Deck intro, school | thinking | Picture a week of classes, practice and plans. | Imaginez une semaine de cours, d'entraînements et de projets. |
 | Deck intro, caring | thinking | Picture a full day of looking after people. | Imaginez une journée bien remplie à prendre soin des autres. |
 | Deck intro, universal | thinking | These happen almost everywhere. Tap what's true for you. | Ça arrive presque partout. Touchez ce qui est vrai pour vous. |
-| During sorting | happy | Nice. {n} cards to go. | Bien. Encore {n} cartes. |
-| End of a round | happy | That's a round. More cards, or that's enough? | Une ronde de faite. D'autres cartes, ou ça suffit ? · *France:* Une manche de faite. D'autres cartes, ou ça suffit ? |
 | Level up start | thinking | Add one or two details. Watch what happens. | Ajoutez un ou deux détails. Regardez ce qui se passe. |
 | Line upgraded | happy | Look at that line. That's you. | Regardez cette ligne. C'est vous, ça. |
 | Not quite (lessons) | thinking | Close! Here's the trick. | Presque ! Voici l'astuce. |
@@ -128,7 +126,6 @@ Folio never addresses the user with an adjective.
 | not_sure | I'm not sure | Je ne sais pas trop |
 | dont_know | I don't know | Je ne sais pas |
 | show_more | Show me more | Montrez-m'en plus |
-| enough | That's enough for now | Ça suffit pour l'instant |
 | undo | Undo last card | Annuler la dernière carte |
 | sort_not_me | Not me | Pas moi |
 | sort_did | Did this | Je l'ai fait |
@@ -248,6 +245,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | intro_skills | There are three kinds of skills. | Il y a trois types de compétences. |
 | kind_hint | Paid or not, it counts. | Payée ou non, chaque expérience compte. |
 | world_hint | Pick the closest one, or two. | Choisissez le plus proche, ou deux. |
+| more_tasks_hint | Tap what you did. If nothing fits, just continue. | Touchez ce que vous avez fait. Si rien ne correspond, continuez. |
 | lines_full | Your CV shows 4 tasks here. We keep the others, and you can swap them later. | Votre CV montre 4 tâches ici. Nous gardons les autres, et vous pourrez les échanger plus tard. |
 | panel_job | This job | Cet emploi |
 | panel_exp | This experience | Cette expérience |
@@ -440,8 +438,6 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | pick_used_hint | Pick as many as you like. Once is enough. | Choisissez-en autant que vous voulez. Même une seule fois, ça compte. |
 | pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
 | pick_strong_hint | Pick up to 3. Job ads often call these "soft skills". | Choisissez-en jusqu'à 3. Les offres d'emploi parlent souvent de « savoir-être ». |
-| missed_title | Did we miss something? | On a oublié quelque chose ? |
-| missed_hint | Think back to one of these moments. | Repensez à un de ces moments. |
 | one_time | Think of one time you did this. | Pensez à une fois où vous l'avez fait. |
 | pick_left | You also picked these | Vous avez aussi choisi |
 | pick_left_hint | Add one only if you have an example in mind. | Ajoutez-en seulement si vous avez un exemple en tête. |
@@ -658,7 +654,8 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.4g | Which topics do you know best? / Quels sujets connaissez-vous le mieux ? | Asked at S3.5e, after all the jobs, or here from "Choose your 8" in the live panel (R-113), and only with more topics picked than the CV has room for: those topics, up to 8 with one job, 6 with two or 4 with more, and "Suggest for me" |
 | S2.4c | What can you do, even a little? / Que savez-vous faire, même un peu ? | Only with a role kit: the sentences in section 8.7, plus "I'm not sure" |
 | S2.4d | What do people count on you for? / Sur quoi peut-on compter avec vous ? | Only with a role kit, once: the sentences in section 10.1, up to 3, plus "I'm not sure" |
-| S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck. After a round, with cards left: `missed_title`, `missed_hint` and the titles of the "I'm stuck" scenes that still have new cards, at most four (R-106) |
+| S2.5 | Did you do this at this job? / Avez-vous fait cela dans cet emploi ? | Sort deck |
+| S2.5m | Did you do anything else? / Avez-vous fait autre chose ? | After the cards: the next tasks as a list to tick, five at a time, with `more_tasks_hint` (R-116) |
 | S2.5v | Did you do this as a volunteer? / Avez-vous fait cela comme bénévole ? | The same question, for volunteering |
 | S2.5i | Did you do this during your internship? / Avez-vous fait cela pendant votre stage ? | The same question, for an internship |
 | S2.5p | Did you do this for this project? / Avez-vous fait cela pour ce projet ? | The same question, for a personal or school project |
