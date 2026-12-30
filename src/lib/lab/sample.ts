@@ -12,7 +12,7 @@ const TECH = new Set(['support', 'webdev', 'software-dev', 'qa-tester', 'data-an
 export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, title = ''): State | null {
   const def = ALL_STEPS.find((d) => d.id === stepId);
   const closest: ClosestJob | undefined = title ? (closestJob(title) ?? (job ? { roleId: job } : undefined)) : undefined;
-  job ??= closest?.roleId;
+  if (kitForRole(closest?.roleId)) job ??= closest?.roleId;
   const kit = kitForRole(job);
   if (!def || (job && !kit)) return null;
   const s = CvState.parse(structuredClone(walkthrough));

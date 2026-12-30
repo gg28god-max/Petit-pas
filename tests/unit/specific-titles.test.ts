@@ -105,6 +105,7 @@ describe('specialties (R-115)', () => {
 
   it('open from a check link', () => {
     expect(sampleAt('S2.4b', undefined, 1, false, 'Android developer')!.experiences[0]).toMatchObject({ roleId: 'software-dev', focus: 'android', customTitle: undefined });
+    expect(sampleAt('S2.3', undefined, 1, false, 'Pastry chef')!.experiences[0]).toMatchObject({ roleId: 'baker', customTitle: { en: 'Pastry chef' } });
     expect(sampleAt('S2.4b', 'software-dev', 1, false, 'DevOps engineer')!.experiences[0]).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'DevOps engineer' } });
   });
 });
