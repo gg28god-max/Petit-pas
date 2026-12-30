@@ -23,11 +23,12 @@ import { BestToolsStep, BestTopicsStep } from '@/components/steps/pick-best';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import type { Lang } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { jobPanel, JOB_STEPS } from '@/lib/cv/job-panel';
+import { jobCard, jobEdits, jobPanel, jobTabs, JOB_STEPS } from '@/lib/cv/job-panel';
 import { cvParts, PART_STAGE, partOf, visitPart, type PartId } from '@/lib/cv/parts';
 import { experienceEntry, toCvView } from '@/lib/cv/view';
 import { cvWords } from '@/lib/cv/words';
-import { back, current, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
+import { changeAnswer } from '@/lib/journey/actions';
+import { back, current, next as nextStep, stageDone, stagePart, stageReached } from '@/lib/journey/engine';
 import { getFolioCoach } from '@/lib/journey/folio-coach';
 import { sectionProgress } from '@/lib/journey/section';
 import type { StepKind } from '@/lib/journey/steps';
@@ -148,6 +149,10 @@ export function Journey() {
   const draft = useUi((s) => s.draft);
   const job = JOB_STEPS.has(entry.def.kind) ? jobPanel(state, entry, state.settings.cvLocale, state.settings.market, draft) : undefined;
   const [panelView, setPanelView] = useState<PanelView>('job');
+  // Another job looked at from its tab (R-112). The next answer on the page brings back the job it is about.
+  const now = JSON.stringify([entry.key, draft, state.experiences, state.skills]);
+  const [look, setLook] = useState<{ id: string; now: string } | null>(null);
+  const looked = look?.now === now && look.id !== entry.itemId ? look.id : undefined;
   const { menuFolded } = state.settings;
   const foldKey = job ? 'jobFolded' : 'cvFolded';
   const cvFolded = state.settings[foldKey];
@@ -157,7 +162,7 @@ export function Journey() {
   const openCv = () => setCvOpen(true);
   const openPart = (id: PartId) => {
     setCvOpen(false);
-    nav.apply((d) => visitPart(d, id));
+    nav.go((d) => visitPart(d, id));
   };
 
   useAddressSync(entry.def.id, nav.back);
@@ -174,7 +179,7 @@ export function Journey() {
 
   // What is left before the next thing, and what it is (R-80). Not on the last check and the download: the end is in sight.
   const progress = sectionProgress(state);
-  const left = stage === 7 || entry.def.kind === 'lesson' ? undefined : t('journey.steps_left', { n: progress.left });
+  const left = stage === 7 || entry.def.kind === 'lesson' || state.progress.fix ? undefined : t('journey.steps_left', { n: progress.left });
   const nextName = progress.next && ('stage' in progress.next ? t(`journey.stage_${progress.next.stage}`) : t(`journey.next_${progress.next.chunk}`));
   const next = left && nextName ? t('journey.next_up', { name: nextName }) : undefined;
   const leftText = [left, next].filter(Boolean).join(' · ') || undefined;
@@ -216,6 +221,7 @@ export function Journey() {
   }, [entry.key]);
 
   const skillType = STEP_TYPE[entry.def.kind];
+  const nextAfter = nextStep(state);
   const frame: FrameBase = {
     stepKey: entry.key,
     folds,
@@ -227,6 +233,7 @@ export function Journey() {
     onSkip: nav.skip,
     noteBeside: Boolean(job) && !cvFolded && panelView === 'job',
     stick: STICK.has(entry.def.kind),
+    continueLabel: state.progress.fix && entry.def.kind !== 'kind' && entry.def.kind !== 'role' && nextAfter.returned ? t('journey.save_return') : undefined,
     coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),
     ...topAt(0),
   };
@@ -236,9 +243,18 @@ export function Journey() {
 
   const jobView = job ? (
     <JobPanel
-      panel={job}
-      exp={state.experiences.find((e) => e.id === entry.itemId)}
-      fresh={news?.keys ?? []}
+      panel={looked ? jobCard(state, looked, state.settings.cvLocale, state.settings.market) : job}
+      // The job asked about shows a pick at once, before it is saved.
+      tabs={state.experiences.length > 1 ? jobTabs(state, state.settings.cvLocale, state.settings.market).map((x) => (x.id === entry.itemId ? { ...x, tab: job.tab } : x)) : []}
+      here={entry.itemId}
+      onShow={(id) => setLook({ id, now })}
+      edits={looked ? jobEdits(state, looked) : undefined}
+      onEdit={(stepId) => {
+        setCvOpen(false);
+        if (looked) nav.go((d) => changeAnswer(d, stepId, looked));
+      }}
+      exp={state.experiences.find((e) => e.id === (looked ?? entry.itemId))}
+      fresh={looked ? [] : (news?.keys ?? [])}
       lang={view.langTag}
       live={live}
     />

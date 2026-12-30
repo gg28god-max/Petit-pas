@@ -77,6 +77,8 @@ export const Progress = z.object({
   completed: z.array(z.string()).default([]), // step keys, e.g. "S2.5#<experience id>"
   cursor: Cursor.default({ stepId: 'S0.2' }),
   returnTo: Cursor.optional(), // set while a finished stage is reopened from the path (R-13)
+  // Set while one answer of another job is changed from its tab (R-112): where to go back to, and whether that answer opened more questions about the same job.
+  fix: z.object({ from: Cursor, more: z.boolean().default(false) }).optional(),
   xp: z.number().int().default(0),
   streak: z.number().int().default(0),
   lastStepAt: z.number().default(0),

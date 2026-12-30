@@ -70,8 +70,7 @@ export function cvParts(state: CvState, view: CvView, here: Entry): CvPart[] {
   const reached = stageReached(state);
   // While an earlier part is open again, count from where the person was.
   const list = timeline(state);
-  const { returnTo } = state.progress;
-  const at = Math.max(cursorIndex(state, list), returnTo ? cursorIndex({ ...state, progress: { ...state.progress, cursor: returnTo } }, list) : 0);
+  const at = Math.max(cursorIndex(state, list), ...[state.progress.returnTo, state.progress.fix?.from].map((cursor) => (cursor ? cursorIndex({ ...state, progress: { ...state.progress, cursor } }, list) : 0)));
   const owners = list.map((entry) => partOf(state, entry));
   const progressOf = (id: PartId) => {
     const steps = owners.flatMap((owner, i) => (owner === id ? [i] : []));

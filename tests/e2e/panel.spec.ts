@@ -21,12 +21,12 @@ test('the pick becomes the tab, and every answer builds the job under it', async
   await expect(panel).toBeVisible();
   await expect(tab).toHaveText('A paid job');
   await expect(spot).toHaveText('Your job title goes here');
-  await page.getByRole('button', { name: 'Computers and technology' }).click();
+  await page.locator('#step').getByRole('button', { name: 'Computers and technology' }).click();
   await expect(tab).toHaveText('Computers and technology');
   await expect(panel.locator('[data-leads] li').first()).toHaveText('You figured out why a computer, an app or an account wasn’t working.');
-  await page.getByRole('button', { name: 'Warehouses and factories' }).click();
+  await page.locator('#step').getByRole('button', { name: 'Warehouses and factories' }).click();
   await expect(tab).toHaveText(['Computers and technology', 'Warehouses and factories']);
-  await page.getByRole('button', { name: 'Computers and technology' }).click();
+  await page.locator('#step').getByRole('button', { name: 'Computers and technology' }).click();
   await expect(tab).toHaveText('Warehouses and factories');
   await expect(panel.locator('[data-leads] li')).toHaveText(['You received deliveries or checked stock.', 'You packed orders or put labels on them.', 'You loaded, unloaded or moved goods.']);
   await expectNoAxeViolations(page);
@@ -123,4 +123,55 @@ test('skills picked on this screen show in the panel, with a word on what happen
   await expect(page).toHaveURL(/#S2\.5$/);
   await expect(panel.locator('[data-picks] li').first()).toHaveText('Figma');
   await expect(panel.locator('[data-picks]')).toHaveCount(4);
+});
+
+test('with several jobs, each has a tab: look at one, change an answer, and come back (R-112)', async ({ page, isMobile }) => {
+  const s = at('S2.4e', 'second00', (x) => {
+    const cafe = x.experiences[0]!;
+    x.experiences = [cafe, { ...cafe, id: 'second00', choice: 'paid', kind: 'paid', roleId: 'ux-designer', customTitle: undefined, worlds: ['tech'], decks: [], place: '', start: undefined, end: undefined, current: false, cards: [], sortDone: false, rounds: 1 }];
+    Object.assign(x, { toolPicks: ['h.figma'], tools: [], knowledge: [], skills: [], scenarioAnswers: [], canDo: [], countOn: [], best: [] });
+  });
+  await seed(page, s);
+  await open(page, '/en/play');
+  const openPanel = async () => {
+    if (isMobile) await page.locator('button:has([data-panel-mini])').click();
+  };
+  const panel = page.locator(isMobile ? '[role=dialog] [data-job-panel]' : 'aside [data-job-panel]');
+  const tab = (name: string) => panel.getByRole('group', { name: 'Your experiences' }).getByRole('button', { name });
+
+  // Something is picked on the page, and not saved yet.
+  await page.getByRole('button', { name: /^Design principles/ }).click();
+  await page.getByRole('button', { name: 'Usability principles', exact: true }).click();
+  await openPanel();
+  await expect(tab('UX / UI designer')).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.locator('[data-picks="topics"] li')).toHaveText(['Usability principles']);
+
+  // The other job, as it stands. The question on the page stays, and its job is marked.
+  await tab('Barista').click();
+  await expect(tab('Barista')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab('UX / UI designer')).toContainText('You are here');
+  await expect(panel.locator('[data-panel-title]')).toHaveText('Barista');
+  await expect(panel.locator('[data-panel-lines] li')).toHaveCount(4);
+  await expect(panel.locator('[data-spot]')).toHaveCount(0);
+  await expect(page).toHaveURL(/#S2\.4e$/);
+  await expectNoAxeViolations(page);
+
+  // One answer is changed, and they are back where they were, with their pick.
+  await panel.getByRole('button', { name: 'Change · Where and when' }).click();
+  await expect(page).toHaveURL(/#S2\.4$/);
+  await expect(page.locator('#step h1')).toBeFocused();
+  await page.getByRole('textbox').first().fill('Café du Parc');
+  await page.getByRole('button', { name: 'Save and go back' }).click();
+  await expect(page).toHaveURL(/#S2\.4e$/);
+  await openPanel();
+  await expect(panel.locator('[data-picks="topics"] li')).toHaveText(['Usability principles']);
+  await tab('Barista').click();
+  await expect(panel.locator('[data-panel-about]')).toContainText('Café du Parc');
+  if (isMobile) return;
+
+  // The next answer on the page brings its own job back by itself.
+  await page.getByRole('button', { name: /^Design principles/ }).click();
+  await page.getByRole('button', { name: 'Visual design principles', exact: true }).click();
+  await expect(tab('UX / UI designer')).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.locator('[data-picks="topics"] li')).toHaveCount(2);
 });

@@ -47,6 +47,8 @@ function stillToCome(s: CvState, rest: Entry[]): number {
 
 /** `inside` is how far the person is within the current step, 0 to 1, when it asks one thing several times. */
 export function sectionProgress(s: CvState, inside = 0): SectionProgress {
+  // One answer of another job is being changed (R-112): that is the whole way.
+  if (s.progress.fix) return { left: 1, part: inside, done: 0, total: 1 };
   const all = timeline(s);
   const list = all.filter((e) => !asksNothing(e.def));
   // On a screen that asks nothing, count from the first question after it.

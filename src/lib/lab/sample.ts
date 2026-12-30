@@ -18,6 +18,11 @@ export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
     const cards = kit.cards.map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
     s.certificates = []; // the sample's own goes with its café job
     s.experiences = Array.from({ length: Math.min(Math.max(Math.trunc(jobs) || 1, 1), 5) }, (_, i) => ({ ...first, id: i ? `${first.id}${i}` : first.id, decks: ['digital'], worlds: [TECH.has(job!) ? 'tech' : 'digital'], roleId: job, current: false, cards }));
+    // Inside a job, the one before it is the sample's own café job, so its tab has something else to show (R-112).
+    if (def.per === 'experience' && s.experiences.length > 1) {
+      const last = s.experiences.at(-1)!;
+      s.experiences = [{ ...first, worlds: ['shops'] }, ...s.experiences.slice(1, -1), { ...last, place: '', start: undefined, end: undefined }];
+    }
     s.skills = [];
     s.tools = [];
     // Something to choose from on "pick your best".
@@ -30,8 +35,9 @@ export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
     if (answered('S2.4e')) s.knowledge = kit.topics.flatMap((g) => g.skills.slice(0, 1)).slice(0, 3);
     s.canDo = answered('S2.4c') ? kit.cards.slice(0, 2) : [];
     s.countOn = answered('S2.4d') ? kit.strengths.slice(0, 2) : [];
-    if (stepId.startsWith('S2.4')) Object.assign(s.experiences[0]!, { cards: [], rounds: 1, sortDone: false });
+    if (stepId.startsWith('S2.4')) Object.assign(s.experiences.at(def.per === 'experience' ? -1 : 0)!, { cards: [], rounds: 1, sortDone: false });
   }
+  const target = def.per === 'experience' && jobs > 1 ? s.experiences.at(-1)! : s.experiences[0]!;
   // Something for the spelling check to find (R-104).
   if (stepId === 'S7.1') {
     s.experiences[0]!.place = 'Resturant Chez Paul';
@@ -40,12 +46,12 @@ export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
   // The first questions about a job open with nothing answered, as they do for a person: no example already picked.
   const early = ['S2.1', 'S2.2', 'S2.3'].indexOf(stepId);
   if (early !== -1) {
-    const exp = s.experiences[0]!;
+    const exp = target;
     Object.assign(exp, { roleId: undefined, customTitle: undefined, place: '', start: undefined, end: undefined, current: false, cards: [], stuck: [], rounds: 1, sortDone: false });
     if (early < 2) Object.assign(exp, { worlds: undefined, decks: [] });
     if (early < 1) Object.assign(exp, { choice: undefined, kind: undefined });
   }
-  const itemId = def.per === 'experience' ? first.id : def.per === 'education' ? s.education[0]?.id : undefined;
+  const itemId = def.per === 'experience' ? target.id : def.per === 'education' ? s.education[0]?.id : undefined;
   s.progress.cursor = itemId ? { stepId, itemId } : { stepId };
   s.progress.returnTo = undefined;
   // What comes before is done, and nothing after it is.

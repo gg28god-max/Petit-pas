@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cards, worldCards } from '@/content/generated/decks';
 import { roleCatalog } from '@/content/roles';
-import { jobPanel, type JobPanel } from '@/lib/cv/job-panel';
+import { jobCard, jobEdits, jobPanel, jobTabs, type JobPanel } from '@/lib/cv/job-panel';
 import { current } from '@/lib/journey/engine';
 import { nextRound } from '@/lib/journey/rounds';
 import { decksOf, WORLD_DECKS, type WorldId } from '@/lib/journey/worlds';
@@ -46,6 +46,7 @@ describe('the live panel of a job (R-110)', () => {
   it('keeps every pick, each under its own name (tools, topics, what they can do, strengths)', () => {
     const at = (step: string, draft?: Draft, jobs = 1) => {
       const s = sampleAt(step, 'ux-designer', jobs)!;
+      s.experiences[0]!.roleId = 'ux-designer';
       Object.assign(s, { toolPicks: ['h.figma', 'h.excel'], knowledge: ['k.usability'], canDo: [], countOn: [] });
       return s.experiences.map((e) => jobPanel(s, { ...current(s), itemId: e.id }, 'en', 'CA', draft));
     };
@@ -57,6 +58,17 @@ describe('the live panel of a job (R-110)', () => {
     expect(jobPanel(s, best, 'en', 'CA', { skills: ['Figma'] }).picks[0]).toMatchObject({ heading: 'panel_best_tools', names: ['Figma'], here: true });
     // A second job of the same kind is not asked again, so the picks stay with the first one.
     expect(at('S2.5', undefined, 2)[1]!.picks).toEqual([]);
+  });
+
+  it('has a tab for each experience, and opens only questions that job has (R-112)', () => {
+    const s = sampleAt('S2.4e', 'ux-designer', 2)!;
+    const [cafe, design] = s.experiences.map((e) => e.id) as [string, string];
+    expect(jobTabs(s, 'en', 'CA').map((x) => x.title)).toEqual(['Barista', 'UX / UI designer']);
+    expect(jobCard(s, cafe, 'en', 'CA')).toMatchObject({ title: 'Barista', spot: null, leads: [], picks: [] });
+    expect(jobEdits(s, cafe)).toMatchObject({ title: 'S2.3', where: 'S2.4', lines: 'S2.6', tools: undefined });
+    expect(jobEdits(s, design)).toMatchObject({ tools: 'S2.4b', topics: 'S2.4e', lines: undefined });
+    Object.assign(s.experiences[1]!, { choice: undefined, kind: undefined, roleId: undefined });
+    expect(jobEdits(s, design)).toEqual({ title: 'S2.1' });
   });
 
   it('never says a type of work the person did not pick', () => {

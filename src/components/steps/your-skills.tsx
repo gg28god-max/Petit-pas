@@ -18,7 +18,7 @@ import { ChoiceCard } from './parts';
 import { useSay } from './say';
 import { SkillPicker } from './skill-picker';
 import type { StepProps } from './types';
-import { useDraft } from './use-draft';
+import { useDraft, useKeep } from './use-draft';
 
 // "Your skills" (PRD R-77): short screens before the cards, for roles with a kit.
 // Tools, topics, what you can do, how you are. Everything is picked; typing is only for a tool we do not have.
@@ -120,6 +120,7 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
   const own = (id: string) => lines.some((l) => l.id === id);
   const say = useSay();
   useDraft({ canDo: picked, skills: lines.filter((l) => picked.includes(l.id)).map((l) => say(l.text)) });
+  useKeep((d) => void (d.canDo = picked));
   const save = (ids: string[]) => nav.finish((d) => void (d.canDo = ids));
   return (
     <StepFrame
@@ -151,6 +152,7 @@ export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
   const [picked, setPicked] = useState<string[]>(state.countOn);
   const say = useSay();
   useDraft({ skills: picked.map((id) => say(skillById.get(id)!.name)) });
+  useKeep((d) => void (d.countOn = picked));
   const save = (ids: string[]) =>
     nav.finish((d: CvState) => {
       d.countOn = ids;

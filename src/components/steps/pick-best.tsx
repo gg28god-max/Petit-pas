@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import { ChipGroup } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
-import { useDraft } from './use-draft';
+import { useDraft, useKeep } from './use-draft';
 
 /** "Pick your best" (R-78): only what the person picked, and the few places the CV has for it. */
 function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state' | 'nav' | 'frame'> & { kind: BestKind; question: string }) {
@@ -26,6 +26,7 @@ function PickBest({ kind, question, state, nav, frame }: Pick<StepProps, 'state'
   const items = inGroupOrder(state, kind).map((id) => ({ id, label: say(skillOf(state, id)!.name) }));
 
   useDraft({ skills: items.filter((x) => best.includes(x.id)).map((x) => x.label) });
+  useKeep((d) => saveBest(d, kind, best));
 
   return (
     <StepFrame

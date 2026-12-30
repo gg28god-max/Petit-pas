@@ -2,6 +2,7 @@
 
 import { useShallow } from 'zustand/react/shallow';
 import { useMarketT } from '@/i18n/use-market-t';
+import { keepScreen } from '@/components/steps/use-draft';
 import { finish, goBack, skip, type Outcome } from '@/lib/journey/actions';
 import { current } from '@/lib/journey/engine';
 import { useSound } from '@/lib/sound/use-sound';
@@ -23,6 +24,8 @@ export type Nav = {
   finish: (change?: Change) => void;
   skip: () => void;
   back: () => void;
+  /** Goes to another question. What is on this screen is kept first. */
+  go: (change: Change) => void;
 };
 
 const STEP_CHANGE = 'petit-pas:step';
@@ -68,6 +71,11 @@ export function useNav(): Nav {
       }),
     skip: () => move((d) => skip(d)),
     back: () => move((d) => void goBack(d), false),
+    go: (change) =>
+      move((d) => {
+        keepScreen(d);
+        change(d);
+      }),
   };
 }
 

@@ -45,6 +45,21 @@ export function educationHere(draft: CvState): Education {
   return edu;
 }
 
+/** Back from a changed answer of another job, or else from a reopened stage. Only one of them ends at a time. */
+function wentBack(p: CvState['progress']): void {
+  if (p.fix) p.fix = undefined;
+  else p.returnTo = undefined;
+}
+
+/** Opens one question about a job from its tab in the live panel (R-112). Leaving it comes back here. */
+export function changeAnswer(draft: CvState, stepId: string, itemId: string): void {
+  const p = draft.progress;
+  const from = p.fix?.from ?? p.cursor;
+  // The question they came from is the one they asked for: simply go back to it.
+  p.fix = from.stepId === stepId && from.itemId === itemId ? undefined : { from, more: false };
+  p.cursor = { stepId, itemId };
+}
+
 /** Ends the current step and moves on. Points, stage end, milestones (SDD 9.3). */
 export function finish(draft: CvState, now = Date.now()): Outcome {
   const here = current(draft);
@@ -71,9 +86,11 @@ export function finish(draft: CvState, now = Date.now()): Outcome {
 
   if (here.def.id === 'S1.1' && !gain.milestone) gain.milestone = nameMilestone(draft);
 
+  // A new kind or role can open questions this job never had.
+  if (p.fix && (here.def.kind === 'kind' || here.def.kind === 'role')) p.fix.more = true;
   const move = next(draft);
   if (move.returned) {
-    p.returnTo = undefined;
+    wentBack(p);
     gain.returned = true;
   }
   // The last step (download) stays where it is.
@@ -84,7 +101,7 @@ export function finish(draft: CvState, now = Date.now()): Outcome {
 /** "Skip for now": moves on without marking the step done and without points (SDD 9.2). */
 export function skip(draft: CvState): Outcome {
   const move = next(draft);
-  if (move.returned) draft.progress.returnTo = undefined;
+  if (move.returned) wentBack(draft.progress);
   draft.progress.cursor = move.cursor;
   return { xp: 0, returned: move.returned };
 }
@@ -92,6 +109,7 @@ export function skip(draft: CvState): Outcome {
 export function goBack(draft: CvState): boolean {
   const before = back(draft);
   if (!before) return false;
+  draft.progress.fix = undefined;
   draft.progress.cursor = before;
   return true;
 }
@@ -102,7 +120,8 @@ export function openStage(draft: CvState, stage: Stage): void {
   if (here.def.stage === stage) return;
   const start = firstOfStage(draft, stage);
   if (!start) return;
-  if (!draft.progress.returnTo) draft.progress.returnTo = draft.progress.cursor;
+  if (!draft.progress.returnTo) draft.progress.returnTo = draft.progress.fix?.from ?? draft.progress.cursor;
+  draft.progress.fix = undefined;
   draft.progress.cursor = start;
 }
 
@@ -110,6 +129,7 @@ export function openStage(draft: CvState, stage: Stage): void {
 export function returnToCursor(draft: CvState): void {
   if (!draft.progress.returnTo) return;
   draft.progress.cursor = draft.progress.returnTo;
+  draft.progress.fix = undefined;
   draft.progress.returnTo = undefined;
 }
 

@@ -19,7 +19,7 @@ import type { CvState } from '@/store/schema';
 import { ChipGroup } from './parts';
 import { useSay } from './say';
 import type { StepProps } from './types';
-import { useDraft } from './use-draft';
+import { useDraft, useKeep } from './use-draft';
 
 // One screen for picking tools or topics (R-76, R-77). Groups that fit the person's role, one open at a time, so the
 // screen stays short. No limit: the best ones for the CV are chosen on the next screen (R-78). Nothing from another line of work is offered; the search box finds it if they want it.
@@ -95,6 +95,7 @@ export function SkillPicker({
     setOwn([...own, { id, name: text }]);
     add(id);
   };
+  useKeep((d) => saveSkills(d, picked, own));
   const save = (ids: string[]) => nav.finish((d) => saveSkills(d, ids, own));
 
   return (

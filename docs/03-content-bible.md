@@ -269,6 +269,11 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | panel_best_tools | Your best tools | Vos meilleurs outils |
 | panel_best_topics | Topics you know best | Sujets que vous connaissez le mieux |
 | panel_cv | Skills for your CV | Compétences pour votre CV |
+| panel_tabs | Your experiences | Vos expériences |
+| panel_new | New | Nouvelle |
+| panel_change | Change | Modifier |
+| panel_tasks | Your tasks | Vos tâches |
+| save_return | Save and go back | Enregistrer et revenir |
 | panel_skills_empty | Your picks go here | Vos choix iront ici |
 | picked_world | This helps us suggest tasks. You choose which ones go on your CV. | Cela nous aide à proposer des tâches. Vous choisirez celles qui iront sur votre CV. |
 | picked_can | We'll ask about these tasks first. You choose which ones go on your CV. | Nous commencerons par ces tâches. Vous choisirez celles qui iront sur votre CV. |

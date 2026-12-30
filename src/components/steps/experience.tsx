@@ -19,7 +19,7 @@ import type { Experience, YearMonth } from '@/store/schema';
 import { ChoiceButton, ChoiceCard, ChoiceList, TextField } from './parts';
 import { RolePicker } from './role-picker';
 import type { StepProps } from './types';
-import { useDraft } from './use-draft';
+import { useDraft, useKeep } from './use-draft';
 
 export const expOf = (state: StepProps['state'], itemId?: string): Experience | undefined => state.experiences.find((e) => e.id === itemId);
 
@@ -104,12 +104,12 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
   useDraft({ worlds: chosen });
   const toggle = (id: WorldId) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 2 ? [...c, id] : c));
 
-  const save = (ids: WorldId[]) =>
-    nav.finish((d) => {
-      const e = experienceHere(d);
-      e.worlds = ids.length ? ids : undefined;
-      e.decks = decksOf(ids);
-    });
+  const write = (e: Experience, ids: WorldId[]) => {
+    e.worlds = ids.length ? ids : undefined;
+    e.decks = decksOf(ids);
+  };
+  useKeep((d) => write(experienceHere(d), chosen));
+  const save = (ids: WorldId[]) => nav.finish((d) => write(experienceHere(d), ids));
 
   return (
     <StepFrame
@@ -159,23 +159,25 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
   const canSave = Boolean(roleId || customText.trim());
   const question = afterTasks ? t('journey.role_after_question') : t(`questions.S2_3${kindSuffix(exp)}`);
 
+  const write = (e: Experience) => {
+    const resolvedId = roleId ?? findExactRole(customText)?.id;
+    if (resolvedId) {
+      e.roleId = resolvedId;
+      e.customTitle = undefined;
+      e.titleForm = form;
+    } else {
+      e.roleId = undefined;
+      e.customTitle = { ...e.customTitle, [cv]: customText.trim() };
+    }
+    if (!afterTasks) e.nameLater = false;
+  };
+  useKeep((d) => canSave && write(experienceHere(d)));
+
   const save = () => {
     if (!canSave) return;
     // The title lands in the CV now, so this is when it flies there.
     flyToCv(document.querySelector('#step [data-title-pick]'));
-    const resolvedId = roleId ?? findExactRole(customText)?.id;
-    nav.finish((d) => {
-      const e = experienceHere(d);
-      if (resolvedId) {
-        e.roleId = resolvedId;
-        e.customTitle = undefined;
-        e.titleForm = form;
-      } else {
-        e.roleId = undefined;
-        e.customTitle = { ...e.customTitle, [cv]: customText.trim() };
-      }
-      if (!afterTasks) e.nameLater = false;
-    });
+    nav.finish((d) => write(experienceHere(d)));
   };
 
   const deferRole = () =>
@@ -305,6 +307,14 @@ export function PlaceDatesStep({ entry, state, nav, frame, ui }: StepProps) {
   const [noMonth, setNoMonth] = useState(Boolean(exp?.start && !exp.start.month));
   const strip = (v?: YearMonth) => (v && noMonth ? { year: v.year } : v);
 
+  const write = (e: Experience) => {
+    e.place = place.trim();
+    e.start = strip(start);
+    e.end = current ? undefined : strip(end);
+    e.current = current;
+  };
+  useKeep((d) => write(experienceHere(d)));
+
   const handleStart = (next: YearMonth | undefined) => {
     setStart(next);
     if (next && end) {
@@ -318,15 +328,7 @@ export function PlaceDatesStep({ entry, state, nav, frame, ui }: StepProps) {
       {...frame}
       question={t(`questions.S2_4${kindSuffix(exp)}`)}
       hint={t('journey.both_optional')}
-      onContinue={() =>
-        nav.finish((d) => {
-          const e = experienceHere(d);
-          e.place = place.trim();
-          e.start = strip(start);
-          e.end = current ? undefined : strip(end);
-          e.current = current;
-        })
-      }
+      onContinue={() => nav.finish((d) => write(experienceHere(d)))}
     >
       <div className="flex flex-col gap-5">
         <TextField label={t('journey.place_label')} value={place} onChange={setPlace} placeholder={t('journey.place_example')} />

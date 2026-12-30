@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { back, canDownload, current, next, remaining, stageDone, stagePart, timeline } from '@/lib/journey/engine';
+import { changeAnswer, finish, goBack, openStage, returnToCursor, skip } from '@/lib/journey/actions';
 import { ALL_STEPS } from '@/lib/journey/steps';
+import { sampleAt } from '@/lib/lab/sample';
 import { defaultState, type CvState } from '@/store/schema';
 
 const withCursor = (s: CvState, stepId: string, itemId?: string): CvState => ({
@@ -146,5 +148,70 @@ describe('rounds of cards (R-20)', async () => {
         });
         expect(unrelated, `${role.id} in ${place.id}`).toEqual([]);
       }
+  });
+});
+
+describe('changing an answer of another job (R-112)', () => {
+  /** On the topics of a new design job, with a finished café job before it. */
+  const two = () => {
+    const s = sampleAt('S2.4e', 'ux-designer', 2)!;
+    return { s, from: { ...s.progress.cursor }, cafe: s.experiences[0]!.id, design: s.experiences[1]!.id };
+  };
+
+  it('asks that one question, then comes back to the same place', () => {
+    for (const leave of [finish, skip, goBack]) {
+      const { s, from, cafe } = two();
+      changeAnswer(s, 'S2.4', cafe);
+      expect(current(s).key).toBe(`S2.4#${cafe}`);
+      expect(back(s)).toEqual(from);
+      leave(s);
+      expect(s.progress.cursor).toEqual(from);
+      expect(s.progress.fix).toBeUndefined();
+    }
+  });
+
+  it('goes on when a new role has its own questions, and not for the same role', () => {
+    const { s, from, cafe } = two();
+    changeAnswer(s, 'S2.3', cafe);
+    finish(s);
+    expect(s.progress.cursor).toEqual(from);
+    changeAnswer(s, 'S2.3', cafe);
+    s.experiences[0]!.roleId = 'support';
+    finish(s);
+    const asked: string[] = [];
+    while (s.progress.fix && asked.length < 10) {
+      asked.push(current(s).key);
+      finish(s);
+    }
+    expect(asked).toEqual(['S2.4b', 'S2.4e', 'S2.4c', 'S2.4d'].map((id) => `${id}#${cafe}`));
+    expect(s.progress.cursor).toEqual(from);
+  });
+
+  it('comes back to the same job when the question they left is not asked any more', () => {
+    const { s, cafe, design } = two();
+    changeAnswer(s, 'S2.3', cafe);
+    s.experiences[0]!.roleId = 'ux-designer'; // asked with the first design job, so not again
+    finish(s);
+    while (s.progress.fix) finish(s);
+    expect(s.progress.cursor).toEqual({ stepId: 'S2.5', itemId: design });
+  });
+
+  it('keeps one way back: from tab to tab, and with a reopened stage', () => {
+    const { s, from, cafe, design } = two();
+    changeAnswer(s, 'S2.4', cafe);
+    changeAnswer(s, 'S2.6', cafe);
+    expect(s.progress.fix?.from).toEqual(from);
+    changeAnswer(s, from.stepId, design);
+    expect([s.progress.cursor, s.progress.fix]).toEqual([from, undefined]);
+    changeAnswer(s, 'S2.4', cafe);
+    openStage(s, 1);
+    expect([s.progress.returnTo, s.progress.fix]).toEqual([from, undefined]);
+    returnToCursor(s);
+    expect(s.progress.cursor).toEqual(from);
+    // Stage 2 itself was reopened from later on: a changed answer comes back to stage 2 first.
+    s.progress.returnTo = { stepId: 'S5.1' };
+    changeAnswer(s, 'S2.4', cafe);
+    finish(s);
+    expect([s.progress.cursor, s.progress.returnTo]).toEqual([from, { stepId: 'S5.1' }]);
   });
 });

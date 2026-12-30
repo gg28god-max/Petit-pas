@@ -1,11 +1,11 @@
 import { canDo as sentences } from '@/content/generated/kits';
 import type { Lang, Market, T } from '@/content/types';
 import { cardFor } from '@/lib/cards';
-import { visibleCards, type Entry } from '@/lib/journey/engine';
+import { timeline, visibleCards, type Entry } from '@/lib/journey/engine';
 import { choiceOf, type Choice } from '@/lib/journey/kinds';
 import { nextRound } from '@/lib/journey/rounds';
 import { decksOf, isWorld, pickedWorlds, type WorldId } from '@/lib/journey/worlds';
-import type { StepKind } from '@/lib/journey/steps';
+import { ALL_STEPS, type StepKind } from '@/lib/journey/steps';
 import type { CvState } from '@/store/schema';
 import type { Draft } from '@/store/ui-store';
 import { asksStrengths, kitForRole, picksHere } from '@/lib/kits';
@@ -148,5 +148,41 @@ export function jobPanel(state: CvState, entry: Entry, lang: Lang, market: Marke
     leads: leads.filter((id) => cardFor(exp, id)),
     picks: pickLists(state, entry, draft),
     room: Math.max(0, LINES - lines.length - 1),
+  };
+}
+
+/** One tab for each experience (R-112), named by its job title. Until there is one, by what was picked. */
+export type JobTab = { id: string; tab: JobPanel['tab']; title: string; place: string };
+
+export const jobTabs = (state: CvState, lang: Lang, market: Market): JobTab[] =>
+  state.experiences.map((exp) => {
+    const { tab, title, place } = jobCard(state, exp.id, lang, market);
+    return { id: exp.id, tab, title, place };
+  });
+
+/** A job looked at from its tab, while the question on screen is about another one: no lit spot, nothing to come. */
+export function jobCard(state: CvState, itemId: string, lang: Lang, market: Market): JobPanel {
+  const def = ALL_STEPS.find((d) => d.kind === 'another')!;
+  return jobPanel(state, { def, itemId, key: '' }, lang, market);
+}
+
+/** The question behind each part of a job, so one answer can be changed from its tab. Only questions this job has. */
+export type JobEdits = Partial<Record<'title' | 'where' | 'lines' | 'more' | Exclude<PickList['id'], 'cv'>, string>>;
+
+export function jobEdits(state: CvState, itemId: string): JobEdits {
+  const exp = state.experiences.find((e) => e.id === itemId);
+  const has = new Set(timeline(state).filter((e) => e.itemId === itemId).map((e) => e.def.id));
+  const step = (id: string) => (has.has(id) ? id : undefined);
+  // Nothing answered yet: start with its first question, and the others follow.
+  if (!choiceOf(exp)) return { title: step('S2.1') };
+  return {
+    title: exp?.nameLater ? (step('S2.5b') ?? step('S2.3')) : step('S2.3'),
+    where: step('S2.4'),
+    lines: step('S2.6'),
+    more: step('S2.5'),
+    tools: step('S2.4b'),
+    topics: step('S2.4e'),
+    can: step('S2.4c'),
+    strong: step('S2.4d'),
   };
 }

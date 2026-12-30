@@ -69,12 +69,28 @@ export function current(s: CvState): Entry {
 
 const toCursor = (e: Entry): Cursor => (e.itemId ? { stepId: e.def.id, itemId: e.itemId } : { stepId: e.def.id });
 
-/** The step after the cursor. While a finished stage is reopened, leaving it returns to where the user was (R-13). */
+/** Questions a job still has after this one, when the answer being changed opened some (R-112): a new role can have its own. */
+const stillOpen = (s: CvState, list: Entry[], i: number): Entry[] =>
+  s.progress.fix?.more ? list.slice(i + 1).filter((e) => e.itemId === list[i]?.itemId && e.def.kind !== 'another' && !s.progress.completed.includes(e.key)) : [];
+
+/** Where the person was before they changed another job. If that question is gone, the next one about the same job. */
+function fixFrom(s: CvState, from: Cursor, list: Entry[]): Cursor {
+  if (list.some((e) => sameCursor(toCursor(e), from))) return from;
+  const at = ALL_STEPS.findIndex((d) => d.id === from.stepId);
+  const after = list.find((e) => e.itemId === from.itemId && ALL_STEPS.indexOf(e.def) > at);
+  return after ? toCursor(after) : from;
+}
+
+/** The step after the cursor. A changed answer of another job goes back to where the user was (R-112). While a finished stage is reopened, leaving it returns to where the user was (R-13). */
 export function next(s: CvState): { cursor: Cursor; returned: boolean } {
   const list = timeline(s);
   const i = cursorIndex(s, list);
   const here = list[i] as Entry;
   const after = list[i + 1];
+  if (s.progress.fix) {
+    const open = stillOpen(s, list, i)[0];
+    return open ? { cursor: toCursor(open), returned: false } : { cursor: fixFrom(s, s.progress.fix.from, list), returned: true };
+  }
   if (s.progress.returnTo && (!after || after.def.stage !== here.def.stage)) {
     return { cursor: s.progress.returnTo, returned: true };
   }
@@ -84,6 +100,7 @@ export function next(s: CvState): { cursor: Cursor; returned: boolean } {
 /** The step shown before the cursor. Never loses answers. */
 export function back(s: CvState): Cursor | null {
   const list = timeline(s);
+  if (s.progress.fix) return fixFrom(s, s.progress.fix.from, list);
   const i = cursorIndex(s, list);
   const before = list[i - 1];
   return before ? toCursor(before) : null;
