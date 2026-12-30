@@ -22,4 +22,14 @@ describe('review links (/see)', () => {
     expect(sampleAt('S9.9')).toBeNull();
     expect(STEPS.length).toBeGreaterThan(0);
   });
+
+  it('opens a skill question with the ones before it answered, so a link shows the panel as a person sees it (R-110)', () => {
+    const tools = sampleAt('S2.4b', 'ux-designer')!;
+    expect([tools.toolPicks.length, tools.knowledge.length, tools.experiences[0]!.cards.length]).toEqual([0, 0, 0]);
+    const topics = sampleAt('S2.4e', 'ux-designer')!;
+    expect(topics.toolPicks.length).toBeGreaterThan(2);
+    expect([topics.knowledge.length, topics.canDo.length, topics.countOn.length]).toEqual([0, 0, 0]);
+    const sort = sampleAt('S2.5', 'ux-designer')!;
+    expect([sort.knowledge.length, sort.canDo.length, sort.countOn.length]).toEqual([3, 2, 2]);
+  });
 });

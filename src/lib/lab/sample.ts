@@ -24,6 +24,13 @@ export function sampleAt(stepId: string, job?: string, jobs = 1): State | null {
     s.toolPicks = stepId === 'S3.4b' ? kit.tools.flatMap((g) => g.skills.slice(0, 2)) : [];
     s.knowledge = stepId === 'S3.5e' ? kit.topics.flatMap((g) => g.skills) : [];
     s.scenarioAnswers = [];
+    // Inside a job, the skill questions before this one are answered, and the tasks not yet: what a person has there.
+    const answered = (id: string) => def.stage === 2 && ALL_STEPS.findIndex((d) => d.id === id) < ALL_STEPS.indexOf(def);
+    if (answered('S2.4b')) s.toolPicks = kit.tools.flatMap((g) => g.skills.slice(0, 1)).slice(0, 5);
+    if (answered('S2.4e')) s.knowledge = kit.topics.flatMap((g) => g.skills.slice(0, 1)).slice(0, 3);
+    s.canDo = answered('S2.4c') ? kit.cards.slice(0, 2) : [];
+    s.countOn = answered('S2.4d') ? kit.strengths.slice(0, 2) : [];
+    if (stepId.startsWith('S2.4')) Object.assign(s.experiences[0]!, { cards: [], rounds: 1, sortDone: false });
   }
   // Something for the spelling check to find (R-104).
   if (stepId === 'S7.1') {
