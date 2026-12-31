@@ -373,9 +373,59 @@ export const kits: Kit[] = [
       "UX5"
     ],
     "more": [
-      "T01",
-      "T02",
-      "T03"
+      "UX6",
+      "UX7",
+      "UX8",
+      "UX9",
+      "UX10",
+      "UX11",
+      "T01"
+    ],
+    "canDoGroups": [
+      {
+        "name": {
+          "en": "Understand users",
+          "fr": "Comprendre les gens"
+        },
+        "cards": [
+          "UX6",
+          "UX3",
+          "UX5"
+        ]
+      },
+      {
+        "name": {
+          "en": "Structure and sketch",
+          "fr": "Structurer et esquisser"
+        },
+        "cards": [
+          "UX1",
+          "UX7"
+        ]
+      },
+      {
+        "name": {
+          "en": "Design and systems",
+          "fr": "Design et systèmes"
+        },
+        "cards": [
+          "UX2",
+          "UX4",
+          "UX8",
+          "UX9"
+        ]
+      },
+      {
+        "name": {
+          "en": "Ship with a team",
+          "fr": "Livrer en équipe"
+        },
+        "cards": [
+          "UX10",
+          "UX11",
+          "T01"
+        ]
+      }
     ],
     "tools": [
       {
@@ -754,9 +804,65 @@ export const kits: Kit[] = [
       "DV5"
     ],
     "more": [
-      "T01",
-      "T02",
-      "T03"
+      "DV6",
+      "DV7",
+      "DV8",
+      "DV9",
+      "DV10",
+      "AD1",
+      "AD2",
+      "AD3",
+      "AD4",
+      "T01"
+    ],
+    "canDoGroups": [
+      {
+        "name": {
+          "en": "Build and connect",
+          "fr": "Créer et connecter"
+        },
+        "cards": [
+          "DV1",
+          "DV6",
+          "DV7"
+        ]
+      },
+      {
+        "name": {
+          "en": "Test and debug",
+          "fr": "Tester et déboguer"
+        },
+        "cards": [
+          "DV2",
+          "DV5",
+          "DV8"
+        ]
+      },
+      {
+        "name": {
+          "en": "Ship and collaborate",
+          "fr": "Livrer et collaborer"
+        },
+        "cards": [
+          "DV3",
+          "DV4",
+          "DV9",
+          "DV10",
+          "T01"
+        ]
+      },
+      {
+        "name": {
+          "en": "Android apps",
+          "fr": "Applications Android"
+        },
+        "cards": [
+          "AD1",
+          "AD2",
+          "AD3",
+          "AD4"
+        ]
+      }
     ],
     "tools": [
       {
@@ -980,6 +1086,12 @@ export const kits: Kit[] = [
           "k.apis",
           "k.oop",
           "k.design-patterns"
+        ],
+        "cards": [
+          "AD1",
+          "AD2",
+          "AD3",
+          "AD4"
         ]
       },
       {
@@ -1059,6 +1171,11 @@ export const kits: Kit[] = [
           "k.mobile-guidelines",
           "k.apis",
           "k.oop"
+        ],
+        "cards": [
+          "AD1",
+          "AD2",
+          "AD3"
         ]
       },
       {
@@ -1143,6 +1260,12 @@ export const kits: Kit[] = [
           "k.data-modelling",
           "k.security",
           "k.architecture"
+        ],
+        "cards": [
+          "DV6",
+          "DV7",
+          "DV8",
+          "DV10"
         ]
       },
       {
@@ -3368,7 +3491,7 @@ export const canDo: CanDo[] = [
       "en": "I can sketch a screen",
       "fr": "Je sais dessiner un écran"
     },
-    "skill": "h.prototyping"
+    "skill": "h.wireframing"
   },
   {
     "card": "UX2",
@@ -3384,7 +3507,7 @@ export const canDo: CanDo[] = [
       "en": "I can test an idea with people",
       "fr": "Je sais tester une idée avec des gens"
     },
-    "skill": "h.user-research"
+    "skill": "h.usability-testing"
   },
   {
     "card": "UX4",
@@ -3392,7 +3515,7 @@ export const canDo: CanDo[] = [
       "en": "I can keep the same style from screen to screen",
       "fr": "Je sais garder le même style d’un écran à l’autre"
     },
-    "skill": "h.graphic-design"
+    "skill": "h.ui-design"
   },
   {
     "card": "UX5",
@@ -3400,7 +3523,58 @@ export const canDo: CanDo[] = [
       "en": "I can improve a design after hearing opinions",
       "fr": "Je sais améliorer un design après avoir écouté des avis"
     },
-    "skill": "s.adaptability"
+    "skill": "h.design-iteration"
+  },
+  {
+    "card": "UX6",
+    "text": {
+      "en": "I can interview people to learn what they need",
+      "fr": {
+        "CA": "Je sais mener des entrevues pour comprendre les besoins",
+        "FR": "Je sais mener des entretiens pour comprendre les besoins"
+      }
+    },
+    "skill": "h.user-research"
+  },
+  {
+    "card": "UX7",
+    "text": {
+      "en": "I can organize menus and steps so a product is easy to follow",
+      "fr": "Je sais organiser des menus et des parcours faciles à suivre"
+    },
+    "skill": "h.info-architecture"
+  },
+  {
+    "card": "UX8",
+    "text": {
+      "en": "I can build reusable buttons and UI components",
+      "fr": "Je sais créer des boutons et des composants réutilisables"
+    },
+    "skill": "h.design-systems"
+  },
+  {
+    "card": "UX9",
+    "text": {
+      "en": "I can check colour contrast and accessibility",
+      "fr": "Je sais vérifier le contraste des couleurs et l’accessibilité"
+    },
+    "skill": "h.accessibility-design"
+  },
+  {
+    "card": "UX10",
+    "text": {
+      "en": "I can prepare screen specs and notes for developers",
+      "fr": "Je sais préparer des spécifications et des notes pour les développeurs"
+    },
+    "skill": "h.dev-handoff"
+  },
+  {
+    "card": "UX11",
+    "text": {
+      "en": "I can write clear button labels and helper text",
+      "fr": "Je sais rédiger des textes de boutons et des aides clairs"
+    },
+    "skill": "h.ux-writing"
   },
   {
     "card": "DV1",
@@ -3419,7 +3593,7 @@ export const canDo: CanDo[] = [
         "FR": "Je sais trouver et corriger un bug"
       }
     },
-    "skill": "s.problem-solving"
+    "skill": "h.debugging"
   },
   {
     "card": "DV3",
@@ -3427,7 +3601,7 @@ export const canDo: CanDo[] = [
       "en": "I can work with code someone else wrote",
       "fr": "Je sais travailler avec du code écrit par quelqu’un d’autre"
     },
-    "skill": "s.adaptability"
+    "skill": "h.code-maintenance"
   },
   {
     "card": "DV4",
@@ -3444,6 +3618,81 @@ export const canDo: CanDo[] = [
       "fr": "Je sais vérifier une page sur différents écrans"
     },
     "skill": "h.software-testing"
+  },
+  {
+    "card": "DV6",
+    "text": {
+      "en": "I can connect an app to a server or an API",
+      "fr": "Je sais connecter une application à un serveur ou à une API"
+    },
+    "skill": "h.api-dev"
+  },
+  {
+    "card": "DV7",
+    "text": {
+      "en": "I can save and query data in a database",
+      "fr": "Je sais enregistrer et interroger des données dans une base de données"
+    },
+    "skill": "h.database-dev"
+  },
+  {
+    "card": "DV8",
+    "text": {
+      "en": "I can write automated tests to catch bugs",
+      "fr": {
+        "CA": "Je sais écrire des tests automatisés pour repérer les bogues",
+        "FR": "Je sais écrire des tests automatisés pour repérer les bugs"
+      }
+    },
+    "skill": "h.automated-testing"
+  },
+  {
+    "card": "DV9",
+    "text": {
+      "en": "I can review a teammate’s code and suggest fixes",
+      "fr": "Je sais relire le code de collègues et proposer des améliorations"
+    },
+    "skill": "h.code-review"
+  },
+  {
+    "card": "DV10",
+    "text": {
+      "en": "I can publish an app or update online",
+      "fr": "Je sais mettre en ligne une application ou une mise à jour"
+    },
+    "skill": "h.deployment"
+  },
+  {
+    "card": "AD1",
+    "text": {
+      "en": "I can build Android screens with Jetpack Compose or XML",
+      "fr": "Je sais créer des écrans Android avec Jetpack Compose ou XML"
+    },
+    "skill": "h.mobile-ui"
+  },
+  {
+    "card": "AD2",
+    "text": {
+      "en": "I can handle Android navigation, permissions and app states",
+      "fr": "Je sais gérer la navigation, les permissions et les états Android"
+    },
+    "skill": "h.android-dev"
+  },
+  {
+    "card": "AD3",
+    "text": {
+      "en": "I can store Android app data locally for offline use",
+      "fr": "Je sais stocker des données Android localement pour un usage hors ligne"
+    },
+    "skill": "h.offline-storage"
+  },
+  {
+    "card": "AD4",
+    "text": {
+      "en": "I can test on Android devices and prepare a Play Store build",
+      "fr": "Je sais tester sur appareils Android et préparer une version Google Play"
+    },
+    "skill": "h.play-store"
   },
   {
     "card": "QA1",

@@ -65,6 +65,13 @@ export function signals(state: CvState): Tally {
   }
   // Picked before the cards (R-77): a tile. A yes to a card that shows the same skill is the action.
   for (const id of new Set([...canDoSkills(state), ...state.countOn])) add(tally, id, 'tile');
+  // Optional 1-tap drill-downs add proof when the person owned a craft skill or picked concrete examples for a personal skill.
+  for (const c of canDoLines) {
+    if (state.canDo.includes(c.card) && state.canDoDepth?.[c.card] === 'owned') add(tally, c.skill, 'proof');
+  }
+  for (const id of state.countOn) {
+    if (state.countOnProof?.[id]?.length) add(tally, id, 'proof');
+  }
   // Knowledge counts when they say they used it (tile) and said yes to a task that uses it (action).
   for (const id of bestOf(state, 'topics')) {
     add(tally, id, 'tile');

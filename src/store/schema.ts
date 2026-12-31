@@ -102,7 +102,9 @@ export const CvState = z.object({
     .array(z.object({ scenarioId: z.string(), optionId: z.string().nullable(), real: z.boolean().optional() }))
     .default([]),
   canDo: z.array(CardId).default([]), // S2.4c: "I can…" sentences tapped, saved as the card each one leads to (R-77)
+  canDoDepth: z.record(CardId, z.enum(['tried', 'solo', 'owned'])).default({}), // S2.4c optional 1-tap autonomy drill-down
   countOn: z.array(SkillId).max(3).default([]), // S2.4d: people skills tapped (R-77)
+  countOnProof: z.record(SkillId, z.array(z.string())).default({}), // S2.4d optional 1-tap behavioral proof chip IDs
   toolPicks: z.array(SkillId).default([]), // S2.4b or S3.4: tools tapped, before the ladder
   ownTools: z.array(z.object({ id: SkillId, name: z.string() })).default([]), // tools typed because we don't have them (h.own-a, h.own-b…)
   tools: z.array(z.object({ skillId: SkillId, ladder: z.enum(['help', 'own', 'taught']) })).default([]), // R-30

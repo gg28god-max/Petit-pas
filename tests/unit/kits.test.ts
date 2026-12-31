@@ -60,7 +60,7 @@ describe('role kits (R-76)', () => {
       const first = nextRound({ ...exp, cards: [], rounds: 1 });
       expect(first).toEqual(['UX1', 'UX2', 'UX3', 'UX4', 'UX5']);
       const second = nextRound({ ...exp, cards: first.map((cardId) => ({ cardId })), rounds: 2 });
-      expect(second.slice(0, 4)).toEqual(['T01', 'T02', 'T03', 'D02']);
+      expect(second.slice(0, 4)).toEqual(['UX6', 'UX7', 'UX8', 'UX9']);
       expect(second.filter((id) => /^[ORSC]\d/.test(id))).toEqual([]);
     }
     const s = support({ UX1: 'did', UX3: 'did' }, 'ux-designer');
@@ -123,10 +123,11 @@ describe('role kits (R-76)', () => {
     ['project-coordinator', 'PC', ['TS10', 'TS2'], 'Project coordination experience from planning to follow-up.', 'Expérience en coordination de projets de la planification au suivi.'],
   ])('gives %s its own cards, knowledge, situations and intro, wherever they worked', (roleId, prefix, situations, en, fr) => {
     const own = [1, 2, 3, 4, 5].map((n) => `${prefix}${n}`);
+    const kit = kits.find((k) => k.roles.includes(roleId))!;
     for (const deck of ['office', 'digital', 'shops', 'universal'] as const) {
       const exp = { decks: [deck], stuck: [], roleId };
       expect(nextRound({ ...exp, cards: [], rounds: 1 })).toEqual(own);
-      expect(nextRound({ ...exp, cards: own.map((cardId) => ({ cardId })), rounds: 2 }).slice(0, 3)).toEqual(['T01', 'T02', 'T03']);
+      expect(nextRound({ ...exp, cards: own.map((cardId) => ({ cardId })), rounds: 2 }).slice(0, 3)).toEqual(kit.more.slice(0, 3));
     }
     const s = support(Object.fromEntries(own.map((id) => [id, 'did' as const])), roleId);
     // All five cards done: every topic of the kit can count.

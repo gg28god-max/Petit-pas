@@ -44,8 +44,9 @@ describe('content shapes (zod)', () => {
     expect(decks.flatMap((d) => d.roles)).toHaveLength(34);
     expect(decks.flatMap((d) => d.scenes)).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('s.'))).toHaveLength(24);
+    expect(skills.filter((s) => s.id.startsWith('s.') && (s.proofs?.length ?? 0) === 3)).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('h.') && s.group)).toHaveLength(110);
-    expect(skills.filter((s) => s.id.startsWith('h.') && !s.group)).toHaveLength(269);
+    expect(skills.filter((s) => s.id.startsWith('h.') && !s.group)).toHaveLength(289);
     expect(skills.filter((s) => s.id.startsWith('k.'))).toHaveLength(156);
     expect(new Set(languages.map((l) => l.code)).size).toBe(languages.length);
   });
@@ -61,8 +62,10 @@ describe('content shapes (zod)', () => {
     }
     for (const d of decks) for (const sc of d.scenes) for (const id of sc.cards) expect(cardIds.has(id), id).toBe(true);
     for (const k of kits) {
+      const kitCards = new Set([...k.cards, ...k.more]);
       for (const id of k.roles) expect(catalogRoleById(id), `${k.id} role ${id}`).toBeDefined();
       for (const id of [...k.tools, ...k.topics].flatMap((g) => g.skills)) expect(skillIds.has(id), `${k.id} ${id}`).toBe(true);
+      for (const id of (k.canDoGroups ?? []).flatMap((g) => g.cards)) expect(kitCards.has(id), `${k.id} canDoGroup ${id}`).toBe(true);
       for (const id of k.knowledge.flatMap((x) => x.usedIn)) expect(k.cards, `${k.id} used in ${id}`).toContain(id);
       for (const id of k.scenarios) expect(scenarios.some((s) => s.id === id), id).toBe(true);
     }

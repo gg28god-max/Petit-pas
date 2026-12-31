@@ -25,7 +25,7 @@ export const Kind = z.enum(['paid', 'volunteer', 'other']);
 export type Kind = z.infer<typeof Kind>;
 
 export const SkillId = z.string().regex(/^(s|h|k)\.[a-z-]+$/); // soft skill, hard skill, knowledge
-export const CardId = z.string().regex(/^(?:[URODSCT]\d\d|[A-Z]{2}\d)$/); // decks U01, kits T01 and IT1
+export const CardId = z.string().regex(/^(?:[URODSCT]\d\d|[A-Z]{2}\d{1,2})$/); // decks U01, kits T01, IT1, UX10
 export const RowId = z.string().regex(/^[a-zA-Z0-9.]+$/);
 export const Proof = z.enum(['repetition', 'scale', 'responsibility']);
 export type Proof = z.infer<typeof Proof>;
@@ -90,6 +90,8 @@ export type Deck = z.input<typeof Deck>;
 
 export const SkillGroup = z.object({ id: z.string(), name: T });
 export type SkillGroup = z.input<typeof SkillGroup>;
+export const SkillProof = z.object({ id: z.string().regex(/^[a-z0-9-]+$/), text: T });
+export type SkillProof = z.infer<typeof SkillProof>;
 export const Skill = z.object({
   id: SkillId,
   group: z.string().optional(),
@@ -97,6 +99,7 @@ export const Skill = z.object({
   proper: z.boolean().default(false), // ✱ in the bible: keeps its capital inside a French line
   also: z.array(z.string()).optional(), // other names people type in the search box, never shown
   says: T.optional(), // people skills: the plain sentence tapped at S2.4d
+  proofs: z.array(SkillProof).optional(), // S2.4d optional 1-tap behavioral proof chips
 });
 export type Skill = z.input<typeof Skill>;
 
@@ -111,7 +114,11 @@ export type Scenario = z.input<typeof Scenario>;
 export const PickGroup = z.object({ name: T, skills: z.array(SkillId).min(1) });
 export type PickGroup = z.infer<typeof PickGroup>;
 
-/** A more specific title inside a role with a kit (R-115): the same questions, with its own tools and topics first. */
+/** Practical "I can..." cards grouped under one collapsible craft pillar (S2.4c). */
+export const CanDoGroup = z.object({ name: T, cards: z.array(CardId).min(1) });
+export type CanDoGroup = z.infer<typeof CanDoGroup>;
+
+/** A more specific title inside a role with a kit (R-115): the same questions, with its own tools, topics, and cards first. */
 export const Specialty = z.object({
   id: z.string().regex(/^[a-z-]+$/),
   role: z.string(),
@@ -121,6 +128,7 @@ export const Specialty = z.object({
   also: z.array(z.string()).min(1), // whole titles people type, never shown
   tools: z.array(SkillId).min(1),
   topics: z.array(SkillId).min(1),
+  cards: z.array(CardId).optional(), // S2.4c / S2.5 cards prioritized for this specialty
 });
 export type Specialty = z.infer<typeof Specialty>;
 
@@ -132,6 +140,7 @@ export const Kit = z.object({
   roles: z.array(z.string()).min(1),
   cards: z.array(CardId).length(5), // the first round
   more: z.array(CardId), // the start of the next round
+  canDoGroups: z.array(CanDoGroup).optional(), // S2.4c collapsible craft pillars
   tools: z.array(PickGroup).min(1), // S2.4b
   inAds: z.record(z.string(), z.array(SkillId).min(1).max(6)), // R-101: for each role, the tools job ads ask for most, the most common first; no entry without real numbers
   specialties: z.array(Specialty),

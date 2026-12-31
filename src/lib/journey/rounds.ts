@@ -2,7 +2,7 @@ import { orderedCards } from '@/lib/cards';
 import { cards, decks, worldCards } from '@/content/generated/decks';
 import { catalogRoleById } from '@/content/roles';
 import type { DeckId, Scene } from '@/content/types';
-import { kitForRole } from '@/lib/kits';
+import { kitForRole, specialtyOf } from '@/lib/kits';
 import type { Experience } from '@/store/schema';
 import { pickedWorlds, WORLD_DECKS } from './worlds';
 
@@ -54,6 +54,7 @@ function roleFirst(ids: string[], roleId: string | undefined, place: readonly st
 }
 
 type QueueInput = Pick<Experience, 'decks' | 'stuck' | 'roleId' | 'worlds'> & {
+  focus?: string;
   /** Cards that go with the "I can…" sentences picked at S2.4c (R-77). */
   canDo?: readonly string[];
 };
@@ -81,12 +82,13 @@ function takeTurns(lists: string[][]): string[] {
   return out;
 }
 
-/** The kit's first round: cards for what the person says they can do, then the kit's other first cards. */
-function kitFirst(exp: Pick<QueueInput, 'roleId' | 'canDo'>): string[] {
+/** The kit's first round: cards for what the person says they can do, then any specialty's own cards, then the kit's other first cards. */
+function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'canDo'>): string[] {
   const kit = kitForRole(exp.roleId);
   if (!kit) return [];
   const picked = [...kit.cards, ...kit.more].filter((id) => exp.canDo?.includes(id));
-  return [...new Set([...picked, ...kit.cards])];
+  const spec = specialtyOf(exp)?.cards ?? [];
+  return [...new Set([...picked, ...spec, ...kit.cards])];
 }
 
 /** All cards for an experience in the order they will be shown. */

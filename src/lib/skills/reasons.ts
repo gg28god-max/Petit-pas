@@ -32,11 +32,18 @@ function reasonsFor(state: CvState, skillId: string, lang: Lang, experienceId?: 
         }),
     )
     .sort((a, b) => Number(b.lots) - Number(a.lots));
+  const proofs = state.countOn.includes(skillId)
+    ? (state.countOnProof?.[skillId] ?? []).flatMap((pid) => {
+        const found = skillById.get(skillId)?.proofs?.find((p) => p.id === pid);
+        return found ? [found.text] : [];
+      })
+    : [];
   const said = [
     ...state.scenarioAnswers.flatMap((a) => scenarios.find((s) => s.id === a.scenarioId)?.options.filter((o) => o.id === a.optionId && o.skill === skillId) ?? []).map((o) => o.text),
     ...state.tools.filter((x) => x.skillId === skillId).map((x) => toolLadder[LADDER.indexOf(x.ladder)]!.choice),
     ...canDo.filter((c) => c.skill === skillId && state.canDo.includes(c.card)).map((c) => c.text),
-    ...(state.countOn.includes(skillId) ? [skillById.get(skillId)?.says] : []),
+    ...proofs,
+    ...(state.countOn.includes(skillId) && !proofs.length ? [skillById.get(skillId)?.says] : []),
   ].flatMap((text) => (text ? [{ key: text.en, text }] : []));
   return [...did, ...said];
 }

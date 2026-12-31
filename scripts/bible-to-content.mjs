@@ -390,7 +390,7 @@ function readRows(ts) {
 }
 
 // Sample lines: "- U01 + customers + … → "English" / « Français » · *France:* « France »"
-const SAMPLE_LINE = /^- ([URODSCT]\d\d|[A-Z]{2}\d)(?= )(.*)$/;
+const SAMPLE_LINE = /^- ([URODSCT]\d\d|[A-Z]{2}\d{1,2})(?= )(.*)$/;
 function readSamples(lines, where) {
   for (const l of lines.filter((x) => SAMPLE_LINE.test(x))) {
     const [, card, rest] = l.match(SAMPLE_LINE);
@@ -446,7 +446,7 @@ const canDo = [];
 {
   const lines = block('### 8.7 ');
   const ts = tables(lines);
-  const list = (cell) => cell.split(', ').map((x) => x.trim());
+  const list = (cell) => cell.split(', ').map((x) => x.trim()).filter(Boolean);
   const kitRows = ts.find((t) => t.header[1].startsWith('Name')).rows;
   // A kit's own cards belong to its world, so naming a role after sorting still works (match.ts). Shared T cards: digital.
   const worldOf = new Map(kitRows.flatMap(([, , , first, , , world]) => list(first).filter((c) => !c.startsWith('T')).map((c) => [c.slice(0, 2), world])));
@@ -460,18 +460,31 @@ const canDo = [];
   };
   const toolRows = ts.find((t) => t.header[1].startsWith('Tool group')).rows;
   const topicRows = ts.find((t) => t.header[1].startsWith('Topic group')).rows;
+  const abilityRows = ts.find((t) => t.header[1].startsWith('Ability group'))?.rows ?? [];
   for (const [card, sentence, skill] of ts.find((t) => t.header[0] === 'Card').rows) canDo.push({ card, text: both(sentence, `what you can do, ${card}`), skill });
   const adRows = ts.find((t) => t.header[1] === 'In job ads').rows;
   const strengthRows = ts.find((t) => t.header[1] === 'Shown first').rows;
   const specialtyRows = ts.find((t) => t.header[0] === 'Specialty').rows;
-  const specialty = ([id, role, en, frCell, gloss, also, tools, topics]) => {
+  const specialty = ([id, role, en, frCell, gloss, also, tools, topics, cardsFirst]) => {
     const [ca, fra] = frCell.split(' · *France:* ');
     const [fCa, mCa] = ca.split(' · ');
     const [fFr, mFr] = fra ? fra.split(' · ') : [fCa, mCa];
     if (!mCa) fail(`specialty ${id}`, 'needs a feminine and a masculine form');
-    return { id, role, en: polish(en), fr: { f: frOf(polish(fCa), polish(fFr)), m: frOf(polish(mCa ?? ''), polish(mFr ?? '')) }, gloss: both(gloss, `specialty ${id}`), also: list(also), tools: list(tools), topics: list(topics) };
+    const firstCards = cardsFirst ? list(cardsFirst) : [];
+    return {
+      id,
+      role,
+      en: polish(en),
+      fr: { f: frOf(polish(fCa), polish(fFr)), m: frOf(polish(mCa ?? ''), polish(mFr ?? '')) },
+      gloss: both(gloss, `specialty ${id}`),
+      also: list(also),
+      tools: list(tools),
+      topics: list(topics),
+      ...(firstCards.length ? { cards: firstCards } : {}),
+    };
   };
   for (const [id, name, roles, first, more, situations, world] of kitRows) {
+    const canDoGroups = abilityRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} abilities`), cards: list(ids) }));
     kits.push({
       id,
       name: both(name, `kit ${id}`),
@@ -479,6 +492,7 @@ const canDo = [];
       roles: list(roles),
       cards: list(first),
       more: list(more),
+      ...(canDoGroups.length ? { canDoGroups } : {}),
       tools: toolRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} tools`), skills: list(ids) })),
       inAds: Object.fromEntries(adRows.filter((r) => list(roles).includes(r[0])).map(([role, ids]) => [role, list(ids)])),
       specialties: specialtyRows.filter((r) => list(roles).includes(r[1])).map(specialty),
@@ -490,7 +504,7 @@ const canDo = [];
   }
   for (const [role] of adRows) if (!kits.some((k) => k.roles.includes(role))) fail('often in job ads', `no kit has the role ${role}`);
   for (const [id, role] of specialtyRows) if (!kits.some((k) => k.roles.includes(role))) fail(`specialty ${id}`, `no kit has the role ${role}`);
-  for (const [kitId] of [...toolRows, ...topicRows]) if (!kits.some((k) => k.id === kitId)) fail('kit tools and topics', `unknown kit ${kitId}`);
+  for (const [kitId] of [...toolRows, ...topicRows, ...abilityRows]) if (!kits.some((k) => k.id === kitId)) fail('kit tools and topics', `unknown kit ${kitId}`);
   readSamples(lines, 'kits');
 }
 
@@ -533,8 +547,21 @@ const scenariosByDeck = Object.fromEntries(
 
 const skills = [];
 const skillGroups = [];
-for (const [id, en, frCell, sentence] of tables(block('### 10.1 '))[0].rows) {
-  skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: false, says: both(sentence, id) });
+{
+  const [softTable, proofTable] = tables(block('### 10.1 '));
+  const proofsById = new Map();
+  for (const [id, cell] of proofTable?.rows ?? []) {
+    const items = cell.split(' · ').map((part) => {
+      const m = part.match(/^([a-z0-9-]+): (.+)$/);
+      if (!m) fail(`${id} proof`, `cannot read "${part}"`);
+      return { id: m?.[1] ?? '', text: both(m?.[2] ?? '', `${id} proof`) };
+    });
+    proofsById.set(id, items);
+  }
+  for (const [id, en, frCell, sentence] of softTable.rows) {
+    const proofs = proofsById.get(id);
+    skills.push({ id, name: { en: polish(en), fr: fr(frCell, id) }, proper: false, says: both(sentence, id), ...(proofs ? { proofs } : {}) });
+  }
 }
 {
   let group = null;

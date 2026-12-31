@@ -4439,6 +4439,168 @@ export const rows: Record<string, ChipRow> = {
       }
     ]
   },
+  "UX7.what": {
+    "id": "UX7.what",
+    "question": {
+      "en": "What did you organize?",
+      "fr": "Qu’avez-vous organisé ?"
+    },
+    "chips": [
+      {
+        "id": "menus",
+        "en": "navigation menus",
+        "fr": "des menus de navigation",
+        "skills": [],
+        "label": {
+          "en": "Navigation menus",
+          "fr": "Menus de navigation"
+        }
+      },
+      {
+        "id": "flows",
+        "en": "user flows and steps",
+        "fr": "des parcours utilisateurs",
+        "skills": [],
+        "label": {
+          "en": "User flows and steps",
+          "fr": "Parcours utilisateurs"
+        }
+      },
+      {
+        "id": "states",
+        "en": "empty and error states",
+        "fr": "des états vides et d’erreur",
+        "skills": [],
+        "label": {
+          "en": "Empty and error states",
+          "fr": "États vides et d’erreur"
+        }
+      }
+    ]
+  },
+  "UX8.what": {
+    "id": "UX8.what",
+    "question": {
+      "en": "What did you build?",
+      "fr": "Qu’avez-vous créé ?"
+    },
+    "chips": [
+      {
+        "id": "buttons",
+        "en": "reusable buttons and forms",
+        "fr": "de boutons et de formulaires réutilisables",
+        "skills": [],
+        "label": {
+          "en": "Reusable buttons and forms",
+          "fr": "Boutons et formulaires"
+        }
+      },
+      {
+        "id": "tokens",
+        "en": "colour and text tokens",
+        "fr": "de styles de couleurs et de typographie",
+        "skills": [],
+        "label": {
+          "en": "Colour and text tokens",
+          "fr": "Couleurs et typographie"
+        }
+      },
+      {
+        "id": "kit",
+        "en": "a shared UI kit",
+        "fr": {
+          "CA": "d’une trousse UI partagée",
+          "FR": "d’un kit UI partagé"
+        },
+        "skills": [],
+        "label": {
+          "en": "A shared UI kit",
+          "fr": {
+            "CA": "Trousse UI partagée",
+            "FR": "Kit UI partagé"
+          }
+        }
+      }
+    ]
+  },
+  "UX9.what": {
+    "id": "UX9.what",
+    "question": {
+      "en": "What did you check?",
+      "fr": "Qu’avez-vous vérifié ?"
+    },
+    "chips": [
+      {
+        "id": "contrast",
+        "en": "colour contrast and text size",
+        "fr": "du contraste des couleurs et de la taille du texte",
+        "skills": [],
+        "label": {
+          "en": "Colour contrast and text size",
+          "fr": "Contraste et taille du texte"
+        }
+      },
+      {
+        "id": "keyboard",
+        "en": "keyboard and screen-reader order",
+        "fr": "de la navigation au clavier et par lecteur d’écran",
+        "skills": [],
+        "label": {
+          "en": "Keyboard and screen-reader order",
+          "fr": "Clavier et lecteur d’écran"
+        }
+      },
+      {
+        "id": "wcag",
+        "en": "WCAG accessibility rules",
+        "fr": "de la conformité WCAG",
+        "skills": [],
+        "label": {
+          "en": "WCAG accessibility rules",
+          "fr": "Conformité WCAG"
+        }
+      }
+    ]
+  },
+  "UX11.what": {
+    "id": "UX11.what",
+    "question": {
+      "en": "What did you write?",
+      "fr": "Qu’avez-vous rédigé ?"
+    },
+    "chips": [
+      {
+        "id": "labels",
+        "en": "button labels and menus",
+        "fr": "de libellés de boutons et de menus",
+        "skills": [],
+        "label": {
+          "en": "Button labels and menus",
+          "fr": "Boutons et menus"
+        }
+      },
+      {
+        "id": "errors",
+        "en": "clear error messages",
+        "fr": "de messages d’erreur clairs",
+        "skills": [],
+        "label": {
+          "en": "Clear error messages",
+          "fr": "Messages d’erreur"
+        }
+      },
+      {
+        "id": "onboarding",
+        "en": "short onboarding tips",
+        "fr": "de courts textes d’accueil",
+        "skills": [],
+        "label": {
+          "en": "Short onboarding tips",
+          "fr": "Textes d’accueil"
+        }
+      }
+    ]
+  },
   "tech.screens": {
     "id": "tech.screens",
     "question": {
@@ -4720,6 +4882,539 @@ export const rows: Record<string, ChipRow> = {
         "fr": "après chaque modification",
         "skills": [],
         "proof": "repetition"
+      }
+    ]
+  },
+  "DV6.what": {
+    "id": "DV6.what",
+    "question": {
+      "en": "What did you connect?",
+      "fr": "Qu’avez-vous connecté ?"
+    },
+    "chips": [
+      {
+        "id": "rest",
+        "en": "web or mobile screens to REST APIs",
+        "fr": "d’écrans à des API REST",
+        "skills": [],
+        "label": {
+          "en": "Web or mobile screens to REST APIs",
+          "fr": "Écrans et API REST"
+        }
+      },
+      {
+        "id": "auth",
+        "en": "login and user accounts",
+        "fr": "de comptes et de connexions",
+        "skills": [],
+        "label": {
+          "en": "Login and user accounts",
+          "fr": "Connexion et comptes"
+        }
+      },
+      {
+        "id": "thirdparty",
+        "en": "payment or map services",
+        "fr": "de services externes comme paiement ou cartes",
+        "skills": [],
+        "label": {
+          "en": "Payment or map services",
+          "fr": "Services externes"
+        }
+      }
+    ]
+  },
+  "DV6.how": {
+    "id": "DV6.how",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "json",
+        "en": "using JSON endpoints",
+        "fr": "avec des points d’accès JSON",
+        "skills": []
+      },
+      {
+        "id": "postman",
+        "en": "tested with Postman",
+        "fr": "testé avec Postman",
+        "skills": [
+          "h.postman"
+        ]
+      },
+      {
+        "id": "errors",
+        "en": "handling loading and error states",
+        "fr": "en gérant les chargements et les erreurs",
+        "skills": []
+      }
+    ]
+  },
+  "DV7.what": {
+    "id": "DV7.what",
+    "question": {
+      "en": "What kind of data?",
+      "fr": "Quel type de données ?"
+    },
+    "chips": [
+      {
+        "id": "sql",
+        "en": "a relational SQL database",
+        "fr": "dans une base SQL relationnelle",
+        "skills": [],
+        "label": {
+          "en": "A relational SQL database",
+          "fr": "Base SQL"
+        }
+      },
+      {
+        "id": "nosql",
+        "en": "a document database",
+        "fr": "dans une base NoSQL",
+        "skills": [],
+        "label": {
+          "en": "A document database",
+          "fr": "Base NoSQL"
+        }
+      },
+      {
+        "id": "local",
+        "en": "local app storage",
+        "fr": "dans un stockage local",
+        "skills": [],
+        "label": {
+          "en": "Local app storage",
+          "fr": "Stockage local"
+        }
+      }
+    ]
+  },
+  "DV7.tool": {
+    "id": "DV7.tool",
+    "question": {
+      "en": "Which tool?",
+      "fr": "Quel outil ?"
+    },
+    "chips": [
+      {
+        "id": "postgres",
+        "en": "with PostgreSQL",
+        "fr": "avec PostgreSQL",
+        "skills": [
+          "h.postgresql"
+        ]
+      },
+      {
+        "id": "sqlite",
+        "en": "with SQLite",
+        "fr": "avec SQLite",
+        "skills": [
+          "h.sqlite"
+        ]
+      },
+      {
+        "id": "firebase",
+        "en": "with Firebase",
+        "fr": "avec Firebase",
+        "skills": [
+          "h.firebase"
+        ]
+      },
+      {
+        "id": "mongo",
+        "en": "with MongoDB",
+        "fr": "avec MongoDB",
+        "skills": [
+          "h.mongodb"
+        ]
+      }
+    ]
+  },
+  "DV8.what": {
+    "id": "DV8.what",
+    "question": {
+      "en": "What kind of tests?",
+      "fr": "Quel type de tests ?"
+    },
+    "chips": [
+      {
+        "id": "unit",
+        "en": "unit tests",
+        "fr": "de tests unitaires",
+        "skills": [],
+        "label": {
+          "en": "Unit tests",
+          "fr": "Tests unitaires"
+        }
+      },
+      {
+        "id": "ui",
+        "en": "end-to-end UI tests",
+        "fr": "de tests d’interface de bout en bout",
+        "skills": [],
+        "label": {
+          "en": "End-to-end UI tests",
+          "fr": "Tests d’interface"
+        }
+      },
+      {
+        "id": "api",
+        "en": "API tests",
+        "fr": "de tests d’API",
+        "skills": [],
+        "label": {
+          "en": "API tests",
+          "fr": "Tests d’API"
+        }
+      }
+    ]
+  },
+  "DV8.when": {
+    "id": "DV8.when",
+    "question": {
+      "en": "When did they run?",
+      "fr": "Quand tournaient-ils ?"
+    },
+    "chips": [
+      {
+        "id": "pr",
+        "en": "before merging code",
+        "fr": "avant chaque fusion de code",
+        "skills": [],
+        "proof": "repetition"
+      },
+      {
+        "id": "release",
+        "en": "before every release",
+        "fr": "avant chaque mise en ligne",
+        "skills": [],
+        "proof": "repetition"
+      },
+      {
+        "id": "ci",
+        "en": "automatically in CI",
+        "fr": "automatiquement en intégration continue",
+        "skills": [],
+        "proof": "repetition"
+      }
+    ]
+  },
+  "DV9.focus": {
+    "id": "DV9.focus",
+    "question": {
+      "en": "What did you check?",
+      "fr": "Qu’avez-vous vérifié ?"
+    },
+    "chips": [
+      {
+        "id": "clarity",
+        "en": "for clarity and bugs",
+        "fr": {
+          "CA": "pour la clarté et les bogues",
+          "FR": "pour la clarté et les bugs"
+        },
+        "skills": []
+      },
+      {
+        "id": "tests",
+        "en": "for missing tests and edge cases",
+        "fr": "pour les tests et les cas limites",
+        "skills": []
+      },
+      {
+        "id": "pr",
+        "en": "through pull requests",
+        "fr": "au moyen de demandes de fusion",
+        "skills": []
+      }
+    ]
+  },
+  "DV10.what": {
+    "id": "DV10.what",
+    "question": {
+      "en": "What did you publish?",
+      "fr": "Qu’avez-vous mis en ligne ?"
+    },
+    "chips": [
+      {
+        "id": "site",
+        "en": "websites and web apps",
+        "fr": {
+          "CA": "de sites et d’applications Web",
+          "FR": "de sites et d’applications web"
+        },
+        "skills": [],
+        "label": {
+          "en": "Websites and web apps",
+          "fr": {
+            "CA": "Sites et applis Web",
+            "FR": "Sites et applis web"
+          }
+        }
+      },
+      {
+        "id": "api",
+        "en": "back-end services",
+        "fr": "de services back-end",
+        "skills": [],
+        "label": {
+          "en": "Back-end services",
+          "fr": "Services back-end"
+        }
+      },
+      {
+        "id": "mobile",
+        "en": "mobile app updates",
+        "fr": "de mises à jour mobiles",
+        "skills": [],
+        "label": {
+          "en": "Mobile app updates",
+          "fr": "Mises à jour mobiles"
+        }
+      }
+    ]
+  },
+  "DV10.how": {
+    "id": "DV10.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "ci",
+        "en": "using CI/CD pipelines",
+        "fr": "avec des pipelines CI/CD",
+        "skills": []
+      },
+      {
+        "id": "cloud",
+        "en": "on cloud hosting",
+        "fr": {
+          "CA": "sur un hébergement infonuagique",
+          "FR": "sur un hébergement cloud"
+        },
+        "skills": []
+      },
+      {
+        "id": "docker",
+        "en": "with Docker containers",
+        "fr": "avec des conteneurs Docker",
+        "skills": [
+          "h.docker"
+        ]
+      }
+    ]
+  },
+  "AD1.how": {
+    "id": "AD1.how",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "compose",
+        "en": "with Jetpack Compose",
+        "fr": "avec Jetpack Compose",
+        "skills": [
+          "h.jetpack-compose"
+        ]
+      },
+      {
+        "id": "xml",
+        "en": "with XML layouts",
+        "fr": "avec des mises en page XML",
+        "skills": []
+      },
+      {
+        "id": "material",
+        "en": "following Material Design",
+        "fr": "selon Material Design",
+        "skills": []
+      }
+    ]
+  },
+  "AD1.what": {
+    "id": "AD1.what",
+    "question": {
+      "en": "For what?",
+      "fr": "Pour quoi ?"
+    },
+    "chips": [
+      {
+        "id": "phones",
+        "en": "phones and tablets",
+        "fr": "pour téléphones et tablettes",
+        "skills": []
+      },
+      {
+        "id": "dark",
+        "en": "light and dark themes",
+        "fr": "avec mode clair et sombre",
+        "skills": []
+      },
+      {
+        "id": "lists",
+        "en": "forms and scrolling lists",
+        "fr": "pour formulaires et listes",
+        "skills": []
+      }
+    ]
+  },
+  "AD2.what": {
+    "id": "AD2.what",
+    "question": {
+      "en": "What did you handle?",
+      "fr": "Qu’avez-vous géré ?"
+    },
+    "chips": [
+      {
+        "id": "nav",
+        "en": "multi-screen navigation",
+        "fr": "de la navigation entre écrans",
+        "skills": [],
+        "label": {
+          "en": "Multi-screen navigation",
+          "fr": "Navigation entre écrans"
+        }
+      },
+      {
+        "id": "perms",
+        "en": "camera, location or notification permissions",
+        "fr": "des permissions d’appareil",
+        "skills": [],
+        "label": {
+          "en": "Camera, location or notification permissions",
+          "fr": "Permissions d’appareil"
+        }
+      },
+      {
+        "id": "state",
+        "en": "screen rotation and app lifecycle",
+        "fr": "des rotations d’écran et du cycle de vie",
+        "skills": [],
+        "label": {
+          "en": "Screen rotation and app lifecycle",
+          "fr": "Cycle de vie"
+        }
+      }
+    ]
+  },
+  "AD2.how": {
+    "id": "AD2.how",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "kotlin",
+        "en": "in Kotlin",
+        "fr": "en Kotlin",
+        "skills": [
+          "h.kotlin"
+        ]
+      },
+      {
+        "id": "mvvm",
+        "en": "using ViewModel and state flows",
+        "fr": "avec ViewModel et gestion d’état",
+        "skills": []
+      },
+      {
+        "id": "coroutines",
+        "en": "with coroutines for background work",
+        "fr": "avec des coroutines en arrière-plan",
+        "skills": []
+      }
+    ]
+  },
+  "AD3.how": {
+    "id": "AD3.how",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "room",
+        "en": "with Room and SQLite",
+        "fr": "avec Room et SQLite",
+        "skills": [
+          "h.sqlite"
+        ]
+      },
+      {
+        "id": "datastore",
+        "en": "with DataStore preferences",
+        "fr": "avec DataStore",
+        "skills": []
+      },
+      {
+        "id": "cache",
+        "en": "caching API responses",
+        "fr": "en mettant en cache les réponses API",
+        "skills": []
+      }
+    ]
+  },
+  "AD4.where": {
+    "id": "AD4.where",
+    "question": {
+      "en": "Where did you test?",
+      "fr": "Où avez-vous testé ?"
+    },
+    "chips": [
+      {
+        "id": "devices",
+        "en": "on real Android phones",
+        "fr": "sur de vrais téléphones Android",
+        "skills": []
+      },
+      {
+        "id": "emulator",
+        "en": "in the Android Studio emulator",
+        "fr": "dans l’émulateur Android Studio",
+        "skills": [
+          "h.android-studio"
+        ]
+      },
+      {
+        "id": "versions",
+        "en": "across Android versions",
+        "fr": "sur plusieurs versions d’Android",
+        "skills": []
+      }
+    ]
+  },
+  "AD4.how": {
+    "id": "AD4.how",
+    "question": {
+      "en": "What did you prepare?",
+      "fr": "Qu’avez-vous préparé ?"
+    },
+    "chips": [
+      {
+        "id": "signed",
+        "en": "preparing signed APK and AAB builds",
+        "fr": "en préparant des paquets APK et AAB signés",
+        "skills": []
+      },
+      {
+        "id": "play",
+        "en": "publishing to Google Play testing tracks",
+        "fr": "en publiant sur les pistes de test Google Play",
+        "skills": []
+      },
+      {
+        "id": "crash",
+        "en": "checking crash logs before release",
+        "fr": "en vérifiant les journaux de plantage avant publication",
+        "skills": []
       }
     ]
   },
@@ -9547,6 +10242,7 @@ export const cards: Card[] = [
       "UX1.how"
     ],
     "skills": [
+      "h.wireframing",
       "h.prototyping",
       "s.planning"
     ]
@@ -9595,6 +10291,7 @@ export const cards: Card[] = [
       "UX3.size"
     ],
     "skills": [
+      "h.usability-testing",
       "h.user-research",
       "s.active-listening",
       "s.empathy"
@@ -9618,6 +10315,7 @@ export const cards: Card[] = [
       "UX4.how"
     ],
     "skills": [
+      "h.ui-design",
       "h.graphic-design",
       "s.attention-to-detail"
     ]
@@ -9643,8 +10341,149 @@ export const cards: Card[] = [
       "UX5.result"
     ],
     "skills": [
+      "h.design-iteration",
       "h.user-research",
       "s.adaptability"
+    ]
+  },
+  {
+    "id": "UX6",
+    "deck": "digital",
+    "front": {
+      "en": "You interviewed people to understand their goals and frustrations.",
+      "fr": {
+        "CA": "Vous meniez des entrevues pour comprendre les besoins et les irritants des gens.",
+        "FR": "Vous meniez des entretiens pour comprendre les besoins et les irritants des gens."
+      }
+    },
+    "en": {
+      "past": "Conducted",
+      "present": "Conduct",
+      "rest": "user interviews[ for {ux.product}][ ({UX3.size})]"
+    },
+    "fr": {
+      "CA": "Réalisation d’entrevues utilisateurs[ {ux.product}][ ({UX3.size})]",
+      "FR": "Réalisation d’entretiens utilisateurs[ {ux.product}][ ({UX3.size})]"
+    },
+    "rows": [
+      "ux.product",
+      "UX3.size"
+    ],
+    "skills": [
+      "h.user-research",
+      "s.active-listening",
+      "s.empathy"
+    ]
+  },
+  {
+    "id": "UX7",
+    "deck": "digital",
+    "front": {
+      "en": "You organized menus, pages and steps so people could find their way.",
+      "fr": "Vous organisiez les menus, les pages et les étapes pour faciliter la navigation."
+    },
+    "en": {
+      "past": "Organized",
+      "present": "Organize",
+      "rest": "{UX7.what|menus and user flows}[ for {ux.product}]"
+    },
+    "fr": "Organisation {UX7.what|des menus et des parcours}[ {ux.product}]",
+    "rows": [
+      "UX7.what",
+      "ux.product"
+    ],
+    "skills": [
+      "h.info-architecture",
+      "s.organization"
+    ]
+  },
+  {
+    "id": "UX8",
+    "deck": "digital",
+    "front": {
+      "en": "You created reusable buttons, cards or styles for a design system.",
+      "fr": "Vous créiez des boutons, des cartes ou des styles réutilisables pour un système de design."
+    },
+    "en": {
+      "past": "Built",
+      "present": "Build",
+      "rest": "{UX8.what|reusable UI components}[ {UX1.how}]"
+    },
+    "fr": "Création {UX8.what|de composants d’interface réutilisables}[ {UX1.how}]",
+    "rows": [
+      "UX8.what",
+      "UX1.how"
+    ],
+    "skills": [
+      "h.design-systems",
+      "h.ui-design",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "UX9",
+    "deck": "digital",
+    "front": {
+      "en": "You checked colour contrast, text size and accessibility on screens.",
+      "fr": "Vous vérifiiez le contraste des couleurs, la taille du texte et l’accessibilité des écrans."
+    },
+    "en": {
+      "past": "Checked",
+      "present": "Check",
+      "rest": "{UX9.what|contrast and accessibility}[ on {ux.product}]"
+    },
+    "fr": "Vérification {UX9.what|du contraste et de l’accessibilité}[ {ux.product}]",
+    "rows": [
+      "UX9.what",
+      "ux.product"
+    ],
+    "skills": [
+      "h.accessibility-design",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "UX10",
+    "deck": "digital",
+    "front": {
+      "en": "You prepared screen specs, spacing and notes for developers.",
+      "fr": "Vous prépariez les spécifications, les espacements et les notes d’écran pour les développeurs."
+    },
+    "en": {
+      "past": "Prepared",
+      "present": "Prepare",
+      "rest": "design specs and handoff notes[ for {ux.product}][ {UX1.how}]"
+    },
+    "fr": "Préparation de spécifications et de notes de transfert[ {ux.product}][ {UX1.how}]",
+    "rows": [
+      "ux.product",
+      "UX1.how"
+    ],
+    "skills": [
+      "h.dev-handoff",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "UX11",
+    "deck": "digital",
+    "front": {
+      "en": "You wrote clear button labels, error messages and helper text.",
+      "fr": "Vous rédigiez des textes de boutons, des messages d’erreur et des aides clairs."
+    },
+    "en": {
+      "past": "Wrote",
+      "present": "Write",
+      "rest": "{UX11.what|clear interface copy}[ for {ux.product}]"
+    },
+    "fr": "Rédaction {UX11.what|de textes d’interface clairs}[ {ux.product}]",
+    "rows": [
+      "UX11.what",
+      "ux.product"
+    ],
+    "skills": [
+      "h.ux-writing",
+      "s.communication"
     ]
   },
   {
@@ -9695,6 +10534,7 @@ export const cards: Card[] = [
       "often"
     ],
     "skills": [
+      "h.debugging",
       "h.software-dev",
       "h.software-testing",
       "s.problem-solving"
@@ -9718,6 +10558,7 @@ export const cards: Card[] = [
       "DV3.result"
     ],
     "skills": [
+      "h.code-maintenance",
       "h.software-dev",
       "s.adaptability"
     ]
@@ -9764,6 +10605,210 @@ export const cards: Card[] = [
     "skills": [
       "h.software-testing",
       "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "DV6",
+    "deck": "digital",
+    "front": {
+      "en": "You connected an app or site to a server or an API.",
+      "fr": "Vous connectiez une application ou un site à un serveur ou une API."
+    },
+    "en": {
+      "past": "Connected",
+      "present": "Connect",
+      "rest": "{DV6.what|apps to APIs and services}[ {DV6.how}]"
+    },
+    "fr": "Connexion {DV6.what|d’applications à des API et des services}[ {DV6.how}]",
+    "rows": [
+      "DV6.what",
+      "DV6.how"
+    ],
+    "skills": [
+      "h.api-dev",
+      "h.software-dev",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "DV7",
+    "deck": "digital",
+    "front": {
+      "en": "You stored, updated and queried data in a database.",
+      "fr": "Vous enregistriez, mettiez à jour et interrogiez des données dans une base de données."
+    },
+    "en": {
+      "past": "Managed",
+      "present": "Manage",
+      "rest": "data in {DV7.what|a database}[ {DV7.tool}]"
+    },
+    "fr": "Gestion de données {DV7.what|dans une base de données}[ {DV7.tool}]",
+    "rows": [
+      "DV7.what",
+      "DV7.tool"
+    ],
+    "skills": [
+      "h.database-dev",
+      "h.software-dev",
+      "s.organization"
+    ]
+  },
+  {
+    "id": "DV8",
+    "deck": "digital",
+    "front": {
+      "en": "You wrote automated tests to make sure code kept working.",
+      "fr": "Vous écriviez des tests automatisés pour vérifier que le code continuait de fonctionner."
+    },
+    "en": {
+      "past": "Wrote",
+      "present": "Write",
+      "rest": "{DV8.what|automated tests}[ {DV8.when}]"
+    },
+    "fr": "Écriture {DV8.what|de tests automatisés}[ {DV8.when}]",
+    "rows": [
+      "DV8.what",
+      "DV8.when"
+    ],
+    "skills": [
+      "h.automated-testing",
+      "h.software-testing",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "DV9",
+    "deck": "digital",
+    "front": {
+      "en": "You reviewed a teammate’s code and suggested improvements.",
+      "fr": "Vous relisiez le code de collègues et proposiez des améliorations."
+    },
+    "en": {
+      "past": "Reviewed",
+      "present": "Review",
+      "rest": "teammates’ code[ {DV9.focus}][ {often}]"
+    },
+    "fr": "Revue de code de collègues[ {DV9.focus}][, {often}]",
+    "rows": [
+      "DV9.focus",
+      "often"
+    ],
+    "skills": [
+      "h.code-review",
+      "s.teamwork",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "DV10",
+    "deck": "digital",
+    "front": {
+      "en": "You published an app, a site or an update online.",
+      "fr": "Vous mettiez en ligne une application, un site ou une mise à jour."
+    },
+    "en": {
+      "past": "Deployed",
+      "present": "Deploy",
+      "rest": "{DV10.what|updates and apps}[ {DV10.how}]"
+    },
+    "fr": "Déploiement {DV10.what|d’applications et de mises à jour}[ {DV10.how}]",
+    "rows": [
+      "DV10.what",
+      "DV10.how"
+    ],
+    "skills": [
+      "h.deployment",
+      "s.responsibility"
+    ]
+  },
+  {
+    "id": "AD1",
+    "deck": "digital",
+    "front": {
+      "en": "You built Android screens with Jetpack Compose or XML layouts.",
+      "fr": "Vous créiez des écrans Android avec Jetpack Compose ou des mises en page XML."
+    },
+    "en": {
+      "past": "Built",
+      "present": "Build",
+      "rest": "Android screens[ {AD1.how}][ for {AD1.what}]"
+    },
+    "fr": "Création d’écrans Android[ {AD1.how}][ {AD1.what}]",
+    "rows": [
+      "AD1.how",
+      "AD1.what"
+    ],
+    "skills": [
+      "h.mobile-ui",
+      "h.android-dev",
+      "h.software-dev"
+    ]
+  },
+  {
+    "id": "AD2",
+    "deck": "digital",
+    "front": {
+      "en": "You handled Android navigation, permissions and app states.",
+      "fr": "Vous gériez la navigation, les permissions et les états d’une application Android."
+    },
+    "en": {
+      "past": "Managed",
+      "present": "Manage",
+      "rest": "{AD2.what|Android navigation and app lifecycle}[ {AD2.how}]"
+    },
+    "fr": "Gestion {AD2.what|de la navigation et du cycle de vie Android}[ {AD2.how}]",
+    "rows": [
+      "AD2.what",
+      "AD2.how"
+    ],
+    "skills": [
+      "h.android-dev",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "AD3",
+    "deck": "digital",
+    "front": {
+      "en": "You saved app data locally on Android so it worked offline.",
+      "fr": "Vous sauvegardiez des données localement sur Android pour un usage hors ligne."
+    },
+    "en": {
+      "past": "Stored",
+      "present": "Store",
+      "rest": "Android app data locally[ {AD3.how}] for offline use"
+    },
+    "fr": "Stockage local de données Android[ {AD3.how}] pour un usage hors ligne",
+    "rows": [
+      "AD3.how"
+    ],
+    "skills": [
+      "h.offline-storage",
+      "h.android-dev",
+      "h.database-dev"
+    ]
+  },
+  {
+    "id": "AD4",
+    "deck": "digital",
+    "front": {
+      "en": "You tested an Android app on devices and prepared a release build.",
+      "fr": "Vous testiez une application Android sur des appareils et prépariez une version de publication."
+    },
+    "en": {
+      "past": "Tested and packaged",
+      "present": "Test and package",
+      "rest": "Android builds[ {AD4.where}][ {AD4.how}]"
+    },
+    "fr": "Test et préparation de versions Android[ {AD4.where}][ {AD4.how}]",
+    "rows": [
+      "AD4.where",
+      "AD4.how"
+    ],
+    "skills": [
+      "h.play-store",
+      "h.android-dev",
+      "h.software-testing"
     ]
   },
   {

@@ -84,7 +84,10 @@ describe('specialties (R-115)', () => {
     const s = person(job({ roleId: 'software-dev', focus: 'android' }));
     expect(toolGroups(s)[0]!.skills.slice(0, 2)).toEqual(['h.kotlin', 'h.java']);
     expect(topicGroups(s)[0]!.skills[0]).toBe('k.mobile-guidelines');
-    expect(fullQueue(s.experiences[0]!)).toEqual(fullQueue(job({ roleId: 'software-dev' })));
+    const androidQueue = fullQueue(s.experiences[0]!);
+    const devQueue = fullQueue(job({ roleId: 'software-dev' }));
+    expect(androidQueue.slice(0, 4)).toEqual(['AD1', 'AD2', 'AD3', 'AD4']);
+    expect([...androidQueue].sort()).toEqual([...devQueue].sort());
   });
 
   it('come first in "Suggest for me"', () => {

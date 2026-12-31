@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kits } from '@/content/generated/kits';
+import { canDo, kits } from '@/content/generated/kits';
 import { skillGroups, skills, worldGroups } from '@/content/generated/skills';
 import { GROUP_ICONS } from '@/components/icons/group-icons';
 import { toCvView, toPlainText } from '@/lib/cv/view';
@@ -73,13 +73,13 @@ describe('tools and topics fit the role', () => {
       for (const g of [...kit.tools, ...kit.topics]) expect(g.skills.length, `${kit.id} ${g.name.en}`).toBeLessThanOrEqual(20);
       expect(new Set(kit.tools.map((g) => g.name.en)).size).toBe(kit.tools.length);
     }
-    const used = new Set(kits.flatMap((k) => [...k.tools, ...k.topics].flatMap((g) => g.skills)));
+    const used = new Set([...kits.flatMap((k) => [...k.tools, ...k.topics].flatMap((g) => g.skills)), ...canDo.map((c) => c.skill)]);
     for (const s of skills) if (!s.id.startsWith('s.') && !s.group) expect(used.has(s.id), s.id).toBe(true);
   });
 
   it('gives every group an icon, never the same one twice on a screen', () => {
     const worlds = Object.values(worldGroups).map((ids) => ids.map((id) => skillGroups.find((g) => g.id === id)!));
-    const screens = [...kits.flatMap((k) => [k.tools, k.topics]), ...worlds];
+    const screens = [...kits.flatMap((k) => [k.tools, k.topics, ...(k.canDoGroups ? [k.canDoGroups] : [])]), ...worlds];
     for (const groups of screens) {
       const icons = groups.map((g) => GROUP_ICONS[g.name.en]);
       for (const g of groups) expect(GROUP_ICONS[g.name.en], g.name.en).toBeDefined();

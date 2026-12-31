@@ -392,11 +392,12 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(h1).toHaveText('What can you do, even a little?');
+    await page.getByRole('button', { name: /^Understand users/ }).click();
     const test = page.getByRole('button', { name: 'I can test an idea with people' });
-    await expect(page.getByText('User research')).toHaveCount(0);
+    await expect(page.getByText('Usability testing')).toHaveCount(0);
     await test.click();
     await expect(test).toHaveAttribute('aria-pressed', 'true');
-    await expect(test).toContainText('User research');
+    await expect(test).toContainText('Usability testing');
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();
 

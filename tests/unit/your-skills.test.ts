@@ -5,7 +5,9 @@ import { skills } from '@/content/generated/skills';
 import { blankExperience, finish, skip } from '@/lib/journey/actions';
 import { timeline } from '@/lib/journey/engine';
 import { nextRound } from '@/lib/journey/rounds';
+import { kitCanDoGroups } from '@/lib/kits';
 import { pendingSuggestions, pickedWithoutExample, signals } from '@/lib/skills/infer';
+import { skillReasons } from '@/lib/skills/reasons';
 import { CvState, defaultState, type Experience } from '@/store/schema';
 import { savedPart } from '@/store/store';
 
@@ -77,14 +79,38 @@ describe('your skills (R-77)', () => {
     s.countOn = ['s.empathy', 's.creativity'];
     s.knowledge = ['k.interviews', 'k.visual'];
     expect(pendingSuggestions(s)).toEqual([]);
-    expect(signals(s).get('h.user-research')).toEqual({ total: 1, actions: 0 });
-    expect(pickedWithoutExample(s).sort()).toEqual(['h.graphic-design', 'h.user-research', 'k.interviews', 'k.visual', 's.creativity', 's.empathy']);
+    expect(signals(s).get('h.usability-testing')).toEqual({ total: 1, actions: 0 });
+    expect(pickedWithoutExample(s).sort()).toEqual(['h.ui-design', 'h.usability-testing', 'k.interviews', 'k.visual', 's.creativity', 's.empathy']);
 
     s.experiences[0]!.cards = [did('UX3'), did('UX4', 'not')];
-    expect(pendingSuggestions(s).sort()).toEqual(['h.user-research', 'k.interviews', 's.empathy']);
-    expect(pickedWithoutExample(s).sort()).toEqual(['h.graphic-design', 'k.visual', 's.creativity']);
+    expect(pendingSuggestions(s).sort()).toEqual(['h.usability-testing', 'k.interviews', 's.empathy']);
+    expect(pickedWithoutExample(s).sort()).toEqual(['h.ui-design', 'k.visual', 's.creativity']);
     s.skills = [{ skillId: 's.creativity', status: 'notNow', order: 0 }];
     expect(pickedWithoutExample(s)).not.toContain('s.creativity');
+  });
+
+  it('orders Craft Pillars for UX, Software Dev, and Android specialty, and records 1-tap drill-down proof', () => {
+    const uxPillars = kitCanDoGroups(job('a', 'ux-designer'));
+    expect(uxPillars.map((g) => g.name.en)).toEqual(['Understand users', 'Structure and sketch', 'Design and systems', 'Ship with a team']);
+
+    const devPillars = kitCanDoGroups(job('a', 'software-dev'));
+    expect(devPillars[0]!.name.en).toBe('Build and connect');
+
+    const androidJob = job('a', 'software-dev', { focus: 'android' });
+    const androidPillars = kitCanDoGroups(androidJob);
+    expect(androidPillars[0]!.name.en).toBe('Android apps');
+    expect(androidPillars[0]!.cards).toEqual(['AD1', 'AD2', 'AD3', 'AD4']);
+    expect(nextRound({ ...androidJob, stuck: [], cards: [], rounds: 1 }).slice(0, 4)).toEqual(['AD1', 'AD2', 'AD3', 'AD4']);
+
+    const s = person(androidJob);
+    s.canDo = ['AD1'];
+    s.canDoDepth = { AD1: 'owned' };
+    s.countOn = ['s.attention-to-detail'];
+    s.countOnProof = { 's.attention-to-detail': ['typos'] };
+    expect(signals(s).get('h.mobile-ui')).toEqual({ total: 2, actions: 0 });
+    expect(signals(s).get('s.attention-to-detail')).toEqual({ total: 2, actions: 0 });
+    const reasons = skillReasons(s, ['s.attention-to-detail'], 'en');
+    expect(reasons['s.attention-to-detail']).toMatchObject({ en: 'Catch broken layouts or typos before launch' });
   });
 
   it('has a sentence for every kit card and every people skill, in both languages', () => {
@@ -103,11 +129,15 @@ describe('your skills (R-77)', () => {
   it('is saved, and a CV saved before it still opens', () => {
     const s = person(job('a', 'support'));
     s.canDo = ['IT1'];
+    s.canDoDepth = { IT1: 'solo' };
     s.countOn = ['s.patience'];
-    expect(savedPart(s)).toMatchObject({ canDo: ['IT1'], countOn: ['s.patience'] });
+    s.countOnProof = { 's.patience': ['repeat'] };
+    expect(savedPart(s)).toMatchObject({ canDo: ['IT1'], canDoDepth: { IT1: 'solo' }, countOn: ['s.patience'], countOnProof: { 's.patience': ['repeat'] } });
     const old: Record<string, unknown> = { ...s };
     delete old.canDo;
+    delete old.canDoDepth;
     delete old.countOn;
-    expect(CvState.parse(old)).toMatchObject({ canDo: [], countOn: [] });
+    delete old.countOnProof;
+    expect(CvState.parse(old)).toMatchObject({ canDo: [], canDoDepth: {}, countOn: [], countOnProof: {} });
   });
 });

@@ -1,17 +1,23 @@
 'use client';
 
-import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { useReducedMotionConfig } from 'motion/react';
+import { useId, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { ClayIcon } from '@/components/icons/clay-icon';
+import { GROUP_ICONS } from '@/components/icons/group-icons';
 import { SENTENCE_ICONS } from '@/components/icons/sentence-icons';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
+import { Chip } from '@/components/ui/chip';
 import { canDo } from '@/content/generated/kits';
 import { skills as allSkills } from '@/content/generated/skills';
 import type { T } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { kitForRole, kitGroups, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
+import { kitCanDoGroups, kitForRole, kitGroups, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
 import { skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
+import { cn } from '@/lib/utils';
 import type { CvState } from '@/store/schema';
 import { expOf } from './experience';
 import { ChoiceCard } from './parts';
@@ -24,7 +30,10 @@ import { useDraft, useKeep } from './use-draft';
 // Tools, topics, what you can do, how you are. Everything is picked; typing is only for a tool we do not have.
 
 const PAGE = 6;
+const PREVIEW = 2;
 const MAX_STRENGTHS = 3;
+const DEPTHS = ['tried', 'solo', 'owned'] as const;
+type Depth = (typeof DEPTHS)[number];
 
 const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
@@ -63,11 +72,62 @@ export function KnowledgeStep({ state, nav, frame }: StepProps) {
 
 type Line = { id: string; text: T; skill: string };
 
-/** Plain sentences to tap. A tapped one shows the name recruiters use, so people learn it without having to know it first. */
-function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]; first: number; picked: string[]; max?: number; onToggle: (id: string) => void }) {
-  const t = useMarketT();
+/** One sentence card, with an optional 1-tap drill-down drawer shown only when selected. */
+function SentenceItem({
+  line,
+  selected,
+  disabled,
+  onToggle,
+  drillDown,
+}: {
+  line: Line;
+  selected: boolean;
+  disabled?: boolean;
+  onToggle: (id: string) => void;
+  drillDown?: ReactNode;
+}) {
   const say = useSay();
   const play = useSound();
+  const icon = SENTENCE_ICONS[line.id] ?? SENTENCE_ICONS[line.skill] ?? 'star';
+  return (
+    <div className={cn('flex flex-col gap-2.5', selected && drillDown && 'sm:col-span-2')}>
+      <ChoiceCard
+        selected={selected}
+        flies="skills"
+        disabled={disabled}
+        icon={<ClayIcon name={icon} className="size-11" />}
+        badge={selected ? say(skillById.get(line.skill)!.name) : undefined}
+        onClick={() => {
+          play('select');
+          onToggle(line.id);
+        }}
+      >
+        {say(line.text)}
+      </ChoiceCard>
+      {selected && drillDown ? (
+        <div className="rounded-control bg-card/70 px-4 py-3.5 shadow-raise">{drillDown}</div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Plain sentences to tap. A tapped one shows the name recruiters use, so people learn it without having to know it first. */
+function SentencePicker({
+  lines,
+  first,
+  picked,
+  max,
+  onToggle,
+  renderDrillDown,
+}: {
+  lines: Line[];
+  first: number;
+  picked: string[];
+  max?: number;
+  onToggle: (id: string) => void;
+  renderDrillDown?: (line: Line) => ReactNode;
+}) {
+  const t = useMarketT();
   const [shown, setShown] = useState(() => {
     const last = lines.findLastIndex((l) => picked.includes(l.id));
     return Math.max(first, first + Math.ceil((last + 1 - first) / PAGE) * PAGE);
@@ -78,22 +138,15 @@ function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]
       <div role="group" className="grid gap-3.5 sm:grid-cols-2 sm:gap-4">
         {lines.slice(0, shown).map((line) => {
           const on = picked.includes(line.id);
-          const icon = SENTENCE_ICONS[line.id] ?? SENTENCE_ICONS[line.skill] ?? 'star';
           return (
-            <ChoiceCard
+            <SentenceItem
               key={line.id}
+              line={line}
               selected={on}
-              flies="skills"
               disabled={full && !on}
-              icon={<ClayIcon name={icon} className="size-11" />}
-              badge={on ? say(skillById.get(line.skill)!.name) : undefined}
-              onClick={() => {
-                play('select');
-                onToggle(line.id);
-              }}
-            >
-              {say(line.text)}
-            </ChoiceCard>
+              onToggle={onToggle}
+              drillDown={on ? renderDrillDown?.(line) : undefined}
+            />
           );
         })}
       </div>
@@ -106,19 +159,104 @@ function SentencePicker({ lines, first, picked, max, onToggle }: { lines: Line[]
   );
 }
 
-/** S2.4c: "I can sketch a screen". Each sentence leads to a card at S2.5. */
+/** Optional 1-tap autonomy drill-down under a selected S2.4c card. */
+function DepthChips({
+  cardId,
+  value,
+  onChange,
+}: {
+  cardId: string;
+  value?: Depth;
+  onChange: (next: Depth | undefined) => void;
+}) {
+  const t = useMarketT();
+  const play = useSound();
+  const labelId = useId();
+  return (
+    <div className="flex flex-col gap-2.5" role="group" aria-labelledby={labelId}>
+      <p id={labelId} className="text-sm font-semibold text-muted-foreground">
+        {t('journey.pick_can_depth')}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {DEPTHS.map((d) => (
+          <Chip
+            key={`${cardId}-${d}`}
+            selected={value === d}
+            className="text-left text-sm"
+            onSelectedChange={(on) => {
+              play('tap');
+              onChange(on ? d : undefined);
+            }}
+          >
+            {t(`journey.depth_${d}`)}
+          </Chip>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** S2.4c: "I can sketch a screen". Uses collapsible Craft Pillars when a kit defines them, with 1-tap depth drill-down. */
 export function PickCanStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
+  const say = useSay();
+  const play = useSound();
+  const baseId = useId();
+  const reduce = useReducedMotionConfig();
+  const exp = expOf(state, entry.itemId);
   const kit = kitHere({ state, entry });
+  const pillars = kitCanDoGroups(exp);
+  const lineByCard = new Map(canDo.map((c) => [c.card, { id: c.card, text: c.text, skill: c.skill }] as const));
   const lines = [...(kit?.cards ?? []), ...(kit?.more ?? [])].flatMap((card) => {
-    const line = canDo.find((c) => c.card === card);
-    return line ? [{ id: card, text: line.text, skill: line.skill }] : [];
+    const line = lineByCard.get(card);
+    return line ? [line] : [];
   });
   const [picked, setPicked] = useState<string[]>(state.canDo);
+  const [depth, setDepth] = useState<Record<string, Depth>>(state.canDoDepth ?? {});
+  const [open, setOpen] = useState(-1);
   const own = (id: string) => lines.some((l) => l.id === id);
+
+  const toggleCard = (id: string) => {
+    setPicked((p) => {
+      const next = toggled(p, id);
+      if (!next.includes(id)) {
+        setDepth((prev) => {
+          const copy = { ...prev };
+          delete copy[id];
+          return copy;
+        });
+      }
+      return next;
+    });
+  };
+
+  const setCardDepth = (id: string, next: Depth | undefined) => {
+    setDepth((prev) => {
+      const copy = { ...prev };
+      if (next) copy[id] = next;
+      else delete copy[id];
+      return copy;
+    });
+  };
+
+  const cleanDepth = (ids: string[]) => Object.fromEntries(Object.entries(depth).filter(([k]) => ids.includes(k))) as Record<string, Depth>;
   useDraft({ canDo: picked });
-  useKeep((d) => void (d.canDo = picked));
-  const save = (ids: string[]) => nav.finish((d) => void (d.canDo = ids));
+  useKeep((d) => {
+    d.canDo = picked;
+    d.canDoDepth = cleanDepth(picked);
+  });
+  const save = (ids: string[]) =>
+    nav.finish((d) => {
+      d.canDo = ids;
+      d.canDoDepth = cleanDepth(ids);
+    });
+
+  const skillName = (cardId: string) => {
+    const skillId = lineByCard.get(cardId)?.skill;
+    const skill = skillId ? skillById.get(skillId) : undefined;
+    return skill ? say(skill.name) : '';
+  };
+
   return (
     <StepFrame
       {...frame}
@@ -133,25 +271,168 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(picked)}
       continueDisabled={!picked.some(own)}
     >
-      <SentencePicker lines={lines} first={PAGE} picked={picked} onToggle={(id) => setPicked((p) => toggled(p, id))} />
+      {pillars.length ? (
+        <div className="flex flex-col gap-3">
+          {pillars.map((g, i) => {
+            const groupLines = g.cards.flatMap((c) => {
+              const l = lineByCard.get(c);
+              return l ? [l] : [];
+            });
+            const mine = g.cards.filter((id) => picked.includes(id));
+            const isOpen = open === i;
+            const panel = `${baseId}-${i}`;
+            return (
+              <section key={g.name.en} className={cn('rounded-control', isOpen && 'bg-card/40')}>
+                <h2>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panel}
+                    onClick={(e) => {
+                      play('tap');
+                      const section = e.currentTarget.closest('section');
+                      flushSync(() => setOpen(isOpen ? -1 : i));
+                      if (!isOpen) section?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+                    }}
+                    className="edge flex min-h-20 w-full items-center gap-4 rounded-control bg-card px-4 py-4 text-left hover:bg-accent sm:px-5"
+                  >
+                    {GROUP_ICONS[g.name.en] ? <ClayIcon name={GROUP_ICONS[g.name.en]!} className="size-11" /> : null}
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-heading text-lg leading-snug font-bold">{say(g.name)}</span>
+                      {isOpen ? null : (
+                        <span className="mt-1 block truncate font-sans text-sm font-normal tracking-normal text-muted-foreground">
+                          {(mine.length ? mine : g.cards.slice(0, PREVIEW)).map(skillName).filter(Boolean).join(', ')}
+                        </span>
+                      )}
+                    </span>
+                    {mine.length ? (
+                      <span className="shrink-0 rounded-pill bg-primary px-2.5 py-1 font-sans text-sm font-semibold tracking-normal text-primary-foreground">
+                        {t('journey.pick_count', { n: mine.length })}
+                      </span>
+                    ) : null}
+                    <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 transition-transform', isOpen && 'rotate-180')} />
+                  </button>
+                </h2>
+                <div id={panel} hidden={!isOpen} className="px-4 pt-4 pb-5 sm:px-5">
+                  {isOpen ? (
+                    <div role="group" aria-label={say(g.name)} className="grid gap-3.5 sm:grid-cols-2 sm:gap-4">
+                      {groupLines.map((line) => {
+                        const on = picked.includes(line.id);
+                        return (
+                          <SentenceItem
+                            key={line.id}
+                            line={line}
+                            selected={on}
+                            onToggle={toggleCard}
+                            drillDown={on ? <DepthChips cardId={line.id} value={depth[line.id]} onChange={(next) => setCardDepth(line.id, next)} /> : undefined}
+                          />
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      ) : (
+        <SentencePicker
+          lines={lines}
+          first={PAGE}
+          picked={picked}
+          onToggle={toggleCard}
+          renderDrillDown={(line) => <DepthChips cardId={line.id} value={depth[line.id]} onChange={(next) => setCardDepth(line.id, next)} />}
+        />
+      )}
     </StepFrame>
   );
 }
 
 const peopleSkills = allSkills.filter((s) => s.says);
 
-/** S2.4d: what people count on them for, up to 3. */
+/** Optional 1-tap behavioral proof chips under a selected S2.4d personal skill card. */
+function ProofChips({
+  skillId,
+  selected,
+  onToggle,
+}: {
+  skillId: string;
+  selected: string[];
+  onToggle: (proofId: string) => void;
+}) {
+  const t = useMarketT();
+  const say = useSay();
+  const play = useSound();
+  const labelId = useId();
+  const proofs = skillById.get(skillId)?.proofs ?? [];
+  if (!proofs.length) return null;
+  return (
+    <div className="flex flex-col gap-2.5" role="group" aria-labelledby={labelId}>
+      <p id={labelId} className="text-sm font-semibold text-muted-foreground">
+        {t('journey.pick_strong_proof')}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {proofs.map((p) => (
+          <Chip
+            key={`${skillId}-${p.id}`}
+            selected={selected.includes(p.id)}
+            className="text-left text-sm"
+            onSelectedChange={() => {
+              play('tap');
+              onToggle(p.id);
+            }}
+          >
+            {say(p.text)}
+          </Chip>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** S2.4d: what people count on them for, up to 3, with optional 1-tap behavioral proof chips. */
 export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const kit = kitHere({ state, entry });
   const first = kit?.strengths ?? [];
   const lines = [...first.map((id) => skillById.get(id)!), ...peopleSkills.filter((s) => !first.includes(s.id))].map((s) => ({ id: s.id, text: s.says!, skill: s.id }));
   const [picked, setPicked] = useState<string[]>(state.countOn);
+  const [proofs, setProofs] = useState<Record<string, string[]>>(state.countOnProof ?? {});
+
+  const toggleSkill = (id: string) => {
+    setPicked((p) => {
+      const next = toggled(p, id);
+      if (!next.includes(id)) {
+        setProofs((prev) => {
+          const copy = { ...prev };
+          delete copy[id];
+          return copy;
+        });
+      }
+      return next;
+    });
+  };
+
+  const toggleProof = (skillId: string, proofId: string) => {
+    setProofs((prev) => {
+      const nextList = toggled(prev[skillId] ?? [], proofId);
+      const copy = { ...prev };
+      if (nextList.length) copy[skillId] = nextList;
+      else delete copy[skillId];
+      return copy;
+    });
+  };
+
+  const cleanProofs = (ids: string[]) => Object.fromEntries(Object.entries(proofs).filter(([k, v]) => ids.includes(k) && v.length > 0));
   useDraft({ skills: picked });
-  useKeep((d) => void (d.countOn = picked));
+  useKeep((d) => {
+    d.countOn = picked;
+    d.countOnProof = cleanProofs(picked);
+  });
   const save = (ids: string[]) =>
     nav.finish((d: CvState) => {
       d.countOn = ids;
+      d.countOnProof = cleanProofs(ids);
     });
   return (
     <StepFrame
@@ -167,7 +448,20 @@ export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
       onContinue={() => save(picked)}
       continueDisabled={picked.length === 0}
     >
-      <SentencePicker lines={lines} first={PAGE} picked={picked} max={MAX_STRENGTHS} onToggle={(id) => setPicked((p) => toggled(p, id))} />
+      <SentencePicker
+        lines={lines}
+        first={PAGE}
+        picked={picked}
+        max={MAX_STRENGTHS}
+        onToggle={toggleSkill}
+        renderDrillDown={(line) => (
+          <ProofChips
+            skillId={line.id}
+            selected={proofs[line.id] ?? []}
+            onToggle={(proofId) => toggleProof(line.id, proofId)}
+          />
+        )}
+      />
     </StepFrame>
   );
 }

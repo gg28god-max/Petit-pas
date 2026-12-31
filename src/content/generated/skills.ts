@@ -12,7 +12,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I listen well",
       "fr": "J’écoute bien les gens"
-    }
+    },
+    "proofs": [
+      {
+        "id": "checklist",
+        "text": {
+          "en": "Turn messy requests into a clear checklist",
+          "fr": "Transformer une demande floue en liste claire"
+        }
+      },
+      {
+        "id": "followup",
+        "text": {
+          "en": "Ask follow-up questions before jumping in",
+          "fr": "Poser des questions de suivi avant de foncer"
+        }
+      },
+      {
+        "id": "unsaid",
+        "text": {
+          "en": "Notice what users or clients struggle to explain",
+          "fr": "Repérer ce que les gens ont du mal à formuler"
+        }
+      }
+    ]
   },
   {
     "id": "s.adaptability",
@@ -24,7 +47,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I adjust when plans change",
       "fr": "Je m’adapte quand les plans changent"
-    }
+    },
+    "proofs": [
+      {
+        "id": "revise",
+        "text": {
+          "en": "Revise work after user or team feedback",
+          "fr": "Améliorer mon travail après des commentaires"
+        }
+      },
+      {
+        "id": "shift",
+        "text": {
+          "en": "Adjust quickly when plans or priorities change",
+          "fr": "M’ajuster vite quand les priorités changent"
+        }
+      },
+      {
+        "id": "switch",
+        "text": {
+          "en": "Switch smoothly between different tasks",
+          "fr": "Passer facilement d’une tâche à une autre"
+        }
+      }
+    ]
   },
   {
     "id": "s.attention-to-detail",
@@ -36,7 +82,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I notice small details",
       "fr": "Je remarque les petits détails"
-    }
+    },
+    "proofs": [
+      {
+        "id": "typos",
+        "text": {
+          "en": "Catch broken layouts or typos before launch",
+          "fr": "Repérer les erreurs d’affichage ou coquilles avant la mise en ligne"
+        }
+      },
+      {
+        "id": "edge",
+        "text": {
+          "en": "Spot edge cases and missing steps others overlook",
+          "fr": "Repérer les cas limites que d’autres manquent"
+        }
+      },
+      {
+        "id": "check",
+        "text": {
+          "en": "Double-check numbers, specs and links",
+          "fr": "Vérifier les chiffres, spécifications et liens"
+        }
+      }
+    ]
   },
   {
     "id": "s.calm-under-pressure",
@@ -48,7 +117,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I stay calm when it gets busy",
       "fr": "Je garde mon calme quand ça s’accélère"
-    }
+    },
+    "proofs": [
+      {
+        "id": "rush",
+        "text": {
+          "en": "Stay steady during rushes or tight deadlines",
+          "fr": "Garder mon sang-froid lors des rushs ou délais serrés"
+        }
+      },
+      {
+        "id": "outage",
+        "text": {
+          "en": "Keep a clear head when something breaks live",
+          "fr": "Garder la tête froide quand quelque chose brise"
+        }
+      },
+      {
+        "id": "calm",
+        "text": {
+          "en": "Help others stay calm when things get tense",
+          "fr": "Aider les autres à rester calmes quand la pression monte"
+        }
+      }
+    ]
   },
   {
     "id": "s.communication",
@@ -60,7 +152,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I explain things clearly",
       "fr": "J’explique les choses clairement"
-    }
+    },
+    "proofs": [
+      {
+        "id": "plain",
+        "text": {
+          "en": "Explain technical topics in plain words",
+          "fr": "Expliquer un sujet technique en mots simples"
+        }
+      },
+      {
+        "id": "summary",
+        "text": {
+          "en": "Write clear updates and summaries",
+          "fr": "Rédiger des résumés et mises à jour clairs"
+        }
+      },
+      {
+        "id": "present",
+        "text": {
+          "en": "Present ideas clearly to non-technical people",
+          "fr": "Présenter mes idées clairement à des personnes non techniques"
+        }
+      }
+    ]
   },
   {
     "id": "s.conflict-resolution",
@@ -72,7 +187,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I help people settle disagreements",
       "fr": "J’aide les gens à régler leurs désaccords"
-    }
+    },
+    "proofs": [
+      {
+        "id": "both",
+        "text": {
+          "en": "Listen to both sides before suggesting a way forward",
+          "fr": "Écouter les deux côtés avant de proposer une piste"
+        }
+      },
+      {
+        "id": "tradeoffs",
+        "text": {
+          "en": "Help a team agree on trade-offs",
+          "fr": "Aider une équipe à s’entendre sur des compromis"
+        }
+      },
+      {
+        "id": "defuse",
+        "text": {
+          "en": "Lower tension when people disagree",
+          "fr": "Apaiser les tensions lors d’un désaccord"
+        }
+      }
+    ]
   },
   {
     "id": "s.creativity",
@@ -84,7 +222,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I come up with new ideas",
       "fr": "Je trouve de nouvelles idées"
-    }
+    },
+    "proofs": [
+      {
+        "id": "options",
+        "text": {
+          "en": "Come up with several ways to solve a problem",
+          "fr": "Proposer plusieurs façons de résoudre un problème"
+        }
+      },
+      {
+        "id": "fresh",
+        "text": {
+          "en": "Spot simpler ways to do a routine task",
+          "fr": "Trouver une façon plus simple de faire une tâche"
+        }
+      },
+      {
+        "id": "visual",
+        "text": {
+          "en": "Bring fresh visual or product ideas to the table",
+          "fr": "Apporter de nouvelles idées visuelles ou de produit"
+        }
+      }
+    ]
   },
   {
     "id": "s.customer-service",
@@ -99,7 +260,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I take good care of customers",
       "fr": "Je prends bien soin de la clientèle"
-    }
+    },
+    "proofs": [
+      {
+        "id": "frustrate",
+        "text": {
+          "en": "Calm down frustrated customers and find a fix",
+          "fr": "Rassurer une clientèle frustrée et trouver une solution"
+        }
+      },
+      {
+        "id": "anticipate",
+        "text": {
+          "en": "Anticipate what people will need next",
+          "fr": "Anticiper ce dont les gens auront besoin"
+        }
+      },
+      {
+        "id": "follow",
+        "text": {
+          "en": "Follow up to make sure the issue stayed solved",
+          "fr": "Faire un suivi pour confirmer que le problème est réglé"
+        }
+      }
+    ]
   },
   {
     "id": "s.discretion",
@@ -111,7 +295,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I keep private things private",
       "fr": "Je sais garder une information privée"
-    }
+    },
+    "proofs": [
+      {
+        "id": "private",
+        "text": {
+          "en": "Handle personal or account data with care",
+          "fr": "Traiter les données personnelles avec soin"
+        }
+      },
+      {
+        "id": "quiet",
+        "text": {
+          "en": "Keep confidential work and feedback private",
+          "fr": "Garder confidentiels les dossiers sensibles"
+        }
+      },
+      {
+        "id": "rules",
+        "text": {
+          "en": "Follow privacy and access rules without shortcuts",
+          "fr": "Respecter les règles de confidentialité sans raccourci"
+        }
+      }
+    ]
   },
   {
     "id": "s.empathy",
@@ -123,7 +330,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I understand how people feel",
       "fr": "Je comprends ce que les gens ressentent"
-    }
+    },
+    "proofs": [
+      {
+        "id": "friction",
+        "text": {
+          "en": "Spot what confuses or frustrates real users",
+          "fr": "Repérer ce qui mélange ou frustre les utilisateurs"
+        }
+      },
+      {
+        "id": "shoes",
+        "text": {
+          "en": "Put myself in another person’s shoes",
+          "fr": "Me mettre à la place de l’autre personne"
+        }
+      },
+      {
+        "id": "tone",
+        "text": {
+          "en": "Adapt my tone when someone is stressed",
+          "fr": "Adapter mon ton quand une personne est stressée"
+        }
+      }
+    ]
   },
   {
     "id": "s.initiative",
@@ -135,7 +365,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I start without being asked",
       "fr": "Je commence sans qu’on me le demande"
-    }
+    },
+    "proofs": [
+      {
+        "id": "fix",
+        "text": {
+          "en": "Fix small issues before anyone asks",
+          "fr": "Corriger les petits problèmes sans attendre qu’on me le demande"
+        }
+      },
+      {
+        "id": "propose",
+        "text": {
+          "en": "Suggest improvements when I spot a bottleneck",
+          "fr": "Proposer des améliorations quand je vois un blocage"
+        }
+      },
+      {
+        "id": "start",
+        "text": {
+          "en": "Start drafting or testing instead of waiting",
+          "fr": "Lancer une première ébauche au lieu d’attendre"
+        }
+      }
+    ]
   },
   {
     "id": "s.intercultural",
@@ -147,7 +400,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I get along with people from different cultures",
       "fr": "Je m’entends bien avec des gens de cultures différentes"
-    }
+    },
+    "proofs": [
+      {
+        "id": "bridge",
+        "text": {
+          "en": "Work smoothly with people from varied backgrounds",
+          "fr": "Travailler facilement avec des gens d’horizons variés"
+        }
+      },
+      {
+        "id": "plain",
+        "text": {
+          "en": "Keep words clear for non-native speakers",
+          "fr": "Utiliser des mots simples avec des personnes allophones"
+        }
+      },
+      {
+        "id": "respect",
+        "text": {
+          "en": "Respect different communication styles",
+          "fr": "Respecter différentes façons de communiquer"
+        }
+      }
+    ]
   },
   {
     "id": "s.leadership",
@@ -159,7 +435,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I help a group move forward",
       "fr": "J’aide un groupe à avancer"
-    }
+    },
+    "proofs": [
+      {
+        "id": "align",
+        "text": {
+          "en": "Keep a group focused on the next step",
+          "fr": "Garder un groupe centré sur la prochaine étape"
+        }
+      },
+      {
+        "id": "decide",
+        "text": {
+          "en": "Help a team make a decision when stuck",
+          "fr": "Aider une équipe à trancher quand ça bloque"
+        }
+      },
+      {
+        "id": "organize",
+        "text": {
+          "en": "Coordinate tasks so everyone knows their part",
+          "fr": "Répartir les tâches pour que chacun sache quoi faire"
+        }
+      }
+    ]
   },
   {
     "id": "s.learning-agility",
@@ -171,7 +470,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I learn new things fast",
       "fr": "J’apprends vite"
-    }
+    },
+    "proofs": [
+      {
+        "id": "tool",
+        "text": {
+          "en": "Pick up a new tool or language on my own",
+          "fr": "Apprendre un nouvel outil ou langage par moi-même"
+        }
+      },
+      {
+        "id": "docs",
+        "text": {
+          "en": "Read documentation and apply it fast",
+          "fr": "Lire la documentation et l’appliquer vite"
+        }
+      },
+      {
+        "id": "feedback",
+        "text": {
+          "en": "Turn new feedback into better habits quickly",
+          "fr": "Appliquer rapidement les conseils reçus"
+        }
+      }
+    ]
   },
   {
     "id": "s.mentoring",
@@ -183,7 +505,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I help new people learn",
       "fr": "J’aide les nouvelles personnes à apprendre"
-    }
+    },
+    "proofs": [
+      {
+        "id": "onboard",
+        "text": {
+          "en": "Help new teammates get set up and comfortable",
+          "fr": "Aider les nouveaux collègues à prendre leurs marques"
+        }
+      },
+      {
+        "id": "pair",
+        "text": {
+          "en": "Walk someone through a task step by step",
+          "fr": "Accompagner quelqu’un étape par étape"
+        }
+      },
+      {
+        "id": "guide",
+        "text": {
+          "en": "Leave clear notes so others can learn faster",
+          "fr": "Laisser des notes claires pour aider les autres à apprendre"
+        }
+      }
+    ]
   },
   {
     "id": "s.multitasking",
@@ -195,7 +540,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I handle several things at once",
       "fr": "Je gère plusieurs choses à la fois"
-    }
+    },
+    "proofs": [
+      {
+        "id": "juggle",
+        "text": {
+          "en": "Handle several requests without dropping any",
+          "fr": "Gérer plusieurs demandes sans rien oublier"
+        }
+      },
+      {
+        "id": "prioritize",
+        "text": {
+          "en": "Sort urgent work from what can wait",
+          "fr": "Séparer ce qui presse de ce qui peut attendre"
+        }
+      },
+      {
+        "id": "track",
+        "text": {
+          "en": "Keep track of parallel tasks in a list",
+          "fr": "Suivre plusieurs tâches en parallèle avec une liste"
+        }
+      }
+    ]
   },
   {
     "id": "s.organization",
@@ -207,7 +575,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I keep things in order",
       "fr": "Je garde les choses en ordre"
-    }
+    },
+    "proofs": [
+      {
+        "id": "files",
+        "text": {
+          "en": "Keep files, boards and notes easy to find",
+          "fr": "Garder les fichiers, tableaux et notes faciles à retrouver"
+        }
+      },
+      {
+        "id": "steps",
+        "text": {
+          "en": "Break messy work into clean checklists",
+          "fr": "Découper un gros travail en étapes claires"
+        }
+      },
+      {
+        "id": "prep",
+        "text": {
+          "en": "Prepare everything needed before a meeting or launch",
+          "fr": "Tout préparer avant une réunion ou une mise en ligne"
+        }
+      }
+    ]
   },
   {
     "id": "s.patience",
@@ -219,7 +610,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I take my time with people",
       "fr": "Je prends mon temps avec les gens"
-    }
+    },
+    "proofs": [
+      {
+        "id": "repeat",
+        "text": {
+          "en": "Explain things calmly as many times as needed",
+          "fr": "Expliquer calmement autant de fois que nécessaire"
+        }
+      },
+      {
+        "id": "slow",
+        "text": {
+          "en": "Take time with people who are less comfortable with tech",
+          "fr": "Prendre le temps avec les gens moins à l’aise en techno"
+        }
+      },
+      {
+        "id": "debug",
+        "text": {
+          "en": "Stay patient while tracking down a tricky bug",
+          "fr": "Rester patient face à un problème complexe"
+        }
+      }
+    ]
   },
   {
     "id": "s.planning",
@@ -231,7 +645,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I think ahead",
       "fr": "Je pense aux prochaines étapes"
-    }
+    },
+    "proofs": [
+      {
+        "id": "risks",
+        "text": {
+          "en": "Spot delays or blockers before they hit",
+          "fr": "Repérer les retards ou blocages avant qu’ils n’arrivent"
+        }
+      },
+      {
+        "id": "milestones",
+        "text": {
+          "en": "Break a project into realistic milestones",
+          "fr": "Découper un projet en jalons réalistes"
+        }
+      },
+      {
+        "id": "prep",
+        "text": {
+          "en": "Think through edge cases before building",
+          "fr": "Penser aux cas particuliers avant de bâtir"
+        }
+      }
+    ]
   },
   {
     "id": "s.problem-solving",
@@ -243,7 +680,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I find a way when something is stuck",
       "fr": "Je trouve une solution quand ça bloque"
-    }
+    },
+    "proofs": [
+      {
+        "id": "root",
+        "text": {
+          "en": "Trace a bug or issue back to its root cause",
+          "fr": "Remonter à la cause réelle d’un problème"
+        }
+      },
+      {
+        "id": "workaround",
+        "text": {
+          "en": "Find a practical workaround when blocked",
+          "fr": "Trouver un contournement pratique quand ça bloque"
+        }
+      },
+      {
+        "id": "split",
+        "text": {
+          "en": "Break a big problem into testable pieces",
+          "fr": "Découper un gros problème en petits morceaux"
+        }
+      }
+    ]
   },
   {
     "id": "s.reliability",
@@ -255,7 +715,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I do what I say I’ll do",
       "fr": "Je fais ce que j’ai dit que je ferais"
-    }
+    },
+    "proofs": [
+      {
+        "id": "promise",
+        "text": {
+          "en": "Deliver what I promised without reminders",
+          "fr": "Livrer ce que j’ai promis sans qu’on me le rappelle"
+        }
+      },
+      {
+        "id": "showup",
+        "text": {
+          "en": "Show up on time and ready to work",
+          "fr": "Arriver à l’heure et prêt à travailler"
+        }
+      },
+      {
+        "id": "followthrough",
+        "text": {
+          "en": "Check back to be sure nothing was missed",
+          "fr": "Vérifier que rien n’a été oublié"
+        }
+      }
+    ]
   },
   {
     "id": "s.responsibility",
@@ -267,7 +750,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I see things through to the end",
       "fr": "Je m’occupe des choses jusqu’au bout"
-    }
+    },
+    "proofs": [
+      {
+        "id": "own",
+        "text": {
+          "en": "Own mistakes early and help fix them",
+          "fr": "Reconnaître une erreur vite et aider à la corriger"
+        }
+      },
+      {
+        "id": "finish",
+        "text": {
+          "en": "See a task all the way through to launch",
+          "fr": "Mener une tâche jusqu’au bout"
+        }
+      },
+      {
+        "id": "flag",
+        "text": {
+          "en": "Flag risks to the team before a deadline slips",
+          "fr": "Prévenir l’équipe dès qu’un délai risque de glisser"
+        }
+      }
+    ]
   },
   {
     "id": "s.teamwork",
@@ -279,7 +785,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I work well with others",
       "fr": "Je travaille bien avec les autres"
-    }
+    },
+    "proofs": [
+      {
+        "id": "progress",
+        "text": {
+          "en": "Share progress and blockers early with the team",
+          "fr": "Partager mon avancement et mes blocages avec l’équipe"
+        }
+      },
+      {
+        "id": "unblock",
+        "text": {
+          "en": "Jump in to help a teammate who is stuck",
+          "fr": "Aider un ou une collègue qui bloque"
+        }
+      },
+      {
+        "id": "review",
+        "text": {
+          "en": "Give and take feedback constructively",
+          "fr": "Donner et recevoir des commentaires de façon constructive"
+        }
+      }
+    ]
   },
   {
     "id": "s.time-management",
@@ -291,7 +820,30 @@ export const skills: Skill[] = [
     "says": {
       "en": "I finish things on time",
       "fr": "Je termine les choses à temps"
-    }
+    },
+    "proofs": [
+      {
+        "id": "deadlines",
+        "text": {
+          "en": "Hit deadlines without last-minute panic",
+          "fr": "Respecter les échéances sans panique de dernière minute"
+        }
+      },
+      {
+        "id": "estimate",
+        "text": {
+          "en": "Estimate how long tasks will actually take",
+          "fr": "Estimer de façon réaliste le temps des tâches"
+        }
+      },
+      {
+        "id": "focus",
+        "text": {
+          "en": "Protect focus time to finish priority work",
+          "fr": "Protéger mon temps pour finir l’essentiel"
+        }
+      }
+    ]
   },
   {
     "id": "h.cash-handling",
@@ -5293,6 +5845,166 @@ export const skills: Skill[] = [
       "fr": "Zotero"
     },
     "proper": true
+  },
+  {
+    "id": "h.wireframing",
+    "name": {
+      "en": "Wireframing",
+      "fr": "Maquettage fonctionnel"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.usability-testing",
+    "name": {
+      "en": "Usability testing",
+      "fr": "Tests d’utilisabilité"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.info-architecture",
+    "name": {
+      "en": "Navigation and user flows",
+      "fr": "Navigation et parcours utilisateurs"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.design-systems",
+    "name": {
+      "en": "Component libraries (UI kits)",
+      "fr": "Bibliothèques de composants (UI)"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.accessibility-design",
+    "name": {
+      "en": "Accessible design (WCAG)",
+      "fr": "Design accessible (WCAG)"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.dev-handoff",
+    "name": {
+      "en": "Developer handoff",
+      "fr": "Transfert aux développeurs"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.ux-writing",
+    "name": {
+      "en": "Interface copywriting",
+      "fr": "Rédaction d’interface"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.ui-design",
+    "name": {
+      "en": "UI design",
+      "fr": "Design d’interface (UI)"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.design-iteration",
+    "name": {
+      "en": "Design iteration",
+      "fr": "Itération de design"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.debugging",
+    "name": {
+      "en": "Debugging",
+      "fr": "Débogage"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.code-maintenance",
+    "name": {
+      "en": "Code maintenance",
+      "fr": "Maintenance de code"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.api-dev",
+    "name": {
+      "en": "API integration and development",
+      "fr": "Développement et intégration d’API"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.database-dev",
+    "name": {
+      "en": "Database design and queries",
+      "fr": "Bases de données et requêtes"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.automated-testing",
+    "name": {
+      "en": "Automated testing",
+      "fr": "Tests automatisés"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.code-review",
+    "name": {
+      "en": "Peer code reviews",
+      "fr": "Revue de code en équipe"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.deployment",
+    "name": {
+      "en": "App deployment (CI/CD)",
+      "fr": "Déploiement applicatif (CI/CD)"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.android-dev",
+    "name": {
+      "en": "Android development",
+      "fr": "Développement Android"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.mobile-ui",
+    "name": {
+      "en": "Mobile UI and layouts",
+      "fr": "Interfaces mobiles"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.offline-storage",
+    "name": {
+      "en": "Local data storage",
+      "fr": "Stockage local de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.play-store",
+    "name": {
+      "en": "App release (Google Play)",
+      "fr": "Publication sur Google Play"
+    },
+    "proper": false
   }
 ];
 

@@ -28,6 +28,10 @@ export const GROUP_ICONS: Record<string, ClayIconName> = {
   'Understanding people': 'people',
   'From idea to screen': 'bulb',
   'Working with a team': 'puzzle',
+  'Understand users': 'magnifier',
+  'Structure and sketch': 'map',
+  'Design and systems': 'layers',
+  'Ship with a team': 'people',
   // Web and software development
   'Programming languages': 'code',
   'Frameworks and libraries': 'puzzle',
@@ -41,6 +45,10 @@ export const GROUP_ICONS: Record<string, ClayIconName> = {
   'Data and security': 'shield',
   'How teams build': 'people',
   'Bigger systems': 'layers',
+  'Build and connect': 'code',
+  'Test and debug': 'bug',
+  'Ship and collaborate': 'cloud',
+  'Android apps': 'phone',
   // Software testing
   'Test cases and bugs': 'bug',
   'Automated tests': 'gear',

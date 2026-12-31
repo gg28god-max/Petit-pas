@@ -1,6 +1,6 @@
 import { kits } from '@/content/generated/kits';
 import { skillGroups, skills, worldGroups } from '@/content/generated/skills';
-import type { Kit, PickGroup, Specialty } from '@/content/types';
+import type { CanDoGroup, Kit, PickGroup, Specialty } from '@/content/types';
 import { closestJob, sameJob } from '@/lib/roles/match';
 import type { CvState, Experience } from '@/store/schema';
 
@@ -22,6 +22,16 @@ export function kitGroups(exp: Pick<Experience, 'roleId' | 'focus'> | undefined,
   const rank = (id: string) => (first.includes(id) ? first.indexOf(id) : first.length);
   const best = (g: PickGroup) => Math.min(...g.skills.map(rank));
   return groups.map((g) => ({ ...g, skills: [...g.skills].sort((a, b) => rank(a) - rank(b)) })).sort((a, b) => best(a) - best(b));
+}
+
+/** S2.4c Craft pillars for this job, ordered so any specialty's own cards and pillar come first. */
+export function kitCanDoGroups(exp: Pick<Experience, 'roleId' | 'focus'> | undefined): CanDoGroup[] {
+  const groups = kitForRole(exp?.roleId)?.canDoGroups ?? [];
+  const first = specialtyOf(exp)?.cards ?? [];
+  if (!first.length || !groups.length) return groups;
+  const rank = (id: string) => (first.includes(id) ? first.indexOf(id) : first.length);
+  const best = (g: CanDoGroup) => Math.min(...g.cards.map(rank));
+  return groups.map((g) => ({ ...g, cards: [...g.cards].sort((a, b) => rank(a) - rank(b)) })).sort((a, b) => best(a) - best(b));
 }
 
 /** The kit used in stage 3: the first experience whose role has one. */
