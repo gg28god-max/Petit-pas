@@ -14,7 +14,7 @@ import { canDo } from '@/content/generated/kits';
 import { skills as allSkills } from '@/content/generated/skills';
 import type { T } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { kitCanDoGroups, kitForRole, kitGroups, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
+import { kitCanDoCardIds, kitCanDoGroups, kitForRole, kitGroups, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
 import { skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
@@ -205,10 +205,9 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
   const baseId = useId();
   const reduce = useReducedMotionConfig();
   const exp = expOf(state, entry.itemId);
-  const kit = kitHere({ state, entry });
   const pillars = kitCanDoGroups(exp);
   const lineByCard = new Map(canDo.map((c) => [c.card, { id: c.card, text: c.text, skill: c.skill }] as const));
-  const lines = [...(kit?.cards ?? []), ...(kit?.more ?? [])].flatMap((card) => {
+  const lines = kitCanDoCardIds(exp).flatMap((card) => {
     const line = lineByCard.get(card);
     return line ? [line] : [];
   });

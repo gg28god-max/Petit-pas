@@ -167,8 +167,10 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
   const question = afterTasks ? t('journey.role_after_question') : t(`questions.S2_3${kindSuffix(exp)}`);
 
   const write = (e: Experience) => {
+    const prevRole = e.roleId;
     e.roleId = job?.roleId;
     e.focus = job?.focus;
+    if (prevRole !== e.roleId) e.alsoFocus = [];
     e.titleForm = findExactJob(text)?.form ?? form;
     // The other language's version goes with the same words only.
     if (!typed) e.customTitle = undefined;
@@ -193,6 +195,7 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
       e.nameLater = true;
       e.roleId = undefined;
       e.focus = undefined;
+      e.alsoFocus = [];
       e.customTitle = undefined;
     });
 

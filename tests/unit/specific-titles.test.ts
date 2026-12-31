@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { kits } from '@/content/generated/kits';
 import { experienceEntry } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
+import { timeline } from '@/lib/journey/engine';
 import { fullQueue } from '@/lib/journey/rounds';
-import { kitForRole, kitGroups, picksHere, specialtyOf, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
+import { kitCanDoGroups, kitForRole, kitGroups, picksHere, specialtyOf, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
 import { sampleAt } from '@/lib/lab/sample';
 import { closestJob, findExactJob, keepsTyped, looksLikeTitle, searchJobs } from '@/lib/roles/match';
 import { suggestBest } from '@/lib/skills/best';
@@ -110,5 +111,32 @@ describe('specialties (R-115)', () => {
     expect(sampleAt('S2.4b', undefined, 1, false, 'Android developer')!.experiences[0]).toMatchObject({ roleId: 'software-dev', focus: 'android', customTitle: undefined });
     expect(sampleAt('S2.3', undefined, 1, false, 'Pastry chef')!.experiences[0]).toMatchObject({ roleId: 'baker', customTitle: { en: 'Pastry chef' } });
     expect(sampleAt('S2.4b', 'software-dev', 1, false, 'DevOps engineer')!.experiences[0]).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'DevOps engineer' } });
+    expect(sampleAt('S2.3b', 'software-dev')!.progress.cursor).toMatchObject({ stepId: 'S2.3b' });
+  });
+
+  it('asks S2.3b for roles with specialties, and supports Generalist, Specialist, and T-shaped roles', () => {
+    const devSteps = timeline(person(job({ roleId: 'software-dev' }))).map((e) => e.def.id);
+    const uxSteps = timeline(person(job({ roleId: 'ux-designer' }))).map((e) => e.def.id);
+    const baristaSteps = timeline(person(job({ roleId: 'barista' }))).map((e) => e.def.id);
+    expect(devSteps.slice(devSteps.indexOf('S2.3'), devSteps.indexOf('S2.3') + 3)).toEqual(['S2.3', 'S2.3b', 'S2.4']);
+    expect(uxSteps.slice(uxSteps.indexOf('S2.3'), uxSteps.indexOf('S2.3') + 3)).toEqual(['S2.3', 'S2.3b', 'S2.4']);
+    expect(baristaSteps).not.toContain('S2.3b');
+
+    // T-shaped Android developer who also does Back-end and UI/UX design.
+    const tDev = job({ roleId: 'software-dev', focus: 'android', alsoFocus: ['backend', 'kit:ux'] });
+    const devPillars = kitCanDoGroups(tDev).map((g) => g.name.en);
+    expect(devPillars[0]).toBe('Android apps');
+    expect(devPillars[1]).toBe('Build and connect');
+    expect(devPillars).toContain('Design and systems');
+    const devTools = kitGroups(tDev, 'tools').flatMap((g) => g.skills);
+    expect(devTools.indexOf('h.kotlin')).toBeLessThan(devTools.indexOf('h.postgresql'));
+    expect(fullQueue(tDev).slice(0, 6)).toEqual(['AD1', 'AD2', 'AD3', 'AD4', 'DV6', 'DV7']);
+
+    // T-shaped UX researcher who also codes front-end.
+    const tUx = job({ roleId: 'ux-designer', focus: 'ux-research', alsoFocus: ['ui-designer', 'kit:dev'] });
+    const uxPillars = kitCanDoGroups(tUx).map((g) => g.name.en);
+    expect(uxPillars[0]).toBe('Understand users');
+    expect(uxPillars[1]).toBe('Design and systems');
+    expect(uxPillars).toContain('Build and connect');
   });
 });

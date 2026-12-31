@@ -9,7 +9,7 @@ export type NoticeId = 'notice_private' | 'notice_full' | 'notice_other_tab' | '
 
 export type Draft = {
   /** The job title and the closest job (R-114). */
-  role?: Partial<Pick<Experience, 'roleId' | 'focus' | 'customTitle' | 'titleForm'>>;
+  role?: Partial<Pick<Experience, 'roleId' | 'focus' | 'alsoFocus' | 'customTitle' | 'titleForm'>>;
   worlds?: string[]; // S2.2
   skills?: string[]; // S2.4b, S2.4e: every tool and topic picked. S2.4d, and "pick your best": the ones chosen
   own?: CvState['ownTools']; // S2.4b: tools typed on this screen

@@ -174,7 +174,7 @@ export function jobByIds({ roleId, focus }: Partial<ClosestJob>): JobMatch | und
 }
 
 /** Words every specialty shares: "engineer" alone must not bring "Android developer" to a DevOps engineer. */
-const SHARED = new Set(['developer', 'engineer', 'dev', 'programmer', 'app', 'apps', 'applications', 'side', 'end', 'developpeuse', 'developpeur', 'programmeuse', 'programmeur', 'ingenieure', 'ingenieur', 'web']);
+const SHARED = new Set(['developer', 'engineer', 'dev', 'programmer', 'app', 'apps', 'applications', 'side', 'end', 'designer', 'design', 'developpeuse', 'developpeur', 'programmeuse', 'programmeur', 'ingenieure', 'ingenieur', 'web']);
 const ownWords = new Map(specialties.map((x) => [x, [...canonicalStrings(x), ...x.also].flatMap(tokensOf).filter((w) => !SHARED.has(w))]));
 
 /** `searchRoles`, with the specialties among the results. A plain role comes first when both fit as well. */

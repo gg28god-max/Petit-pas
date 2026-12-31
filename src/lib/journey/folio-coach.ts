@@ -145,6 +145,13 @@ const TIPS: Record<StepKind, TipEntry> = {
       },
     },
   },
+  roleFocus: {
+    sketch: 'lightbulb',
+    tip: {
+      en: 'Whether you did a bit of everything, focused on one specialty, or mixed two areas, pick what fits best. We will put the right tools and tasks first.',
+      fr: 'Que vous ayez touché un peu à tout, travaillé dans une spécialité ou combiné deux domaines, choisissez ce qui vous ressemble : nous mettrons vos outils et tâches en premier.',
+    },
+  },
   roleAfter: {
     sketch: 'magnifier',
     tip: {

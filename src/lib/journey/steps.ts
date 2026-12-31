@@ -1,6 +1,6 @@
 import { placeKnown } from './kinds';
 import type { LessonId } from '@/content/types';
-import { asksKitSkills, asksStrengths, kitForRole, kitOf, knowledgeOptions, toolsAnswered, topicsAnswered } from '@/lib/kits';
+import { asksKitSkills, asksRoleFocus, asksStrengths, kitForRole, kitOf, knowledgeOptions, toolsAnswered, topicsAnswered } from '@/lib/kits';
 import { asksBest, bestOf, choosingNow, choseEarly, tooMany } from '@/lib/skills/best';
 import type { CvState } from '@/store/schema';
 
@@ -22,6 +22,7 @@ export type StepKind =
   | 'kind'
   | 'world'
   | 'role'
+  | 'roleFocus'
   | 'roleAfter'
   | 'placeDates'
   | 'pickTools'
@@ -96,6 +97,7 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S2.1', stage: 2, kind: 'kind', per: 'experience' },
   { id: 'S2.2', stage: 2, kind: 'world', per: 'experience', when: (s, i) => !placeKnown(s.experiences[i]) },
   { id: 'S2.3', stage: 2, kind: 'role', per: 'experience' },
+  { id: 'S2.3b', stage: 2, kind: 'roleFocus', per: 'experience', when: asksRoleFocus },
   { id: 'S2.4', stage: 2, kind: 'placeDates', per: 'experience' },
   // "Your skills" (R-77), with a role kit: know, can do, be. Then the cards follow what was picked.
   { id: 'S2.4b', stage: 2, kind: 'pickTools', per: 'experience', when: asksKitSkills },

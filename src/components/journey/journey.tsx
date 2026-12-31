@@ -12,6 +12,7 @@ import { loadPdf } from '@/components/cv/download-panel';
 import { ContactStep, CvLangStep, MarketStep } from '@/components/steps/about-you';
 import { FoundSkillsStep, LevelUpStep, SortStep } from '@/components/steps/discover';
 import { AnotherStep, KindStep, PlaceDatesStep, RoleStep, WorldStep } from '@/components/steps/experience';
+import { RoleFocusStep } from '@/components/steps/role-focus';
 import { ChecklistStep, DownloadStep } from '@/components/steps/finish';
 import { Intro1Step, Intro2Step, IntroReviewStep } from '@/components/steps/intro';
 import { CertificatesStep, EduAnotherStep, EduLevelStep, EduSchoolStep, EduStatusStep, LanguageLadderStep, LanguagesStep } from '@/components/steps/learned';
@@ -62,6 +63,7 @@ const BODY: Record<StepKind, ComponentType<StepProps>> = {
   kind: KindStep,
   world: WorldStep,
   role: RoleStep,
+  roleFocus: RoleFocusStep,
   roleAfter: RoleStep,
   placeDates: PlaceDatesStep,
   pickTools: PickToolsStep,

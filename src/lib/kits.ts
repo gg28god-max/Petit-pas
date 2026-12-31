@@ -14,24 +14,87 @@ export const kitForRole = (roleId: string | undefined): Kit | undefined => (role
 export const specialtyOf = (exp: Pick<Experience, 'roleId' | 'focus'> | undefined): Specialty | undefined =>
   exp?.focus ? kitForRole(exp.roleId)?.specialties.find((x) => x.id === exp.focus && x.role === exp.roleId) : undefined;
 
-/** The kit's tools or topics for this job. A specialty changes only the order: its own first, and the groups that have them. */
-export function kitGroups(exp: Pick<Experience, 'roleId' | 'focus'> | undefined, kind: 'tools' | 'topics'): PickGroup[] {
+/** All specialties written for this exact role (used on S2.3b). */
+export const roleSpecialties = (exp: Pick<Experience, 'roleId'> | undefined): Specialty[] =>
+  exp?.roleId ? (kitForRole(exp.roleId)?.specialties.filter((x) => x.role === exp.roleId) ?? []) : [];
+
+/** Cross-role areas offered as optional T-shape bridges on S2.3b, by kit. */
+export const CROSS_BRIDGES: Partial<Record<string, { id: string; kitId: string; key: 'also_ux' | 'also_dev' | 'also_qa' | 'also_data' | 'also_pm'; pillar?: string }[]>> = {
+  dev: [
+    { id: 'kit:ux', kitId: 'ux', key: 'also_ux', pillar: 'Design and systems' },
+    { id: 'kit:qa', kitId: 'qa', key: 'also_qa' },
+    { id: 'kit:data', kitId: 'data', key: 'also_data' },
+    { id: 'kit:pm', kitId: 'pm', key: 'also_pm' },
+  ],
+  ux: [
+    { id: 'kit:dev', kitId: 'dev', key: 'also_dev', pillar: 'Build and connect' },
+    { id: 'kit:pm', kitId: 'pm', key: 'also_pm' },
+    { id: 'kit:data', kitId: 'data', key: 'also_data' },
+  ],
+};
+
+/** Secondary specialties picked on S2.3b (same kit, excluding the primary focus). */
+export function alsoSpecialties(exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined): Specialty[] {
+  const kit = kitForRole(exp?.roleId);
+  const also = exp?.alsoFocus ?? [];
+  if (!kit || !also.length) return [];
+  return also.filter((id) => id !== exp?.focus).flatMap((id) => {
+    const found = kit.specialties.find((x) => x.id === id);
+    return found ? [found] : [];
+  });
+}
+
+/** Bonus Craft Pillars pulled in when a T-shaped user adds a cross-role area (e.g. a dev who also does UI/UX). */
+function crossPillars(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | undefined): CanDoGroup[] {
+  const kit = kitForRole(exp?.roleId);
+  const bridges = kit ? CROSS_BRIDGES[kit.id] ?? [] : [];
+  const also = exp?.alsoFocus ?? [];
+  const out: CanDoGroup[] = [];
+  for (const id of also) {
+    const b = bridges.find((x) => x.id === id);
+    if (!b) continue;
+    const other = kits.find((k) => k.id === b.kitId);
+    if (!other) continue;
+    const pillar = b.pillar ? other.canDoGroups?.find((g) => g.name.en === b.pillar) : other.canDoGroups?.[0];
+    if (pillar) out.push(pillar);
+    else out.push({ name: other.name, cards: other.cards.slice(0, 4) });
+  }
+  return out;
+}
+
+/** All card IDs offered on S2.4c for this job (the kit's own cards plus any T-shape cross-role cards). */
+export function kitCanDoCardIds(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | undefined): string[] {
+  const kit = kitForRole(exp?.roleId);
+  if (!kit) return [];
+  return [...new Set([...kit.cards, ...kit.more, ...crossPillars(exp).flatMap((g) => g.cards)])];
+}
+
+/** The kit's tools or topics for this job. Primary focus ranks first, secondary T-shape tracks rank second. */
+export function kitGroups(exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined, kind: 'tools' | 'topics'): PickGroup[] {
   const groups = kitForRole(exp?.roleId)?.[kind] ?? [];
-  const first = specialtyOf(exp)?.[kind] ?? [];
-  if (!first.length) return groups;
-  const rank = (id: string) => (first.includes(id) ? first.indexOf(id) : first.length);
+  const primary = specialtyOf(exp)?.[kind] ?? [];
+  const secondary = alsoSpecialties(exp).flatMap((x) => x[kind]).filter((id) => !primary.includes(id));
+  const ordered = [...primary, ...new Set(secondary)];
+  if (!ordered.length) return groups;
+  const rank = (id: string) => (ordered.includes(id) ? ordered.indexOf(id) : ordered.length);
   const best = (g: PickGroup) => Math.min(...g.skills.map(rank));
   return groups.map((g) => ({ ...g, skills: [...g.skills].sort((a, b) => rank(a) - rank(b)) })).sort((a, b) => best(a) - best(b));
 }
 
-/** S2.4c Craft pillars for this job, ordered so any specialty's own cards and pillar come first. */
-export function kitCanDoGroups(exp: Pick<Experience, 'roleId' | 'focus'> | undefined): CanDoGroup[] {
+/** S2.4c Craft pillars for this job, ordered by primary focus first, secondary T-shape tracks second, plus any cross-role pillar. */
+export function kitCanDoGroups(exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined): CanDoGroup[] {
   const groups = kitForRole(exp?.roleId)?.canDoGroups ?? [];
-  const first = specialtyOf(exp)?.cards ?? [];
-  if (!first.length || !groups.length) return groups;
-  const rank = (id: string) => (first.includes(id) ? first.indexOf(id) : first.length);
-  const best = (g: CanDoGroup) => Math.min(...g.cards.map(rank));
-  return groups.map((g) => ({ ...g, cards: [...g.cards].sort((a, b) => rank(a) - rank(b)) })).sort((a, b) => best(a) - best(b));
+  const bonus = crossPillars(exp);
+  const primary = specialtyOf(exp)?.cards ?? [];
+  const secondary = alsoSpecialties(exp).flatMap((x) => x.cards ?? []).filter((id) => !primary.includes(id));
+  const ordered = [...primary, ...new Set(secondary)];
+  const sorted =
+    !ordered.length || !groups.length
+      ? groups
+      : groups
+          .map((g) => ({ ...g, cards: [...g.cards].sort((a, b) => (ordered.includes(a) ? ordered.indexOf(a) : ordered.length) - (ordered.includes(b) ? ordered.indexOf(b) : ordered.length)) }))
+          .sort((a, b) => Math.min(...a.cards.map((id) => (ordered.includes(id) ? ordered.indexOf(id) : ordered.length))) - Math.min(...b.cards.map((id) => (ordered.includes(id) ? ordered.indexOf(id) : ordered.length))));
+  return [...sorted, ...bonus];
 }
 
 /** The kit used in stage 3: the first experience whose role has one. */
@@ -49,6 +112,12 @@ type Jobs = Pick<CvState, 'experiences'>;
 const asksSkills = (state: Jobs, index: number): boolean => {
   const exp = state.experiences[index];
   return Boolean(exp && !exp.nameLater && kitForRole(exp.roleId));
+};
+
+/** S2.3b: ask about Generalist / Specialist / T-shape focus right after S2.3 when the role has specialties. */
+export const asksRoleFocus = (state: Jobs, index: number): boolean => {
+  const exp = state.experiences[index];
+  return Boolean(exp && !exp.nameLater && roleSpecialties(exp).length > 0);
 };
 const earlier = (state: Jobs, index: number) => state.experiences.slice(0, index).filter((_, i) => asksSkills(state, i));
 

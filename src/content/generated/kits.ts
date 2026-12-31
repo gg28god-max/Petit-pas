@@ -550,7 +550,180 @@ export const kits: Kit[] = [
         "h.illustrator"
       ]
     },
-    "specialties": [],
+    "specialties": [
+      {
+        "id": "ux-research",
+        "role": "ux-designer",
+        "en": "UX researcher",
+        "fr": {
+          "f": "Chercheuse UX",
+          "m": "Chercheur UX"
+        },
+        "gloss": {
+          "en": "Interview people, test ideas and guide design choices",
+          "fr": {
+            "CA": "Mener des entrevues, tester des idées et guider les choix de design",
+            "FR": "Mener des entretiens, tester des idées et guider les choix de design"
+          }
+        },
+        "also": [
+          "user researcher",
+          "ux research",
+          "usability researcher",
+          "chercheuse en experience utilisateur",
+          "chercheur en experience utilisateur",
+          "recherchiste ux"
+        ],
+        "tools": [
+          "h.maze",
+          "h.usertesting",
+          "h.dovetail",
+          "h.hotjar",
+          "h.google-forms",
+          "h.miro"
+        ],
+        "topics": [
+          "k.interviews",
+          "k.usability-tests",
+          "k.surveys",
+          "k.journey-maps",
+          "k.personas"
+        ],
+        "cards": [
+          "UX6",
+          "UX3",
+          "UX5"
+        ]
+      },
+      {
+        "id": "ui-designer",
+        "role": "ux-designer",
+        "en": "UI designer",
+        "fr": {
+          "f": "Designer UI",
+          "m": "Designer UI"
+        },
+        "gloss": {
+          "en": "Design the look, layout, colours and buttons of screens",
+          "fr": "Concevoir l’apparence, la mise en page, les couleurs et les boutons"
+        },
+        "also": [
+          "visual designer",
+          "user interface designer",
+          "interface designer",
+          "designer d interface",
+          "conceptrice ui",
+          "concepteur ui"
+        ],
+        "tools": [
+          "h.figma",
+          "h.photoshop",
+          "h.illustrator",
+          "h.framer",
+          "h.sketch",
+          "h.stark"
+        ],
+        "topics": [
+          "k.visual",
+          "k.colour",
+          "k.typography",
+          "k.layout",
+          "k.responsive"
+        ],
+        "cards": [
+          "UX4",
+          "UX2",
+          "UX8",
+          "UX9"
+        ]
+      },
+      {
+        "id": "product-designer",
+        "role": "ux-designer",
+        "en": "Product designer",
+        "fr": {
+          "f": {
+            "CA": "Designer de produit",
+            "FR": "Product designer"
+          },
+          "m": {
+            "CA": "Designer de produit",
+            "FR": "Product designer"
+          }
+        },
+        "gloss": {
+          "en": "Shape a digital product from user research to final screens",
+          "fr": "Concevoir un produit numérique de la recherche jusqu’aux écrans"
+        },
+        "also": [
+          "digital product designer",
+          "product design",
+          "designer produit",
+          "conceptrice de produit numerique",
+          "concepteur de produit numerique"
+        ],
+        "tools": [
+          "h.figma",
+          "h.figjam",
+          "h.maze",
+          "h.notion",
+          "h.jira",
+          "h.hotjar"
+        ],
+        "topics": [
+          "k.user-flows",
+          "k.usability",
+          "k.design-thinking",
+          "k.handoff",
+          "k.agile"
+        ],
+        "cards": [
+          "UX1",
+          "UX2",
+          "UX3",
+          "UX10"
+        ]
+      },
+      {
+        "id": "design-systems",
+        "role": "ux-designer",
+        "en": "Design systems designer",
+        "fr": {
+          "f": "Designer de systèmes de design",
+          "m": "Designer de systèmes de design"
+        },
+        "gloss": {
+          "en": "Build reusable components, tokens and rules teams share",
+          "fr": "Créer des composants réutilisables, des styles et des règles partagés"
+        },
+        "also": [
+          "design system designer",
+          "design systems",
+          "ui systems designer",
+          "designer systemes de design"
+        ],
+        "tools": [
+          "h.figma",
+          "h.storybook",
+          "h.stark",
+          "h.axe-devtools",
+          "h.html-css",
+          "h.notion"
+        ],
+        "topics": [
+          "k.design-systems",
+          "k.accessibility",
+          "k.handoff",
+          "k.layout"
+        ],
+        "cards": [
+          "UX8",
+          "UX4",
+          "UX9",
+          "UX10"
+        ]
+      }
+    ],
     "topics": [
       {
         "name": {
@@ -1265,6 +1438,51 @@ export const kits: Kit[] = [
           "DV6",
           "DV7",
           "DV8",
+          "DV10"
+        ]
+      },
+      {
+        "id": "fullstack",
+        "role": "software-dev",
+        "en": "Full-stack developer",
+        "fr": {
+          "f": "Développeuse full-stack",
+          "m": "Développeur full-stack"
+        },
+        "gloss": {
+          "en": "Build both the screens people use and the back-end behind them",
+          "fr": "Créer autant les écrans que la partie serveur"
+        },
+        "also": [
+          "fullstack developer",
+          "full stack developer",
+          "fullstack engineer",
+          "full stack engineer",
+          "full stack dev",
+          "fullstack dev",
+          "developpeuse fullstack",
+          "developpeur fullstack",
+          "developpeuse pile complete",
+          "developpeur pile complete"
+        ],
+        "tools": [
+          "h.javascript",
+          "h.typescript",
+          "h.react",
+          "h.nodejs",
+          "h.sql",
+          "h.docker"
+        ],
+        "topics": [
+          "k.apis",
+          "k.databases",
+          "k.responsive",
+          "k.architecture"
+        ],
+        "cards": [
+          "DV1",
+          "DV6",
+          "DV7",
           "DV10"
         ]
       },

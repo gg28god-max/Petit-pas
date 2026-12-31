@@ -7,7 +7,7 @@ import { decksOf, isWorld, pickedWorlds, type WorldId } from '@/lib/journey/worl
 import { ALL_STEPS, type StepKind } from '@/lib/journey/steps';
 import type { CvState } from '@/store/schema';
 import type { Draft } from '@/store/ui-store';
-import { asksStrengths, kitForRole, picksHere } from '@/lib/kits';
+import { asksStrengths, kitCanDoCardIds, picksHere } from '@/lib/kits';
 import { bestMax, bestOf, chooseStep, picksOf, tooMany } from '@/lib/skills/best';
 import type { SkillType } from '@/lib/skills/types';
 import { formatRange } from '@/lib/dates';
@@ -68,7 +68,7 @@ export type JobPanel = {
 };
 
 /** The questions about one job. */
-export const JOB_STEPS: ReadonlySet<StepKind> = new Set(['kind', 'world', 'role', 'placeDates', 'pickTools', 'pickTopics', 'bestTools', 'bestTopics', 'pickCan', 'pickStrong', 'sort', 'roleAfter', 'levelUp', 'flip', 'another']);
+export const JOB_STEPS: ReadonlySet<StepKind> = new Set(['kind', 'world', 'role', 'roleFocus', 'placeDates', 'pickTools', 'pickTopics', 'bestTools', 'bestTopics', 'pickCan', 'pickStrong', 'sort', 'roleAfter', 'levelUp', 'flip', 'another']);
 
 const LINES = 4;
 const LEADS = 3;
@@ -77,6 +77,7 @@ const SPOTS: Partial<Record<StepKind, Spot>> = {
   kind: 'pick',
   world: 'title',
   role: 'title',
+  roleFocus: 'title',
   roleAfter: 'title',
   placeDates: 'where',
   pickTools: 'skills',
@@ -91,8 +92,8 @@ const SPOTS: Partial<Record<StepKind, Spot>> = {
 };
 
 /** While the job title and the place are asked, the panel says which tasks they lead to. */
-const LEADING = new Set<StepKind>(['world', 'role', 'placeDates']);
-const BEFORE_WHERE = new Set<StepKind>(['kind', 'world', 'role']);
+const LEADING = new Set<StepKind>(['world', 'role', 'roleFocus', 'placeDates']);
+const BEFORE_WHERE = new Set<StepKind>(['kind', 'world', 'role', 'roleFocus']);
 
 const LINE_HERE: Partial<Record<StepKind, SkillLine['id']>> = {
   pickTools: 'tools',
@@ -153,8 +154,7 @@ function mayPart(state: CvState, entry: Entry, lang: Lang, market: Market, draft
   const here = kind === 'pickCan';
   const exp = state.experiences.find((e) => e.id === entry.itemId);
   if (!exp || !(here || kind === 'pickStrong')) return null;
-  const kit = kitForRole(exp.roleId);
-  const cards = new Set([...(kit?.cards ?? []), ...(kit?.more ?? [])]);
+  const cards = new Set(kitCanDoCardIds(exp));
   const lines = (draft?.canDo ?? state.canDo)
     .filter((id) => cards.has(id) && !exp.cards.some((c) => c.cardId === id))
     .flatMap((id) => {

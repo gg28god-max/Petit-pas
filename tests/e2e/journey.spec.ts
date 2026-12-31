@@ -436,9 +436,14 @@ test.describe('role kits (R-76)', () => {
     await expect(page.locator('[data-title-pick]')).toHaveText('DevOps engineer');
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.3b$/);
+    await expect(page.locator('[data-title-pick]')).toHaveText('DevOps engineer');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.4$/);
     expect(await saved()).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'DevOps engineer' } });
     // Back shows both answers. "None of these" is an answer too, and it stays.
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(field).toHaveValue('DevOps engineer');
     await expect(closest.getByRole('button', { name: /^Software developer/ })).toHaveAttribute('aria-pressed', 'true');
@@ -449,9 +454,12 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(closest.getByRole('button', { name: 'None of these' })).toHaveAttribute('aria-pressed', 'true');
 
-    // A specialty needs no second question, and its own tools come first (R-115).
+    // A specialty needs no second question on S2.3, pre-selects itself on S2.3b, and its own tools come first (R-115).
     await field.fill('Android developer');
     await expect(closest).toBeHidden();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.3b$/);
+    await expect(page.getByRole('button', { name: /^Android developer/ })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.4b$/);

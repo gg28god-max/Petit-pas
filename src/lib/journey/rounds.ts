@@ -2,7 +2,7 @@ import { orderedCards } from '@/lib/cards';
 import { cards, decks, worldCards } from '@/content/generated/decks';
 import { catalogRoleById } from '@/content/roles';
 import type { DeckId, Scene } from '@/content/types';
-import { kitForRole, specialtyOf } from '@/lib/kits';
+import { alsoSpecialties, kitCanDoCardIds, kitForRole, specialtyOf } from '@/lib/kits';
 import type { Experience } from '@/store/schema';
 import { pickedWorlds, WORLD_DECKS } from './worlds';
 
@@ -55,6 +55,7 @@ function roleFirst(ids: string[], roleId: string | undefined, place: readonly st
 
 type QueueInput = Pick<Experience, 'decks' | 'stuck' | 'roleId' | 'worlds'> & {
   focus?: string;
+  alsoFocus?: string[];
   /** Cards that go with the "I can…" sentences picked at S2.4c (R-77). */
   canDo?: readonly string[];
 };
@@ -82,13 +83,15 @@ function takeTurns(lists: string[][]): string[] {
   return out;
 }
 
-/** The kit's first round: cards for what the person says they can do, then any specialty's own cards, then the kit's other first cards. */
-function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'canDo'>): string[] {
+/** The kit's first round: cards for what the person says they can do, then primary & secondary specialty cards, then the kit's other first cards. */
+function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canDo'>): string[] {
   const kit = kitForRole(exp.roleId);
   if (!kit) return [];
-  const picked = [...kit.cards, ...kit.more].filter((id) => exp.canDo?.includes(id));
+  const allowed = kitCanDoCardIds({ roleId: exp.roleId, alsoFocus: exp.alsoFocus ?? [] });
+  const picked = allowed.filter((id) => exp.canDo?.includes(id));
   const spec = specialtyOf(exp)?.cards ?? [];
-  return [...new Set([...picked, ...spec, ...kit.cards])];
+  const also = alsoSpecialties({ roleId: exp.roleId, focus: exp.focus, alsoFocus: exp.alsoFocus ?? [] }).flatMap((x) => x.cards ?? []);
+  return [...new Set([...picked, ...spec, ...also, ...kit.cards])];
 }
 
 /** All cards for an experience in the order they will be shown. */

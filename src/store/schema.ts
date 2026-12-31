@@ -43,6 +43,7 @@ export const Experience = z.object({
   worlds: z.array(z.string()).max(2).optional(), // S2.2 tiles picked (maps onto decks)
   roleId: z.string().optional(),
   focus: z.string().optional(), // a specialty of the role: "android" (R-115)
+  alsoFocus: z.array(z.string()).max(2).optional(), // S2.3b: optional secondary tracks or cross-role kits (T-shaped roles)
   // The title as typed. With a roleId too, it is the title on the CV, and the role is the closest job, for the questions (R-114).
   customTitle: z.object({ en: z.string(), fr: z.string() }).partial().optional(),
   titleForm: z.enum(['f', 'm']).default('f'), // R-40
