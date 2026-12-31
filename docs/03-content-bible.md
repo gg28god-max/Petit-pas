@@ -360,11 +360,20 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | role_closest_hint | It decides which questions you get. | Il décide des questions que nous vous posons. |
 | role_none | None of these | Aucun de ceux-là |
 | role_swap | Use "{text}" instead | Mettre plutôt « {text} » |
-| focus_hint | Pick what fits best. It puts the right tools and tasks first. | Choisissez ce qui correspond le mieux : cela place vos outils et tâches en premier. |
-| focus_general | A bit of everything | Un peu de tout |
-| focus_general_hint | Keep the broad role and a balanced mix of tools and tasks | Garder le rôle général et un mélange équilibré d'outils et de tâches |
-| focus_also | Did you also help with another area? (optional) | Avez-vous aussi touché à un autre domaine ? (facultatif) |
-| focus_also_hint | Pick up to 2. Great if your work mixed more than one area. | Choisissez-en jusqu'à 2. Pratique si votre travail combinait plusieurs domaines. |
+| focus_hint | Pick the all-around option, or choose 1 to 2 specific tracks. | Choisissez l'option polyvalente, ou 1 à 2 spécialités. |
+| focus_general | All-around {role} | Généraliste · {role} |
+| focus_general_hint | Covers the main parts of this role. You'll pick your exact tasks next. | Couvre les principales facettes de ce rôle. Vous choisirez vos tâches exactes ensuite. |
+| focus_general_ux | All-around UX / UI designer | Généraliste en design UX / UI |
+| focus_general_ux_hint | Research, flows, visual UI, and handoff. You'll pick your exact tasks next. | Recherche, parcours, design visuel et transfert. Vous choisirez vos tâches exactes ensuite. |
+| focus_general_dev | All-around software developer | Généraliste en développement logiciel |
+| focus_general_dev_hint | Features, bugs, APIs, databases, and shipping. You'll pick your exact tasks next. | Fonctionnalités, bogues, API, bases de données et mise en ligne. Vous choisirez vos tâches exactes ensuite. · *France:* Fonctionnalités, bugs, API, bases de données et mise en ligne. Vous choisirez vos tâches exactes ensuite. |
+| focus_general_webdev | All-around web developer | Généraliste en développement Web · *France:* Généraliste en développement web |
+| focus_general_webdev_hint | Pages, styling, back-end links, and testing. You'll pick your exact tasks next. | Pages, mise en page, liens serveur et tests. Vous choisirez vos tâches exactes ensuite. |
+| focus_main | Main | Principal |
+| focus_second | + Also | + Aussi |
+| focus_outside_ux | Did you also work outside design? (optional) | Avez-vous aussi travaillé hors du design ? (facultatif) |
+| focus_outside_dev | Did you also work outside coding? (optional) | Avez-vous aussi travaillé hors du code ? (facultatif) |
+| focus_outside_hint | Pick up to 2. Adds an extra skill section if you wore another hat. | Choisissez-en jusqu'à 2. Ajoute une section de compétences si vous portiez un autre chapeau. · *France:* Choisissez-en jusqu'à 2. Ajoute une section de compétences si vous aviez une autre casquette. |
 | also_ux | UI and UX design | Design UI et UX |
 | also_dev | Front-end and coding | Développement et code |
 | also_qa | Testing and QA | Tests et assurance qualité |
@@ -666,7 +675,7 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | S2.3p | What was your role in this project? / Quel était votre rôle dans ce projet ? | The same question, for a personal or school project |
 | S2.3h | What was your role in your family? / Quel était votre rôle auprès de votre famille ? | The same question, for helping family |
 | S2.3o | What was your role in this activity? / Quel était votre rôle dans cette activité ? | The same question, for something else |
-| S2.3b | Did you focus on one area, or a bit of everything? / Aviez-vous une spécialité, ou un peu de tout ? | Only when the picked role has tracks (Generalist, Specialist, or T-shaped with up to 2 optional secondary areas) |
+| S2.3b | What best describes your work in this role? / Qu'est-ce qui décrit le mieux votre travail dans ce rôle ? | Only when the picked role has tracks (all-around broad option, 1–2 tracks, plus optional outside-role hats) |
 | S2.4 | Where and when did you have this job? / Où et quand avez-vous occupé cet emploi ? | Hint: `both_optional`. Place (typed). Start and end: month and year buttons. "I still do this" / « J'y suis encore ». "I don't remember the month" / « Je ne me souviens plus du mois » |
 | S2.4v | Where and when did you volunteer? / Où et quand avez-vous fait ce bénévolat ? | The same question, for volunteering |
 | S2.4i | Where and when did you do your internship? / Où et quand avez-vous fait votre stage ? | The same question, for an internship |

@@ -132,8 +132,8 @@ describe('specialties (R-115)', () => {
     expect(devTools.indexOf('h.kotlin')).toBeLessThan(devTools.indexOf('h.postgresql'));
     expect(fullQueue(tDev).slice(0, 6)).toEqual(['AD1', 'AD2', 'AD3', 'AD4', 'DV6', 'DV7']);
 
-    // T-shaped UX researcher who also codes front-end.
-    const tUx = job({ roleId: 'ux-designer', focus: 'ux-research', alsoFocus: ['ui-designer', 'kit:dev'] });
+    // T-shaped UX researcher who also does UI design + 2 outside hats (3 alsoFocus items).
+    const tUx = Experience.parse(job({ roleId: 'ux-designer', focus: 'ux-research', alsoFocus: ['ui-designer', 'kit:dev', 'kit:pm'] }));
     const uxPillars = kitCanDoGroups(tUx).map((g) => g.name.en);
     expect(uxPillars[0]).toBe('Understand users');
     expect(uxPillars[1]).toBe('Design and systems');
