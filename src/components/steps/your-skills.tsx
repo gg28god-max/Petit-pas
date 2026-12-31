@@ -90,13 +90,14 @@ function SentenceItem({
   const play = useSound();
   const icon = SENTENCE_ICONS[line.id] ?? SENTENCE_ICONS[line.skill] ?? 'star';
   return (
-    <div className={cn('flex flex-col gap-2.5', selected && drillDown && 'sm:col-span-2')}>
+    <div className={cn('flex h-full flex-col gap-2.5', selected && drillDown && 'sm:col-span-2')}>
       <ChoiceCard
         selected={selected}
         flies="skills"
         disabled={disabled}
         icon={<ClayIcon name={icon} className="size-11" />}
         badge={selected ? say(skillById.get(line.skill)!.name) : undefined}
+        className={cn(!(selected && drillDown) && 'flex-1')}
         onClick={() => {
           play('select');
           onToggle(line.id);

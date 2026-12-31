@@ -22,6 +22,7 @@ export function ChoiceCard({
   lang,
   small,
   flies,
+  className,
 }: {
   selected?: boolean;
   disabled?: boolean;
@@ -34,6 +35,7 @@ export function ChoiceCard({
   small?: 'tile' | 'row';
   /** Where a picked card goes in the live panel (R-110). */
   flies?: Place;
+  className?: string;
 }) {
   return (
     <button
@@ -52,6 +54,7 @@ export function ChoiceCard({
         small === 'row' && '@lg:min-h-20 @lg:flex-row @lg:items-center @lg:gap-4 @lg:px-5',
         selected && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
         disabled && 'cursor-not-allowed opacity-55 hover:bg-card active:translate-y-0',
+        className,
       )}
     >
       <span className={cn('flex w-full items-start justify-between gap-3', small === 'row' && '@lg:contents')}>
