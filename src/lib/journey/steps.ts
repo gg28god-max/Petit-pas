@@ -143,7 +143,7 @@ export const ALL_STEPS: StepDef[] = [
   { id: 'S4.4', stage: 4, kind: 'eduAnother', per: 'education', when: (s, i) => Boolean(s.education[i]?.levelId) },
   // 5 Languages and Certifications
   { id: 'S5.1', stage: 5, kind: 'languages' },
-  { id: 'S5.2', stage: 5, kind: 'languageLadder', when: (s) => s.languages.length > 0 },
+  { id: 'S5.2', stage: 5, kind: 'languageLadder', when: (s) => s.languages.length > 1 },
   { id: 'S5.3', stage: 5, kind: 'certificates' },
   // 6 Profile
   lesson('L8', 6),

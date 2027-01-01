@@ -36,8 +36,9 @@ export function GameLayer() {
 
   if (calm) return null;
 
+  // In the top bar, or above the section's name on wide screens: never over the question, the bar or "Next".
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center">
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-3.5 z-50 flex justify-start px-3 sm:justify-center lg:top-1 lg:mid:top-0.5 lg:short:top-0.5">
       <AnimatePresence>
         {toast ? (
           <motion.p
@@ -45,7 +46,7 @@ export function GameLayer() {
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="on-light rounded-pill bg-sunny px-4 py-1.5 font-heading text-lg font-semibold"
+            className="on-light rounded-pill bg-sunny px-4 py-1.5 font-heading text-lg leading-tight font-semibold lg:py-1 lg:text-base lg:leading-tight lg:mid:py-0.5 lg:mid:text-sm lg:short:py-0 lg:short:text-sm"
           >
             {toast.text}
           </motion.p>

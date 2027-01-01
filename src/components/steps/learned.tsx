@@ -206,9 +206,10 @@ export function LanguagesStep({ state, nav, frame }: StepProps) {
         ...(typing && other.trim() ? [{ ...(keep('other') ?? {}), code: 'other', customName: other.trim() }] : []),
       ];
     });
-  const canSave = codes.length > 0 || Boolean(typing && other.trim());
+  const count = codes.length + (typing && other.trim() ? 1 : 0);
+  const canSave = count > 0;
   return (
-    <StepFrame {...frame} question={t('questions.S5_1')} mood="happy" onContinue={save} continueDisabled={!canSave}>
+    <StepFrame {...frame} question={t('questions.S5_1')} note={count === 1 ? t('journey.map_one_language') : undefined} mood="happy" onContinue={save} continueDisabled={!canSave}>
       <ChipGroup items={list.map((l) => ({ id: l.code, label: say(l.name) }))} selected={codes} onToggle={toggle} label={t('questions.S5_1')} />
       <div className="flex flex-wrap gap-2">
         {!all ? (

@@ -6,6 +6,7 @@ import { Chip } from '@/components/ui/chip';
 import { pick, pickFr } from '@/content/pick';
 import type { DeckId, Lang, Market } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
+import type { WorldId } from '@/lib/journey/worlds';
 import { findExactJob, keepsTyped, roleLabel, sameJob, searchJobs, type JobMatch } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience } from '@/store/schema';
@@ -16,6 +17,8 @@ type RolePickerProps = {
   suggestions?: JobMatch[];
   decks: DeckId[];
   kind?: Experience['kind'];
+  /** The type of work picked at S2.2: the example in the field comes from it (R-119). */
+  world?: WorldId;
   ui: Lang;
   cv: Lang;
   market: Market;
@@ -79,9 +82,10 @@ function JobList({ title, hint, children }: { title: string; hint?: string; chil
  * The job title (R-06, R-114): one search field, what the CV will say, and the closest job when the title is not one we know.
  * It finds everyday words, short names, typing slips and accents in English and French.
  */
-export function RolePicker({ suggestions, decks, kind, ui, cv, market, text, job, typed, form, onText, onJob, onTyped, onClear, onFormChange, onSubmit }: RolePickerProps) {
+export function RolePicker({ suggestions, decks, kind, world, ui, cv, market, text, job, typed, form, onText, onJob, onTyped, onClear, onFormChange, onSubmit }: RolePickerProps) {
   const t = useMarketT();
   const inputId = useId();
+  const example = world && world !== 'other' ? (`journey.role_search_placeholder_${world}` as const) : 'journey.role_search_placeholder';
   const trimmed = text.trim();
   // A title we know needs no question: it is its own closest job.
   const known = findExactJob(trimmed);
@@ -122,7 +126,7 @@ export function RolePicker({ suggestions, decks, kind, ui, cv, market, text, job
             value={text}
             autoComplete="off"
             enterKeyHint="done"
-            placeholder={t('journey.role_search_placeholder')}
+            placeholder={t(example)}
             onChange={(e) => onText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && onSubmit && says) {

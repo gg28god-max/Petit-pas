@@ -2964,6 +2964,39 @@ export const introDurations: Array<{ id: string; label: T; text: T }> = [
       "en": "More than 3 years",
       "fr": "Plus de 3 ans d’expérience"
     }
+  },
+  {
+    "id": "gt5",
+    "label": {
+      "en": "More than 5 years",
+      "fr": "Plus de 5 ans"
+    },
+    "text": {
+      "en": "More than 5 years",
+      "fr": "Plus de 5 ans d’expérience"
+    }
+  },
+  {
+    "id": "gt8",
+    "label": {
+      "en": "More than 8 years",
+      "fr": "Plus de 8 ans"
+    },
+    "text": {
+      "en": "More than 8 years",
+      "fr": "Plus de 8 ans d’expérience"
+    }
+  },
+  {
+    "id": "gt10",
+    "label": {
+      "en": "More than 10 years",
+      "fr": "Plus de 10 ans"
+    },
+    "text": {
+      "en": "More than 10 years",
+      "fr": "Plus de 10 ans d’expérience"
+    }
   }
 ];
 

@@ -218,6 +218,7 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
         suggestions={suggestions}
         decks={exp?.decks ?? []}
         kind={exp?.kind}
+        world={pickedWorlds(exp)[0]}
         ui={ui}
         cv={cv}
         market={market}

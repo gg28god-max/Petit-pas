@@ -71,5 +71,6 @@ export function introDuration(state: Pick<CvState, 'experiences'>, field: IntroF
     counted = Math.max(counted, end);
   }
   if (!months) return undefined;
-  return months < 12 ? 'lt1' : months < 36 ? 'y1to2' : 'gt3';
+  const years = months / 12;
+  return years < 1 ? 'lt1' : years < 3 ? 'y1to2' : years < 5 ? 'gt3' : years < 8 ? 'gt5' : years < 10 ? 'gt8' : 'gt10';
 }

@@ -364,6 +364,23 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | role_search_label | Your role, or what you did | Votre rôle, ou ce que vous faisiez |
 | role_search_hint | Not sure? Type what you did. | Vous hésitez ? Écrivez vos tâches. |
 | role_search_placeholder | e.g. cashier, washed dishes | ex. vaisselle, livraison |
+| role_search_placeholder_shops | e.g. cashier, barista | ex. caisse, barista |
+| role_search_placeholder_hotels | e.g. front desk, housekeeping | ex. réception, ménage |
+| role_search_placeholder_office | e.g. receptionist, data entry | ex. réception, classement |
+| role_search_placeholder_tech | e.g. web developer, IT support | ex. site Web, informatique · *France:* ex. site web, informatique |
+| role_search_placeholder_digital | e.g. UX designer, video editor | ex. design UX, montage vidéo |
+| role_search_placeholder_teaching | e.g. tutor, teaching assistant | ex. tutorat, aide aux devoirs |
+| role_search_placeholder_childcare | e.g. babysitter, daycare | ex. garde d'enfants, garderie · *France:* ex. garde d'enfants, crèche |
+| role_search_placeholder_health | e.g. caregiver, home care | ex. aide à domicile, soins |
+| role_search_placeholder_warehouse | e.g. order picker, forklift | ex. cariste, emballage |
+| role_search_placeholder_driving | e.g. delivery driver, courier | ex. livraison, conduite |
+| role_search_placeholder_trades | e.g. painter, carpenter | ex. peinture, plomberie |
+| role_search_placeholder_cleaning | e.g. cleaner, janitor | ex. ménage, entretien |
+| role_search_placeholder_nature | e.g. gardener, farm worker | ex. ferme, récolte |
+| role_search_placeholder_animals | e.g. dog walker, pet groomer | ex. refuge, toilettage |
+| role_search_placeholder_beauty | e.g. hairdresser, salon | ex. coiffure, esthétique |
+| role_search_placeholder_security | e.g. security guard, bouncer | ex. sécurité, surveillance |
+| role_search_placeholder_events | e.g. event planner, coach | ex. animation, entraînement |
 | role_matches_label | Suggested roles | Rôles suggérés |
 | role_on_cv | Your CV will say | Votre CV indiquera |
 | role_closest | Which job is closest? | Quel emploi s'en rapproche le plus ? |
@@ -473,7 +490,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | best_suggested_ads | Often in job ads first, then a mix. Change anything you like. | D'abord ce que demandent souvent les offres d'emploi, puis un mélange. Changez ce que vous voulez. |
 | best_full | All set. To swap, take one off first. The others stay saved. | C'est complet. Pour changer, retirez-en un d'abord. Les autres restent enregistrés. |
 | pick_topics_hint | Pick as many as you like. The basics count. | Choisissez-en autant que vous voulez. Les bases comptent. |
-| pick_used_hint | Pick as many as you like. Once is enough. | Choisissez-en autant que vous voulez. Même une seule fois, ça compte. |
+| pick_used_hint | Pick the ones you could talk about. | Choisissez ceux dont vous pourriez parler. |
 | pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
 | pick_can_groups_hint | Open a group, then tap what you can do. | Ouvrez un groupe, puis touchez ce que vous savez faire. |
 | pick_can_depth | How far have you taken it? (optional) | À quel point l'avez-vous fait ? (facultatif) |
@@ -1821,7 +1838,7 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 | S4.3 | Where are you with it? / Où en êtes-vous ? | Finished / Terminé · Still studying / En cours · I took some courses / J'ai suivi une partie du programme. Then a year picker |
 | S4.4 | Add another school? / Ajouter un autre établissement ? | Yes / Oui · Not now / Pas maintenant |
 | S5.1 | Which languages do you speak? / Quelles langues parlez-vous ? | Section 12 |
-| S5.2 | How well? / À quel niveau ? | A deck, one language at a time (section 12) |
+| S5.2 | How well? / À quel niveau ? | A deck, one language at a time (section 12). Only with two languages or more. With one picked at S5.1, `map_one_language` shows above "Continue" |
 | S5.3 | Any certificates? / Avez-vous des certificats ? | Section 13, by market, plus "None for now" / « Aucun pour l'instant ». Optional year |
 | S6.1 | How would you sum up your experience? / Comment résumeriez-vous votre expérience ? | Section 14 |
 | S6.2 | Pick two personal skills and what you're looking for. / Choisissez deux compétences personnelles et ce que vous cherchez. | Section 14 |
@@ -2866,6 +2883,9 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | Less than a year / Moins d'un an | Less than a year | Moins d'un an d'expérience |
 | 1 to 2 years / 1 à 2 ans | 1 to 2 years | 1 à 2 ans d'expérience |
 | More than 3 years / Plus de 3 ans | More than 3 years | Plus de 3 ans d'expérience |
+| More than 5 years / Plus de 5 ans | More than 5 years | Plus de 5 ans d'expérience |
+| More than 8 years / Plus de 8 ans | More than 8 years | Plus de 8 ans d'expérience |
+| More than 10 years / Plus de 10 ans | More than 10 years | Plus de 10 ans d'expérience |
 
 The chip is preselected from the dates of the jobs the sentence is about, when they exist. Choosing another field changes it. Example: "1 to 2 years of customer service experience in shops, cafés and restaurants." / « 1 à 2 ans d'expérience en service à la clientèle dans le commerce et la restauration. »
 

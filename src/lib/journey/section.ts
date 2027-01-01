@@ -43,6 +43,7 @@ export type SectionProgress = {
 function stillToCome(s: CvState, rest: Entry[]): number {
   const has = (kind: StepKind) => rest.some((e) => e.def.kind === kind);
   if (has('eduLevel') && !has('eduSchool')) return 3;
+  if (has('languages') && !has('languageLadder')) return 1;
   if (has('toolGrid') && !has('toolLadder') && bestOf(s, 'tools').length === 0) return 1;
   return 0;
 }

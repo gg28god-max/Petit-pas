@@ -696,7 +696,7 @@ const introFields = Object.fromEntries(
   }),
 );
 const introDurations = introTables[1].rows.map(([labelCell, en, frText], i) => ({
-  id: ['lt1', 'y1to2', 'gt3'][i],
+  id: ['lt1', 'y1to2', 'gt3', 'gt5', 'gt8', 'gt10'][i],
   label: both(labelCell, 'duration'),
   text: { en: polish(en), fr: polish(frText) },
 }));
