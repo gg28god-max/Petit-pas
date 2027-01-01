@@ -14,7 +14,7 @@ import { canDo } from '@/content/generated/kits';
 import { skills as allSkills } from '@/content/generated/skills';
 import type { T } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
-import { kitCanDoCardIds, kitCanDoGroups, kitForRole, kitGroups, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
+import { hasAdaptiveTopGroup, kitCanDoCardIds, kitCanDoGroups, kitForRole, kitGroups, kitStrengths, knowledgeOptions, picksElsewhere, toolGroups, toolsInAds } from '@/lib/kits';
 import { skillById } from '@/lib/skills/infer';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
@@ -37,20 +37,48 @@ type Depth = (typeof DEPTHS)[number];
 
 const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
-const kitHere = ({ state, entry }: Pick<StepProps, 'state' | 'entry'>) => kitForRole(expOf(state, entry.itemId)?.roleId);
-
 const indexOf = ({ state, entry }: Pick<StepProps, 'state' | 'entry'>) => state.experiences.findIndex((e) => e.id === entry.itemId);
 
-/** S2.4b: the tools of this role, in groups. */
+/** S2.4b: the tools of this role, in groups. Auto-opens group #1 when a specialty ranked a clear top match. */
 export function PickToolsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kitGroups(expOf(state, entry.itemId), 'tools')} inAds={toolsInAds({ experiences: state.experiences.filter((e) => e.id === entry.itemId) })} elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'tools')} prefix="h." question={t('questions.S2_4b')} hint={t('journey.pick_used_hint')} none={t('journey.know_none')} />;
+  const exp = expOf(state, entry.itemId);
+  return (
+    <SkillPicker
+      state={state}
+      nav={nav}
+      frame={frame}
+      groups={kitGroups(exp, 'tools')}
+      inAds={toolsInAds({ experiences: state.experiences.filter((e) => e.id === entry.itemId) })}
+      elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'tools')}
+      defaultOpen={hasAdaptiveTopGroup(exp, 'tools') ? 0 : -1}
+      prefix="h."
+      question={t('questions.S2_4b')}
+      hint={t('journey.pick_used_hint')}
+      none={t('journey.know_none')}
+    />
+  );
 }
 
-/** S2.4e: the topics of this role, in groups. */
+/** S2.4e: the topics of this role, in groups. Steered by S2.3b focus and S2.4b toolPicks. */
 export function PickTopicsStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
-  return <SkillPicker state={state} nav={nav} frame={frame} groups={kitGroups(expOf(state, entry.itemId), 'topics')} elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'topics')} prefix="k." question={t('questions.S2_4e')} hint={t('journey.pick_topics_hint')} none={t('journey.know_none')} />;
+  const exp = expOf(state, entry.itemId);
+  const signals = { toolPicks: state.toolPicks };
+  return (
+    <SkillPicker
+      state={state}
+      nav={nav}
+      frame={frame}
+      groups={kitGroups(exp, 'topics', signals)}
+      elsewhere={picksElsewhere(state, indexOf({ state, entry }), 'topics')}
+      defaultOpen={hasAdaptiveTopGroup(exp, 'topics', signals) ? 0 : -1}
+      prefix="k."
+      question={t('questions.S2_4e')}
+      hint={t('journey.pick_topics_hint')}
+      none={t('journey.know_none')}
+    />
+  );
 }
 
 /** S3.4: tools used, even once, when they were not asked before the cards. Only the groups that go with the person's jobs. */
@@ -205,7 +233,8 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
   const baseId = useId();
   const reduce = useReducedMotionConfig();
   const exp = expOf(state, entry.itemId);
-  const pillars = kitCanDoGroups(exp);
+  const cascade = { toolPicks: state.toolPicks, knowledge: state.knowledge };
+  const pillars = kitCanDoGroups(exp, cascade);
   const lineByCard = new Map(canDo.map((c) => [c.card, { id: c.card, text: c.text, skill: c.skill }] as const));
   const lines = kitCanDoCardIds(exp).flatMap((card) => {
     const line = lineByCard.get(card);
@@ -213,7 +242,7 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
   });
   const [picked, setPicked] = useState<string[]>(state.canDo);
   const [depth, setDepth] = useState<Record<string, Depth>>(state.canDoDepth ?? {});
-  const [open, setOpen] = useState(-1);
+  const [open, setOpen] = useState(() => (pillars.length && hasAdaptiveTopGroup(exp, 'canDo', cascade) ? 0 : -1));
   const own = (id: string) => lines.some((l) => l.id === id);
 
   const toggleCard = (id: string) => {
@@ -393,9 +422,9 @@ function ProofChips({
 /** S2.4d: what people count on them for, up to 3, with optional 1-tap behavioral proof chips. */
 export function PickStrongStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
-  const kit = kitHere({ state, entry });
-  const first = kit?.strengths ?? [];
-  const lines = [...first.map((id) => skillById.get(id)!), ...peopleSkills.filter((s) => !first.includes(s.id))].map((s) => ({ id: s.id, text: s.says!, skill: s.id }));
+  const exp = expOf(state, entry.itemId);
+  const first = kitStrengths(exp, state.canDo);
+  const lines = [...first.map((id) => skillById.get(id)!).filter(Boolean), ...peopleSkills.filter((s) => !first.includes(s.id))].map((s) => ({ id: s.id, text: s.says!, skill: s.id }));
   const [picked, setPicked] = useState<string[]>(state.countOn);
   const [proofs, setProofs] = useState<Record<string, string[]>>(state.countOnProof ?? {});
 

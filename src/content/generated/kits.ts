@@ -593,6 +593,14 @@ export const kits: Kit[] = [
           "UX6",
           "UX3",
           "UX5"
+        ],
+        "scenarios": [
+          "TS6",
+          "TS9"
+        ],
+        "certs": [
+          "in.nng",
+          "in.google-ux"
         ]
       },
       {
@@ -635,6 +643,15 @@ export const kits: Kit[] = [
           "UX2",
           "UX8",
           "UX9"
+        ],
+        "scenarios": [
+          "TS6",
+          "TS7"
+        ],
+        "certs": [
+          "in.google-ux",
+          "in.adobe",
+          "in.cpacc"
         ]
       },
       {
@@ -682,6 +699,15 @@ export const kits: Kit[] = [
           "UX2",
           "UX3",
           "UX10"
+        ],
+        "scenarios": [
+          "TS6",
+          "TS7"
+        ],
+        "certs": [
+          "in.google-ux",
+          "in.nng",
+          "in.google-pm"
         ]
       },
       {
@@ -721,6 +747,15 @@ export const kits: Kit[] = [
           "UX4",
           "UX9",
           "UX10"
+        ],
+        "scenarios": [
+          "TS7",
+          "TS5"
+        ],
+        "certs": [
+          "in.cpacc",
+          "in.nng",
+          "in.google-ux"
         ]
       }
     ],
@@ -788,90 +823,106 @@ export const kits: Kit[] = [
         "usedIn": [
           "UX1",
           "UX2",
-          "UX5"
+          "UX5",
+          "UX3"
         ]
       },
       {
         "skill": "k.visual",
         "usedIn": [
           "UX1",
-          "UX4"
+          "UX4",
+          "UX8"
         ]
       },
       {
         "skill": "k.accessibility",
         "usedIn": [
           "UX1",
-          "UX4"
+          "UX4",
+          "UX9"
         ]
       },
       {
         "skill": "k.responsive",
         "usedIn": [
           "UX1",
-          "UX2"
+          "UX2",
+          "UX8"
         ]
       },
       {
         "skill": "k.colour",
         "usedIn": [
-          "UX4"
+          "UX4",
+          "UX8",
+          "UX9"
         ]
       },
       {
         "skill": "k.typography",
         "usedIn": [
-          "UX4"
+          "UX4",
+          "UX8"
         ]
       },
       {
         "skill": "k.layout",
         "usedIn": [
           "UX1",
-          "UX4"
+          "UX4",
+          "UX8"
         ]
       },
       {
         "skill": "k.heuristics",
         "usedIn": [
           "UX3",
-          "UX5"
+          "UX5",
+          "UX9"
         ]
       },
       {
         "skill": "k.interviews",
         "usedIn": [
-          "UX3"
+          "UX3",
+          "UX6"
         ]
       },
       {
         "skill": "k.usability-tests",
         "usedIn": [
-          "UX3"
+          "UX3",
+          "UX6"
         ]
       },
       {
         "skill": "k.surveys",
         "usedIn": [
-          "UX3"
+          "UX3",
+          "UX6"
         ]
       },
       {
         "skill": "k.personas",
         "usedIn": [
-          "UX3"
+          "UX3",
+          "UX6"
         ]
       },
       {
         "skill": "k.journey-maps",
         "usedIn": [
-          "UX3"
+          "UX3",
+          "UX6",
+          "UX7"
         ]
       },
       {
         "skill": "k.card-sorting",
         "usedIn": [
-          "UX3"
+          "UX3",
+          "UX7"
         ]
       },
       {
@@ -884,39 +935,46 @@ export const kits: Kit[] = [
         "skill": "k.user-flows",
         "usedIn": [
           "UX1",
-          "UX2"
+          "UX2",
+          "UX7"
         ]
       },
       {
         "skill": "k.info-architecture",
         "usedIn": [
-          "UX1"
+          "UX1",
+          "UX7"
         ]
       },
       {
         "skill": "k.interaction",
         "usedIn": [
-          "UX2"
+          "UX2",
+          "UX8"
         ]
       },
       {
         "skill": "k.design-systems",
         "usedIn": [
-          "UX4"
+          "UX4",
+          "UX8",
+          "UX10"
         ]
       },
       {
         "skill": "k.ux-writing",
         "usedIn": [
           "UX1",
-          "UX5"
+          "UX5",
+          "UX11"
         ]
       },
       {
         "skill": "k.mobile-guidelines",
         "usedIn": [
           "UX1",
-          "UX4"
+          "UX4",
+          "UX8"
         ]
       },
       {
@@ -924,21 +982,24 @@ export const kits: Kit[] = [
         "usedIn": [
           "UX1",
           "UX2",
-          "UX3"
+          "UX3",
+          "UX6"
         ]
       },
       {
         "skill": "k.handoff",
         "usedIn": [
           "UX2",
-          "UX4"
+          "UX4",
+          "UX10"
         ]
       },
       {
         "skill": "k.agile",
         "usedIn": [
           "UX2",
-          "UX5"
+          "UX5",
+          "UX10"
         ]
       }
     ],
@@ -1265,6 +1326,14 @@ export const kits: Kit[] = [
           "AD2",
           "AD3",
           "AD4"
+        ],
+        "scenarios": [
+          "TS3",
+          "TS4"
+        ],
+        "certs": [
+          "in.meta-android",
+          "in.aws-cloud"
         ]
       },
       {
@@ -1304,6 +1373,18 @@ export const kits: Kit[] = [
           "k.apis",
           "k.oop",
           "k.design-patterns"
+        ],
+        "cards": [
+          "AD1",
+          "AD2",
+          "AD3"
+        ],
+        "scenarios": [
+          "TS3",
+          "TS4"
+        ],
+        "certs": [
+          "in.aws-cloud"
         ]
       },
       {
@@ -1349,11 +1430,22 @@ export const kits: Kit[] = [
           "AD1",
           "AD2",
           "AD3"
+        ],
+        "scenarios": [
+          "TS3",
+          "TS4"
+        ],
+        "certs": [
+          "in.meta-android",
+          "in.meta-front"
         ]
       },
       {
         "id": "frontend",
         "role": "webdev",
+        "alsoRoles": [
+          "software-dev"
+        ],
         "en": "Front-end developer",
         "fr": {
           "f": "Développeuse front-end",
@@ -1391,6 +1483,20 @@ export const kits: Kit[] = [
           "k.accessibility",
           "k.web-performance",
           "k.seo"
+        ],
+        "cards": [
+          "DV1",
+          "DV5",
+          "DV6",
+          "DV4"
+        ],
+        "scenarios": [
+          "TS3",
+          "SC6"
+        ],
+        "certs": [
+          "in.meta-front",
+          "in.cpacc"
         ]
       },
       {
@@ -1439,6 +1545,15 @@ export const kits: Kit[] = [
           "DV7",
           "DV8",
           "DV10"
+        ],
+        "scenarios": [
+          "TS3",
+          "TS4"
+        ],
+        "certs": [
+          "in.aws-dev",
+          "in.aws-cloud",
+          "in.azure"
         ]
       },
       {
@@ -1484,6 +1599,15 @@ export const kits: Kit[] = [
           "DV6",
           "DV7",
           "DV10"
+        ],
+        "scenarios": [
+          "TS3",
+          "SC6"
+        ],
+        "certs": [
+          "in.aws-cloud",
+          "in.meta-front",
+          "in.aws-dev"
         ]
       },
       {
@@ -1522,6 +1646,15 @@ export const kits: Kit[] = [
           "k.algorithms",
           "k.oop",
           "k.debugging"
+        ],
+        "cards": [
+          "DV1",
+          "DV2",
+          "DV3"
+        ],
+        "scenarios": [
+          "TS3",
+          "SC6"
         ]
       }
     ],
@@ -1607,121 +1740,149 @@ export const kits: Kit[] = [
         "skill": "k.oop",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "AD2"
         ]
       },
       {
         "skill": "k.clean-code",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV9"
         ]
       },
       {
         "skill": "k.debugging",
         "usedIn": [
-          "DV2"
+          "DV2",
+          "DV8",
+          "AD4"
         ]
       },
       {
         "skill": "k.design-patterns",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV9",
+          "AD2"
         ]
       },
       {
         "skill": "k.responsive",
         "usedIn": [
           "DV1",
-          "DV5"
+          "DV5",
+          "AD1"
         ]
       },
       {
         "skill": "k.accessibility",
         "usedIn": [
           "DV1",
-          "DV5"
+          "DV5",
+          "AD1"
         ]
       },
       {
         "skill": "k.http",
         "usedIn": [
           "DV1",
-          "DV2"
+          "DV2",
+          "DV6"
         ]
       },
       {
         "skill": "k.apis",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV6",
+          "AD3"
         ]
       },
       {
         "skill": "k.graphql",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV6"
         ]
       },
       {
         "skill": "k.web-performance",
         "usedIn": [
           "DV1",
-          "DV5"
+          "DV5",
+          "DV10"
         ]
       },
       {
         "skill": "k.seo",
         "usedIn": [
-          "DV1"
+          "DV1",
+          "DV10"
         ]
       },
       {
         "skill": "k.mobile-guidelines",
         "usedIn": [
           "DV1",
-          "DV5"
+          "DV5",
+          "AD1",
+          "AD2",
+          "AD4"
         ]
       },
       {
         "skill": "k.databases",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV7",
+          "AD3"
         ]
       },
       {
         "skill": "k.data-modelling",
         "usedIn": [
-          "DV1"
+          "DV1",
+          "DV7",
+          "AD3"
         ]
       },
       {
         "skill": "k.security",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV6",
+          "DV7"
         ]
       },
       {
         "skill": "k.web-security",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV6"
         ]
       },
       {
         "skill": "k.access",
         "usedIn": [
-          "DV1"
+          "DV1",
+          "DV6",
+          "AD2"
         ]
       },
       {
         "skill": "k.privacy",
         "usedIn": [
-          "DV1"
+          "DV1",
+          "DV7",
+          "AD2"
         ]
       },
       {
@@ -1729,61 +1890,77 @@ export const kits: Kit[] = [
         "usedIn": [
           "DV1",
           "DV2",
-          "DV4"
+          "DV4",
+          "DV10",
+          "AD4"
         ]
       },
       {
         "skill": "k.agile",
         "usedIn": [
           "DV1",
-          "DV4"
+          "DV4",
+          "DV9"
         ]
       },
       {
         "skill": "k.code-review",
         "usedIn": [
           "DV3",
-          "DV4"
+          "DV4",
+          "DV9"
         ]
       },
       {
         "skill": "k.tests",
         "usedIn": [
           "DV2",
-          "DV5"
+          "DV5",
+          "DV8",
+          "AD4"
         ]
       },
       {
         "skill": "k.tdd",
         "usedIn": [
           "DV1",
-          "DV2"
+          "DV2",
+          "DV8"
         ]
       },
       {
         "skill": "k.architecture",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV6",
+          "DV7",
+          "AD2"
         ]
       },
       {
         "skill": "k.microservices",
         "usedIn": [
           "DV1",
-          "DV3"
+          "DV3",
+          "DV6",
+          "DV10"
         ]
       },
       {
         "skill": "k.cloud",
         "usedIn": [
-          "DV1"
+          "DV1",
+          "DV10"
         ]
       },
       {
         "skill": "k.cicd",
         "usedIn": [
-          "DV4"
+          "DV4",
+          "DV8",
+          "DV10",
+          "AD4"
         ]
       }
     ],

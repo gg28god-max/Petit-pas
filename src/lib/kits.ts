@@ -1,3 +1,4 @@
+import { cards } from '@/content/generated/decks';
 import { kits } from '@/content/generated/kits';
 import { skillGroups, skills, worldGroups } from '@/content/generated/skills';
 import type { CanDoGroup, Kit, PickGroup, Specialty } from '@/content/types';
@@ -7,30 +8,172 @@ import type { CvState, Experience } from '@/store/schema';
 // Role kits (R-76, SDD 9.5): cards, tools, knowledge and situations written for one role.
 
 const byRole = new Map(kits.flatMap((k) => k.roles.map((role) => [role, k] as const)));
+const cardById = new Map(cards.map((c) => [c.id, c] as const));
 
 export const kitForRole = (roleId: string | undefined): Kit | undefined => (roleId ? byRole.get(roleId) : undefined);
 
+/** True when a specialty belongs to this role (either as its primary role or an additional shared role like frontend under software-dev). */
+const specMatchesRole = (spec: Specialty, roleId: string | undefined): boolean =>
+  Boolean(roleId && (spec.role === roleId || spec.alsoRoles?.includes(roleId)));
+
 /** The specialty of this job (R-115): "Android developer" inside "Software developer". */
 export const specialtyOf = (exp: Pick<Experience, 'roleId' | 'focus'> | undefined): Specialty | undefined =>
-  exp?.focus ? kitForRole(exp.roleId)?.specialties.find((x) => x.id === exp.focus && x.role === exp.roleId) : undefined;
+  exp?.focus ? kitForRole(exp.roleId)?.specialties.find((x) => x.id === exp.focus && specMatchesRole(x, exp.roleId)) : undefined;
 
 /** All specialties written for this exact role (used on S2.3b). */
 export const roleSpecialties = (exp: Pick<Experience, 'roleId'> | undefined): Specialty[] =>
-  exp?.roleId ? (kitForRole(exp.roleId)?.specialties.filter((x) => x.role === exp.roleId) ?? []) : [];
+  exp?.roleId ? (kitForRole(exp.roleId)?.specialties.filter((x) => specMatchesRole(x, exp.roleId)) ?? []) : [];
+
+export type CrossBridge = {
+  id: string;
+  kitId: string;
+  key: 'also_ux' | 'also_dev' | 'also_qa' | 'also_data' | 'also_pm';
+  pillar?: string;
+  toolGroup: string;
+  topicGroup: string;
+};
 
 /** Cross-role areas offered as optional T-shape bridges on S2.3b, by kit. */
-export const CROSS_BRIDGES: Partial<Record<string, { id: string; kitId: string; key: 'also_ux' | 'also_dev' | 'also_qa' | 'also_data' | 'also_pm'; pillar?: string }[]>> = {
+export const CROSS_BRIDGES: Partial<Record<string, CrossBridge[]>> = {
   dev: [
-    { id: 'kit:ux', kitId: 'ux', key: 'also_ux', pillar: 'Design and systems' },
-    { id: 'kit:qa', kitId: 'qa', key: 'also_qa' },
-    { id: 'kit:data', kitId: 'data', key: 'also_data' },
-    { id: 'kit:pm', kitId: 'pm', key: 'also_pm' },
+    { id: 'kit:ux', kitId: 'ux', key: 'also_ux', pillar: 'Design and systems', toolGroup: 'Design and prototypes', topicGroup: 'Design principles' },
+    { id: 'kit:qa', kitId: 'qa', key: 'also_qa', toolGroup: 'Test cases and bugs', topicGroup: 'Ways to test' },
+    { id: 'kit:data', kitId: 'data', key: 'also_data', toolGroup: 'Charts and dashboards', topicGroup: 'Showing results' },
+    { id: 'kit:pm', kitId: 'pm', key: 'also_pm', toolGroup: 'Planning and tracking', topicGroup: 'Planning' },
   ],
   ux: [
-    { id: 'kit:dev', kitId: 'dev', key: 'also_dev', pillar: 'Build and connect' },
-    { id: 'kit:pm', kitId: 'pm', key: 'also_pm' },
-    { id: 'kit:data', kitId: 'data', key: 'also_data' },
+    { id: 'kit:dev', kitId: 'dev', key: 'also_dev', pillar: 'Build and connect', toolGroup: 'Frameworks and libraries', topicGroup: 'Web and apps' },
+    { id: 'kit:pm', kitId: 'pm', key: 'also_pm', toolGroup: 'Planning and tracking', topicGroup: 'Planning' },
+    { id: 'kit:data', kitId: 'data', key: 'also_data', toolGroup: 'Charts and dashboards', topicGroup: 'Showing results' },
   ],
+};
+
+/** High-signal tool → topic hints so S2.4b tool choices automatically steer S2.4e topics (especially for all-around roles). */
+const TOOL_TO_TOPICS: Record<string, readonly string[]> = {
+  // UX research & testing
+  'h.maze': ['k.usability-tests', 'k.interviews', 'k.user-flows'],
+  'h.usertesting': ['k.usability-tests', 'k.interviews'],
+  'h.dovetail': ['k.interviews', 'k.personas', 'k.journey-maps'],
+  'h.lookback': ['k.interviews', 'k.usability-tests'],
+  'h.optimal-workshop': ['k.card-sorting', 'k.info-architecture'],
+  'h.hotjar': ['k.usability-tests', 'k.ab-tests', 'k.journey-maps'],
+  'h.ms-clarity': ['k.usability-tests', 'k.ab-tests'],
+  'h.google-forms': ['k.surveys'],
+  'h.typeform': ['k.surveys'],
+  'h.surveymonkey': ['k.surveys'],
+  // UX accessibility & systems & visual
+  'h.stark': ['k.accessibility', 'k.colour'],
+  'h.axe-devtools': ['k.accessibility', 'k.heuristics'],
+  'h.wave': ['k.accessibility'],
+  'h.lighthouse': ['k.accessibility', 'k.web-performance'],
+  'h.nvda': ['k.accessibility'],
+  'h.voiceover': ['k.accessibility'],
+  'h.storybook': ['k.design-systems', 'k.handoff'],
+  'h.zeplin': ['k.handoff', 'k.design-systems'],
+  'h.framer': ['k.interaction', 'k.responsive'],
+  'h.webflow': ['k.responsive', 'k.layout'],
+  'h.photoshop': ['k.visual', 'k.colour'],
+  'h.illustrator': ['k.visual', 'k.typography'],
+  // Dev mobile & Android
+  'h.kotlin': ['k.mobile-guidelines', 'k.oop', 'k.apis'],
+  'h.android-studio': ['k.mobile-guidelines', 'k.debugging'],
+  'h.jetpack-compose': ['k.mobile-guidelines', 'k.responsive'],
+  'h.swift': ['k.mobile-guidelines', 'k.oop'],
+  'h.xcode': ['k.mobile-guidelines'],
+  'h.swiftui': ['k.mobile-guidelines'],
+  'h.react-native': ['k.mobile-guidelines', 'k.apis'],
+  'h.flutter': ['k.mobile-guidelines', 'k.oop'],
+  'h.dart': ['k.mobile-guidelines', 'k.oop'],
+  // Dev front-end
+  'h.html-css': ['k.responsive', 'k.accessibility'],
+  'h.react': ['k.responsive', 'k.web-performance', 'k.apis'],
+  'h.nextjs': ['k.responsive', 'k.web-performance', 'k.seo'],
+  'h.vue': ['k.responsive', 'k.web-performance'],
+  'h.angular': ['k.responsive', 'k.architecture'],
+  'h.svelte': ['k.responsive', 'k.web-performance'],
+  'h.tailwind': ['k.responsive', 'k.accessibility'],
+  // Dev back-end & APIs
+  'h.nodejs': ['k.apis', 'k.http', 'k.architecture'],
+  'h.express': ['k.apis', 'k.http'],
+  'h.nestjs': ['k.apis', 'k.architecture'],
+  'h.django': ['k.apis', 'k.databases', 'k.security'],
+  'h.flask': ['k.apis', 'k.http'],
+  'h.fastapi': ['k.apis', 'k.http'],
+  'h.spring-boot': ['k.apis', 'k.architecture', 'k.oop'],
+  'h.dotnet': ['k.apis', 'k.oop', 'k.architecture'],
+  'h.postman': ['k.apis', 'k.http', 'k.graphql'],
+  // Dev databases
+  'h.sql': ['k.databases', 'k.data-modelling'],
+  'h.postgresql': ['k.databases', 'k.data-modelling'],
+  'h.mysql': ['k.databases', 'k.data-modelling'],
+  'h.sqlite': ['k.databases', 'k.mobile-guidelines'],
+  'h.mongodb': ['k.databases', 'k.data-modelling'],
+  'h.redis': ['k.databases', 'k.web-performance'],
+  'h.firebase': ['k.databases', 'k.apis', 'k.mobile-guidelines'],
+  'h.supabase': ['k.databases', 'k.apis'],
+  // Dev testing & cloud
+  'h.jest': ['k.tests', 'k.tdd'],
+  'h.vitest': ['k.tests', 'k.tdd'],
+  'h.cypress': ['k.tests'],
+  'h.playwright': ['k.tests'],
+  'h.junit': ['k.tests', 'k.tdd'],
+  'h.pytest': ['k.tests', 'k.tdd'],
+  'h.docker': ['k.cloud', 'k.cicd', 'k.microservices'],
+  'h.kubernetes': ['k.cloud', 'k.microservices', 'k.architecture'],
+  'h.aws': ['k.cloud', 'k.architecture'],
+  'h.azure': ['k.cloud', 'k.architecture'],
+  'h.google-cloud': ['k.cloud', 'k.architecture'],
+  'h.github-actions': ['k.cicd', 'k.tests'],
+  'h.jenkins': ['k.cicd'],
+  'h.vercel': ['k.cloud', 'k.web-performance'],
+  'h.netlify': ['k.cloud'],
+};
+
+/** High-signal tool → practical card hints so S2.4b choices help lift matching S2.4c Craft Pillars. */
+const TOOL_TO_CARDS: Record<string, readonly string[]> = {
+  // UX
+  'h.maze': ['UX3', 'UX6'],
+  'h.usertesting': ['UX3', 'UX6'],
+  'h.dovetail': ['UX6', 'UX3'],
+  'h.lookback': ['UX6', 'UX3'],
+  'h.optimal-workshop': ['UX7'],
+  'h.stark': ['UX9'],
+  'h.axe-devtools': ['UX9'],
+  'h.wave': ['UX9'],
+  'h.voiceover': ['UX9'],
+  'h.nvda': ['UX9'],
+  'h.storybook': ['UX8', 'UX10'],
+  'h.zeplin': ['UX10'],
+  'h.framer': ['UX2', 'UX4'],
+  // Dev & Android
+  'h.kotlin': ['AD1', 'AD2', 'AD4'],
+  'h.android-studio': ['AD1', 'AD2', 'AD4'],
+  'h.jetpack-compose': ['AD1'],
+  'h.sqlite': ['AD3', 'DV7'],
+  'h.firebase': ['AD3', 'DV7', 'DV6'],
+  'h.postgresql': ['DV7'],
+  'h.mysql': ['DV7'],
+  'h.sql': ['DV7'],
+  'h.mongodb': ['DV7'],
+  'h.supabase': ['DV7', 'DV6'],
+  'h.postman': ['DV6'],
+  'h.nodejs': ['DV6'],
+  'h.express': ['DV6'],
+  'h.fastapi': ['DV6'],
+  'h.spring-boot': ['DV6'],
+  'h.jest': ['DV8'],
+  'h.vitest': ['DV8'],
+  'h.cypress': ['DV8'],
+  'h.playwright': ['DV8'],
+  'h.junit': ['DV8'],
+  'h.pytest': ['DV8'],
+  'h.docker': ['DV10'],
+  'h.github-actions': ['DV10', 'DV8'],
+  'h.aws': ['DV10'],
+  'h.vercel': ['DV10'],
+  'h.netlify': ['DV10'],
+  'h.github': ['DV4', 'DV9'],
+  'h.gitlab': ['DV4', 'DV9'],
 };
 
 /** Secondary specialties picked on S2.3b (same kit, excluding the primary focus). */
@@ -44,22 +187,62 @@ export function alsoSpecialties(exp: Pick<Experience, 'roleId' | 'focus' | 'also
   });
 }
 
-/** Bonus Craft Pillars pulled in when a T-shaped user adds a cross-role area (e.g. a dev who also does UI/UX). */
-function crossPillars(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | undefined): CanDoGroup[] {
+/** Active cross-role bridges chosen as outside-role hats on S2.3b. */
+export function crossBridges(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | undefined): Array<{ bridge: CrossBridge; kit: Kit }> {
   const kit = kitForRole(exp?.roleId);
-  const bridges = kit ? CROSS_BRIDGES[kit.id] ?? [] : [];
+  const bridges = kit ? (CROSS_BRIDGES[kit.id] ?? []) : [];
   const also = exp?.alsoFocus ?? [];
-  const out: CanDoGroup[] = [];
+  const out: Array<{ bridge: CrossBridge; kit: Kit }> = [];
   for (const id of also) {
-    const b = bridges.find((x) => x.id === id);
-    if (!b) continue;
-    const other = kits.find((k) => k.id === b.kitId);
-    if (!other) continue;
-    const pillar = b.pillar ? other.canDoGroups?.find((g) => g.name.en === b.pillar) : other.canDoGroups?.[0];
-    if (pillar) out.push(pillar);
-    else out.push({ name: other.name, cards: other.cards.slice(0, 4) });
+    const bridge = bridges.find((x) => x.id === id);
+    if (!bridge) continue;
+    const other = kits.find((k) => k.id === bridge.kitId);
+    if (other) out.push({ bridge, kit: other });
   }
   return out;
+}
+
+/** Bonus Craft Pillars pulled in when a T-shaped user adds a cross-role area (e.g. a dev who also does UI/UX). */
+function crossPillars(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | undefined): CanDoGroup[] {
+  return crossBridges(exp).map(({ bridge, kit: other }) => {
+    const pillar = bridge.pillar ? other.canDoGroups?.find((g) => g.name.en === bridge.pillar) : other.canDoGroups?.[0];
+    return pillar ?? { name: other.name, cards: other.cards.slice(0, 4) };
+  });
+}
+
+/** Bonus tool or topic groups pulled in from outside-role hats on S2.3b, deduplicated against the main kit. */
+export function crossSkillGroups(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | undefined, kind: 'tools' | 'topics', exclude: ReadonlySet<string> = new Set()): PickGroup[] {
+  const seen = new Set(exclude);
+  const out: PickGroup[] = [];
+  for (const { bridge, kit: other } of crossBridges(exp)) {
+    const targetName = kind === 'tools' ? bridge.toolGroup : bridge.topicGroup;
+    const group = other[kind].find((g) => g.name.en === targetName) ?? other[kind][0];
+    if (!group) continue;
+    const fresh = group.skills.filter((id) => !seen.has(id));
+    fresh.forEach((id) => seen.add(id));
+    if (fresh.length) out.push({ name: group.name, skills: fresh });
+  }
+  return out;
+}
+
+/** Tally items by frequency and return IDs ordered strongest-first. */
+function rankedByScore(scores: Map<string, number>): string[] {
+  return [...scores.entries()]
+    .filter(([, score]) => score > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([id]) => id);
+}
+
+/** Topic IDs boosted by the user's S2.4b tool picks. */
+function toolBoostedTopics(toolPicks: readonly string[] | undefined): string[] {
+  if (!toolPicks?.length) return [];
+  const scores = new Map<string, number>();
+  for (const toolId of toolPicks) {
+    for (const topicId of TOOL_TO_TOPICS[toolId] ?? []) {
+      scores.set(topicId, (scores.get(topicId) ?? 0) + 1);
+    }
+  }
+  return rankedByScore(scores);
 }
 
 /** All card IDs offered on S2.4c for this job (the kit's own cards plus any T-shape cross-role cards). */
@@ -69,32 +252,113 @@ export function kitCanDoCardIds(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | 
   return [...new Set([...kit.cards, ...kit.more, ...crossPillars(exp).flatMap((g) => g.cards)])];
 }
 
-/** The kit's tools or topics for this job. Primary focus ranks first, secondary T-shape tracks rank second. */
-export function kitGroups(exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined, kind: 'tools' | 'topics'): PickGroup[] {
+export type CascadeSignals = {
+  toolPicks?: readonly string[];
+  knowledge?: readonly string[];
+};
+
+/** The kit's tools or topics for this job. Primary focus ranks #1, secondary T-shape tracks #2, upstream S2.4b tool signals #3, plus cross-role groups. */
+export function kitGroups(
+  exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined,
+  kind: 'tools' | 'topics',
+  signals?: CascadeSignals,
+): PickGroup[] {
   const groups = kitForRole(exp?.roleId)?.[kind] ?? [];
   const primary = specialtyOf(exp)?.[kind] ?? [];
   const secondary = alsoSpecialties(exp).flatMap((x) => x[kind]).filter((id) => !primary.includes(id));
-  const ordered = [...primary, ...new Set(secondary)];
-  if (!ordered.length) return groups;
-  const rank = (id: string) => (ordered.includes(id) ? ordered.indexOf(id) : ordered.length);
-  const best = (g: PickGroup) => Math.min(...g.skills.map(rank));
-  return groups.map((g) => ({ ...g, skills: [...g.skills].sort((a, b) => rank(a) - rank(b)) })).sort((a, b) => best(a) - best(b));
+  const boosted = kind === 'topics' ? toolBoostedTopics(signals?.toolPicks).filter((id) => !primary.includes(id) && !secondary.includes(id)) : [];
+  const ordered = [...primary, ...new Set(secondary), ...boosted];
+  const sorted = !ordered.length
+    ? groups
+    : (() => {
+        const rank = (id: string) => (ordered.includes(id) ? ordered.indexOf(id) : ordered.length);
+        const best = (g: PickGroup) => Math.min(...g.skills.map(rank));
+        return groups.map((g) => ({ ...g, skills: [...g.skills].sort((a, b) => rank(a) - rank(b)) })).sort((a, b) => best(a) - best(b));
+      })();
+  const seen = new Set(sorted.flatMap((g) => g.skills));
+  const cross = crossSkillGroups(exp, kind, seen);
+  return cross.length ? [...sorted, ...cross] : sorted;
 }
 
-/** S2.4c Craft pillars for this job, ordered by primary focus first, secondary T-shape tracks second, plus any cross-role pillar. */
-export function kitCanDoGroups(exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined): CanDoGroup[] {
-  const groups = kitForRole(exp?.roleId)?.canDoGroups ?? [];
+/** S2.4c Craft pillars for this job: primary focus #1, secondary track #2, upstream S2.4b/S2.4e signals #3, plus any cross-role pillar. */
+export function kitCanDoGroups(
+  exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined,
+  signals?: CascadeSignals,
+): CanDoGroup[] {
+  const kit = kitForRole(exp?.roleId);
+  const groups = kit?.canDoGroups ?? [];
   const bonus = crossPillars(exp);
   const primary = specialtyOf(exp)?.cards ?? [];
   const secondary = alsoSpecialties(exp).flatMap((x) => x.cards ?? []).filter((id) => !primary.includes(id));
-  const ordered = [...primary, ...new Set(secondary)];
+
+  // Score cards from S2.4b tools and S2.4e topics so even all-around users get adaptive Craft Pillar ordering.
+  const cardScores = new Map<string, number>();
+  for (const toolId of signals?.toolPicks ?? []) {
+    for (const cardId of TOOL_TO_CARDS[toolId] ?? []) {
+      cardScores.set(cardId, (cardScores.get(cardId) ?? 0) + 2);
+    }
+  }
+  if (kit && signals?.knowledge?.length) {
+    for (const k of kit.knowledge) {
+      if (!signals.knowledge.includes(k.skill)) continue;
+      for (const cardId of k.usedIn) {
+        // Weight specific cards (UX6-11, DV6-10, AD1-4) slightly higher than broad starter cards so pillars differentiate cleanly.
+        const weight = kit.more.includes(cardId) ? 2 : 1;
+        cardScores.set(cardId, (cardScores.get(cardId) ?? 0) + weight);
+      }
+    }
+  }
+  const boosted = rankedByScore(cardScores).filter((id) => !primary.includes(id) && !secondary.includes(id));
+  const ordered = [...primary, ...new Set(secondary), ...boosted];
+
   const sorted =
     !ordered.length || !groups.length
       ? groups
-      : groups
-          .map((g) => ({ ...g, cards: [...g.cards].sort((a, b) => (ordered.includes(a) ? ordered.indexOf(a) : ordered.length) - (ordered.includes(b) ? ordered.indexOf(b) : ordered.length)) }))
-          .sort((a, b) => Math.min(...a.cards.map((id) => (ordered.includes(id) ? ordered.indexOf(id) : ordered.length))) - Math.min(...b.cards.map((id) => (ordered.includes(id) ? ordered.indexOf(id) : ordered.length))));
+      : (() => {
+          const rank = (id: string) => (ordered.includes(id) ? ordered.indexOf(id) : ordered.length);
+          const best = (g: CanDoGroup) => Math.min(...g.cards.map(rank));
+          return groups.map((g) => ({ ...g, cards: [...g.cards].sort((a, b) => rank(a) - rank(b)) })).sort((a, b) => best(a) - best(b));
+        })();
   return [...sorted, ...bonus];
+}
+
+/** True when S2.4b, S2.4e, or S2.4c has an active specialty or upstream signal that ranked a #1 group worth auto-opening. */
+export function hasAdaptiveTopGroup(
+  exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined,
+  step: 'tools' | 'topics' | 'canDo',
+  signals?: CascadeSignals,
+): boolean {
+  if (specialtyOf(exp) || alsoSpecialties(exp).length > 0) return true;
+  if (step === 'topics') return toolBoostedTopics(signals?.toolPicks).length > 0;
+  if (step === 'canDo') {
+    const hasToolHit = (signals?.toolPicks ?? []).some((id) => Boolean(TOOL_TO_CARDS[id]?.length));
+    const hasTopicHit = Boolean(signals?.knowledge?.length);
+    return hasToolHit || hasTopicHit;
+  }
+  return false;
+}
+
+/** S2.4d Personal skills ranked first: dynamically boosted by tapped S2.4c practical cards and S2.3b specialty cards, then kit defaults. */
+export function kitStrengths(exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined, canDoIds: readonly string[] = []): string[] {
+  const kit = kitForRole(exp?.roleId);
+  if (!kit) return [];
+  const scores = new Map<string, number>();
+  const addFromCards = (ids: readonly string[], weight: number) => {
+    for (const cardId of ids) {
+      const card = cardById.get(cardId);
+      if (!card) continue;
+      for (const s of card.skills) {
+        if (s.startsWith('s.')) scores.set(s, (scores.get(s) ?? 0) + weight);
+      }
+    }
+  };
+  const kitAllowed = new Set(kitCanDoCardIds(exp));
+  addFromCards(canDoIds.filter((id) => kitAllowed.has(id)), 3);
+  addFromCards(specialtyOf(exp)?.cards ?? [], 2);
+  addFromCards(alsoSpecialties(exp).flatMap((x) => x.cards ?? []), 1);
+  if (!scores.size) return kit.strengths;
+  const boosted = rankedByScore(scores);
+  return [...new Set([...boosted, ...kit.strengths])];
 }
 
 /** The kit used in stage 3: the first experience whose role has one. */

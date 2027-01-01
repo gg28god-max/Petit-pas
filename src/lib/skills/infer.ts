@@ -1,7 +1,8 @@
-import { cards, rows } from '@/content/generated/decks';
+import { cards } from '@/content/generated/decks';
 import { canDo as canDoLines } from '@/content/generated/kits';
 import { scenarios, skills as allSkills } from '@/content/generated/skills';
-import type { Skill } from '@/content/types';
+import type { ChipRow, Skill } from '@/content/types';
+import { rowsForState } from '@/lib/cv/dynamic-rows';
 import { knowledgeBacked } from '@/lib/kits';
 import { bestOf, skillsMax } from '@/lib/skills/best';
 import type { CvState } from '@/store/schema';
@@ -28,7 +29,7 @@ function add(tally: Tally, skill: string, kind: 'action' | 'proof' | 'tile') {
 }
 
 /** Signals from one experience's cards and chips. */
-function experienceSignals(tally: Tally, exp: CvState['experiences'][number]) {
+function experienceSignals(tally: Tally, exp: CvState['experiences'][number], rows: Record<string, ChipRow>) {
   for (const answer of exp.cards) {
     if (answer.sort === 'not') continue;
     const card = cardById.get(answer.cardId);
@@ -55,7 +56,8 @@ const canDoSkills = (state: CvState) => [...new Set(canDoLines.filter((c) => sta
 
 export function signals(state: CvState): Tally {
   const tally: Tally = new Map();
-  for (const exp of state.experiences) experienceSignals(tally, exp);
+  const rows = rowsForState(state);
+  for (const exp of state.experiences) experienceSignals(tally, exp, rows);
   for (const answer of state.scenarioAnswers) {
     const scenario = scenarios.find((s) => s.id === answer.scenarioId);
     const option = scenario?.options.find((o) => o.id === answer.optionId);
@@ -97,11 +99,12 @@ const decided = (state: CvState) => new Set(state.skills.map((s) => s.skillId));
 export function foundSkills(state: CvState, experienceId: string): string[] {
   const exp = state.experiences.find((e) => e.id === experienceId);
   if (!exp) return [];
+  const rows = rowsForState(state);
   const own: Tally = new Map();
-  experienceSignals(own, exp);
+  experienceSignals(own, exp, rows);
   const all = signals(state);
   const before: Tally = new Map();
-  for (const e of state.experiences.slice(0, state.experiences.indexOf(exp))) experienceSignals(before, e);
+  for (const e of state.experiences.slice(0, state.experiences.indexOf(exp))) experienceSignals(before, e, rows);
   const done = new Set(state.skills.filter((s) => s.status !== 'added' || before.has(s.skillId)).map((s) => s.skillId));
   return [...own.keys()]
     .filter((id) => passes(all.get(id)) && !done.has(id) && skillOf(state, id))

@@ -7,11 +7,11 @@ import { type SortDecision, SortDeck } from '@/components/deck/sort-deck';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
-import { rows } from '@/content/generated/decks';
 import { pickEn, pickFr } from '@/content/pick';
 import type { Chip as ChipT, Lang, Market } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor, oneTimeRow } from '@/lib/cards';
+import { rowsForState } from '@/lib/cv/dynamic-rows';
 import { cardLine, cardLineParts } from '@/lib/cv/line';
 import { experienceEntry } from '@/lib/cv/view';
 import { experienceHere } from '@/lib/journey/actions';
@@ -19,10 +19,10 @@ import { visibleCards } from '@/lib/journey/engine';
 import { addedTasks, levelUpCards, MAX_CHIPS, MORE_TASKS, nextRound, remaining, scenesLeft, worldsFor } from '@/lib/journey/rounds';
 import { foundSkills } from '@/lib/skills/infer';
 import { skillReasons } from '@/lib/skills/reasons';
-import { kitForRole } from '@/lib/kits';
+import { kitCanDoCardIds, kitForRole } from '@/lib/kits';
 import { useSound } from '@/lib/sound/use-sound';
 import { frScreen } from '@/lib/typography';
-import type { CardAnswer, Experience } from '@/store/schema';
+import type { CardAnswer, CvState, Experience } from '@/store/schema';
 import { expOf, kindSuffix } from './experience';
 import { PaperSnippet } from './paper-snippet';
 import { useSay } from './say';
@@ -46,13 +46,25 @@ export function LinePreview({ text, meaning, cv }: { text: string; meaning?: str
  * "Did you do anything else?" (R-116): the next tasks as a short list to tick, after the cards. A tick is saved at once.
  * Coming back shows what was ticked here, still ticked.
  */
-function MoreTasks({ exp, canDo, nav, writes }: { exp: Experience; canDo: string[]; nav: StepProps['nav']; writes: (d: SortDecision) => boolean }) {
+function MoreTasks({
+  exp,
+  canDo,
+  canDoDepth,
+  nav,
+  writes,
+}: {
+  exp: Experience;
+  canDo: string[];
+  canDoDepth?: CvState['canDoDepth'];
+  nav: StepProps['nav'];
+  writes: (d: SortDecision) => boolean;
+}) {
   const t = useMarketT();
   const say = useSay();
   const play = useSound();
-  const queue = remaining({ ...exp, canDo });
+  const queue = remaining({ ...exp, canDo, canDoDepth });
   // The list stays still while the person taps: it only grows, from its end.
-  const [ids, setIds] = useState<string[]>(() => [...addedTasks({ ...exp, canDo }), ...queue.slice(0, MORE_TASKS)]);
+  const [ids, setIds] = useState<string[]>(() => [...addedTasks({ ...exp, canDo, canDoDepth }), ...queue.slice(0, MORE_TASKS)]);
   /** Answers taken off here: a second tap brings back their details too. */
   const off = useRef(new Map<string, CardAnswer>());
   const next = queue.filter((id) => !ids.includes(id)).slice(0, MORE_TASKS);
@@ -97,7 +109,9 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   const kitCards = entry.def.id === 'S2.5c' ? kitForRole(exp?.roleId)?.cards : undefined;
   // Coming back to cards already sorted opens on the list after them: more tasks are offered, never required.
   const back = !kitCards && Boolean(exp?.sortDone && exp.cards.length);
-  const [round, setRound] = useState<string[]>(() => back ? [] : kitCards ?? (exp ? nextRound({ ...exp, canDo: state.canDo }) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })));
+  const [round, setRound] = useState<string[]>(() =>
+    back ? [] : kitCards ?? (exp ? nextRound({ ...exp, canDo: state.canDo, canDoDepth: state.canDoDepth }) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })),
+  );
   const [stuckOpen, setStuckOpen] = useState(false);
 
   const answers = exp?.cards ?? [];
@@ -140,9 +154,8 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   };
 
   const scenes = exp ? scenesLeft(exp) : [];
-  // After "Your skills" (R-77), the cards follow the picks, not the place: the question is enough.
-  const kit = kitForRole(exp?.roleId);
-  const followsPicks = Boolean(kit && [...kit.cards, ...kit.more].some((id) => state.canDo.includes(id)));
+  // After "Your skills" (R-77), the cards follow the picks (including cross-role hats), not the place: the question is enough.
+  const followsPicks = Boolean(kitCanDoCardIds(exp).some((id) => state.canDo.includes(id)));
   const intro = `folio.deck_intro_${deckIds[0]}` as 'folio.deck_intro_shops';
 
   return (
@@ -177,7 +190,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
         </div>
       ) : null}
       {roundDone ? (
-        exp ? <MoreTasks exp={exp} canDo={state.canDo} nav={nav} writes={writes} /> : null
+        exp ? <MoreTasks exp={exp} canDo={state.canDo} canDoDepth={state.canDoDepth} nav={nav} writes={writes} /> : null
       ) : (
         <SortDeck cards={deckCards} decisions={decisions} onChange={onChange} onKeep={(card, d) => writes(d) && flyToCv(card)} />
       )}
@@ -209,12 +222,13 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const answer = exp?.cards.find((c) => c.cardId === cardId);
   useDraft({ card: cardId });
   const picks = answer?.picks ?? {};
+  const dynamicRows = rowsForState(state, picks);
   const used = Object.values(picks).reduce((n, ids) => n + ids.length, 0);
-  const row = card ? rows[card.rows[rowIndex] ?? ''] : undefined;
+  const row = card ? dynamicRows[card.rows[rowIndex] ?? ''] : undefined;
   const budget = MAX_CHIPS - used + (row ? (picks[row.id]?.length ?? 0) : 0);
   const cardDone = !row || (used >= MAX_CHIPS && !(row && picks[row.id]?.length));
 
-  const line = (lang: Lang) => (card ? cardLine(card, { lang, market, picks, present: exp?.current }) : '');
+  const line = (lang: Lang) => (card ? cardLine(card, { lang, market, picks, present: exp?.current, rows: dynamicRows }) : '');
 
   const setPicks = (rowId: string, ids: string[]) =>
     nav.apply((d) => {
@@ -284,10 +298,10 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   };
 
   const sectionKey = exp?.kind === 'volunteer' ? 'journey.part_volunteer' : exp?.kind === 'other' ? 'journey.part_other' : 'journey.part_work';
-  const entryView = exp ? experienceEntry(exp, cv, market) : undefined;
+  const entryView = exp ? experienceEntry(exp, cv, market, false, dynamicRows) : undefined;
   const roleSubtitle = [entryView?.title, exp?.place.trim()].filter(Boolean).join(' · ') || undefined;
   const partsWith = (previewChipId?: string) =>
-    cardLineParts(card, { lang: cv, market, picks, present: exp?.current, activeRowId: !showDone ? row?.id : undefined, previewChipId });
+    cardLineParts(card, { lang: cv, market, picks, present: exp?.current, rows: dynamicRows, activeRowId: !showDone ? row?.id : undefined, previewChipId });
   const parts = partsWith(!showDone ? hoveredChipId : undefined);
   const sizes = !showDone && row ? [partsWith(), ...row.chips.map((chip) => partsWith(chip.id))] : [];
   const totalSlots = Math.min(card.rows.length, MAX_CHIPS);

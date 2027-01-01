@@ -1,7 +1,7 @@
 import { kits } from '@/content/generated/kits';
 import { introFields } from '@/content/generated/lists';
 import type { IntroFieldId } from '@/content/types';
-import { kitForRole, kitOf } from '@/lib/kits';
+import { kitForRole, kitOf, specialtyOf } from '@/lib/kits';
 import { isWorld, WORLD_DECKS } from '@/lib/journey/worlds';
 import type { CvState, Experience } from '@/store/schema';
 
@@ -13,11 +13,16 @@ function placesOf(e: Experience): Array<{ id: IntroFieldId; deck: string }> {
   return own.length ? own : e.decks.map((id) => ({ id, deck: id }));
 }
 
-/** What the intro can talk about (bible 14): the worlds worked in. A role kit speaks for its own job instead of its world ("digital" for the tech kits, "office" for sales). */
+/** What the intro can talk about (bible 14): specialty first when chosen, then its role kit, then other worlds worked in. */
 function fieldsOf(e: Experience): IntroFieldId[] {
   const kit = kitForRole(e.roleId);
+  const spec = specialtyOf(e);
   const places = placesOf(e).filter((p) => !kit || (p.deck !== 'digital' && p.deck !== kit.world));
-  const ids: IntroFieldId[] = [...(kit ? [kit.id] : []), ...places.map((p) => p.id)];
+  const ids: IntroFieldId[] = [
+    ...(spec && introFields[spec.id] ? [spec.id] : []),
+    ...(kit ? [kit.id] : []),
+    ...places.map((p) => p.id),
+  ];
   return ids.filter((id) => introFields[id]);
 }
 
@@ -43,7 +48,7 @@ export function introField(state: Input): IntroFieldId | undefined {
   // Chosen before the places had words of their own: "customer service in shops" for a warehouse.
   const moved = state.experiences.find((e) => (e.decks as string[]).includes(saved));
   if (moved) return fieldsOf(moved)[0] ?? saved;
-  return kits.some((k) => k.id === saved) || isWorld(saved) ? ids[0] : saved;
+  return kits.some((k) => k.id === saved || k.specialties.some((x) => x.id === saved)) || isWorld(saved) ? ids[0] : saved;
 }
 
 /**

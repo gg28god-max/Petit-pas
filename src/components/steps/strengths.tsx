@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { SwapList } from '@/components/ui/swap-list';
 import { scenarios, scenariosByDeck, toolLadder } from '@/content/generated/skills';
 import { useMarketT } from '@/i18n/use-market-t';
-import { kitOf } from '@/lib/kits';
+import { kitForRole, specialtyOf } from '@/lib/kits';
 import { bestOf, skillsMax } from '@/lib/skills/best';
 import { arrangeSkills, decide } from '@/lib/skills/decide';
 import { chosenSkills, pendingSuggestions, pickedWithoutExample, skillOf } from '@/lib/skills/infer';
@@ -24,10 +24,11 @@ import { useSay } from './say';
 import { SkillTicks } from './skill-ticks';
 import type { StepProps } from './types';
 
-/** The scenarios for this person: the two of their role kit (R-76), or three from their first world (bible 9.1). */
+/** The scenarios for this person: the specialty's two situations when defined, else the kit's two (R-76), or three from their first world (bible 9.1). */
 export function scenarioIds(state: CvState): string[] {
-  const kit = kitOf(state);
-  if (kit) return kit.scenarios;
+  const exp = state.experiences.find((e) => kitForRole(e.roleId));
+  const kit = kitForRole(exp?.roleId);
+  if (kit) return specialtyOf(exp)?.scenarios ?? kit.scenarios;
   const first = state.experiences.find((e) => e.decks.length)?.decks[0];
   return scenariosByDeck[first ?? 'universal'] ?? scenariosByDeck.universal ?? [];
 }

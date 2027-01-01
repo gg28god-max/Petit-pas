@@ -465,15 +465,19 @@ const canDo = [];
   const adRows = ts.find((t) => t.header[1] === 'In job ads').rows;
   const strengthRows = ts.find((t) => t.header[1] === 'Shown first').rows;
   const specialtyRows = ts.find((t) => t.header[0] === 'Specialty').rows;
-  const specialty = ([id, role, en, frCell, gloss, also, tools, topics, cardsFirst]) => {
+  const specialty = ([id, roleCell, en, frCell, gloss, also, tools, topics, cardsFirst, scenariosCell, certsCell]) => {
     const [ca, fra] = frCell.split(' · *France:* ');
     const [fCa, mCa] = ca.split(' · ');
     const [fFr, mFr] = fra ? fra.split(' · ') : [fCa, mCa];
     if (!mCa) fail(`specialty ${id}`, 'needs a feminine and a masculine form');
+    const roleIds = list(roleCell);
     const firstCards = cardsFirst ? list(cardsFirst) : [];
+    const specScenarios = scenariosCell ? list(scenariosCell) : [];
+    const specCerts = certsCell ? list(certsCell) : [];
     return {
       id,
-      role,
+      role: roleIds[0] ?? '',
+      ...(roleIds.length > 1 ? { alsoRoles: roleIds.slice(1) } : {}),
       en: polish(en),
       fr: { f: frOf(polish(fCa), polish(fFr)), m: frOf(polish(mCa ?? ''), polish(mFr ?? '')) },
       gloss: both(gloss, `specialty ${id}`),
@@ -481,6 +485,8 @@ const canDo = [];
       tools: list(tools),
       topics: list(topics),
       ...(firstCards.length ? { cards: firstCards } : {}),
+      ...(specScenarios.length ? { scenarios: specScenarios } : {}),
+      ...(specCerts.length ? { certs: specCerts } : {}),
     };
   };
   for (const [id, name, roles, first, more, situations, world] of kitRows) {
@@ -495,7 +501,7 @@ const canDo = [];
       ...(canDoGroups.length ? { canDoGroups } : {}),
       tools: toolRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} tools`), skills: list(ids) })),
       inAds: Object.fromEntries(adRows.filter((r) => list(roles).includes(r[0])).map(([role, ids]) => [role, list(ids)])),
-      specialties: specialtyRows.filter((r) => list(roles).includes(r[1])).map(specialty),
+      specialties: specialtyRows.filter((r) => list(r[1]).some((roleId) => list(roles).includes(roleId))).map(specialty),
       topics: topicRows.filter((r) => r[0] === id).map(([, group, ids]) => ({ name: both(group, `kit ${id} topics`), skills: list(ids).map((c) => topic(c, `kit ${id}`).skill) })),
       knowledge: topicRows.filter((r) => r[0] === id).flatMap(([, , ids]) => list(ids).map((c) => topic(c, `kit ${id}`))),
       scenarios: list(situations),
@@ -503,7 +509,7 @@ const canDo = [];
     });
   }
   for (const [role] of adRows) if (!kits.some((k) => k.roles.includes(role))) fail('often in job ads', `no kit has the role ${role}`);
-  for (const [id, role] of specialtyRows) if (!kits.some((k) => k.roles.includes(role))) fail(`specialty ${id}`, `no kit has the role ${role}`);
+  for (const [id, roleCell] of specialtyRows) for (const role of list(roleCell)) if (!kits.some((k) => k.roles.includes(role))) fail(`specialty ${id}`, `no kit has the role ${role}`);
   for (const [kitId] of [...toolRows, ...topicRows, ...abilityRows]) if (!kits.some((k) => k.id === kitId)) fail('kit tools and topics', `unknown kit ${kitId}`);
   readSamples(lines, 'kits');
 }
@@ -669,7 +675,7 @@ const introFields = Object.fromEntries(
     const frFraField = frFra ? frFra.split(' / ')[0] : null;
     const frWhereAll = frFra ? frFra.split(' / ')[1] : null;
     return [
-      deck.replace(' (role kit)', ''),
+      deck.replace(' (role kit)', '').replace(' (specialty)', ''),
       {
         field: { en: polish(enField), fr: frOf(polish(frField), frFraField && polish(frFraField)) },
         where: { en: polish(enWhere), fr: polish(frWhere ?? frWhereAll ?? '') },
@@ -723,6 +729,8 @@ for (const k of kits) {
   for (const x of k.specialties) {
     for (const id of x.tools) if (!k.tools.some((g) => g.skills.includes(id))) fail(`specialty ${x.id}`, `${id} is not among the kit's tools`);
     for (const id of x.topics) if (!k.knowledge.some((g) => g.skill === id)) fail(`specialty ${x.id}`, `${id} is not among the kit's topics`);
+    for (const id of x.scenarios ?? []) if (!scenarios.some((s) => s.id === id)) fail(`specialty ${x.id}`, `unknown situation ${id}`);
+    for (const id of x.certs ?? []) if (!certificates.some((c) => c.id === id)) fail(`specialty ${x.id}`, `unknown certificate ${id}`);
   }
   for (const id of k.strengths) if (!skillIds.has(id)) fail(`kit ${k.id}`, `unknown skill ${id}`);
   for (const id of [...k.cards, ...k.more]) if (!canDo.some((c) => c.card === id)) fail(`kit ${k.id}`, `no "I can" sentence for ${id}`);

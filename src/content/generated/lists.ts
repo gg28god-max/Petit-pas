@@ -1907,6 +1907,18 @@ export const certificates: Certificate[] = [
     ]
   },
   {
+    "id": "in.meta-android",
+    "market": "ALL",
+    "name": {
+      "en": "Meta Android Developer Certificate",
+      "fr": "Certificat Meta Android Developer"
+    },
+    "basic": false,
+    "roles": [
+      "software-dev"
+    ]
+  },
+  {
     "id": "in.istqb",
     "market": "ALL",
     "name": {
@@ -2744,6 +2756,46 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "fr": "pour des sites et des applications"
     }
   },
+  "ux-research": {
+    "field": {
+      "en": "UX research",
+      "fr": "en recherche UX"
+    },
+    "where": {
+      "en": "for websites and apps",
+      "fr": "pour des sites et des applications"
+    }
+  },
+  "ui-designer": {
+    "field": {
+      "en": "UI design",
+      "fr": "en design UI"
+    },
+    "where": {
+      "en": "for websites and apps",
+      "fr": "pour des sites et des applications"
+    }
+  },
+  "product-designer": {
+    "field": {
+      "en": "product design",
+      "fr": "en design de produit"
+    },
+    "where": {
+      "en": "for digital products",
+      "fr": "pour des produits numériques"
+    }
+  },
+  "design-systems": {
+    "field": {
+      "en": "design systems",
+      "fr": "en systèmes de design"
+    },
+    "where": {
+      "en": "for digital products",
+      "fr": "pour des produits numériques"
+    }
+  },
   "dev": {
     "field": {
       "en": "software and web development",
@@ -2755,6 +2807,76 @@ export const introFields: Record<string, { field: T; where: T }> = {
     "where": {
       "en": "for websites and apps",
       "fr": "pour des sites et des applications"
+    }
+  },
+  "android": {
+    "field": {
+      "en": "Android app development",
+      "fr": "en développement Android"
+    },
+    "where": {
+      "en": "for mobile devices",
+      "fr": "pour appareils mobiles"
+    }
+  },
+  "ios": {
+    "field": {
+      "en": "iOS app development",
+      "fr": "en développement iOS"
+    },
+    "where": {
+      "en": "for mobile devices",
+      "fr": "pour appareils mobiles"
+    }
+  },
+  "mobile": {
+    "field": {
+      "en": "mobile app development",
+      "fr": "en développement mobile"
+    },
+    "where": {
+      "en": "for phones and tablets",
+      "fr": "pour téléphones et tablettes"
+    }
+  },
+  "frontend": {
+    "field": {
+      "en": "front-end development",
+      "fr": "en développement front-end"
+    },
+    "where": {
+      "en": "for websites and apps",
+      "fr": "pour des sites et des applications"
+    }
+  },
+  "backend": {
+    "field": {
+      "en": "back-end development",
+      "fr": "en développement back-end"
+    },
+    "where": {
+      "en": "for online services and apps",
+      "fr": "pour des services en ligne et des applications"
+    }
+  },
+  "fullstack": {
+    "field": {
+      "en": "full-stack development",
+      "fr": "en développement full-stack"
+    },
+    "where": {
+      "en": "for websites and apps",
+      "fr": "pour des sites et des applications"
+    }
+  },
+  "games": {
+    "field": {
+      "en": "game development",
+      "fr": "en développement de jeux vidéo"
+    },
+    "where": {
+      "en": "for video games",
+      "fr": "pour des jeux vidéo"
     }
   },
   "qa": {

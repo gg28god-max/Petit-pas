@@ -1,5 +1,5 @@
 import { skills } from '@/content/generated/skills';
-import { asksKitSkills, kitForRole, picksHere, specialtyOf, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
+import { alsoSpecialties, asksKitSkills, crossSkillGroups, kitForRole, picksHere, specialtyOf, toolGroups, toolsInAds, topicGroups } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
 // "Pick your best" (PRD R-78). People tap as many tools and topics as they like; then, once all their jobs are in,
@@ -63,10 +63,17 @@ export const picksInAds = (s: CvState, kind: BestKind): string[] => {
   return [...new Set(inTurn(lists))];
 };
 
-/** Picks that go with a specialty (R-115), closest first. */
+/** Picks that go with a specialty (R-115): primary track #1, secondary + Also track #2, outside-role hats #3. */
 export const picksInFocus = (s: CvState, kind: BestKind): string[] => {
   const picks = picksOf(s, kind);
-  return [...new Set(inTurn(s.experiences.map((e) => (specialtyOf(e)?.[kind] ?? []).filter((id) => picks.includes(id)))))];
+  const primary = inTurn(s.experiences.map((e) => (specialtyOf(e)?.[kind] ?? []).filter((id) => picks.includes(id))));
+  const secondary = inTurn(
+    s.experiences.map((e) => alsoSpecialties(e).flatMap((x) => x[kind]).filter((id) => picks.includes(id))),
+  );
+  const cross = inTurn(
+    s.experiences.map((e) => crossSkillGroups(e, kind).flatMap((g) => g.skills).filter((id) => picks.includes(id))),
+  );
+  return [...new Set([...primary, ...secondary, ...cross])];
 };
 
 /** Keeps what is chosen, then the picks closest to a specialty, then what job ads often ask for, then fills the free places with a mix: one pick from each group, then a second one, and so on. */

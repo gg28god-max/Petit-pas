@@ -66,7 +66,7 @@ describe('content shapes (zod)', () => {
       for (const id of k.roles) expect(catalogRoleById(id), `${k.id} role ${id}`).toBeDefined();
       for (const id of [...k.tools, ...k.topics].flatMap((g) => g.skills)) expect(skillIds.has(id), `${k.id} ${id}`).toBe(true);
       for (const id of (k.canDoGroups ?? []).flatMap((g) => g.cards)) expect(kitCards.has(id), `${k.id} canDoGroup ${id}`).toBe(true);
-      for (const id of k.knowledge.flatMap((x) => x.usedIn)) expect(k.cards, `${k.id} used in ${id}`).toContain(id);
+      for (const id of k.knowledge.flatMap((x) => x.usedIn)) expect(kitCards.has(id), `${k.id} used in ${id}`).toBe(true);
       for (const id of k.scenarios) expect(scenarios.some((s) => s.id === id), id).toBe(true);
     }
     for (const list of Object.values(scenariosByDeck))

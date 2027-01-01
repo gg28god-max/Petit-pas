@@ -11,6 +11,7 @@ import { asksStrengths, kitCanDoCardIds, picksHere } from '@/lib/kits';
 import { bestMax, bestOf, chooseStep, picksOf, tooMany } from '@/lib/skills/best';
 import type { SkillType } from '@/lib/skills/types';
 import { formatRange } from '@/lib/dates';
+import { rowsForState } from './dynamic-rows';
 import { cardLine } from './line';
 import { experienceEntry, skillNames, skillsHeading } from './view';
 
@@ -173,7 +174,7 @@ export function jobPanel(state: CvState, entry: Entry, lang: Lang, market: Marke
   const exp = saved && draft?.role ? { ...saved, roleId: undefined, focus: undefined, customTitle: undefined, ...draft.role } : saved;
   const worlds = draft?.worlds?.filter(isWorld) ?? pickedWorlds(exp);
   const choice = choiceOf(exp);
-  const view = exp && experienceEntry(exp, lang, market);
+  const view = exp && experienceEntry(exp, lang, market, false, rowsForState(state));
   const lines = exp && view ? visibleCards(exp).flatMap((a) => view.bullets.filter((b) => b.key === `${exp.id}:${a.cardId}`).map((b) => ({ key: b.key, cardId: a.cardId, text: b.text }))) : [];
   const title = view?.title ?? '';
   const place = exp?.place.trim() ?? '';
@@ -185,7 +186,7 @@ export function jobPanel(state: CvState, entry: Entry, lang: Lang, market: Marke
   const known = worlds.length > 0 || Boolean(exp?.roleId) || Boolean(exp?.decks.length);
   const leads =
     exp && known && lines.length === 0 && LEADING.has(kind)
-      ? nextRound({ ...exp, ...(draft?.worlds ? { worlds, decks: decksOf(worlds) } : {}), stuck: [], cards: [], rounds: 1, canDo: draft?.canDo ?? state.canDo }).slice(0, LEADS)
+      ? nextRound({ ...exp, ...(draft?.worlds ? { worlds, decks: decksOf(worlds) } : {}), stuck: [], cards: [], rounds: 1, canDo: draft?.canDo ?? state.canDo, canDoDepth: state.canDoDepth }).slice(0, LEADS)
       : [];
 
   return {

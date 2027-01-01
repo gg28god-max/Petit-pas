@@ -118,10 +118,11 @@ export type PickGroup = z.infer<typeof PickGroup>;
 export const CanDoGroup = z.object({ name: T, cards: z.array(CardId).min(1) });
 export type CanDoGroup = z.infer<typeof CanDoGroup>;
 
-/** A more specific title inside a role with a kit (R-115): the same questions, with its own tools, topics, and cards first. */
+/** A more specific title inside a role with a kit (R-115): the same questions, with its own tools, topics, cards, scenarios, and certs first. */
 export const Specialty = z.object({
   id: z.string().regex(/^[a-z-]+$/),
   role: z.string(),
+  alsoRoles: z.array(z.string()).optional(), // extra role IDs where this specialty also appears on S2.3b
   en: z.string(),
   fr: z.object({ f: Fr, m: Fr }),
   gloss: T,
@@ -129,6 +130,8 @@ export const Specialty = z.object({
   tools: z.array(SkillId).min(1),
   topics: z.array(SkillId).min(1),
   cards: z.array(CardId).optional(), // S2.4c / S2.5 cards prioritized for this specialty
+  scenarios: z.array(z.string()).length(2).optional(), // S3.5c / S3.5d specialty scenario override
+  certs: z.array(z.string()).optional(), // S5.3 specialty-prioritized certificates
 });
 export type Specialty = z.infer<typeof Specialty>;
 

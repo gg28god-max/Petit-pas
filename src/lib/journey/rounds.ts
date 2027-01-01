@@ -58,6 +58,8 @@ type QueueInput = Pick<Experience, 'decks' | 'stuck' | 'roleId' | 'worlds'> & {
   alsoFocus?: string[];
   /** Cards that go with the "I can…" sentences picked at S2.4c (R-77). */
   canDo?: readonly string[];
+  /** Optional S2.4c autonomy depth: owned -> solo -> unset -> tried. */
+  canDoDepth?: Record<string, 'tried' | 'solo' | 'owned'>;
 };
 
 /**
@@ -83,12 +85,20 @@ function takeTurns(lists: string[][]): string[] {
   return out;
 }
 
-/** The kit's first round: cards for what the person says they can do, then primary & secondary specialty cards, then the kit's other first cards. */
-function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canDo'>): string[] {
+/** The kit's first round: S2.4c picks (owned -> solo -> unset -> tried), then primary & secondary specialty cards, then the kit's other first cards. */
+const DEPTH_RANK: Record<'owned' | 'solo' | 'tried', number> = { owned: 0, solo: 1, tried: 3 };
+
+function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canDo' | 'canDoDepth'>): string[] {
   const kit = kitForRole(exp.roleId);
   if (!kit) return [];
   const allowed = kitCanDoCardIds({ roleId: exp.roleId, alsoFocus: exp.alsoFocus ?? [] });
-  const picked = allowed.filter((id) => exp.canDo?.includes(id));
+  const depthRank = (id: string) => {
+    const d = exp.canDoDepth?.[id];
+    return d ? DEPTH_RANK[d] : 2;
+  };
+  const picked = allowed
+    .filter((id) => exp.canDo?.includes(id))
+    .sort((a, b) => depthRank(a) - depthRank(b));
   const spec = specialtyOf(exp)?.cards ?? [];
   const also = alsoSpecialties({ roleId: exp.roleId, focus: exp.focus, alsoFocus: exp.alsoFocus ?? [] }).flatMap((x) => x.cards ?? []);
   return [...new Set([...picked, ...spec, ...also, ...kit.cards])];

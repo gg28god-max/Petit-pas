@@ -5,7 +5,7 @@ import { roleById } from '@/content/roles';
 import { certificates, cvWords, education as educationLevels, introDurations, introFields, introGoals, introPatterns, languageLadder, languages as languageNames } from '@/content/generated/lists';
 import { skillLabels } from '@/content/generated/skills';
 import { inNorthAmerica, pick, pickEn, pickFr } from '@/content/pick';
-import type { Lang, Market } from '@/content/types';
+import type { ChipRow, Lang, Market } from '@/content/types';
 import { formatRange } from '@/lib/dates';
 import { visibleCards } from '@/lib/journey/engine';
 import { specialtyOf } from '@/lib/kits';
@@ -13,6 +13,7 @@ import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
 import { chosenSkills, skillById, skillOf } from '@/lib/skills/infer';
 import { frTypography } from '@/lib/typography';
 import type { CvState, Experience } from '@/store/schema';
+import { rowsForState } from './dynamic-rows';
 import { introField } from './intro-fields';
 import { cardLine } from './line';
 import { LANGUAGE_LEVELS } from './levels';
@@ -67,7 +68,13 @@ function roleTitle(exp: Experience, lang: Lang, market: Market): { title: string
 
 const dateKey = (e: Experience) => (e.current ? 999999 : (e.end ?? e.start) ? ((e.end ?? e.start)!.year * 100 + ((e.end ?? e.start)!.month ?? 0)) : 0);
 
-export function experienceEntry(exp: Experience, lang: Lang, market: Market, withHidden = false): CvEntry {
+export function experienceEntry(
+  exp: Experience,
+  lang: Lang,
+  market: Market,
+  withHidden = false,
+  customRows?: Record<string, ChipRow>,
+): CvEntry {
   const { title, otherLang } = roleTitle(exp, lang, market);
   const dates = formatRange(exp.start, exp.end, exp.current, lang, market);
   const answers = withHidden
@@ -75,7 +82,8 @@ export function experienceEntry(exp: Experience, lang: Lang, market: Market, wit
     : visibleCards(exp);
   const bullets = answers.flatMap((a) => {
     const card = cardFor(exp, a.cardId);
-    return card ? [{ key: `${exp.id}:${a.cardId}`, text: cardLine(card, { lang, market, picks: a.picks, present: exp.current }), hidden: a.hidden }] : [];
+    const rows = customRows ?? rowsForState(undefined, a.picks);
+    return card ? [{ key: `${exp.id}:${a.cardId}`, text: cardLine(card, { lang, market, picks: a.picks, present: exp.current, rows }), hidden: a.hidden }] : [];
   });
   return { key: exp.id, title, otherLang, subtitle: [exp.place.trim(), dates].filter(Boolean).join(' | '), bullets };
 }
@@ -186,11 +194,12 @@ export function toCvView(state: CvState, lang: Lang, market: Market, withHidden 
   const heading = (key: string) => word(key, lang, market);
   const section = (id: SectionId, key: string, entries: CvEntry[] = [], lines: CvLine[] = []): CvSection => ({ id, heading: heading(key), entries, lines });
 
+  const rows = rowsForState(state);
   const byKind = (kind: Experience['kind']) =>
     state.experiences
       .filter((e) => (e.kind ?? 'other') === kind)
       .sort((a, b) => dateKey(b) - dateKey(a))
-      .map((e) => experienceEntry(e, lang, market, withHidden))
+      .map((e) => experienceEntry(e, lang, market, withHidden, rows))
       .filter((e) => e.title || e.bullets.length > 0);
 
   const work = byKind('paid');
