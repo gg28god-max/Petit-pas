@@ -30,7 +30,6 @@ const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter
 export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: StepProps) {
   const t = useMarketT();
   const play = useSound();
-  const mainId = useId();
   const outsideId = useId();
   const exp = expOf(state, entry.itemId);
   const role = catalogRoleById(exp?.roleId);
@@ -182,87 +181,87 @@ export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: Step
           </div>
         ) : null}
 
-        <ul role="group" aria-labelledby={mainId} className="flex flex-col gap-2.5">
-          <li id={mainId} className="sr-only">
-            {t('questions.S2_3b')}
-          </li>
-          <li>
-            <button
-              type="button"
-              aria-pressed={tracks.length === 0}
-              onClick={selectGeneral}
-              className={cn(
-                'edge group flex min-h-16 w-full cursor-pointer items-center gap-3.5 rounded-card bg-card px-4 py-3.5 text-left transition-colors duration-150 select-none hover:bg-accent',
-                tracks.length === 0 && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
-              )}
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block text-base font-semibold">{generalTitle}</span>
-                <span className={cn('block text-sm', tracks.length === 0 ? 'text-primary-foreground' : 'text-muted-foreground')}>
-                  {generalHint}
-                </span>
-              </span>
-              <span
-                aria-hidden="true"
+        {/* The group is around the list, not on it: a list with another role stops being a list for screen readers. */}
+        <div role="group" aria-label={t('questions.S2_3b')}>
+          <ul className="flex flex-col gap-2.5">
+            <li>
+              <button
+                type="button"
+                aria-pressed={tracks.length === 0}
+                onClick={selectGeneral}
                 className={cn(
-                  'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
-                  tracks.length === 0
-                    ? 'scale-100 bg-white text-blurple-dark shadow-xs'
-                    : 'border-2 border-white/30 bg-background/25 group-hover:border-white/55',
+                  'edge group flex min-h-16 w-full cursor-pointer items-center gap-3.5 rounded-card bg-card px-4 py-3.5 text-left transition-colors duration-150 select-none hover:bg-accent',
+                  tracks.length === 0 && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
                 )}
               >
-                {tracks.length === 0 ? <Check className="size-4" strokeWidth={3.5} /> : null}
-              </span>
-            </button>
-          </li>
-          {specialties.map((s) => {
-            const idx = tracks.indexOf(s.id);
-            const on = idx !== -1;
-            const disabled = tracksFull && !on;
-            const title = roleLabel(jobOf(s), cv, market);
-            const gloss = pick(s.gloss, ui, market);
-            return (
-              <li key={s.id}>
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  disabled={disabled}
-                  onClick={() => toggleTrack(s.id)}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-base font-semibold">{generalTitle}</span>
+                  <span className={cn('block text-sm', tracks.length === 0 ? 'text-primary-foreground' : 'text-muted-foreground')}>
+                    {generalHint}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
                   className={cn(
-                    'edge group flex min-h-16 w-full cursor-pointer items-center gap-3.5 rounded-card bg-card px-4 py-3.5 text-left transition-colors duration-150 select-none hover:bg-accent',
-                    on && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
-                    disabled && 'cursor-not-allowed opacity-55 hover:bg-card',
+                    'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
+                    tracks.length === 0
+                      ? 'scale-100 bg-white text-blurple-dark shadow-xs'
+                      : 'border-2 border-white/30 bg-background/25 group-hover:border-white/55',
                   )}
                 >
-                  <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-base font-semibold" lang={cv}>
-                        {title}
-                      </span>
-                      {on && tracks.length === 2 ? (
-                        <span className="inline-flex items-center rounded-pill bg-blurple-dark/55 px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
-                          {idx === 0 ? t('journey.focus_main') : t('journey.focus_second')}
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className={cn('block text-sm', on ? 'text-primary-foreground' : 'text-muted-foreground')}>{gloss}</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
+                  {tracks.length === 0 ? <Check className="size-4" strokeWidth={3.5} /> : null}
+                </span>
+              </button>
+            </li>
+            {specialties.map((s) => {
+              const idx = tracks.indexOf(s.id);
+              const on = idx !== -1;
+              const disabled = tracksFull && !on;
+              const title = roleLabel(jobOf(s), cv, market);
+              const gloss = pick(s.gloss, ui, market);
+              return (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    disabled={disabled}
+                    onClick={() => toggleTrack(s.id)}
                     className={cn(
-                      'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
-                      on
-                        ? 'scale-100 bg-white text-blurple-dark shadow-xs'
-                        : 'border-2 border-white/30 bg-background/25 group-hover:border-white/55',
+                      'edge group flex min-h-16 w-full cursor-pointer items-center gap-3.5 rounded-card bg-card px-4 py-3.5 text-left transition-colors duration-150 select-none hover:bg-accent',
+                      on && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
+                      disabled && 'cursor-not-allowed opacity-55 hover:bg-card',
                     )}
                   >
-                    {on ? <Check className="size-4" strokeWidth={3.5} /> : null}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="text-base font-semibold" lang={cv}>
+                          {title}
+                        </span>
+                        {on && tracks.length === 2 ? (
+                          <span className="inline-flex items-center rounded-pill bg-blurple-dark/55 px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                            {idx === 0 ? t('journey.focus_main') : t('journey.focus_second')}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className={cn('block text-sm', on ? 'text-primary-foreground' : 'text-muted-foreground')}>{gloss}</span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
+                        on
+                          ? 'scale-100 bg-white text-blurple-dark shadow-xs'
+                          : 'border-2 border-white/30 bg-background/25 group-hover:border-white/55',
+                      )}
+                    >
+                      {on ? <Check className="size-4" strokeWidth={3.5} /> : null}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
         {crossItems.length ? (
           <section role="group" aria-labelledby={outsideId} className="flex flex-col gap-2.5 rounded-control bg-card/55 px-4 py-4 shadow-raise">

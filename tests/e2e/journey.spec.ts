@@ -321,7 +321,7 @@ test.describe('role kits (R-76)', () => {
       await deck.focus();
       await page.keyboard.press('ArrowRight');
     }
-    await expect(page.getByRole('list', { name: 'Did you do anything else?' }).getByRole('button').first()).toContainText('You wrote a guide or notes');
+    await expect(page.getByRole('list', { name: 'Did you do anything else?' }).getByRole('button').first()).toContainText('You interviewed people');
   });
 
   for (const [roleId, card, name, tools] of [
@@ -464,7 +464,8 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.4b$/);
     expect(await saved()).toMatchObject({ roleId: 'software-dev', focus: 'android' });
-    await page.getByRole('button', { name: /^Programming languages/ }).click();
+    // With a track picked, its first group is already open.
+    await expect(page.getByRole('button', { name: /^Programming languages/ })).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#step button[aria-pressed]').first()).toHaveText('Kotlin');
     await expect(page.getByText('Often in job ads')).toBeHidden();
   });
