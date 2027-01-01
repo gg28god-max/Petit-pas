@@ -12,6 +12,7 @@ import { jobOf, roleLabel } from '@/lib/roles/match';
 import { useSound } from '@/lib/sound/use-sound';
 import { cn } from '@/lib/utils';
 import type { Experience } from '@/store/schema';
+import { CvTitleCard } from './cv-title-card';
 import { expOf } from './experience';
 import type { StepProps } from './types';
 import { useDraft, useKeep } from './use-draft';
@@ -154,26 +155,20 @@ export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: Step
     >
       <div className="flex flex-col gap-5">
         {displayTitle ? (
-          <div data-title-says className="flex flex-col gap-1">
-            <p>
-              <span className="block text-sm text-muted-foreground">{t('journey.role_on_cv')}</span>
-              <span data-title-pick lang={cv} className="block text-xl font-semibold break-words">
-                {displayTitle}
-              </span>
-            </p>
-            {swapTitle ? (
-              <button
-                type="button"
-                onClick={() => {
-                  play('tap');
-                  setKeepBroad((v) => !v);
-                }}
-                className="-ml-1 min-h-12 self-start rounded-control px-1 text-left text-sm font-semibold underline underline-offset-4 hover:bg-accent"
-              >
-                {t('journey.role_swap', { text: swapTitle })}
-              </button>
-            ) : null}
-          </div>
+          <CvTitleCard
+            label={t('journey.role_on_cv')}
+            title={displayTitle}
+            cv={cv}
+            swapLabel={swapTitle ? t('journey.role_swap', { text: swapTitle }) : undefined}
+            onSwap={
+              swapTitle
+                ? () => {
+                    play('tap');
+                    setKeepBroad((v) => !v);
+                  }
+                : undefined
+            }
+          />
         ) : null}
 
         {askForm && specForms ? (
@@ -187,7 +182,7 @@ export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: Step
           </div>
         ) : null}
 
-        <ul role="group" aria-labelledby={mainId} className="flex flex-col gap-2">
+        <ul role="group" aria-labelledby={mainId} className="flex flex-col gap-2.5">
           <li id={mainId} className="sr-only">
             {t('questions.S2_3b')}
           </li>
@@ -197,17 +192,27 @@ export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: Step
               aria-pressed={tracks.length === 0}
               onClick={selectGeneral}
               className={cn(
-                'edge flex min-h-14 w-full items-center gap-3 rounded-control bg-card px-4 py-3 text-left hover:bg-accent',
+                'edge group flex min-h-16 w-full cursor-pointer items-center gap-3.5 rounded-card bg-card px-4 py-3.5 text-left transition-colors duration-150 select-none hover:bg-accent',
                 tracks.length === 0 && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
               )}
             >
-              <span className="flex-1">
+              <span className="min-w-0 flex-1">
                 <span className="block text-base font-semibold">{generalTitle}</span>
                 <span className={cn('block text-sm', tracks.length === 0 ? 'text-primary-foreground' : 'text-muted-foreground')}>
                   {generalHint}
                 </span>
               </span>
-              {tracks.length === 0 ? <Check aria-hidden="true" className="size-5 shrink-0" strokeWidth={3} /> : null}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
+                  tracks.length === 0
+                    ? 'scale-100 bg-white text-blurple-dark shadow-xs'
+                    : 'border-2 border-white/30 bg-background/25 group-hover:border-white/55',
+                )}
+              >
+                {tracks.length === 0 ? <Check className="size-4" strokeWidth={3.5} /> : null}
+              </span>
             </button>
           </li>
           {specialties.map((s) => {
@@ -224,12 +229,12 @@ export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: Step
                   disabled={disabled}
                   onClick={() => toggleTrack(s.id)}
                   className={cn(
-                    'edge flex min-h-14 w-full items-center gap-3 rounded-control bg-card px-4 py-3 text-left hover:bg-accent',
+                    'edge group flex min-h-16 w-full cursor-pointer items-center gap-3.5 rounded-card bg-card px-4 py-3.5 text-left transition-colors duration-150 select-none hover:bg-accent',
                     on && 'bg-primary text-primary-foreground hover:bg-blurple-dark',
                     disabled && 'cursor-not-allowed opacity-55 hover:bg-card',
                   )}
                 >
-                  <span className="flex-1">
+                  <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-base font-semibold" lang={cv}>
                         {title}
@@ -242,7 +247,17 @@ export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: Step
                     </span>
                     <span className={cn('block text-sm', on ? 'text-primary-foreground' : 'text-muted-foreground')}>{gloss}</span>
                   </span>
-                  {on ? <Check aria-hidden="true" className="size-5 shrink-0" strokeWidth={3} /> : null}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,border-color,transform] duration-150',
+                      on
+                        ? 'scale-100 bg-white text-blurple-dark shadow-xs'
+                        : 'border-2 border-white/30 bg-background/25 group-hover:border-white/55',
+                    )}
+                  >
+                    {on ? <Check className="size-4" strokeWidth={3.5} /> : null}
+                  </span>
                 </button>
               </li>
             );

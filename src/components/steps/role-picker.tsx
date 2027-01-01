@@ -9,6 +9,7 @@ import { useMarketT } from '@/i18n/use-market-t';
 import { findExactJob, keepsTyped, roleLabel, sameJob, searchJobs, type JobMatch } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience } from '@/store/schema';
+import { CvTitleCard } from './cv-title-card';
 
 type RolePickerProps = {
   /** Shown while nothing is typed (S2.5b after sorting tasks, S2.3 for some kinds of experience). */
@@ -62,14 +63,14 @@ function JobRow({ picked, title, hint, lang, onClick }: { picked: boolean; title
 function JobList({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   const id = useId();
   return (
-    <div role="group" aria-labelledby={id} className="flex flex-col gap-2">
+    <div role="group" aria-labelledby={id} className="flex flex-col gap-3">
       <div>
-        <p id={id} className="font-semibold">
+        <h2 id={id} className="font-heading text-lg leading-snug font-bold text-balance">
           {title}
-        </p>
-        {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
+        </h2>
+        {hint ? <p className="mt-0.5 text-sm text-pretty text-muted-foreground">{hint}</p> : null}
       </div>
-      <ul className="flex flex-col gap-2">{children}</ul>
+      <ul className="flex flex-col gap-2.5">{children}</ul>
     </div>
   );
 }
@@ -152,33 +153,17 @@ export function RolePicker({ suggestions, decks, kind, ui, cv, market, text, job
       ) : null}
 
       {says ? (
-        <div data-title-says className="flex flex-col gap-1.5">
-          <div className="flex items-center gap-2">
-            <p className="flex-1">
-              <span className="block text-sm text-muted-foreground">{t('journey.role_on_cv')}</span>
-              <span data-title-pick lang={cv} className="block text-xl font-semibold break-words">
-                {says}
-              </span>
-              {job && !typed && !ask ? <span className="block text-sm text-muted-foreground">{hintFor(job)}</span> : null}
-            </p>
-            {!text ? (
-              <button
-                type="button"
-                aria-label={t('journey.role_clear_search')}
-                onClick={onClear}
-                className="grid size-12 shrink-0 place-items-center rounded-control text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
-                <X aria-hidden="true" className="size-5" />
-              </button>
-            ) : null}
-          </div>
-          {instead ? (
-            <button type="button" onClick={() => onTyped(!typed)} className="-ml-1 min-h-12 self-start rounded-control px-1 text-left text-sm font-semibold underline underline-offset-4 hover:bg-accent">
-              {t('journey.role_swap', { text: instead })}
-            </button>
-          ) : null}
-          {typed && ui !== cv ? <p className="text-sm text-muted-foreground">{t('journey.role_picked_other_lang')}</p> : null}
-        </div>
+        <CvTitleCard
+          label={t('journey.role_on_cv')}
+          title={says}
+          cv={cv}
+          hint={job && !typed && !ask ? hintFor(job) : undefined}
+          swapLabel={instead ? t('journey.role_swap', { text: instead }) : undefined}
+          onSwap={instead ? () => onTyped(!typed) : undefined}
+          clearLabel={!text ? t('journey.role_clear_search') : undefined}
+          onClear={!text ? onClear : undefined}
+          note={typed && ui !== cv ? t('journey.role_picked_other_lang') : undefined}
+        />
       ) : null}
 
       {/* R-40: French feminine / masculine title form picker. */}
