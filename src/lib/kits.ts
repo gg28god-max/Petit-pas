@@ -322,22 +322,6 @@ export function kitCanDoGroups(
   return [...sorted, ...bonus];
 }
 
-/** True when S2.4b, S2.4e, or S2.4c has an active specialty or upstream signal that ranked a #1 group worth auto-opening. */
-export function hasAdaptiveTopGroup(
-  exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined,
-  step: 'tools' | 'topics' | 'canDo',
-  signals?: CascadeSignals,
-): boolean {
-  if (specialtyOf(exp) || alsoSpecialties(exp).length > 0) return true;
-  if (step === 'topics') return toolBoostedTopics(signals?.toolPicks).length > 0;
-  if (step === 'canDo') {
-    const hasToolHit = (signals?.toolPicks ?? []).some((id) => Boolean(TOOL_TO_CARDS[id]?.length));
-    const hasTopicHit = Boolean(signals?.knowledge?.length);
-    return hasToolHit || hasTopicHit;
-  }
-  return false;
-}
-
 /** S2.4d Personal skills ranked first: dynamically boosted by tapped S2.4c practical cards and S2.3b specialty cards, then kit defaults. */
 export function kitStrengths(exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined, canDoIds: readonly string[] = []): string[] {
   const kit = kitForRole(exp?.roleId);

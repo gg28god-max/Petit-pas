@@ -464,10 +464,20 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.4b$/);
     expect(await saved()).toMatchObject({ roleId: 'software-dev', focus: 'android' });
-    // With a track picked, its first group is already open.
-    await expect(page.getByRole('button', { name: /^Programming languages/ })).toHaveAttribute('aria-expanded', 'true');
+    // The track's own group comes first, and every group starts closed (R-77).
+    await expect(page.locator('main h2 button[aria-expanded]').first()).toContainText('Programming languages');
+    await expect(page.locator('main h2 button[aria-expanded="true"]')).toHaveCount(0);
+    await page.getByRole('button', { name: /^Programming languages/ }).click();
     await expect(page.locator('#step button[aria-pressed]').first()).toHaveText('Kotlin');
     await expect(page.getByText('Often in job ads')).toBeHidden();
+    // The same for the topics and for "What can you do", also after a pick that puts a group first.
+    await page.getByRole('button', { name: 'Kotlin', exact: true }).click();
+    for (const step of [/#S2\.4e$/, /#S2\.4c$/]) {
+      await page.getByRole('button', { name: step.source.includes('4e') ? 'Continue' : 'None of these' }).click();
+      await expect(page).toHaveURL(step);
+      await expect(page.locator('#step button[aria-expanded]:not([title])').first()).toBeVisible();
+      await expect(page.locator('#step button[aria-expanded="true"]')).toHaveCount(0);
+    }
   });
 
   test('a sales representative is found by a short name, and gets sales tools, topics and cards', async ({ page }) => {

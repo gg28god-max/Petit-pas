@@ -8,7 +8,7 @@ import { cardLine } from '@/lib/cv/line';
 import { experienceEntry, introText, toCvView } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
 import { nextRound } from '@/lib/journey/rounds';
-import { hasAdaptiveTopGroup, kitCanDoGroups, kitGroups, kitStrengths, knowledgeBacked, roleSpecialties, specialtyOf } from '@/lib/kits';
+import { kitCanDoGroups, kitGroups, kitStrengths, knowledgeBacked, roleSpecialties, specialtyOf } from '@/lib/kits';
 import { picksInFocus, suggestBest } from '@/lib/skills/best';
 import { signals } from '@/lib/skills/infer';
 import { defaultState, type CvState, type Experience } from '@/store/schema';
@@ -63,15 +63,6 @@ describe('Tier 1: multi-role specialties, cross-role hats, and topic backing', (
     expect(focus.indexOf('h.maze')).toBeLessThan(focus.indexOf('h.framer'));
     expect(focus.indexOf('h.framer')).toBeLessThan(focus.indexOf('h.react'));
     expect(suggestBest(s, 'tools')).toEqual(expect.arrayContaining(['h.maze', 'h.framer', 'h.react']));
-  });
-
-  it('auto-opens the top group only when a specialty or upstream signal adapted the order', () => {
-    const generalistDev = job({ roleId: 'software-dev' });
-    expect(hasAdaptiveTopGroup(generalistDev, 'tools')).toBe(false);
-    expect(hasAdaptiveTopGroup(generalistDev, 'topics', { toolPicks: [] })).toBe(false);
-    expect(hasAdaptiveTopGroup(generalistDev, 'topics', { toolPicks: ['h.kotlin'] })).toBe(true);
-    expect(hasAdaptiveTopGroup(generalistDev, 'canDo', { toolPicks: ['h.kotlin'], knowledge: [] })).toBe(true);
-    expect(hasAdaptiveTopGroup(job({ roleId: 'ux-designer', focus: 'ux-research' }), 'tools')).toBe(true);
   });
 });
 

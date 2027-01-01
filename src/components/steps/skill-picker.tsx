@@ -47,7 +47,6 @@ export function SkillPicker({
   groups: allGroups,
   inAds = [],
   elsewhere,
-  defaultOpen = -1,
   prefix,
   question,
   hint,
@@ -58,8 +57,6 @@ export function SkillPicker({
   inAds?: string[];
   /** Picks that belong to another job's screen: not shown here, and never touched. */
   elsewhere?: string[];
-  /** Index of a group to open initially when a specialty or upstream pick ranked a clear #1 match. */
-  defaultOpen?: number;
   /** Tools ("h.") get the search box. Topics ("k.") are a short list. */
   prefix: 'h.' | 'k.';
   question: string;
@@ -77,7 +74,8 @@ export function SkillPicker({
   const groups = allGroups.map((g) => ({ ...g, skills: [...inAds.filter((id) => g.skills.includes(id)), ...g.skills.filter((id) => !inAds.includes(id))] }));
   // Picked, but in no group here: found with the search box, or typed. Kept on screen when tapped off, so it can be tapped back.
   const [added, setAdded] = useState<string[]>(() => picked.filter((id) => id.startsWith(prefix) && !listed.includes(id) && !elsewhere?.includes(id)));
-  const [open, setOpen] = useState(defaultOpen >= 0 && defaultOpen < groups.length ? defaultOpen : -1);
+  // Every group starts closed (R-77): an open one filled the screen, and people missed the groups under it.
+  const [open, setOpen] = useState(-1);
   const reduce = useReducedMotionConfig();
 
   const name = (id: string) => {
