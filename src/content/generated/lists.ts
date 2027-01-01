@@ -3040,6 +3040,22 @@ export const checklist: Array<{ id: string; text: T; opens: string }> = [
     "opens": "Stage 2"
   },
   {
+    "id": "dates",
+    "text": {
+      "en": "Your job dates are complete",
+      "fr": "Les dates de vos emplois sont complètes"
+    },
+    "opens": "Step S2.4, for the first paid job with a start or an end missing. A year is enough. Only with a paid job"
+  },
+  {
+    "id": "links",
+    "text": {
+      "en": "A link to your work is there",
+      "fr": "Un lien vers votre travail est là"
+    },
+    "opens": "Step S2.3c. Only for a role of the UX or software kit"
+  },
+  {
     "id": "skills",
     "text": {
       "en": "At least 3 skills",

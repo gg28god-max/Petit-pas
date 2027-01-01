@@ -9,6 +9,7 @@ import type { ChipRow, Lang, Market } from '@/content/types';
 import { formatRange } from '@/lib/dates';
 import { visibleCards } from '@/lib/journey/engine';
 import { specialtyOf } from '@/lib/kits';
+import { cvLinks } from '@/lib/links';
 import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
 import { chosenSkills, skillById, skillOf } from '@/lib/skills/infer';
 import { frTypography } from '@/lib/typography';
@@ -38,6 +39,8 @@ export type CvView = {
   doc: string; // "CV", or "Resume" in English in the United States
   name: string;
   contactLine: string;
+  /** Portfolio, GitHub, LinkedIn (R-118), on their own line under the contact details. */
+  links: Array<{ id: string; text: string; href: string }>;
   sections: CvSection[];
   /** Every section in this CV's order with its heading, the empty ones included (for the CV map, R-79). */
   outline: Array<Pick<CvSection, 'id' | 'heading'>>;
@@ -190,6 +193,20 @@ function certLines(state: CvState, lang: Lang, market: Market): CvLine[] {
   });
 }
 
+const SENIOR_TITLE = /(^|[^\p{L}])(senior|s[ée]nior|sr|lead|principal)(?![\p{L}])/iu;
+const YEAR_OR_MORE = new Set(['y1to2', 'gt3']);
+
+/** One job, but a year or more of it: work goes above education (PRD 10.1). Someone still studying keeps their studies first. */
+function experienced(state: CvState, now = new Date()): boolean {
+  const exp = state.experiences[0];
+  if (!exp || exp.kind !== 'paid' || state.education.some((e) => e.status === 'studying')) return false;
+  if (YEAR_OR_MORE.has(state.profile.duration ?? '')) return true;
+  if (SENIOR_TITLE.test(`${exp.customTitle?.en ?? ''} ${exp.customTitle?.fr ?? ''}`)) return true;
+  const end = exp.current ? { year: now.getFullYear(), month: now.getMonth() + 1 } : exp.end;
+  if (!exp.start || !end) return false;
+  return (end.year - exp.start.year) * 12 + (end.month ?? 1) - (exp.start.month ?? 1) >= 12;
+}
+
 export function toCvView(state: CvState, lang: Lang, market: Market, withHidden = false): CvView {
   const heading = (key: string) => word(key, lang, market);
   const section = (id: SectionId, key: string, entries: CvEntry[] = [], lines: CvLine[] = []): CvSection => ({ id, heading: heading(key), entries, lines });
@@ -207,7 +224,7 @@ export function toCvView(state: CvState, lang: Lang, market: Market, withHidden 
   const other = byKind('other');
   const edu = educationEntries(state, lang, market);
   const intro = introText(state, lang, market);
-  const eduFirst = work.length === 0 || state.experiences.length < 2;
+  const eduFirst = work.length === 0 || (state.experiences.length < 2 && !experienced(state));
 
   const order: SectionId[] = eduFirst
     ? ['profile', 'education', 'work', 'volunteer', 'other', 'skills', 'languages', 'certs']
@@ -233,6 +250,7 @@ export function toCvView(state: CvState, lang: Lang, market: Market, withHidden 
     paper: inNorthAmerica(market) ? 'LETTER' : 'A4',
     name: c.name.trim(),
     contactLine: [c.city, c.phone, c.email].map((x) => x.trim()).filter(Boolean).join(' | '),
+    links: cvLinks(state),
     sections,
     outline: order.map((id) => ({ id, heading: all[id].heading })),
     empty: !c.name.trim() && sections.length === 0,
@@ -244,6 +262,7 @@ export function toPlainText(view: CvView): string {
   const out: string[] = [];
   if (view.name) out.push(view.name.toLocaleUpperCase(view.lang));
   if (view.contactLine) out.push(view.contactLine);
+  if (view.links.length) out.push(view.links.map((l) => l.text).join(' | '));
   for (const s of view.sections) {
     out.push('', s.heading.toLocaleUpperCase(view.lang));
     for (const line of s.lines) out.push(line.text);

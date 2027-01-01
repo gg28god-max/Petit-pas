@@ -2,7 +2,7 @@ import { orderedCards } from '@/lib/cards';
 import { cards, decks, worldCards } from '@/content/generated/decks';
 import { catalogRoleById } from '@/content/roles';
 import type { DeckId, Scene } from '@/content/types';
-import { alsoSpecialties, kitCanDoCardIds, kitForRole, specialtyOf } from '@/lib/kits';
+import { alsoSpecialties, kitCanDoCardIds, kitForRole, outOfTrack, specialtyOf } from '@/lib/kits';
 import type { Experience } from '@/store/schema';
 import { pickedWorlds, WORLD_DECKS } from './worlds';
 
@@ -104,6 +104,10 @@ function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canD
   return [...new Set([...picked, ...spec, ...also, ...kit.cards])];
 }
 
+/** Everyday tasks that don't belong in an office job on a computer: stock, and keys or cash. */
+const NOT_AT_A_DESK = new Set(['U04', 'U08']);
+const DESK_KITS = new Set(['ux', 'dev', 'qa', 'data', 'pm']);
+
 /** All cards for an experience in the order they will be shown. */
 export function fullQueue(exp: QueueInput): string[] {
   const [own, others] = worldGroups(exp);
@@ -122,7 +126,9 @@ export function fullQueue(exp: QueueInput): string[] {
   mixed.push(...universal.slice(u));
   const kit = kitForRole(exp.roleId);
   const usual = roleFirst([...new Set([...mixed, ...roleOnly(exp.roleId)])], exp.roleId, first.flat());
-  return [...new Set([...exp.stuck, ...(kit ? [...kitFirst(exp), ...kit.more, ...afterKit(usual, exp.roleId)] : usual)])];
+  if (!kit) return [...new Set([...exp.stuck, ...usual])];
+  const fits = (id: string) => exp.canDo?.includes(id) || !(outOfTrack({ ...exp, alsoFocus: exp.alsoFocus ?? [] }, id) || (DESK_KITS.has(kit.id) && NOT_AT_A_DESK.has(id)));
+  return [...new Set([...exp.stuck, ...[...kitFirst(exp), ...kit.more, ...afterKit(usual, exp.roleId)].filter(fits)])];
 }
 
 /** After a kit: cards sharing a hands-on skill with the role, then everyday cards, then the rest of the place's cards. */

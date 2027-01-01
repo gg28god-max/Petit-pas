@@ -1,6 +1,6 @@
 // The PDF (SDD section 12.1, R-52 to R-57): real, selectable text from @react-pdf/renderer.
 // Never a screenshot. This file is loaded on demand, so the first page load never pays for it.
-import { Document, Font, Page, pdf, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, Font, Link, Page, pdf, StyleSheet, Text, View } from '@react-pdf/renderer';
 import type { CvView } from './view';
 
 const INK = '#2B2140';
@@ -31,6 +31,8 @@ const s = StyleSheet.create({
   page: { paddingVertical: 54, paddingHorizontal: 54, fontFamily: 'Inter', fontSize: 10.5, color: INK, fontFeatureSettings: { liga: false, clig: false } },
   name: { fontSize: 22, fontWeight: 600, marginBottom: 4 },
   contact: { fontSize: 10, color: MUTED },
+  links: { fontSize: 10, color: MUTED, marginTop: 2 },
+  link: { color: MUTED, textDecoration: 'none' },
   heading: { fontSize: 13, fontWeight: 600, marginTop: 14, paddingBottom: 3, marginBottom: 6, borderBottomWidth: 0.75, borderBottomColor: RULE },
   entry: { marginBottom: 8 },
   title: { fontSize: 11, fontWeight: 600 },
@@ -55,6 +57,18 @@ function CvDocument({ view, onPages }: { view: CvView; onPages: (n: number) => v
         {/* Contact details sit in the page body, never in a header or footer (R-52). */}
         {view.name ? <Text style={s.name}>{view.name}</Text> : null}
         {view.contactLine ? <Text style={s.contact}>{view.contactLine}</Text> : null}
+        {view.links.length ? (
+          <Text style={s.links}>
+            {view.links.map((l, i) => (
+              <Text key={l.id}>
+                {i > 0 ? ' | ' : ''}
+                <Link src={l.href} style={s.link}>
+                  {l.text}
+                </Link>
+              </Text>
+            ))}
+          </Text>
+        ) : null}
         {view.sections.map((section) => {
           const items = [
             ...section.lines.map((line) => (

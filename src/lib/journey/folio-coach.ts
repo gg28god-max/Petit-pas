@@ -152,6 +152,13 @@ const TIPS: Record<StepKind, TipEntry> = {
       fr: 'Que vous ayez touché un peu à tout, travaillé dans une spécialité ou combiné deux domaines, choisissez ce qui vous ressemble : nous mettrons vos outils et tâches en premier.',
     },
   },
+  links: {
+    sketch: 'magnifier',
+    tip: {
+      en: 'One good link is enough. Open it in a private window first, to check that other people can see it.',
+      fr: 'Un seul bon lien suffit. Ouvrez-le d’abord en navigation privée, pour vérifier que les autres peuvent le voir.',
+    },
+  },
   roleAfter: {
     sketch: 'magnifier',
     tip: {

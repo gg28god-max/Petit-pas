@@ -440,9 +440,12 @@ test.describe('role kits (R-76)', () => {
     await expect(page.locator('[data-title-pick]')).toHaveText('DevOps engineer');
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.3c$/); // links to their work (R-118)
+    await page.getByRole('button', { name: 'Skip for now' }).click();
     await expect(page).toHaveURL(/#S2\.4$/);
     expect(await saved()).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'DevOps engineer' } });
     // Back shows both answers. "None of these" is an answer too, and it stays.
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(field).toHaveValue('DevOps engineer');
@@ -461,6 +464,10 @@ test.describe('role kits (R-76)', () => {
     await expect(page).toHaveURL(/#S2\.3b$/);
     await expect(page.getByRole('button', { name: /^Android developer/ })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Continue' }).click();
+    // Links to their work (R-118): GitHub first for a developer.
+    await expect(page).toHaveURL(/#S2\.3c$/);
+    await expect(page.locator('#step input').first()).toHaveAttribute('placeholder', 'github.com/aminadiallo');
+    await page.getByRole('button', { name: 'Skip for now' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.4b$/);
     expect(await saved()).toMatchObject({ roleId: 'software-dev', focus: 'android' });

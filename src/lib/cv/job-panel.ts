@@ -69,7 +69,7 @@ export type JobPanel = {
 };
 
 /** The questions about one job. */
-export const JOB_STEPS: ReadonlySet<StepKind> = new Set(['kind', 'world', 'role', 'roleFocus', 'placeDates', 'pickTools', 'pickTopics', 'bestTools', 'bestTopics', 'pickCan', 'pickStrong', 'sort', 'roleAfter', 'levelUp', 'flip', 'another']);
+export const JOB_STEPS: ReadonlySet<StepKind> = new Set(['kind', 'world', 'role', 'roleFocus', 'links', 'placeDates', 'pickTools', 'pickTopics', 'bestTools', 'bestTopics', 'pickCan', 'pickStrong', 'sort', 'roleAfter', 'levelUp', 'flip', 'another']);
 
 const LINES = 4;
 const LEADS = 3;
@@ -93,8 +93,8 @@ const SPOTS: Partial<Record<StepKind, Spot>> = {
 };
 
 /** While the job title and the place are asked, the panel says which tasks they lead to. */
-const LEADING = new Set<StepKind>(['world', 'role', 'roleFocus', 'placeDates']);
-const BEFORE_WHERE = new Set<StepKind>(['kind', 'world', 'role', 'roleFocus']);
+const LEADING = new Set<StepKind>(['world', 'role', 'roleFocus', 'links', 'placeDates']);
+const BEFORE_WHERE = new Set<StepKind>(['kind', 'world', 'role', 'roleFocus', 'links']);
 
 const LINE_HERE: Partial<Record<StepKind, SkillLine['id']>> = {
   pickTools: 'tools',

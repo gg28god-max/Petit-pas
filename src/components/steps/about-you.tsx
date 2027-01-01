@@ -6,6 +6,7 @@ import { Flag, languageFlag } from '@/components/icons/flag';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { useMarketT } from '@/i18n/use-market-t';
+import { cleanLink, linkFields, type LinkId } from '@/lib/links';
 import { looksLikeInsuranceNumber, looksPlayfulEmail } from '@/lib/text-checks';
 import { MARKETS } from '@/components/icons/markets';
 import { ChoiceButton, ChoiceList, TextField, Tip } from './parts';
@@ -120,6 +121,38 @@ export function ContactStep({ entry, state, nav, frame }: StepProps) {
       />
       {sin ? <Tip>{t('notices.sin_warning')}</Tip> : null}
       {playful ? <Tip>{t('journey.email_tip')}</Tip> : null}
+    </StepFrame>
+  );
+}
+
+const LINK_LABEL = { site: 'journey.link_site', github: 'journey.link_github', linkedin: 'journey.link_linkedin' } as const;
+const LINK_EXAMPLE: Record<LinkId, string> = { site: 'aminadiallo.com', github: 'github.com/aminadiallo', linkedin: 'linkedin.com/in/aminadiallo' };
+
+/** S2.3c: links to the person's work, for design and software roles (R-118). Nothing is opened or checked online. */
+export function LinksStep({ state, nav, frame }: StepProps) {
+  const t = useMarketT();
+  const fields = linkFields(state);
+  const [values, setValues] = useState<Partial<Record<LinkId, string>>>(state.contact.links ?? {});
+  const filled = fields.some((id) => values[id]?.trim());
+  const had = fields.some((id) => state.contact.links?.[id]);
+  const save = () =>
+    nav.finish((d) => {
+      d.contact.links = { ...d.contact.links, ...Object.fromEntries(fields.map((id) => [id, cleanLink(id, values[id] ?? '')])) };
+    });
+  return (
+    <StepFrame {...frame} question={t('questions.S2_3c')} hint={t('journey.links_hint')} mood="thinking" onContinue={save} continueDisabled={!filled && !had}>
+      {fields.map((id, i) => (
+        <TextField
+          key={id}
+          typeHere={i === 0}
+          label={t(LINK_LABEL[id])}
+          value={values[id] ?? ''}
+          onChange={(v) => setValues((old) => ({ ...old, [id]: v }))}
+          placeholder={LINK_EXAMPLE[id]}
+          inputMode="url"
+          onEnter={filled ? save : undefined}
+        />
+      ))}
     </StepFrame>
   );
 }

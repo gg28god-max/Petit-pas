@@ -135,7 +135,7 @@ export function PaperSnippet({
   done,
 }: PaperSnippetProps) {
   const reduce = useReducedMotionConfig() ?? false;
-  const pipCount = Math.min(Math.max(totalSlots, 1), 3);
+  const pipCount = Math.min(Math.max(totalSlots, 1), 4);
 
   return (
     <motion.div

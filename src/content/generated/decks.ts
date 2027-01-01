@@ -155,6 +155,104 @@ export const rows: Record<string, ChipRow> = {
       }
     ]
   },
+  "task.result": {
+    "id": "task.result",
+    "question": {
+      "en": "What got better?",
+      "fr": "Qu’est-ce que ça a donné ?"
+    },
+    "chips": [
+      {
+        "id": "time",
+        "en": "saving the team time",
+        "fr": "ce qui a fait gagner du temps à l’équipe",
+        "skills": [],
+        "label": {
+          "en": "It saved time",
+          "fr": "On a gagné du temps"
+        },
+        "formsEn": {
+          "n": "saving the team about {n} hours a week"
+        },
+        "formsFr": {
+          "n": "ce qui a fait gagner environ {n} heures par semaine à l’équipe"
+        }
+      },
+      {
+        "id": "errors",
+        "en": "reducing errors",
+        "fr": "ce qui a réduit les erreurs",
+        "skills": [],
+        "label": {
+          "en": "Fewer errors",
+          "fr": "Moins d’erreurs"
+        },
+        "formsEn": {
+          "n": "reducing errors by about {n}%"
+        },
+        "formsFr": {
+          "n": "ce qui a réduit les erreurs d’environ {n} %"
+        }
+      },
+      {
+        "id": "easier",
+        "en": "making the product easier to use",
+        "fr": "ce qui a facilité l’utilisation",
+        "skills": [],
+        "label": {
+          "en": "Easier to use",
+          "fr": "Plus facile à utiliser"
+        },
+        "formsEn": {
+          "n": "making it easier to use for about {n} people"
+        },
+        "formsFr": {
+          "n": "ce qui a facilité l’utilisation pour environ {n} personnes"
+        }
+      },
+      {
+        "id": "sooner",
+        "en": "helping the team deliver sooner",
+        "fr": "ce qui a aidé l’équipe à livrer plus tôt",
+        "skills": [],
+        "label": {
+          "en": "We delivered sooner",
+          "fr": "On a livré plus tôt"
+        },
+        "formsEn": {
+          "n": "helping the team deliver about {n} days sooner"
+        },
+        "formsFr": {
+          "n": "ce qui a aidé l’équipe à livrer environ {n} jours plus tôt"
+        }
+      },
+      {
+        "id": "support",
+        "en": "reducing support requests",
+        "fr": {
+          "CA": "ce qui a réduit les demandes de soutien",
+          "FR": "ce qui a réduit les demandes de support"
+        },
+        "skills": [],
+        "label": {
+          "en": "Fewer support requests",
+          "fr": {
+            "CA": "Moins de demandes de soutien",
+            "FR": "Moins de demandes de support"
+          }
+        },
+        "formsEn": {
+          "n": "reducing support requests by about {n}%"
+        },
+        "formsFr": {
+          "n": {
+            "CA": "ce qui a réduit les demandes de soutien d’environ {n} %",
+            "FR": "ce qui a réduit les demandes de support d’environ {n} %"
+          }
+        }
+      }
+    ]
+  },
   "perDay": {
     "id": "perDay",
     "question": {
@@ -5386,7 +5484,7 @@ export const rows: Record<string, ChipRow> = {
       {
         "id": "versions",
         "en": "across Android versions",
-        "fr": "sur plusieurs versions d’Android",
+        "fr": "sur diverses versions d’Android",
         "skills": []
       }
     ]
@@ -5413,7 +5511,7 @@ export const rows: Record<string, ChipRow> = {
       {
         "id": "crash",
         "en": "checking crash logs before release",
-        "fr": "en vérifiant les journaux de plantage avant publication",
+        "fr": "en vérifiant les journaux de plantage",
         "skills": []
       }
     ]
@@ -10234,12 +10332,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Sketched",
       "present": "Sketch",
-      "rest": "{UX1.what|screen layouts}[ {UX1.how}] before development"
+      "rest": "{UX1.what|screen layouts}[ {UX1.how}] before development[, {task.result}]"
     },
-    "fr": "Esquisse {UX1.what|d’écrans}[ {UX1.how}] avant le développement",
+    "fr": "Esquisse {UX1.what|d’écrans}[ {UX1.how}] avant le développement[, {task.result}]",
     "rows": [
       "UX1.what",
-      "UX1.how"
+      "UX1.how",
+      "task.result"
     ],
     "skills": [
       "h.wireframing",
@@ -10257,12 +10356,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Built",
       "present": "Build",
-      "rest": "clickable prototypes[ of {ux.product}][ {UX2.how}] to test ideas"
+      "rest": "clickable prototypes[ of {ux.product}][ {UX2.how}] to test ideas[, {task.result}]"
     },
-    "fr": "Création de prototypes cliquables[ {ux.product}][ {UX2.how}] pour tester des idées",
+    "fr": "Création de prototypes cliquables[ {ux.product}][ {UX2.how}] pour tester des idées[, {task.result}]",
     "rows": [
       "ux.product",
-      "UX2.how"
+      "UX2.how",
+      "task.result"
     ],
     "skills": [
       "h.prototyping",
@@ -10279,16 +10379,17 @@ export const cards: Card[] = [
     "en": {
       "past": "Gathered",
       "present": "Gather",
-      "rest": "feedback on how people use {ux.product|a product}[ {UX3.how}][ ({UX3.size})]"
+      "rest": "feedback on how people use {ux.product|a product}[ {UX3.how}][ ({UX3.size})][, {task.result}]"
     },
     "fr": {
-      "CA": "Collecte de commentaires sur l’utilisation {ux.product|d’un produit}[ {UX3.how}][ ({UX3.size})]",
-      "FR": "Collecte de retours sur l’utilisation {ux.product|d’un produit}[ {UX3.how}][ ({UX3.size})]"
+      "CA": "Collecte de commentaires sur l’utilisation {ux.product|d’un produit}[ {UX3.how}][ ({UX3.size})][, {task.result}]",
+      "FR": "Collecte de retours sur l’utilisation {ux.product|d’un produit}[ {UX3.how}][ ({UX3.size})][, {task.result}]"
     },
     "rows": [
       "ux.product",
       "UX3.how",
-      "UX3.size"
+      "UX3.size",
+      "task.result"
     ],
     "skills": [
       "h.usability-testing",
@@ -10307,12 +10408,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Kept",
       "present": "Keep",
-      "rest": "a consistent visual style across {UX4.where|screens}[ {UX4.how}]"
+      "rest": "a consistent visual style across {UX4.where|screens}[ {UX4.how}][, {task.result}]"
     },
-    "fr": "Maintien d’un style visuel cohérent {UX4.where|d’un écran à l’autre}[ {UX4.how}]",
+    "fr": "Maintien d’un style visuel cohérent {UX4.where|d’un écran à l’autre}[ {UX4.how}][, {task.result}]",
     "rows": [
       "UX4.where",
-      "UX4.how"
+      "UX4.how",
+      "task.result"
     ],
     "skills": [
       "h.ui-design",
@@ -10359,15 +10461,16 @@ export const cards: Card[] = [
     "en": {
       "past": "Conducted",
       "present": "Conduct",
-      "rest": "user interviews[ for {ux.product}][ ({UX3.size})]"
+      "rest": "user interviews[ for {ux.product}][ ({UX3.size})][, {task.result}]"
     },
     "fr": {
-      "CA": "Réalisation d’entrevues utilisateurs[ {ux.product}][ ({UX3.size})]",
-      "FR": "Réalisation d’entretiens utilisateurs[ {ux.product}][ ({UX3.size})]"
+      "CA": "Réalisation d’entrevues utilisateurs[ {ux.product}][ ({UX3.size})][, {task.result}]",
+      "FR": "Réalisation d’entretiens utilisateurs[ {ux.product}][ ({UX3.size})][, {task.result}]"
     },
     "rows": [
       "ux.product",
-      "UX3.size"
+      "UX3.size",
+      "task.result"
     ],
     "skills": [
       "h.user-research",
@@ -10385,12 +10488,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Organized",
       "present": "Organize",
-      "rest": "{UX7.what|menus and user flows}[ for {ux.product}]"
+      "rest": "{UX7.what|menus and user flows}[ for {ux.product}][, {task.result}]"
     },
-    "fr": "Organisation {UX7.what|des menus et des parcours}[ {ux.product}]",
+    "fr": "Organisation {UX7.what|des menus et des parcours}[ {ux.product}][, {task.result}]",
     "rows": [
       "UX7.what",
-      "ux.product"
+      "ux.product",
+      "task.result"
     ],
     "skills": [
       "h.info-architecture",
@@ -10407,12 +10511,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Built",
       "present": "Build",
-      "rest": "{UX8.what|reusable UI components}[ {UX1.how}]"
+      "rest": "{UX8.what|reusable UI components}[ {UX1.how}][, {task.result}]"
     },
-    "fr": "Création {UX8.what|de composants d’interface réutilisables}[ {UX1.how}]",
+    "fr": "Création {UX8.what|de composants d’interface réutilisables}[ {UX1.how}][, {task.result}]",
     "rows": [
       "UX8.what",
-      "UX1.how"
+      "UX1.how",
+      "task.result"
     ],
     "skills": [
       "h.design-systems",
@@ -10430,12 +10535,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Checked",
       "present": "Check",
-      "rest": "{UX9.what|contrast and accessibility}[ on {ux.product}]"
+      "rest": "{UX9.what|contrast and accessibility}[ on {ux.product}][, {task.result}]"
     },
-    "fr": "Vérification {UX9.what|du contraste et de l’accessibilité}[ {ux.product}]",
+    "fr": "Vérification {UX9.what|du contraste et de l’accessibilité}[ {ux.product}][, {task.result}]",
     "rows": [
       "UX9.what",
-      "ux.product"
+      "ux.product",
+      "task.result"
     ],
     "skills": [
       "h.accessibility-design",
@@ -10452,12 +10558,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Prepared",
       "present": "Prepare",
-      "rest": "design specs and handoff notes[ for {ux.product}][ {UX1.how}]"
+      "rest": "design specs and handoff notes[ for {ux.product}][ {UX1.how}][, {task.result}]"
     },
-    "fr": "Préparation de spécifications et de notes de transfert[ {ux.product}][ {UX1.how}]",
+    "fr": "Préparation de spécifications et de notes de transfert[ {ux.product}][ {UX1.how}][, {task.result}]",
     "rows": [
       "ux.product",
-      "UX1.how"
+      "UX1.how",
+      "task.result"
     ],
     "skills": [
       "h.dev-handoff",
@@ -10474,12 +10581,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Wrote",
       "present": "Write",
-      "rest": "{UX11.what|clear interface copy}[ for {ux.product}]"
+      "rest": "{UX11.what|clear interface copy}[ for {ux.product}][, {task.result}]"
     },
-    "fr": "Rédaction {UX11.what|de textes d’interface clairs}[ {ux.product}]",
+    "fr": "Rédaction {UX11.what|de textes d’interface clairs}[ {ux.product}][, {task.result}]",
     "rows": [
       "UX11.what",
-      "ux.product"
+      "ux.product",
+      "task.result"
     ],
     "skills": [
       "h.ux-writing",
@@ -10496,13 +10604,14 @@ export const cards: Card[] = [
     "en": {
       "past": "Built",
       "present": "Build",
-      "rest": "{DV1.what|working software features}[ {tool.code}][ for {DV1.for}]"
+      "rest": "{DV1.what|working software features}[ {tool.code}][ for {DV1.for}][, {task.result}]"
     },
-    "fr": "Développement {DV1.what|de fonctionnalités logicielles}[ {tool.code}][ pour {DV1.for}]",
+    "fr": "Développement {DV1.what|de fonctionnalités logicielles}[ {tool.code}][ pour {DV1.for}][, {task.result}]",
     "rows": [
       "DV1.what",
       "tool.code",
-      "DV1.for"
+      "DV1.for",
+      "task.result"
     ],
     "skills": [
       "h.software-dev",
@@ -10522,16 +10631,17 @@ export const cards: Card[] = [
     "en": {
       "past": "Found and fixed",
       "present": "Find and fix",
-      "rest": "bugs in {DV2.where|code}[ {DV2.how}][ {often}]"
+      "rest": "bugs in {DV2.where|code}[ {DV2.how}][ {often}][, {task.result}]"
     },
     "fr": {
-      "CA": "Recherche et correction de bogues[ {DV2.where}][ {DV2.how}][, {often}]",
-      "FR": "Recherche et correction de bugs[ {DV2.where}][ {DV2.how}][, {often}]"
+      "CA": "Recherche et correction de bogues[ {DV2.where}][ {DV2.how}][, {often}][, {task.result}]",
+      "FR": "Recherche et correction de bugs[ {DV2.where}][ {DV2.how}][, {often}][, {task.result}]"
     },
     "rows": [
       "DV2.where",
       "DV2.how",
-      "often"
+      "often",
+      "task.result"
     ],
     "skills": [
       "h.debugging",
@@ -10573,12 +10683,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Tracked and shared",
       "present": "Track and share",
-      "rest": "code changes {DV4.tool|with version control}[ {team}]"
+      "rest": "code changes {DV4.tool|with version control}[ {team}][, {task.result}]"
     },
-    "fr": "Suivi et partage des versions du code[ {DV4.tool}][, {team}]",
+    "fr": "Suivi et partage des versions du code[ {DV4.tool}][, {team}][, {task.result}]",
     "rows": [
       "DV4.tool",
-      "team"
+      "team",
+      "task.result"
     ],
     "skills": [
       "h.version-control",
@@ -10595,12 +10706,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Checked",
       "present": "Check",
-      "rest": "pages {tech.screens|on different screen sizes}[ {DV5.when}]"
+      "rest": "pages {tech.screens|on different screen sizes}[ {DV5.when}][, {task.result}]"
     },
-    "fr": "Vérification de l’affichage {tech.screens|sur différents écrans}[ {DV5.when}]",
+    "fr": "Vérification de l’affichage {tech.screens|sur différents écrans}[ {DV5.when}][, {task.result}]",
     "rows": [
       "tech.screens",
-      "DV5.when"
+      "DV5.when",
+      "task.result"
     ],
     "skills": [
       "h.software-testing",
@@ -10617,12 +10729,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Connected",
       "present": "Connect",
-      "rest": "{DV6.what|apps to APIs and services}[ {DV6.how}]"
+      "rest": "{DV6.what|apps to APIs and services}[ {DV6.how}][, {task.result}]"
     },
-    "fr": "Connexion {DV6.what|d’applications à des API et des services}[ {DV6.how}]",
+    "fr": "Connexion {DV6.what|d’applications à des API et des services}[ {DV6.how}][, {task.result}]",
     "rows": [
       "DV6.what",
-      "DV6.how"
+      "DV6.how",
+      "task.result"
     ],
     "skills": [
       "h.api-dev",
@@ -10640,12 +10753,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Managed",
       "present": "Manage",
-      "rest": "data in {DV7.what|a database}[ {DV7.tool}]"
+      "rest": "data in {DV7.what|a database}[ {DV7.tool}][, {task.result}]"
     },
-    "fr": "Gestion de données {DV7.what|dans une base de données}[ {DV7.tool}]",
+    "fr": "Gestion de données {DV7.what|dans une base de données}[ {DV7.tool}][, {task.result}]",
     "rows": [
       "DV7.what",
-      "DV7.tool"
+      "DV7.tool",
+      "task.result"
     ],
     "skills": [
       "h.database-dev",
@@ -10663,12 +10777,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Wrote",
       "present": "Write",
-      "rest": "{DV8.what|automated tests}[ {DV8.when}]"
+      "rest": "{DV8.what|automated tests}[ {DV8.when}][, {task.result}]"
     },
-    "fr": "Écriture {DV8.what|de tests automatisés}[ {DV8.when}]",
+    "fr": "Écriture {DV8.what|de tests automatisés}[ {DV8.when}][, {task.result}]",
     "rows": [
       "DV8.what",
-      "DV8.when"
+      "DV8.when",
+      "task.result"
     ],
     "skills": [
       "h.automated-testing",
@@ -10686,12 +10801,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Reviewed",
       "present": "Review",
-      "rest": "teammates’ code[ {DV9.focus}][ {often}]"
+      "rest": "teammates’ code[ {DV9.focus}][ {often}][, {task.result}]"
     },
-    "fr": "Revue de code de collègues[ {DV9.focus}][, {often}]",
+    "fr": "Revue de code de collègues[ {DV9.focus}][, {often}][, {task.result}]",
     "rows": [
       "DV9.focus",
-      "often"
+      "often",
+      "task.result"
     ],
     "skills": [
       "h.code-review",
@@ -10709,12 +10825,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Deployed",
       "present": "Deploy",
-      "rest": "{DV10.what|updates and apps}[ {DV10.how}]"
+      "rest": "{DV10.what|updates and apps}[ {DV10.how}][, {task.result}]"
     },
-    "fr": "Déploiement {DV10.what|d’applications et de mises à jour}[ {DV10.how}]",
+    "fr": "Déploiement {DV10.what|d’applications et de mises à jour}[ {DV10.how}][, {task.result}]",
     "rows": [
       "DV10.what",
-      "DV10.how"
+      "DV10.how",
+      "task.result"
     ],
     "skills": [
       "h.deployment",
@@ -10731,12 +10848,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Built",
       "present": "Build",
-      "rest": "Android screens[ {AD1.how}][ for {AD1.what}]"
+      "rest": "Android screens[ {AD1.how}][ for {AD1.what}][, {task.result}]"
     },
-    "fr": "Création d’écrans Android[ {AD1.how}][ {AD1.what}]",
+    "fr": "Création d’écrans Android[ {AD1.how}][ {AD1.what}][, {task.result}]",
     "rows": [
       "AD1.how",
-      "AD1.what"
+      "AD1.what",
+      "task.result"
     ],
     "skills": [
       "h.mobile-ui",
@@ -10754,12 +10872,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Managed",
       "present": "Manage",
-      "rest": "{AD2.what|Android navigation and app lifecycle}[ {AD2.how}]"
+      "rest": "{AD2.what|Android navigation and app lifecycle}[ {AD2.how}][, {task.result}]"
     },
-    "fr": "Gestion {AD2.what|de la navigation et du cycle de vie Android}[ {AD2.how}]",
+    "fr": "Gestion {AD2.what|de la navigation et du cycle de vie Android}[ {AD2.how}][, {task.result}]",
     "rows": [
       "AD2.what",
-      "AD2.how"
+      "AD2.how",
+      "task.result"
     ],
     "skills": [
       "h.android-dev",
@@ -10776,11 +10895,12 @@ export const cards: Card[] = [
     "en": {
       "past": "Stored",
       "present": "Store",
-      "rest": "Android app data locally[ {AD3.how}] for offline use"
+      "rest": "Android app data locally[ {AD3.how}] for offline use[, {task.result}]"
     },
-    "fr": "Stockage local de données Android[ {AD3.how}] pour un usage hors ligne",
+    "fr": "Stockage local de données Android[ {AD3.how}] pour un usage hors ligne[, {task.result}]",
     "rows": [
-      "AD3.how"
+      "AD3.how",
+      "task.result"
     ],
     "skills": [
       "h.offline-storage",
@@ -10798,12 +10918,13 @@ export const cards: Card[] = [
     "en": {
       "past": "Tested and packaged",
       "present": "Test and package",
-      "rest": "Android builds[ {AD4.where}][ {AD4.how}]"
+      "rest": "Android builds[ {AD4.where}][ {AD4.how}][, {task.result}]"
     },
-    "fr": "Test et préparation de versions Android[ {AD4.where}][ {AD4.how}]",
+    "fr": "Test et préparation de versions Android[ {AD4.where}][ {AD4.how}][, {task.result}]",
     "rows": [
       "AD4.where",
-      "AD4.how"
+      "AD4.how",
+      "task.result"
     ],
     "skills": [
       "h.play-store",

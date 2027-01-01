@@ -166,7 +166,9 @@ export function SkillListStep({ state, nav, frame, ui }: StepProps) {
   const say = useSay();
   const [pending] = useState(() => {
     const basics = state.tools.filter((x) => x.ladder === 'help' && !state.skills.some((s) => s.skillId === x.skillId)).map((x) => x.skillId);
-    return [...pendingSuggestions(state), ...basics];
+    // "Skip for now" on the ladder (S3.5): the tools picked are still here to tick, so none is lost.
+    const unrated = bestOf(state, 'tools').filter((id) => !state.tools.some((x) => x.skillId === id) && !state.skills.some((s) => s.skillId === id));
+    return [...new Set([...unrated, ...pendingSuggestions(state), ...basics])];
   });
   const groups = SKILL_TYPES.map((type) => ({ type, ids: pending.filter((id) => typeOfSkill(id) === type) })).filter((g) => g.ids.length > 0);
   const [picked] = useState(() => pickedWithoutExample(state).filter((id) => !pending.includes(id)));

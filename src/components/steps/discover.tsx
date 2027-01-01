@@ -8,6 +8,7 @@ import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { pickEn, pickFr } from '@/content/pick';
+import { RESULT_ROW, splitPick, withAmount } from '@/lib/pattern/amount';
 import type { Chip as ChipT, Lang, Market } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor, oneTimeRow } from '@/lib/cards';
@@ -25,6 +26,7 @@ import { frScreen } from '@/lib/typography';
 import type { CardAnswer, CvState, Experience } from '@/store/schema';
 import { expOf, kindSuffix } from './experience';
 import { PaperSnippet } from './paper-snippet';
+import { TextField } from './parts';
 import { useSay } from './say';
 import { useDraft } from './use-draft';
 import { SkillTicks, TickRow } from './skill-ticks';
@@ -204,6 +206,37 @@ const chipLabel = (chip: ChipT, ui: Lang, market: Market, say: (t: { en: string;
   return text.charAt(0).toLocaleUpperCase(ui) + text.slice(1);
 };
 
+const RESULT_QUESTION: Record<string, 'journey.result_time' | 'journey.result_errors' | 'journey.result_easier' | 'journey.result_sooner' | 'journey.result_support'> = {
+  time: 'journey.result_time',
+  errors: 'journey.result_errors',
+  easier: 'journey.result_easier',
+  sooner: 'journey.result_sooner',
+  support: 'journey.result_support',
+};
+
+/** A number for the result, if the person has one (R-118). A number that can't be right is left off the line. */
+function ResultAmount({ chipId, n, onChange, onEnter }: { chipId: string; n?: number; onChange: (pick: string) => void; onEnter: () => void }) {
+  const t = useMarketT();
+  const [typed, setTyped] = useState(n ? String(n) : '');
+  const label = RESULT_QUESTION[chipId];
+  if (!label) return null;
+  return (
+    <TextField
+      label={t(label)}
+      help={t('journey.result_help')}
+      inputMode="numeric"
+      autoComplete="off"
+      value={typed}
+      onChange={(value) => {
+        const digits = value.replace(/\D/g, '').slice(0, 7);
+        setTyped(digits);
+        onChange(withAmount(chipId, digits));
+      }}
+      onEnter={onEnter}
+    />
+  );
+}
+
 /** S2.6: level up, one row at a time, up to 3 chips per card (R-22). The line grows as chips are added. */
 export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }: StepProps) {
   const t = useMarketT();
@@ -223,10 +256,16 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   useDraft({ card: cardId });
   const picks = answer?.picks ?? {};
   const dynamicRows = rowsForState(state, picks);
-  const used = Object.values(picks).reduce((n, ids) => n + ids.length, 0);
-  const row = card ? dynamicRows[card.rows[rowIndex] ?? ''] : undefined;
+  // The result (R-118) comes on top of the 3 details, so it is asked even when they are all there.
+  const used = Object.entries(picks).reduce((n, [id, ids]) => n + (id === RESULT_ROW ? 0 : ids.length), 0);
+  const hasResult = card?.rows.includes(RESULT_ROW) ?? false;
+  const askable = (i: number) => card?.rows[i] === RESULT_ROW || used < MAX_CHIPS || Boolean(picks[card?.rows[i] ?? '']?.length);
+  const found = card ? card.rows.findIndex((_, i) => i >= rowIndex && askable(i)) : -1;
+  const rowAt = found === -1 ? rowIndex : found;
+  const row = card ? dynamicRows[card.rows[rowAt] ?? ''] : undefined;
+  const isResult = row?.id === RESULT_ROW;
   const budget = MAX_CHIPS - used + (row ? (picks[row.id]?.length ?? 0) : 0);
-  const cardDone = !row || (used >= MAX_CHIPS && !(row && picks[row.id]?.length));
+  const cardDone = !row || !askable(rowAt);
 
   const line = (lang: Lang) => (card ? cardLine(card, { lang, market, picks, present: exp?.current, rows: dynamicRows }) : '');
 
@@ -239,7 +278,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
 
   const nextRow = () => {
     setHoveredChipId(undefined);
-    const after = rowIndex + 1;
+    const after = rowAt + 1;
     if (!card || after >= card.rows.length) setUpgraded(true);
     setRowIndex(after);
   };
@@ -269,7 +308,8 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
     setPicks(row.id, [chip.id]);
     setLastLanded((prev) => ({ rowId: row.id, seq: prev.seq + 1 }));
     play('lineLands');
-    if (used + 1 - current.length >= MAX_CHIPS) setUpgraded(true);
+    if (isResult) return; // a number can be added first
+    if (!hasResult && used + 1 - current.length >= MAX_CHIPS) setUpgraded(true);
     nextRow();
   };
 
@@ -287,8 +327,10 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
     if (upgraded) {
       setUpgraded(false);
       setRowIndex(Math.max(0, (card?.rows.length ?? 1) - 1));
-    } else if (rowIndex > 0) {
-      setRowIndex(rowIndex - 1);
+    } else if (rowAt > 0) {
+      let before = rowAt - 1;
+      while (before > 0 && !askable(before)) before--;
+      setRowIndex(before);
     } else if (cardIndex > 0) {
       setCardIndex(cardIndex - 1);
       setRowIndex(0);
@@ -304,7 +346,8 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
     cardLineParts(card, { lang: cv, market, picks, present: exp?.current, rows: dynamicRows, activeRowId: !showDone ? row?.id : undefined, previewChipId });
   const parts = partsWith(!showDone ? hoveredChipId : undefined);
   const sizes = !showDone && row ? [partsWith(), ...row.chips.map((chip) => partsWith(chip.id))] : [];
-  const totalSlots = Math.min(card.rows.length, MAX_CHIPS);
+  const totalSlots = Math.min(card.rows.length - (hasResult ? 1 : 0), MAX_CHIPS) + (hasResult ? 1 : 0);
+  const result = isResult ? splitPick(picks[RESULT_ROW]?.[0] ?? '') : undefined;
   const filledSlots = card.rows.filter((rId) => (picks[rId]?.length ?? 0) > 0).length;
 
   return (
@@ -332,7 +375,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
           </Button>
         ) : undefined
       }
-      onContinue={showDone ? nextCard : row?.multi ? nextRow : undefined}
+      onContinue={showDone ? nextCard : row?.multi || result?.id ? nextRow : undefined}
       continueLabel={showDone ? t('journey.next_card') : undefined}
     >
       <PaperSnippet
@@ -351,7 +394,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       {!showDone && row ? (
         <div role="group" aria-label={say(row.question)} className="flex flex-wrap gap-2">
           {row.chips.map((chip) => {
-            const on = (picks[row.id] ?? []).includes(chip.id);
+            const on = (picks[row.id] ?? []).some((pick) => splitPick(pick).id === chip.id);
             const disabled = row.multi && !on && (picks[row.id]?.length ?? 0) >= budget;
             return (
               <Chip
@@ -373,6 +416,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
           })}
         </div>
       ) : null}
+      {!showDone && result?.id ? <ResultAmount key={`${cardId}:${result.id}`} chipId={result.id} n={result.n} onChange={(pick) => setPicks(RESULT_ROW, [pick])} onEnter={nextRow} /> : null}
     </StepFrame>
   );
 }

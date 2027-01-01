@@ -107,6 +107,7 @@ export function CvPreview({ state, view: given }: { state: CvState; view?: CvVie
     <article lang={view.langTag} aria-label={t('common.your_cv')} className="on-light flex flex-col gap-1 rounded-card bg-card p-6 text-sm leading-relaxed shadow-float sm:p-8">
       {view.name ? <h2 className="text-2xl font-semibold">{view.name}</h2> : <p className="text-lg font-semibold text-muted-foreground">{t('journey.example_name_line')}</p>}
       {view.contactLine ? <p className="text-muted-foreground">{view.contactLine}</p> : <p className="text-muted-foreground">{t('journey.example_contact')}</p>}
+      {view.links.length ? <p className="break-words text-muted-foreground">{view.links.map((l) => l.text).join(' | ')}</p> : null}
 
       {view.sections.length === 0 ? (
         <div className="mt-3 flex flex-col gap-2">

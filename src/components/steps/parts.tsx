@@ -251,7 +251,7 @@ export function TextField({
   help?: ReactNode;
   type?: 'text' | 'email' | 'tel';
   autoComplete?: string;
-  inputMode?: 'text' | 'email' | 'tel';
+  inputMode?: 'text' | 'email' | 'tel' | 'url' | 'numeric';
   onEnter?: () => void;
   lang?: string;
 }) {

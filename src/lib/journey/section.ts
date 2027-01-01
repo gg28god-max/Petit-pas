@@ -13,6 +13,7 @@ const CHUNK: Partial<Record<StepKind, Chunk>> = {
   world: 'job',
   role: 'job',
   roleFocus: 'job',
+  links: 'job',
   placeDates: 'job',
   pickTools: 'skills',
   pickTopics: 'skills',

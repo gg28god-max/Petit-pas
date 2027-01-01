@@ -9,7 +9,7 @@ import { CvMap } from '@/components/cv/cv-map';
 import { CvRail } from '@/components/cv/cv-rail';
 import { JobPanel, PanelSwitch, type PanelView } from '@/components/cv/job-panel';
 import { loadPdf } from '@/components/cv/download-panel';
-import { ContactStep, CvLangStep, MarketStep } from '@/components/steps/about-you';
+import { ContactStep, CvLangStep, LinksStep, MarketStep } from '@/components/steps/about-you';
 import { FoundSkillsStep, LevelUpStep, SortStep } from '@/components/steps/discover';
 import { AnotherStep, KindStep, PlaceDatesStep, RoleStep, WorldStep } from '@/components/steps/experience';
 import { RoleFocusStep } from '@/components/steps/role-focus';
@@ -64,6 +64,7 @@ const BODY: Record<StepKind, ComponentType<StepProps>> = {
   world: WorldStep,
   role: RoleStep,
   roleFocus: RoleFocusStep,
+  links: LinksStep,
   roleAfter: RoleStep,
   placeDates: PlaceDatesStep,
   pickTools: PickToolsStep,

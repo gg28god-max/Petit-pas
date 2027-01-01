@@ -18,6 +18,7 @@ export type CvWord = {
 export function cvWords(state: CvState, view: CvView): CvWord[] {
   const { name, city, phone, email } = state.contact;
   const words: CvWord[] = Object.entries({ name, city, phone, email }).map(([key, text]) => ({ part: 'contact', key, text: text.trim() }));
+  for (const link of view.links) words.push({ part: 'contact', key: link.id, text: link.text });
   for (const s of view.sections) {
     if (s.id === 'skills') {
       for (const id of chosenSkills(state)) {

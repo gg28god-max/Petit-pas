@@ -143,6 +143,18 @@ sharedSimpleRow('when · When? · Quand ?');
 sharedSimpleRow('team · Who with? · Avec qui ?');
 
 {
+  // Results (R-118): each chip has a second wording with a number, kept as the form "n".
+  const heading = "task.result · What got better? · Qu'est-ce que ça a donné ?";
+  sharedSimpleRow(heading);
+  for (const [chipId, , , enCell, frCell] of tables(block(`### ${heading}`))[0].rows) {
+    const chip = rows['task.result'].chips.find((c) => c.id === chipId);
+    if (!enCell?.includes('{n}') || !frCell?.includes('{n}')) fail('task.result', `chip ${chipId} has no {n}`);
+    chip.formsEn = { n: polish(enCell ?? '') };
+    chip.formsFr = { n: fr(frCell ?? '', `task.result ${chipId}`) };
+  }
+}
+
+{
   // perDay: named forms; v20 and v50 reuse the v10 forms with other numbers.
   const heading = 'perDay · How many a day? · Combien par jour ?';
   const { id, question } = rowQuestion(heading, heading);

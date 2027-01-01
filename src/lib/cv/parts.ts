@@ -32,6 +32,7 @@ export function partOf(state: CvState, { def, itemId }: Entry): PartId | null {
     case 1:
       return 'contact';
     case 2: {
+      if (def.kind === 'links') return 'contact';
       if (SKILL_STEPS.has(def.kind)) return 'skills';
       const kind = state.experiences.find((e) => e.id === itemId)?.kind;
       return kind ? KIND_PART[kind] : 'work';

@@ -1375,9 +1375,10 @@ export const kits: Kit[] = [
           "k.design-patterns"
         ],
         "cards": [
-          "AD1",
-          "AD2",
-          "AD3"
+          "DV1",
+          "DV6",
+          "DV8",
+          "DV10"
         ],
         "scenarios": [
           "TS3",

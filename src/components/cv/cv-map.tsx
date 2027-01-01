@@ -177,6 +177,7 @@ export function CvMap({ state, view, parts, brief = false, onOpen }: CvMapProps)
                 <div className="mt-0.5">
                   {view.name ? <p className="font-semibold break-words">{view.name}</p> : null}
                   {view.contactLine ? <p className="break-words text-muted-foreground">{view.contactLine}</p> : null}
+                  {view.links.length ? <p className="break-words text-muted-foreground">{view.links.map((l) => l.text).join(' | ')}</p> : null}
                 </div>
               ) : section ? (
                 <SectionBody section={section} view={view} meaningOf={meaningOf} brief={brief && !part.here} />

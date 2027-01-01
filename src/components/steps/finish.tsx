@@ -11,15 +11,19 @@ import { checklist } from '@/content/generated/lists';
 import { useRouter } from '@/i18n/navigation';
 import { useMarketT } from '@/i18n/use-market-t';
 import { toCvView } from '@/lib/cv/view';
-import { openStage } from '@/lib/journey/actions';
+import { changeAnswer, openStage } from '@/lib/journey/actions';
 import { visibleCards } from '@/lib/journey/engine';
 import type { Stage } from '@/lib/journey/steps';
+import { cvLinks, linksJob } from '@/lib/links';
 import { chosenSkills } from '@/lib/skills/infer';
 import { cn } from '@/lib/utils';
 import type { CvState } from '@/store/schema';
 import { useUi } from '@/store/ui-store';
 import { useSay } from './say';
 import type { StepProps } from './types';
+
+/** The first paid job with a start or an end missing. A year is enough, and a job still held needs no end. */
+const undatedJob = (state: CvState) => state.experiences.find((e) => e.kind === 'paid' && (!e.start || !(e.end || e.current)));
 
 /** Is each checklist item done? (bible section 15) */
 export function checks(state: CvState, pageCount: number | null): Record<string, boolean> {
@@ -28,6 +32,8 @@ export function checks(state: CvState, pageCount: number | null): Record<string,
   return {
     contact: Boolean(c.name.trim() && c.phone.trim() && c.email.trim()),
     experience: state.experiences.some((e) => visibleCards(e).length >= 2),
+    dates: !undatedJob(state),
+    links: cvLinks(state).length > 0,
     skills: chosenSkills(state).length >= 3,
     education: state.education.some((e) => e.levelId),
     pages: pageCount === null || pageCount <= 1,
@@ -59,7 +65,16 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** Opens one question about a job, then comes back here. */
+  const fixStep = (stepId: string, itemId: string | undefined) => {
+    if (!itemId) return;
+    nav.apply((d) => changeAnswer(d, stepId, itemId));
+    window.dispatchEvent(new CustomEvent(STEP_CHANGE, { detail: { push: true } }));
+  };
+
   const fix = (opens: string) => {
+    if (opens.startsWith('Step S2.4')) return fixStep('S2.4', undatedJob(state)?.id);
+    if (opens.startsWith('Step S2.3c')) return fixStep('S2.3c', state.experiences[linksJob(state)]?.id);
     const stage = opens.match(/Stage (\d)/)?.[1];
     if (stage) {
       nav.apply((d) => openStage(d, Number(stage) as Stage));
@@ -73,6 +88,8 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
         {checklist.map((item) => {
           const isSpelling = item.id === 'spelling';
           if (isSpelling && !spelling.typed) return null; // nothing typed, nothing to check
+          if (item.id === 'dates' && !state.experiences.some((e) => e.kind === 'paid')) return null;
+          if (item.id === 'links' && linksJob(state) === -1) return null;
           const ok = done[item.id as keyof typeof done] || okay.includes(item.id);
           return (
             <li

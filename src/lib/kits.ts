@@ -252,6 +252,12 @@ export function kitCanDoCardIds(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | 
   return [...new Set([...kit.cards, ...kit.more, ...crossPillars(exp).flatMap((g) => g.cards)])];
 }
 
+/** Tasks written for one platform: only for the tracks that name them. An iOS or back-end developer never built "Android screens". */
+const PLATFORM_CARDS: ReadonlySet<string> = new Set(kits.flatMap((k) => k.canDoGroups?.find((g) => g.name.en === 'Android apps')?.cards ?? []));
+
+export const outOfTrack = (exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined, cardId: string): boolean =>
+  PLATFORM_CARDS.has(cardId) && ![specialtyOf(exp), ...alsoSpecialties(exp)].some((x) => x?.cards?.includes(cardId) || x?.id === 'mobile');
+
 export type CascadeSignals = {
   toolPicks?: readonly string[];
   knowledge?: readonly string[];
@@ -286,7 +292,8 @@ export function kitCanDoGroups(
   signals?: CascadeSignals,
 ): CanDoGroup[] {
   const kit = kitForRole(exp?.roleId);
-  const groups = kit?.canDoGroups ?? [];
+  // With a track picked, groups of another platform are left out. An all-around developer can still open them.
+  const groups = (kit?.canDoGroups ?? []).filter((g) => !specialtyOf(exp) || !g.cards.every((id) => outOfTrack(exp, id)));
   const bonus = crossPillars(exp);
   const primary = specialtyOf(exp)?.cards ?? [];
   const secondary = alsoSpecialties(exp).flatMap((x) => x.cards ?? []).filter((id) => !primary.includes(id));

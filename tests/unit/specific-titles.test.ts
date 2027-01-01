@@ -88,7 +88,8 @@ describe('specialties (R-115)', () => {
     const androidQueue = fullQueue(s.experiences[0]!);
     const devQueue = fullQueue(job({ roleId: 'software-dev' }));
     expect(androidQueue.slice(0, 4)).toEqual(['AD1', 'AD2', 'AD3', 'AD4']);
-    expect([...androidQueue].sort()).toEqual([...devQueue].sort());
+    // Android's own tasks are only for Android and mobile (R-118).
+    expect([...androidQueue].sort()).toEqual([...devQueue, 'AD1', 'AD2', 'AD3', 'AD4'].sort());
   });
 
   it('come first in "Suggest for me"', () => {
@@ -118,8 +119,8 @@ describe('specialties (R-115)', () => {
     const devSteps = timeline(person(job({ roleId: 'software-dev' }))).map((e) => e.def.id);
     const uxSteps = timeline(person(job({ roleId: 'ux-designer' }))).map((e) => e.def.id);
     const baristaSteps = timeline(person(job({ roleId: 'barista' }))).map((e) => e.def.id);
-    expect(devSteps.slice(devSteps.indexOf('S2.3'), devSteps.indexOf('S2.3') + 3)).toEqual(['S2.3', 'S2.3b', 'S2.4']);
-    expect(uxSteps.slice(uxSteps.indexOf('S2.3'), uxSteps.indexOf('S2.3') + 3)).toEqual(['S2.3', 'S2.3b', 'S2.4']);
+    expect(devSteps.slice(devSteps.indexOf('S2.3'), devSteps.indexOf('S2.3') + 4)).toEqual(['S2.3', 'S2.3b', 'S2.3c', 'S2.4']);
+    expect(uxSteps.slice(uxSteps.indexOf('S2.3'), uxSteps.indexOf('S2.3') + 4)).toEqual(['S2.3', 'S2.3b', 'S2.3c', 'S2.4']);
     expect(baristaSteps).not.toContain('S2.3b');
 
     // T-shaped Android developer who also does Back-end and UI/UX design.

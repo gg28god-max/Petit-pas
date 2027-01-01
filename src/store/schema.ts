@@ -97,7 +97,15 @@ export type Progress = z.infer<typeof Progress>;
 export const CvState = z.object({
   schemaVersion: z.literal(1),
   settings: Settings,
-  contact: z.object({ name: z.string(), city: z.string(), phone: z.string(), email: z.string() }).default({ name: '', city: '', phone: '', email: '' }),
+  contact: z
+    .object({
+      name: z.string(),
+      city: z.string(),
+      phone: z.string(),
+      email: z.string(),
+      links: z.object({ site: z.string(), github: z.string(), linkedin: z.string() }).partial().optional(), // S2.3c (R-118)
+    })
+    .default({ name: '', city: '', phone: '', email: '' }),
   experiences: z.array(Experience).default([]),
   scenarioAnswers: z
     .array(z.object({ scenarioId: z.string(), optionId: z.string().nullable(), real: z.boolean().optional() }))

@@ -1,5 +1,6 @@
 import { pickFr } from '@/content/pick';
 import type { Chip, ChipRow, Lang, Market } from '@/content/types';
+import { formatAmount, splitPick } from './amount';
 import { joinList } from './join-list';
 import { type Part, type Slot, parsePattern } from './parse';
 
@@ -22,7 +23,11 @@ function parsed(pattern: string): Part[] {
   return parts;
 }
 
-function chipText(chip: Chip, slot: Slot, o: FillOptions): string {
+function chipText(chip: Chip, slot: Slot, o: FillOptions, n?: number): string {
+  if (n !== undefined) {
+    const form = o.lang === 'en' ? chip.formsEn?.n : chip.formsFr?.n;
+    if (form) return (typeof form === 'string' ? form : pickFr(form, o.market)).replace('{n}', formatAmount(n, o.lang));
+  }
   if (slot.form) {
     const form = o.lang === 'en' ? chip.formsEn?.[slot.form] : chip.formsFr?.[slot.form];
     if (form === undefined) throw new Error(`Chip ${chip.id} has no form @${slot.form} in ${o.lang}`);
@@ -35,10 +40,14 @@ function chipText(chip: Chip, slot: Slot, o: FillOptions): string {
 function slotText(slot: Slot, o: FillOptions): string {
   const row = o.rows[slot.row];
   const ids = o.picks[slot.row] ?? [];
-  const chips = ids.map((id) => row?.chips.find((c) => c.id === id)).filter((c): c is Chip => Boolean(c));
+  const chips = ids.flatMap((pick) => {
+    const { id, n } = splitPick(pick);
+    const chip = row?.chips.find((c) => c.id === id);
+    return chip ? [{ chip, n }] : [];
+  });
   if (chips.length === 0) return slot.fallback ?? '';
   return joinList(
-    chips.map((c) => chipText(c, slot, o)),
+    chips.map(({ chip, n }) => chipText(chip, slot, o, n)),
     o.lang,
   );
 }
@@ -101,7 +110,8 @@ function splitAroundCore(piece: string): { lead: string; core: string; trail: st
 
 function previewOptions(o: FillPartsOptions, rowId: string, chipId: string): FillOptions {
   const existing = o.picks[rowId] ?? [];
-  const next = existing.includes(chipId) ? existing : [...existing, chipId];
+  // Only a row with several answers adds to what is there. In the others, a new answer takes the place of the old one.
+  const next = existing.includes(chipId) ? existing : o.rows[rowId]?.multi ? [...existing, chipId] : [chipId];
   return { ...o, picks: { ...o.picks, [rowId]: next } };
 }
 
