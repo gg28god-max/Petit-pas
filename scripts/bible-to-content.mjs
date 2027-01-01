@@ -146,9 +146,11 @@ sharedSimpleRow('team · Who with? · Avec qui ?');
   // Results (R-118): each chip has a second wording with a number, kept as the form "n".
   const heading = "task.result · What got better? · Qu'est-ce que ça a donné ?";
   sharedSimpleRow(heading);
-  for (const [chipId, , , enCell, frCell] of tables(block(`### ${heading}`))[0].rows) {
+  for (const [chipId, , , enCell, frCell, kitId] of tables(block(`### ${heading}`))[0].rows) {
     const chip = rows['task.result'].chips.find((c) => c.id === chipId);
     if (!enCell?.includes('{n}') || !frCell?.includes('{n}')) fail('task.result', `chip ${chipId} has no {n}`);
+    if (!['ux', 'dev', 'all'].includes(kitId)) fail('task.result', `chip ${chipId}: offered to "${kitId}"?`);
+    if (kitId !== 'all') chip.onlyFor = kitId;
     chip.formsEn = { n: polish(enCell ?? '') };
     chip.formsFr = { n: fr(frCell ?? '', `task.result ${chipId}`) };
   }

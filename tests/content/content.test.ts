@@ -1,3 +1,5 @@
+import { MAX_ROW_CHIPS } from '@/content/types';
+import { chipsFor } from '@/lib/kits';
 import { describe, expect, it } from 'vitest';
 import { cards, decks, rows, worldCards } from '@/content/generated/decks';
 import { kits } from '@/content/generated/kits';
@@ -46,7 +48,7 @@ describe('content shapes (zod)', () => {
     expect(skills.filter((s) => s.id.startsWith('s.'))).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('s.') && (s.proofs?.length ?? 0) === 3)).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('h.') && s.group)).toHaveLength(110);
-    expect(skills.filter((s) => s.id.startsWith('h.') && !s.group)).toHaveLength(289);
+    expect(skills.filter((s) => s.id.startsWith('h.') && !s.group)).toHaveLength(293);
     expect(skills.filter((s) => s.id.startsWith('k.'))).toHaveLength(156);
     expect(new Set(languages.map((l) => l.code)).size).toBe(languages.length);
   });
@@ -76,6 +78,10 @@ describe('content shapes (zod)', () => {
   });
 });
 
+it('a question never offers more than six choices (R-120)', () => {
+  for (const c of cards) for (const id of c.rows) expect(chipsFor(rows[id]!, c.id).length, `${c.id} ${id}`).toBeLessThanOrEqual(MAX_ROW_CHIPS);
+});
+
 describe('every card pattern (SDD 7.6)', () => {
   // And the words some cards use outside the family (R-90).
   const versions = [...cards.map((card) => ({ card, name: card.id })), ...cards.filter((c) => c.outsideFamily).map((c) => ({ card: outsideFamily(c), name: `${c.id} outside the family` }))];
@@ -99,7 +105,7 @@ describe('every card pattern (SDD 7.6)', () => {
     });
 
     it(`${name}: every combination of up to 3 chips reads cleanly`, () => {
-      for (const picks of combos(card.rows, 3)) {
+      for (const picks of combos(card.rows, 3, card.id)) {
         for (const v of variants) {
           const line = cardLine(card, { ...v, picks });
           const where = `${card.id} ${v.lang}-${v.market} ${JSON.stringify(picks)}: "${line}"`;

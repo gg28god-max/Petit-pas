@@ -163,6 +163,40 @@ export const rows: Record<string, ChipRow> = {
     },
     "chips": [
       {
+        "id": "tasks",
+        "en": "helping more people complete their tasks",
+        "fr": "ce qui a aidé plus de gens à terminer leur tâche",
+        "skills": [],
+        "label": {
+          "en": "More people finished their task",
+          "fr": "Plus de gens ont terminé leur tâche"
+        },
+        "onlyFor": "ux",
+        "formsEn": {
+          "n": "helping about {n}% of people complete their tasks"
+        },
+        "formsFr": {
+          "n": "ce qui a aidé environ {n} % des gens à terminer leur tâche"
+        }
+      },
+      {
+        "id": "signups",
+        "en": "increasing sign-ups",
+        "fr": "ce qui a augmenté les inscriptions",
+        "skills": [],
+        "label": {
+          "en": "More sign-ups",
+          "fr": "Plus d’inscriptions"
+        },
+        "onlyFor": "ux",
+        "formsEn": {
+          "n": "increasing sign-ups by about {n}%"
+        },
+        "formsFr": {
+          "n": "ce qui a augmenté les inscriptions d’environ {n} %"
+        }
+      },
+      {
         "id": "time",
         "en": "saving the team time",
         "fr": "ce qui a fait gagner du temps à l’équipe",
@@ -219,6 +253,7 @@ export const rows: Record<string, ChipRow> = {
           "en": "We delivered sooner",
           "fr": "On a livré plus tôt"
         },
+        "onlyFor": "dev",
         "formsEn": {
           "n": "helping the team deliver about {n} days sooner"
         },
@@ -4696,6 +4731,292 @@ export const rows: Record<string, ChipRow> = {
           "en": "Short onboarding tips",
           "fr": "Textes d’accueil"
         }
+      }
+    ]
+  },
+  "UX12.what": {
+    "id": "UX12.what",
+    "question": {
+      "en": "What did it guide?",
+      "fr": "Qu’est-ce qu’elle a orienté ?"
+    },
+    "chips": [
+      {
+        "id": "roadmap",
+        "en": "the product roadmap",
+        "fr": "de la feuille de route",
+        "skills": [],
+        "label": {
+          "en": "The product roadmap",
+          "fr": "La feuille de route"
+        }
+      },
+      {
+        "id": "features",
+        "en": "feature choices",
+        "fr": "du choix des fonctions",
+        "skills": [],
+        "label": {
+          "en": "Feature choices",
+          "fr": "Le choix des fonctions"
+        }
+      },
+      {
+        "id": "redesign",
+        "en": "a redesign",
+        "fr": "d’une refonte",
+        "skills": [],
+        "label": {
+          "en": "A redesign",
+          "fr": "Une refonte"
+        }
+      }
+    ]
+  },
+  "UX12.how": {
+    "id": "UX12.how",
+    "question": {
+      "en": "Where did the findings come from?",
+      "fr": "D’où venaient les résultats ?"
+    },
+    "chips": [
+      {
+        "id": "interviews",
+        "en": "from interviews",
+        "fr": {
+          "CA": "tirés d’entrevues",
+          "FR": "tirés d’entretiens"
+        },
+        "skills": [],
+        "label": {
+          "en": "From interviews",
+          "fr": {
+            "CA": "D’entrevues",
+            "FR": "D’entretiens"
+          }
+        }
+      },
+      {
+        "id": "tests",
+        "en": "from usability tests",
+        "fr": "tirés de tests d’utilisabilité",
+        "skills": [],
+        "label": {
+          "en": "From usability tests",
+          "fr": "De tests d’utilisabilité"
+        }
+      },
+      {
+        "id": "data",
+        "en": "from surveys and usage data",
+        "fr": "tirés de sondages et de statistiques",
+        "skills": [],
+        "label": {
+          "en": "From surveys and usage data",
+          "fr": "De sondages et de statistiques"
+        }
+      }
+    ]
+  },
+  "UX13.where": {
+    "id": "UX13.where",
+    "question": {
+      "en": "Who started using it?",
+      "fr": "Qui a commencé à l’utiliser ?"
+    },
+    "chips": [
+      {
+        "id": "teams",
+        "en": "several product teams",
+        "fr": "dans plusieurs équipes de produit",
+        "skills": [],
+        "label": {
+          "en": "Several product teams",
+          "fr": "Plusieurs équipes"
+        }
+      },
+      {
+        "id": "products",
+        "en": "several products",
+        "fr": "dans plusieurs produits",
+        "skills": [],
+        "label": {
+          "en": "Several products",
+          "fr": "Plusieurs produits"
+        }
+      },
+      {
+        "id": "company",
+        "en": "the whole company",
+        "fr": "dans toute l’entreprise",
+        "skills": [],
+        "label": {
+          "en": "The whole company",
+          "fr": "Toute l’entreprise"
+        }
+      }
+    ]
+  },
+  "UX13.how": {
+    "id": "UX13.how",
+    "question": {
+      "en": "How did you help?",
+      "fr": "Comment avez-vous aidé ?"
+    },
+    "chips": [
+      {
+        "id": "docs",
+        "en": "with clear documentation",
+        "fr": "avec une documentation claire",
+        "skills": []
+      },
+      {
+        "id": "training",
+        "en": "through training sessions",
+        "fr": "au moyen de formations",
+        "skills": [],
+        "label": {
+          "en": "Through training sessions",
+          "fr": "En donnant des formations"
+        }
+      },
+      {
+        "id": "support",
+        "en": "by answering teams’ questions",
+        "fr": "en répondant aux questions des équipes",
+        "skills": []
+      }
+    ]
+  },
+  "UX14.who": {
+    "id": "UX14.who",
+    "question": {
+      "en": "Who took part?",
+      "fr": "Qui participait ?"
+    },
+    "chips": [
+      {
+        "id": "team",
+        "en": "the product team",
+        "fr": "avec l’équipe de produit",
+        "skills": [],
+        "label": {
+          "en": "The product team",
+          "fr": "L’équipe de produit"
+        }
+      },
+      {
+        "id": "clients",
+        "en": "clients",
+        "fr": "avec la clientèle",
+        "skills": [],
+        "label": {
+          "en": "Clients",
+          "fr": "La clientèle"
+        }
+      },
+      {
+        "id": "users",
+        "en": "people who use the product",
+        "fr": "avec des personnes qui utilisent le produit",
+        "skills": [],
+        "label": {
+          "en": "People who use the product",
+          "fr": "Des personnes qui utilisent le produit"
+        }
+      }
+    ]
+  },
+  "UX14.goal": {
+    "id": "UX14.goal",
+    "question": {
+      "en": "What for?",
+      "fr": "Dans quel but ?"
+    },
+    "chips": [
+      {
+        "id": "ideas",
+        "en": "to find new ideas",
+        "fr": "pour trouver des idées",
+        "skills": []
+      },
+      {
+        "id": "priorities",
+        "en": "to agree on priorities",
+        "fr": "pour choisir les priorités",
+        "skills": []
+      },
+      {
+        "id": "problem",
+        "en": "to define the problem",
+        "fr": "pour définir le problème",
+        "skills": []
+      }
+    ]
+  },
+  "UX15.who": {
+    "id": "UX15.who",
+    "question": {
+      "en": "Who took part?",
+      "fr": "Qui participait ?"
+    },
+    "chips": [
+      {
+        "id": "designers",
+        "en": "other designers",
+        "fr": "avec d’autres designers",
+        "skills": [],
+        "label": {
+          "en": "Other designers",
+          "fr": "D’autres designers"
+        }
+      },
+      {
+        "id": "developers",
+        "en": "designers and developers",
+        "fr": "avec le design et le développement",
+        "skills": [],
+        "label": {
+          "en": "Designers and developers",
+          "fr": "Le design et le développement"
+        }
+      },
+      {
+        "id": "juniors",
+        "en": "junior designers",
+        "fr": "avec des designers juniors",
+        "skills": [],
+        "label": {
+          "en": "Junior designers",
+          "fr": "Des designers juniors"
+        }
+      }
+    ]
+  },
+  "UX15.goal": {
+    "id": "UX15.goal",
+    "question": {
+      "en": "What for?",
+      "fr": "Dans quel but ?"
+    },
+    "chips": [
+      {
+        "id": "quality",
+        "en": "to improve design quality",
+        "fr": "pour améliorer la qualité",
+        "skills": []
+      },
+      {
+        "id": "consistency",
+        "en": "to keep products consistent",
+        "fr": "pour garder des produits cohérents",
+        "skills": []
+      },
+      {
+        "id": "growth",
+        "en": "to help people grow their skills",
+        "fr": "pour développer les compétences",
+        "skills": []
       }
     ]
   },
@@ -10591,6 +10912,102 @@ export const cards: Card[] = [
     ],
     "skills": [
       "h.ux-writing",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "UX12",
+    "deck": "digital",
+    "front": {
+      "en": "Your research helped the team decide what to build or change.",
+      "fr": "Votre recherche aidait l’équipe à décider quoi créer ou changer."
+    },
+    "en": {
+      "past": "Guided",
+      "present": "Guide",
+      "rest": "{UX12.what|product decisions} with research findings[ {UX12.how}][, {task.result}]"
+    },
+    "fr": "Orientation {UX12.what|des décisions de produit} à partir de résultats de recherche[ {UX12.how}][, {task.result}]",
+    "rows": [
+      "UX12.what",
+      "UX12.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.research-synthesis",
+      "h.user-research",
+      "s.communication"
+    ]
+  },
+  {
+    "id": "UX13",
+    "deck": "digital",
+    "front": {
+      "en": "You helped other teams use the design system.",
+      "fr": "Vous aidiez d’autres équipes à utiliser le système de design."
+    },
+    "en": {
+      "past": "Drove",
+      "present": "Drive",
+      "rest": "design system adoption[ across {UX13.where}][ {UX13.how}][, {task.result}]"
+    },
+    "fr": "Déploiement du système de design[ {UX13.where}][ {UX13.how}][, {task.result}]",
+    "rows": [
+      "UX13.where",
+      "UX13.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.design-system-adoption",
+      "h.design-systems",
+      "s.leadership"
+    ]
+  },
+  {
+    "id": "UX14",
+    "deck": "digital",
+    "front": {
+      "en": "You led workshops to find ideas or make decisions as a group.",
+      "fr": "Vous animiez des ateliers pour trouver des idées ou décider en groupe."
+    },
+    "en": {
+      "past": "Led",
+      "present": "Lead",
+      "rest": "design workshops[ with {UX14.who}][ {UX14.goal}][, {task.result}]"
+    },
+    "fr": "Animation d’ateliers de design[ {UX14.who}][ {UX14.goal}][, {task.result}]",
+    "rows": [
+      "UX14.who",
+      "UX14.goal",
+      "task.result"
+    ],
+    "skills": [
+      "h.workshop-facilitation",
+      "s.leadership",
+      "s.teamwork"
+    ]
+  },
+  {
+    "id": "UX15",
+    "deck": "digital",
+    "front": {
+      "en": "You ran design critiques, where people review each other’s work.",
+      "fr": "Vous animiez des critiques de design, où chaque personne commente le travail des autres."
+    },
+    "en": {
+      "past": "Ran",
+      "present": "Run",
+      "rest": "design critiques[ with {UX15.who}][ {UX15.goal}][, {task.result}]"
+    },
+    "fr": "Animation de critiques de design[ {UX15.who}][ {UX15.goal}][, {task.result}]",
+    "rows": [
+      "UX15.who",
+      "UX15.goal",
+      "task.result"
+    ],
+    "skills": [
+      "h.design-critique",
+      "s.mentoring",
       "s.communication"
     ]
   },

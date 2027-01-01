@@ -60,10 +60,10 @@ test('the checklist asks for a missing end date and a link, and comes back', asy
   await expect(page).toHaveURL(/#S2\.4$/);
   await page.getByRole('button', { name: 'Skip for now' }).click();
   await expect(page).toHaveURL(/#S7\.1$/);
-  await row('A link to your work is there').getByRole('button', { name: 'Fix this' }).click();
+  await row('Your portfolio link is there').getByRole('button', { name: 'Fix this' }).click();
   await expect(page).toHaveURL(/#S2\.3c$/);
   await page.locator('#step input').first().fill('amina.design');
   await page.locator('#step input').first().press('Enter');
   await expect(page).toHaveURL(/#S7\.1$/);
-  await expect(row('A link to your work is there').getByRole('button')).toHaveCount(0);
+  await expect(row('Your portfolio link is there').getByRole('button')).toHaveCount(0);
 });

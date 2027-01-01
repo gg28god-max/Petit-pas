@@ -20,7 +20,7 @@ import { visibleCards } from '@/lib/journey/engine';
 import { addedTasks, levelUpCards, MAX_CHIPS, MORE_TASKS, nextRound, remaining, scenesLeft, worldsFor } from '@/lib/journey/rounds';
 import { foundSkills } from '@/lib/skills/infer';
 import { skillReasons } from '@/lib/skills/reasons';
-import { kitCanDoCardIds, kitForRole } from '@/lib/kits';
+import { chipsFor, kitCanDoCardIds, kitForRole } from '@/lib/kits';
 import { useSound } from '@/lib/sound/use-sound';
 import { frScreen } from '@/lib/typography';
 import type { CardAnswer, CvState, Experience } from '@/store/schema';
@@ -206,19 +206,21 @@ const chipLabel = (chip: ChipT, ui: Lang, market: Market, say: (t: { en: string;
   return text.charAt(0).toLocaleUpperCase(ui) + text.slice(1);
 };
 
-const RESULT_QUESTION: Record<string, 'journey.result_time' | 'journey.result_errors' | 'journey.result_easier' | 'journey.result_sooner' | 'journey.result_support'> = {
+const RESULT_QUESTION = {
+  tasks: 'journey.result_tasks',
+  signups: 'journey.result_signups',
   time: 'journey.result_time',
   errors: 'journey.result_errors',
   easier: 'journey.result_easier',
   sooner: 'journey.result_sooner',
   support: 'journey.result_support',
-};
+} as const;
 
 /** A number for the result, if the person has one (R-118). A number that can't be right is left off the line. */
 function ResultAmount({ chipId, n, onChange, onEnter }: { chipId: string; n?: number; onChange: (pick: string) => void; onEnter: () => void }) {
   const t = useMarketT();
   const [typed, setTyped] = useState(n ? String(n) : '');
-  const label = RESULT_QUESTION[chipId];
+  const label = RESULT_QUESTION[chipId as keyof typeof RESULT_QUESTION];
   if (!label) return null;
   return (
     <TextField
@@ -264,6 +266,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const rowAt = found === -1 ? rowIndex : found;
   const row = card ? dynamicRows[card.rows[rowAt] ?? ''] : undefined;
   const isResult = row?.id === RESULT_ROW;
+  const chips = row && cardId ? chipsFor(row, cardId, picks[row.id]) : [];
   const budget = MAX_CHIPS - used + (row ? (picks[row.id]?.length ?? 0) : 0);
   const cardDone = !row || !askable(rowAt);
 
@@ -345,7 +348,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const partsWith = (previewChipId?: string) =>
     cardLineParts(card, { lang: cv, market, picks, present: exp?.current, rows: dynamicRows, activeRowId: !showDone ? row?.id : undefined, previewChipId });
   const parts = partsWith(!showDone ? hoveredChipId : undefined);
-  const sizes = !showDone && row ? [partsWith(), ...row.chips.map((chip) => partsWith(chip.id))] : [];
+  const sizes = !showDone && row ? [partsWith(), ...chips.map((chip) => partsWith(chip.id))] : [];
   const totalSlots = Math.min(card.rows.length - (hasResult ? 1 : 0), MAX_CHIPS) + (hasResult ? 1 : 0);
   const result = isResult ? splitPick(picks[RESULT_ROW]?.[0] ?? '') : undefined;
   const filledSlots = card.rows.filter((rId) => (picks[rId]?.length ?? 0) > 0).length;
@@ -393,7 +396,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       />
       {!showDone && row ? (
         <div role="group" aria-label={say(row.question)} className="flex flex-wrap gap-2">
-          {row.chips.map((chip) => {
+          {chips.map((chip) => {
             const on = (picks[row.id] ?? []).some((pick) => splitPick(pick).id === chip.id);
             const disabled = row.multi && !on && (picks[row.id]?.length ?? 0) >= budget;
             return (

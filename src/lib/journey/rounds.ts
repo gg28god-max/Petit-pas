@@ -3,6 +3,7 @@ import { cards, decks, worldCards } from '@/content/generated/decks';
 import { catalogRoleById } from '@/content/roles';
 import type { DeckId, Scene } from '@/content/types';
 import { alsoSpecialties, kitCanDoCardIds, kitForRole, outOfTrack, specialtyOf } from '@/lib/kits';
+import { isSenior } from '@/lib/roles/senior';
 import type { Experience } from '@/store/schema';
 import { pickedWorlds, WORLD_DECKS } from './worlds';
 
@@ -56,6 +57,7 @@ function roleFirst(ids: string[], roleId: string | undefined, place: readonly st
 type QueueInput = Pick<Experience, 'decks' | 'stuck' | 'roleId' | 'worlds'> & {
   focus?: string;
   alsoFocus?: string[];
+  customTitle?: Experience['customTitle'];
   /** Cards that go with the "I can…" sentences picked at S2.4c (R-77). */
   canDo?: readonly string[];
   /** Optional S2.4c autonomy depth: owned -> solo -> unset -> tried. */
@@ -85,10 +87,13 @@ function takeTurns(lists: string[][]): string[] {
   return out;
 }
 
-/** The kit's first round: S2.4c picks (owned -> solo -> unset -> tried), then primary & secondary specialty cards, then the kit's other first cards. */
 const DEPTH_RANK: Record<'owned' | 'solo' | 'tried', number> = { owned: 0, solo: 1, tried: 3 };
 
-function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canDo' | 'canDoDepth'>): string[] {
+/** What a senior title is judged on: research that changed something, workshops, design systems, critique (R-120). Asked first for one. */
+const SENIOR_CARDS = ['UX12', 'UX14', 'UX13', 'UX15'];
+
+/** The kit's first round: S2.4c picks (owned -> solo -> unset -> tried), then primary & secondary specialty cards, then the kit's other first cards. */
+function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canDo' | 'canDoDepth' | 'customTitle'>): string[] {
   const kit = kitForRole(exp.roleId);
   if (!kit) return [];
   const allowed = kitCanDoCardIds({ roleId: exp.roleId, alsoFocus: exp.alsoFocus ?? [] });
@@ -101,7 +106,8 @@ function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canD
     .sort((a, b) => depthRank(a) - depthRank(b));
   const spec = specialtyOf(exp)?.cards ?? [];
   const also = alsoSpecialties({ roleId: exp.roleId, focus: exp.focus, alsoFocus: exp.alsoFocus ?? [] }).flatMap((x) => x.cards ?? []);
-  return [...new Set([...picked, ...spec, ...also, ...kit.cards])];
+  const senior = isSenior(exp) ? SENIOR_CARDS.filter((id) => kit.more.includes(id)) : [];
+  return [...new Set([...picked, ...senior, ...spec, ...also, ...kit.cards])];
 }
 
 /** Everyday tasks that don't belong in an office job on a computer: stock, and keys or cash. */
@@ -158,7 +164,7 @@ export function remaining(exp: RoundInput): string[] {
 
 /** The cards of a new round. */
 export function nextRound(exp: RoundInput & { rounds: number }): string[] {
-  return remaining(exp).slice(0, exp.rounds <= 1 ? kitFirst(exp).length || FIRST_ROUND : LATER_ROUND);
+  return remaining(exp).slice(0, exp.rounds <= 1 ? kitFirst({ ...exp, customTitle: undefined }).length || FIRST_ROUND : LATER_ROUND);
 }
 
 /** Tasks said yes to outside the first cards: the ones ticked in the list after them (R-116). */

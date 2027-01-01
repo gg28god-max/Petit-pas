@@ -46,7 +46,7 @@ it('writes the content review file', () => {
       for (const card of usual.outsideFamily ? [usual, outsideFamily(usual)] : [usual]) {
         out.push(`### ${card.id}${card === usual ? '' : ' (outside the family)'} · ${pick(card.front, 'en', 'CA')}`, '', `*${pick(card.front, 'fr', 'CA')}*`, '');
         out.push('| Chips | English, past | English, current | Québec French | France French |', '|---|---|---|---|---|');
-        const all = combos(card.rows, 3);
+        const all = combos(card.rows, 3, card.id);
         const singles = all.filter((p) => Object.values(p).flat().length <= 1);
         const several = spread(
           all.filter((p) => Object.values(p).flat().length > 1),

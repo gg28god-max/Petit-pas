@@ -292,6 +292,8 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | link_github | GitHub | GitHub |
 | link_linkedin | LinkedIn | LinkedIn |
 | result_time | About how many hours a week? (optional) | Environ combien d'heures par semaine ? (facultatif) |
+| result_tasks | About what percentage finished? (optional) | Environ quel pourcentage a terminé ? (facultatif) |
+| result_signups | By about what percentage? (optional) | D'environ quel pourcentage ? (facultatif) |
 | result_errors | By about what percentage? (optional) | D'environ quel pourcentage ? (facultatif) |
 | result_easier | For about how many people? (optional) | Pour environ combien de personnes ? (facultatif) |
 | result_sooner | About how many days sooner? (optional) | Environ combien de jours plus tôt ? (facultatif) |
@@ -794,15 +796,17 @@ Choosing "customers" also adds `s.customer-service` as a skill signal.
 
 ### task.result · What got better? · Qu'est-ce que ça a donné ?
 
-The last question for the tasks of the UX and software kits (R-118). One result, in words. Then the person may add a number: it is typed, kept with the choice, and written where `{n}` is. Cards that already ask for their own result (UX5, DV3) don't use this row.
+The last question for the tasks of the UX and software kits (R-118). One result, in words. Then the person may add a number: it is typed, kept with the choice, and written where `{n}` is. Cards that already ask for their own result (UX5, DV3) don't use this row. "Offered to" names the kit whose tasks show the choice, or all (R-120).
 
-| Chip | En (CV text) | Fr (CV text) | En, with a number | Fr, with a number |
-|---|---|---|---|---|
-| time | saving the team time · label: It saved time | ce qui a fait gagner du temps à l'équipe · label: On a gagné du temps | saving the team about {n} hours a week | ce qui a fait gagner environ {n} heures par semaine à l'équipe |
-| errors | reducing errors · label: Fewer errors | ce qui a réduit les erreurs · label: Moins d'erreurs | reducing errors by about {n}% | ce qui a réduit les erreurs d'environ {n} % |
-| easier | making the product easier to use · label: Easier to use | ce qui a facilité l'utilisation · label: Plus facile à utiliser | making it easier to use for about {n} people | ce qui a facilité l'utilisation pour environ {n} personnes |
-| sooner | helping the team deliver sooner · label: We delivered sooner | ce qui a aidé l'équipe à livrer plus tôt · label: On a livré plus tôt | helping the team deliver about {n} days sooner | ce qui a aidé l'équipe à livrer environ {n} jours plus tôt |
-| support | reducing support requests · label: Fewer support requests | ce qui a réduit les demandes de soutien · label: Moins de demandes de soutien · *France:* ce qui a réduit les demandes de support · label: Moins de demandes de support | reducing support requests by about {n}% | ce qui a réduit les demandes de soutien d'environ {n} % · *France:* ce qui a réduit les demandes de support d'environ {n} % |
+| Chip | En (CV text) | Fr (CV text) | En, with a number | Fr, with a number | Offered to |
+|---|---|---|---|---|---|
+| tasks | helping more people complete their tasks · label: More people finished their task | ce qui a aidé plus de gens à terminer leur tâche · label: Plus de gens ont terminé leur tâche | helping about {n}% of people complete their tasks | ce qui a aidé environ {n} % des gens à terminer leur tâche | ux |
+| signups | increasing sign-ups · label: More sign-ups | ce qui a augmenté les inscriptions · label: Plus d'inscriptions | increasing sign-ups by about {n}% | ce qui a augmenté les inscriptions d'environ {n} % | ux |
+| time | saving the team time · label: It saved time | ce qui a fait gagner du temps à l'équipe · label: On a gagné du temps | saving the team about {n} hours a week | ce qui a fait gagner environ {n} heures par semaine à l'équipe | all |
+| errors | reducing errors · label: Fewer errors | ce qui a réduit les erreurs · label: Moins d'erreurs | reducing errors by about {n}% | ce qui a réduit les erreurs d'environ {n} % | all |
+| easier | making the product easier to use · label: Easier to use | ce qui a facilité l'utilisation · label: Plus facile à utiliser | making it easier to use for about {n} people | ce qui a facilité l'utilisation pour environ {n} personnes | all |
+| sooner | helping the team deliver sooner · label: We delivered sooner | ce qui a aidé l'équipe à livrer plus tôt · label: On a livré plus tôt | helping the team deliver about {n} days sooner | ce qui a aidé l'équipe à livrer environ {n} jours plus tôt | dev |
+| support | reducing support requests · label: Fewer support requests | ce qui a réduit les demandes de soutien · label: Moins de demandes de soutien · *France:* ce qui a réduit les demandes de support · label: Moins de demandes de support | reducing support requests by about {n}% | ce qui a réduit les demandes de soutien d'environ {n} % · *France:* ce qui a réduit les demandes de support d'environ {n} % | all |
 
 ### Tool rows
 
@@ -1250,7 +1254,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | Kit | Name (En / Fr) | Roles | First cards | More cards | Situations | World |
 |---|---|---|---|---|---|---|
 | it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | TS1, TS2 | digital |
-| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | UX6, UX7, UX8, UX9, UX10, UX11, T01 | TS6, TS7 | digital |
+| ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | UX6, UX7, UX8, UX9, UX14, UX10, UX11, UX12, UX13, UX15, T01 | TS6, TS7 | digital |
 | dev | Web and software development / Développement Web et logiciel · *France:* Développement web et logiciel | webdev, software-dev | DV1, DV2, DV3, DV4, DV5 | DV6, DV7, DV8, DV9, DV10, AD1, AD2, AD3, AD4, T01 | TS3, SC6 | digital |
 | qa | Software testing / Test de logiciels | qa-tester | QA1, QA2, QA3, QA4, QA5 | T01, T02, T03 | TS4, TS5 | digital |
 | data | Data analysis / Analyse de données | data-analyst | DA1, DA2, DA3, DA4, DA5 | T01, T02, T03 | TS8, TS9 | digital |
@@ -1280,6 +1284,10 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | UX9 | You checked colour contrast, text size and accessibility on screens. / Vous vérifiiez le contraste des couleurs, la taille du texte et l'accessibilité des écrans. | En: **Checked / Check** · `{UX9.what\|contrast and accessibility}[ on {ux.product}][, {task.result}]`<br>Fr: `Vérification {UX9.what\|du contraste et de l'accessibilité}[ {ux.product}][, {task.result}]` | UX9.what, ux.product, task.result | h.accessibility-design, s.attention-to-detail |
 | UX10 | You prepared screen specs, spacing and notes for developers. / Vous prépariez les spécifications, les espacements et les notes d'écran pour les développeurs. | En: **Prepared / Prepare** · `design specs and handoff notes[ for {ux.product}][ {UX1.how}][, {task.result}]`<br>Fr: `Préparation de spécifications et de notes de transfert[ {ux.product}][ {UX1.how}][, {task.result}]` | ux.product, UX1.how, task.result | h.dev-handoff, s.communication |
 | UX11 | You wrote clear button labels, error messages and helper text. / Vous rédigiez des textes de boutons, des messages d'erreur et des aides clairs. | En: **Wrote / Write** · `{UX11.what\|clear interface copy}[ for {ux.product}][, {task.result}]`<br>Fr: `Rédaction {UX11.what\|de textes d'interface clairs}[ {ux.product}][, {task.result}]` | UX11.what, ux.product, task.result | h.ux-writing, s.communication |
+| UX12 | Your research helped the team decide what to build or change. / Votre recherche aidait l'équipe à décider quoi créer ou changer. | En: **Guided / Guide** · `{UX12.what\|product decisions} with research findings[ {UX12.how}][, {task.result}]`<br>Fr: `Orientation {UX12.what\|des décisions de produit} à partir de résultats de recherche[ {UX12.how}][, {task.result}]` | UX12.what, UX12.how, task.result | h.research-synthesis, h.user-research, s.communication |
+| UX13 | You helped other teams use the design system. / Vous aidiez d'autres équipes à utiliser le système de design. | En: **Drove / Drive** · `design system adoption[ across {UX13.where}][ {UX13.how}][, {task.result}]`<br>Fr: `Déploiement du système de design[ {UX13.where}][ {UX13.how}][, {task.result}]` | UX13.where, UX13.how, task.result | h.design-system-adoption, h.design-systems, s.leadership |
+| UX14 | You led workshops to find ideas or make decisions as a group. / Vous animiez des ateliers pour trouver des idées ou décider en groupe. | En: **Led / Lead** · `design workshops[ with {UX14.who}][ {UX14.goal}][, {task.result}]`<br>Fr: `Animation d'ateliers de design[ {UX14.who}][ {UX14.goal}][, {task.result}]` | UX14.who, UX14.goal, task.result | h.workshop-facilitation, s.leadership, s.teamwork |
+| UX15 | You ran design critiques, where people review each other's work. / Vous animiez des critiques de design, où chaque personne commente le travail des autres. | En: **Ran / Run** · `design critiques[ with {UX15.who}][ {UX15.goal}][, {task.result}]`<br>Fr: `Animation de critiques de design[ {UX15.who}][ {UX15.goal}][, {task.result}]` | UX15.who, UX15.goal, task.result | h.design-critique, s.mentoring, s.communication |
 | DV1 | You built a page, an app or a feature that people could use. / Vous avez créé une page, une application ou une fonction que des gens pouvaient utiliser. | En: **Built / Build** · `{DV1.what\|working software features}[ {tool.code}][ for {DV1.for}][, {task.result}]`<br>Fr: `Développement {DV1.what\|de fonctionnalités logicielles}[ {tool.code}][ pour {DV1.for}][, {task.result}]` | DV1.what, tool.code, DV1.for, task.result | h.software-dev, s.problem-solving |
 | DV2 | You found and fixed bugs in code. / Vous trouviez et corrigiez des bogues dans du code. · *France:* Vous trouviez et corrigiez des bugs dans du code. | En: **Found and fixed / Find and fix** · `bugs in {DV2.where\|code}[ {DV2.how}][ {often}][, {task.result}]`<br>Fr: `Recherche et correction de bogues[ {DV2.where}][ {DV2.how}][, {often}][, {task.result}]` · *France:* `Recherche et correction de bugs[ {DV2.where}][ {DV2.how}][, {often}][, {task.result}]` | DV2.where, DV2.how, often, task.result | h.debugging, h.software-dev, h.software-testing, s.problem-solving |
 | DV3 | You changed code that someone else had written. / Vous modifiiez du code écrit par quelqu'un d'autre. | En: **Updated and improved / Update and improve** · `existing code[ {DV3.from}][, {DV3.result}]`<br>Fr: `Modification et amélioration de code existant[ {DV3.from}][, {DV3.result}]` | DV3.from, DV3.result | h.code-maintenance, h.software-dev, s.adaptability |
@@ -1354,6 +1362,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | UX8.what | What did you build? / Qu'avez-vous créé ? | buttons: reusable buttons and forms → de boutons et de formulaires réutilisables (label: Boutons et formulaires) · tokens: colour and text tokens → de styles de couleurs et de typographie (label: Couleurs et typographie) · kit: a shared UI kit → d'une trousse UI partagée (label: Trousse UI partagée) · *France:* d'un kit UI partagé (label: Kit UI partagé) | |
 | UX9.what | What did you check? / Qu'avez-vous vérifié ? | contrast: colour contrast and text size → du contraste des couleurs et de la taille du texte (label: Contraste et taille du texte) · keyboard: keyboard and screen-reader order → de la navigation au clavier et par lecteur d'écran (label: Clavier et lecteur d'écran) · wcag: WCAG accessibility rules → de la conformité WCAG (label: Conformité WCAG) | |
 | UX11.what | What did you write? / Qu'avez-vous rédigé ? | labels: button labels and menus → de libellés de boutons et de menus (label: Boutons et menus) · errors: clear error messages → de messages d'erreur clairs (label: Messages d'erreur) · onboarding: short onboarding tips → de courts textes d'accueil (label: Textes d'accueil) | |
+| UX12.what | What did it guide? / Qu'est-ce qu'elle a orienté ? | roadmap: the product roadmap → de la feuille de route (label: La feuille de route) · features: feature choices → du choix des fonctions (label: Le choix des fonctions) · redesign: a redesign → d'une refonte (label: Une refonte) | |
+| UX12.how | Where did the findings come from? / D'où venaient les résultats ? | interviews: from interviews → tirés d'entrevues (label: D'entrevues) · *France:* tirés d'entretiens (label: D'entretiens) · tests: from usability tests → tirés de tests d'utilisabilité (label: De tests d'utilisabilité) · data: from surveys and usage data → tirés de sondages et de statistiques (label: De sondages et de statistiques) | |
+| UX13.where | Who started using it? / Qui a commencé à l'utiliser ? | teams: several product teams → dans plusieurs équipes de produit (label: Plusieurs équipes) · products: several products → dans plusieurs produits (label: Plusieurs produits) · company: the whole company → dans toute l'entreprise (label: Toute l'entreprise) | |
+| UX13.how | How did you help? / Comment avez-vous aidé ? | docs: with clear documentation → avec une documentation claire · training: through training sessions → au moyen de formations (label: En donnant des formations) · support: by answering teams' questions → en répondant aux questions des équipes | |
+| UX14.who | Who took part? / Qui participait ? | team: the product team → avec l'équipe de produit (label: L'équipe de produit) · clients: clients → avec la clientèle (label: La clientèle) · users: people who use the product → avec des personnes qui utilisent le produit (label: Des personnes qui utilisent le produit) | |
+| UX14.goal | What for? / Dans quel but ? | ideas: to find new ideas → pour trouver des idées · priorities: to agree on priorities → pour choisir les priorités · problem: to define the problem → pour définir le problème | |
+| UX15.who | Who took part? / Qui participait ? | designers: other designers → avec d'autres designers (label: D'autres designers) · developers: designers and developers → avec le design et le développement (label: Le design et le développement) · juniors: junior designers → avec des designers juniors (label: Des designers juniors) | |
+| UX15.goal | What for? / Dans quel but ? | quality: to improve design quality → pour améliorer la qualité · consistency: to keep products consistent → pour garder des produits cohérents · growth: to help people grow their skills → pour développer les compétences | |
 | tech.screens | Where? / Où ? | phones: on phones and tablets → sur des téléphones et des tablettes · browsers: in different browsers → dans différents navigateurs · computers: on computers → sur des ordinateurs | |
 | DV1.what | What did you build? / Qu'avez-vous créé ? | site: a website → d'un site Web (label: Un site Web) · *France:* d'un site web (label: Un site web) · webapp: a web app → d'une application Web (label: Une application Web) · *France:* d'une application web (label: Une application web) · mobile: a mobile app → d'une application mobile (label: Une application mobile) · feature: new features in an existing app (label: A new feature) → de nouvelles fonctionnalités dans une application existante (label: Une nouvelle fonction) | |
 | DV1.for | For whom? / Pour qui ? | business: a small business → une petite entreprise · club: a student club → une association étudiante · class: a class project → un projet scolaire · personal: a personal project → un projet personnel | |
@@ -1455,10 +1471,10 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | backend | software-dev | Back-end developer | Développeuse back-end · Développeur back-end | Build the part that stores data and runs behind a site or an app / Créer la partie qui garde les données et fait fonctionner un site ou une application | backend developer, back end engineer, backend engineer, back end dev, backend dev, node developer, api developer, server side developer, developpeuse backend, developpeur backend, developpeuse dorsale, developpeur dorsal | h.sql, h.postgresql, h.nodejs, h.python, h.java, h.docker | k.apis, k.databases, k.data-modelling, k.security, k.architecture | DV6, DV7, DV8, DV10 | TS3, TS4 | in.aws-dev, in.aws-cloud, in.azure |
 | fullstack | software-dev | Full-stack developer | Développeuse full-stack · Développeur full-stack | Build both the screens people use and the back-end behind them / Créer autant les écrans que la partie serveur | fullstack developer, full stack developer, fullstack engineer, full stack engineer, full stack dev, fullstack dev, developpeuse fullstack, developpeur fullstack, developpeuse pile complete, developpeur pile complete | h.javascript, h.typescript, h.react, h.nodejs, h.sql, h.docker | k.apis, k.databases, k.responsive, k.architecture | DV1, DV6, DV7, DV10 | TS3, SC6 | in.aws-cloud, in.meta-front, in.aws-dev |
 | games | software-dev | Game developer | Développeuse de jeux vidéo · Développeur de jeux vidéo | Build video games / Créer des jeux vidéo | game dev, game programmer, games developer, video game developer, gameplay programmer, unity developer, unreal developer, developpeuse de jeux, developpeur de jeux, programmeuse de jeux, programmeur de jeux | h.unity, h.unreal-engine, h.godot, h.csharp, h.cpp | k.algorithms, k.oop, k.debugging | DV1, DV2, DV3 | TS3, SC6 | |
-| ux-research | ux-designer | UX researcher | Chercheuse UX · Chercheur UX | Interview people, test ideas and guide design choices / Mener des entrevues, tester des idées et guider les choix de design · *France:* Mener des entretiens, tester des idées et guider les choix de design | user researcher, ux research, usability researcher, chercheuse en experience utilisateur, chercheur en experience utilisateur, recherchiste ux | h.maze, h.usertesting, h.dovetail, h.hotjar, h.google-forms, h.miro | k.interviews, k.usability-tests, k.surveys, k.journey-maps, k.personas | UX6, UX3, UX5 | TS6, TS9 | in.nng, in.google-ux |
+| ux-research | ux-designer | UX researcher | Chercheuse UX · Chercheur UX | Interview people, test ideas and guide design choices / Mener des entrevues, tester des idées et guider les choix de design · *France:* Mener des entretiens, tester des idées et guider les choix de design | user researcher, ux research, usability researcher, chercheuse en experience utilisateur, chercheur en experience utilisateur, recherchiste ux | h.maze, h.usertesting, h.dovetail, h.hotjar, h.google-forms, h.miro | k.interviews, k.usability-tests, k.surveys, k.journey-maps, k.personas | UX6, UX3, UX12, UX5 | TS6, TS9 | in.nng, in.google-ux |
 | ui-designer | ux-designer | UI designer | Designer UI · Designer UI | Design the look, layout, colours and buttons of screens / Concevoir l'apparence, la mise en page, les couleurs et les boutons | visual designer, user interface designer, interface designer, designer d interface, conceptrice ui, concepteur ui | h.figma, h.photoshop, h.illustrator, h.framer, h.sketch, h.stark | k.visual, k.colour, k.typography, k.layout, k.responsive | UX4, UX2, UX8, UX9 | TS6, TS7 | in.google-ux, in.adobe, in.cpacc |
 | product-designer | ux-designer | Product designer | Designer de produit · Designer de produit · *France:* Product designer · Product designer | Shape a digital product from user research to final screens / Concevoir un produit numérique de la recherche jusqu'aux écrans | digital product designer, product design, designer produit, conceptrice de produit numerique, concepteur de produit numerique | h.figma, h.figjam, h.maze, h.notion, h.jira, h.hotjar | k.user-flows, k.usability, k.design-thinking, k.handoff, k.agile | UX1, UX2, UX3, UX10 | TS6, TS7 | in.google-ux, in.nng, in.google-pm |
-| design-systems | ux-designer | Design systems designer | Designer de systèmes de design · Designer de systèmes de design | Build reusable components, tokens and rules teams share / Créer des composants réutilisables, des styles et des règles partagés | design system designer, design systems, ui systems designer, designer systemes de design | h.figma, h.storybook, h.stark, h.axe-devtools, h.html-css, h.notion | k.design-systems, k.accessibility, k.handoff, k.layout | UX8, UX4, UX9, UX10 | TS7, TS5 | in.cpacc, in.nng, in.google-ux |
+| design-systems | ux-designer | Design systems designer | Designer de systèmes de design · Designer de systèmes de design | Build reusable components, tokens and rules teams share / Créer des composants réutilisables, des styles et des règles partagés | design system designer, design systems, ui systems designer, designer systemes de design | h.figma, h.storybook, h.stark, h.axe-devtools, h.html-css, h.notion | k.design-systems, k.accessibility, k.handoff, k.layout | UX8, UX13, UX4, UX9 | TS7, TS5 | in.cpacc, in.nng, in.google-ux |
 
 **Tools** (S2.4b and S3.4). Every tool that fits the kit, in groups. Every group starts closed. Only these are shown: a tool from another line of work is never offered here, but the search box finds it.
 
@@ -1536,9 +1552,9 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | it | Security and privacy / Sécurité et vie privée | k.security (IT1 IT2), k.privacy (IT2 IT3 IT4), k.access (IT1 IT2), k.mfa (IT2 IT3), k.phishing (IT3) |
 | it | Helping people / Aide aux gens | k.priorities (IT3 IT4), k.help-articles (IT4), k.itil (IT3 IT4), k.assets (IT2 IT4) |
 | ux | Design principles / Principes de design | k.usability (UX1 UX2 UX5 UX3), k.visual (UX1 UX4 UX8), k.accessibility (UX1 UX4 UX9), k.responsive (UX1 UX2 UX8), k.colour (UX4 UX8 UX9), k.typography (UX4 UX8), k.layout (UX1 UX4 UX8), k.heuristics (UX3 UX5 UX9) |
-| ux | Understanding people / Compréhension des gens | k.interviews (UX3 UX6), k.usability-tests (UX3 UX6), k.surveys (UX3 UX6), k.personas (UX3 UX6), k.journey-maps (UX3 UX6 UX7), k.card-sorting (UX3 UX7), k.ab-tests (UX5) |
-| ux | From idea to screen / De l'idée à l'écran | k.user-flows (UX1 UX2 UX7), k.info-architecture (UX1 UX7), k.interaction (UX2 UX8), k.design-systems (UX4 UX8 UX10), k.ux-writing (UX1 UX5 UX11), k.mobile-guidelines (UX1 UX4 UX8) |
-| ux | Working with a team / Travail en équipe | k.design-thinking (UX1 UX2 UX3 UX6), k.handoff (UX2 UX4 UX10), k.agile (UX2 UX5 UX10) |
+| ux | Understanding people / Compréhension des gens | k.interviews (UX3 UX6 UX12), k.usability-tests (UX3 UX6), k.surveys (UX3 UX6), k.personas (UX3 UX6), k.journey-maps (UX3 UX6 UX7), k.card-sorting (UX3 UX7), k.ab-tests (UX5) |
+| ux | From idea to screen / De l'idée à l'écran | k.user-flows (UX1 UX2 UX7), k.info-architecture (UX1 UX7), k.interaction (UX2 UX8), k.design-systems (UX4 UX8 UX10 UX13), k.ux-writing (UX1 UX5 UX11), k.mobile-guidelines (UX1 UX4 UX8) |
+| ux | Working with a team / Travail en équipe | k.design-thinking (UX1 UX2 UX3 UX6 UX14), k.handoff (UX2 UX4 UX10), k.agile (UX2 UX5 UX10) |
 | dev | Writing code / Écriture de code | k.algorithms (DV1 DV2), k.oop (DV1 DV3 AD2), k.clean-code (DV1 DV3 DV9), k.debugging (DV2 DV8 AD4), k.design-patterns (DV1 DV3 DV9 AD2) |
 | dev | Web and apps / Web et applications | k.responsive (DV1 DV5 AD1), k.accessibility (DV1 DV5 AD1), k.http (DV1 DV2 DV6), k.apis (DV1 DV3 DV6 AD3), k.graphql (DV1 DV3 DV6), k.web-performance (DV1 DV5 DV10), k.seo (DV1 DV10), k.mobile-guidelines (DV1 DV5 AD1 AD2 AD4) |
 | dev | Data and security / Données et sécurité | k.databases (DV1 DV3 DV7 AD3), k.data-modelling (DV1 DV7 AD3), k.security (DV1 DV3 DV6 DV7), k.web-security (DV1 DV3 DV6), k.access (DV1 DV6 AD2), k.privacy (DV1 DV7 AD2) |
@@ -1582,6 +1598,10 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | UX9 | I can check colour contrast and accessibility / Je sais vérifier le contraste des couleurs et l'accessibilité | h.accessibility-design |
 | UX10 | I can prepare screen specs and notes for developers / Je sais préparer des spécifications et des notes pour les développeurs | h.dev-handoff |
 | UX11 | I can write clear button labels and helper text / Je sais rédiger des textes de boutons et des aides clairs | h.ux-writing |
+| UX12 | I can turn research into product decisions / Je sais transformer la recherche en décisions pour un produit | h.research-synthesis |
+| UX13 | I can help other teams use a design system / Je sais aider d'autres équipes à utiliser un système de design | h.design-system-adoption |
+| UX14 | I can lead a workshop / Je sais animer un atelier | h.workshop-facilitation |
+| UX15 | I can run a design critique / Je sais animer une critique de design | h.design-critique |
 | DV1 | I can build a simple page or app / Je sais créer une page ou une application simple | h.software-dev |
 | DV2 | I can find and fix a bug / Je sais trouver et corriger un bogue · *France:* Je sais trouver et corriger un bug | h.debugging |
 | DV3 | I can work with code someone else wrote / Je sais travailler avec du code écrit par quelqu'un d'autre | h.code-maintenance |
@@ -1635,10 +1655,10 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 
 | Kit | Ability group (En / Fr) | Cards |
 |---|---|---|
-| ux | Understand users / Comprendre les gens | UX6, UX3, UX5 |
+| ux | Understand users / Comprendre les gens | UX6, UX3, UX5, UX12 |
 | ux | Structure and sketch / Structurer et esquisser | UX1, UX7 |
-| ux | Design and systems / Design et systèmes | UX2, UX4, UX8, UX9 |
-| ux | Ship with a team / Livrer en équipe | UX10, UX11, T01 |
+| ux | Design and systems / Design et systèmes | UX2, UX4, UX8, UX9, UX13 |
+| ux | Ship with a team / Livrer en équipe | UX10, UX14, UX15, UX11, T01 |
 | dev | Build and connect / Créer et connecter | DV1, DV6, DV7 |
 | dev | Test and debug / Tester et déboguer | DV2, DV5, DV8 |
 | dev | Ship and collaborate / Livrer et collaborer | DV3, DV4, DV9, DV10, T01 |
@@ -2503,6 +2523,10 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.ux-writing | Interface copywriting | Rédaction d'interface |
 | h.ui-design | UI design | Design d'interface (UI) |
 | h.design-iteration | Design iteration | Itération de design |
+| h.research-synthesis | Research synthesis | Synthèse de recherche |
+| h.design-system-adoption | Design system adoption | Déploiement de systèmes de design |
+| h.workshop-facilitation | Workshop facilitation | Animation d'ateliers |
+| h.design-critique | Design critique | Critique de design |
 | h.debugging | Debugging | Débogage |
 | h.code-maintenance | Code maintenance | Maintenance de code |
 | h.api-dev | API integration and development | Développement et intégration d'API |
@@ -2914,7 +2938,8 @@ Each item shows ✓, or "Fix this" / « Corriger » and "Good for now" / « C'es
 | contact | Name, phone and email are there | Nom, téléphone et courriel sont là · *France:* Nom, téléphone et e-mail sont là | Stage 1 |
 | experience | At least one experience with 2 or more lines | Au moins une expérience avec 2 lignes ou plus | Stage 2 |
 | dates | Your job dates are complete | Les dates de vos emplois sont complètes | Step S2.4, for the first paid job with a start or an end missing. A year is enough. Only with a paid job |
-| links | A link to your work is there | Un lien vers votre travail est là | Step S2.3c. Only for a role of the UX or software kit |
+| links | A link to your work is there | Un lien vers votre travail est là | Step S2.3c. Only for a role of the software kit |
+| portfolio | Your portfolio link is there | Le lien vers votre portfolio est là | Step S2.3c. Only for a role of the UX kit: LinkedIn alone is not enough (R-120) |
 | skills | At least 3 skills | Au moins 3 compétences | Stage 3 |
 | education | Education is added | La formation est ajoutée | Stage 4 |
 | pages | It fits on one page | Il tient sur une page | CV view |

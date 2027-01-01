@@ -377,8 +377,12 @@ export const kits: Kit[] = [
       "UX7",
       "UX8",
       "UX9",
+      "UX14",
       "UX10",
       "UX11",
+      "UX12",
+      "UX13",
+      "UX15",
       "T01"
     ],
     "canDoGroups": [
@@ -390,7 +394,8 @@ export const kits: Kit[] = [
         "cards": [
           "UX6",
           "UX3",
-          "UX5"
+          "UX5",
+          "UX12"
         ]
       },
       {
@@ -412,7 +417,8 @@ export const kits: Kit[] = [
           "UX2",
           "UX4",
           "UX8",
-          "UX9"
+          "UX9",
+          "UX13"
         ]
       },
       {
@@ -422,6 +428,8 @@ export const kits: Kit[] = [
         },
         "cards": [
           "UX10",
+          "UX14",
+          "UX15",
           "UX11",
           "T01"
         ]
@@ -592,6 +600,7 @@ export const kits: Kit[] = [
         "cards": [
           "UX6",
           "UX3",
+          "UX12",
           "UX5"
         ],
         "scenarios": [
@@ -744,9 +753,9 @@ export const kits: Kit[] = [
         ],
         "cards": [
           "UX8",
+          "UX13",
           "UX4",
-          "UX9",
-          "UX10"
+          "UX9"
         ],
         "scenarios": [
           "TS7",
@@ -886,7 +895,8 @@ export const kits: Kit[] = [
         "skill": "k.interviews",
         "usedIn": [
           "UX3",
-          "UX6"
+          "UX6",
+          "UX12"
         ]
       },
       {
@@ -958,7 +968,8 @@ export const kits: Kit[] = [
         "usedIn": [
           "UX4",
           "UX8",
-          "UX10"
+          "UX10",
+          "UX13"
         ]
       },
       {
@@ -983,7 +994,8 @@ export const kits: Kit[] = [
           "UX1",
           "UX2",
           "UX3",
-          "UX6"
+          "UX6",
+          "UX14"
         ]
       },
       {
@@ -3971,6 +3983,38 @@ export const canDo: CanDo[] = [
       "fr": "Je sais rédiger des textes de boutons et des aides clairs"
     },
     "skill": "h.ux-writing"
+  },
+  {
+    "card": "UX12",
+    "text": {
+      "en": "I can turn research into product decisions",
+      "fr": "Je sais transformer la recherche en décisions pour un produit"
+    },
+    "skill": "h.research-synthesis"
+  },
+  {
+    "card": "UX13",
+    "text": {
+      "en": "I can help other teams use a design system",
+      "fr": "Je sais aider d’autres équipes à utiliser un système de design"
+    },
+    "skill": "h.design-system-adoption"
+  },
+  {
+    "card": "UX14",
+    "text": {
+      "en": "I can lead a workshop",
+      "fr": "Je sais animer un atelier"
+    },
+    "skill": "h.workshop-facilitation"
+  },
+  {
+    "card": "UX15",
+    "text": {
+      "en": "I can run a design critique",
+      "fr": "Je sais animer une critique de design"
+    },
+    "skill": "h.design-critique"
   },
   {
     "card": "DV1",

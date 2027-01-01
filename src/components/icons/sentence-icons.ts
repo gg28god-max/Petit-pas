@@ -22,6 +22,10 @@ export const SENTENCE_ICONS: Record<string, ClayIconName> = {
   UX9: 'heart',
   UX10: 'clipboard',
   UX11: 'mail',
+  UX12: 'chart',
+  UX13: 'globe',
+  UX14: 'people',
+  UX15: 'star',
   // Web and software development
   DV1: 'code',
   DV2: 'bug',

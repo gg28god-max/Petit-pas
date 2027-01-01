@@ -39,6 +39,7 @@ export const Chip = z.object({
   // Named forms, used as {row@form}. English and French have their own form names (bible section 7).
   formsEn: z.record(z.string(), text).optional(),
   formsFr: z.record(z.string(), Fr).optional(),
+  onlyFor: z.string().optional(), // the one kit whose tasks offer this chip (R-120)
   label: T.optional(), // button text; default = CV text with a capital letter
   proof: Proof.optional(),
   skills: z.array(SkillId).default([]),
@@ -49,9 +50,11 @@ export const ChipRow = z.object({
   id: RowId,
   question: T,
   multi: z.boolean().optional(), // several chips can be chosen; they are joined with joinList
-  chips: z.array(Chip).min(1).max(6),
+  chips: z.array(Chip).min(1),
 });
 export type ChipRow = z.input<typeof ChipRow>;
+/** At most this many choices on a screen. */
+export const MAX_ROW_CHIPS = 6;
 
 export const Card = z.object({
   id: CardId,

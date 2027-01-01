@@ -23,6 +23,8 @@ const kitWithLinks = (roleId: string | undefined) => {
 
 /** The job the question is asked with: the first one in design or software. -1 when there is none. */
 export const linksJob = (s: Jobs): number => s.experiences.findIndex((e) => kitWithLinks(e.roleId));
+/** A designer needs a portfolio (R-120). For a developer, any link to their work will do. */
+export const needsPortfolio = (s: Jobs): boolean => kitWithLinks(s.experiences[linksJob(s)]?.roleId) === 'ux';
 export const asksLinks = (s: Jobs, index: number): boolean => index === linksJob(s);
 
 export const linkFields = (s: Jobs): readonly LinkId[] => BY_KIT[kitWithLinks(s.experiences[linksJob(s)]?.roleId) ?? ''] ?? ALL;

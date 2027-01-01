@@ -3086,7 +3086,15 @@ export const checklist: Array<{ id: string; text: T; opens: string }> = [
       "en": "A link to your work is there",
       "fr": "Un lien vers votre travail est là"
     },
-    "opens": "Step S2.3c. Only for a role of the UX or software kit"
+    "opens": "Step S2.3c. Only for a role of the software kit"
+  },
+  {
+    "id": "portfolio",
+    "text": {
+      "en": "Your portfolio link is there",
+      "fr": "Le lien vers votre portfolio est là"
+    },
+    "opens": "Step S2.3c. Only for a role of the UX kit: LinkedIn alone is not enough (R-120)"
   },
   {
     "id": "skills",

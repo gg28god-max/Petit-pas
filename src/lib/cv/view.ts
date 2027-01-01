@@ -10,6 +10,7 @@ import { formatRange } from '@/lib/dates';
 import { visibleCards } from '@/lib/journey/engine';
 import { specialtyOf } from '@/lib/kits';
 import { cvLinks } from '@/lib/links';
+import { isSenior } from '@/lib/roles/senior';
 import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
 import { chosenSkills, skillById, skillOf } from '@/lib/skills/infer';
 import { frTypography } from '@/lib/typography';
@@ -193,14 +194,12 @@ function certLines(state: CvState, lang: Lang, market: Market): CvLine[] {
   });
 }
 
-const SENIOR_TITLE = /(^|[^\p{L}])(senior|s[ée]nior|sr|lead|principal)(?![\p{L}])/iu;
-
 /** One job, but a year or more of it: work goes above education (PRD 10.1). Someone still studying keeps their studies first. */
 function experienced(state: CvState, now = new Date()): boolean {
   const exp = state.experiences[0];
   if (!exp || exp.kind !== 'paid' || state.education.some((e) => e.status === 'studying')) return false;
   if (state.profile.duration && state.profile.duration !== 'lt1') return true;
-  if (SENIOR_TITLE.test(`${exp.customTitle?.en ?? ''} ${exp.customTitle?.fr ?? ''}`)) return true;
+  if (isSenior(exp)) return true;
   const end = exp.current ? { year: now.getFullYear(), month: now.getMonth() + 1 } : exp.end;
   if (!exp.start || !end) return false;
   return (end.year - exp.start.year) * 12 + (end.month ?? 1) - (exp.start.month ?? 1) >= 12;

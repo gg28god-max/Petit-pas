@@ -7,7 +7,7 @@ import type { Lang } from '@/content/types';
 export const RESULT_ROW = 'task.result';
 
 /** Results told in percent can't go over 100. */
-const PERCENT = new Set(['errors', 'support']);
+const PERCENT = new Set(['errors', 'support', 'tasks']);
 /** From 2, so "about 2 hours" is always a plural in both languages. */
 const MIN = 2;
 const MAX = 9_999_999;

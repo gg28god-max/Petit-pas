@@ -5919,6 +5919,38 @@ export const skills: Skill[] = [
     "proper": false
   },
   {
+    "id": "h.research-synthesis",
+    "name": {
+      "en": "Research synthesis",
+      "fr": "Synthèse de recherche"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.design-system-adoption",
+    "name": {
+      "en": "Design system adoption",
+      "fr": "Déploiement de systèmes de design"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.workshop-facilitation",
+    "name": {
+      "en": "Workshop facilitation",
+      "fr": "Animation d’ateliers"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.design-critique",
+    "name": {
+      "en": "Design critique",
+      "fr": "Critique de design"
+    },
+    "proper": false
+  },
+  {
     "id": "h.debugging",
     "name": {
       "en": "Debugging",

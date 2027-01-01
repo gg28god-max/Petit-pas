@@ -210,6 +210,8 @@
     "link_github": "GitHub",
     "link_linkedin": "LinkedIn",
     "result_time": "About how many hours a week? (optional)",
+    "result_tasks": "About what percentage finished? (optional)",
+    "result_signups": "By about what percentage? (optional)",
     "result_errors": "By about what percentage? (optional)",
     "result_easier": "For about how many people? (optional)",
     "result_sooner": "About how many days sooner? (optional)",

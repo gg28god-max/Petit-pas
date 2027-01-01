@@ -1,7 +1,8 @@
 import { cards } from '@/content/generated/decks';
 import { kits } from '@/content/generated/kits';
 import { skillGroups, skills, worldGroups } from '@/content/generated/skills';
-import type { CanDoGroup, Kit, PickGroup, Specialty } from '@/content/types';
+import type { CanDoGroup, Chip, ChipRow, Kit, PickGroup, Specialty } from '@/content/types';
+import { splitPick } from '@/lib/pattern/amount';
 import { closestJob, sameJob } from '@/lib/roles/match';
 import type { CvState, Experience } from '@/store/schema';
 
@@ -250,6 +251,12 @@ export function kitCanDoCardIds(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | 
   const kit = kitForRole(exp?.roleId);
   if (!kit) return [];
   return [...new Set([...kit.cards, ...kit.more, ...crossPillars(exp).flatMap((g) => g.cards)])];
+}
+
+/** The choices of a question that fit the task: some results are only for design, others only for software (R-120). One already picked stays. */
+export function chipsFor(row: ChipRow, cardId: string, picked: readonly string[] = []): Chip[] {
+  const kitId = kits.find((k) => k.cards.includes(cardId) || k.more.includes(cardId))?.id;
+  return row.chips.filter((c) => !c.onlyFor || c.onlyFor === kitId || picked.some((p) => splitPick(p).id === c.id));
 }
 
 /** Tasks written for one platform: only for the tracks that name them. An iOS or back-end developer never built "Android screens". */

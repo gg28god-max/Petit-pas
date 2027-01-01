@@ -1,3 +1,4 @@
+import { isSenior } from '@/lib/roles/senior';
 import walkthrough from '../../../tests/fixtures/walkthrough.json';
 import { stepKey, timeline } from '@/lib/journey/engine';
 import { kitForRole, kitGroups } from '@/lib/kits';
@@ -62,6 +63,8 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, t
     if (early < 1) Object.assign(exp, { choice: undefined, kind: undefined });
   }
   if (title) Object.assign(target, { roleId: closest?.roleId, focus: closest?.focus, customTitle: keepsTyped(title, closest) ? { [s.settings.cvLocale]: title } : undefined });
+  // Nothing ticked yet, so the link opens on the tasks a senior title gets first (R-120).
+  if (isSenior(target)) s.canDo = [];
   const itemId = def.per === 'experience' ? target.id : def.per === 'education' ? s.education[0]?.id : undefined;
   s.progress.cursor = itemId ? { stepId, itemId } : { stepId };
   s.progress.returnTo = undefined;
