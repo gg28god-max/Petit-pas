@@ -46,6 +46,11 @@ describe('the closest job (R-114)', () => {
     expect(names('welder')).toEqual([]);
   });
 
+  it('keeps a title that starts with an "-ed" word (R-122)', () => {
+    for (const [text, roleId] of [['Embedded engineer', 'software-dev'], ['Embedded software engineer', 'software-dev'], ['Registered nurse', closestJob('Registered nurse')!.roleId], ['Certified forklift operator', 'software-dev'], ['Licensed practical nurse', closestJob('Nurse')!.roleId]] as const) expect(keepsTyped(text, { roleId }), text).toBe(true);
+    for (const text of ['helped a customer', 'trained a new worker', 'repaired a computer', 'cleaned a theater', 'assisted a teacher']) expect(looksLikeTitle(text), text).toBe(false);
+  });
+
   it('keeps a real title, and turns a description into the job’s title', () => {
     const dev = { roleId: 'software-dev' };
     for (const text of ['Machine learning engineer', 'Software engineer', 'Senior software developer']) expect(keepsTyped(text, dev), text).toBe(true);

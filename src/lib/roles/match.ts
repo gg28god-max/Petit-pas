@@ -214,10 +214,13 @@ const TITLE_END = /(?:er|or|ist|ian|eer|ess|man|woman|assistant|accountant|atten
 const TITLE_START = /^(?:.+(?:eur|euse|rice|ier|iere|ien|ienne|iste|logue)|agente?|aide|commis|preposee?|cheffe?|adjointe?|assistante?|consultante?|gerante?|chargee?|surveillante?|enseignante?|stagiaire|benevole|architecte|responsable|directrice|apprentie?)$/;
 const DID_IT = /^(?:.+ed|drove|sold|made|took|ran|taught|did|was|were|built|wrote|cut|kept|led|gave|grew|fed|i|je|j)$/;
 
+/** Words in "-ed" that describe a job, not something done: "Registered nurse", "Embedded engineer" (R-122). */
+const ED_IN_TITLE = /^(?:embedded|registered|certified|licen[sc]ed|chartered|accredited|qualified|skilled|experienced|advanced|applied|distributed|automated|specialized|specialised|bed|med|seed|feed|shed)$/;
+
 /** Is this a job title ("Pastry chef"), or a few words about what they did ("washed dishes")? */
 export function looksLikeTitle(text: string): boolean {
   const words = normalizeText(text).split(' ');
-  return !DID_IT.test(words[0]!) && (TITLE_END.test(words.at(-1)!) || TITLE_START.test(words[0]!));
+  return (!DID_IT.test(words[0]!) || ED_IN_TITLE.test(words[0]!)) && (TITLE_END.test(words.at(-1)!) || TITLE_START.test(words[0]!));
 }
 
 /**
