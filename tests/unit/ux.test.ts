@@ -32,9 +32,6 @@ describe('senior titles', () => {
     expect([...fullQueue(job({ customTitle: { en: 'Senior product designer' } }))].sort()).toEqual([...fullQueue(job({}))].sort());
   });
 
-  it('leaves software titles alone', () => {
-    expect(nextRound(job({ roleId: 'software-dev', customTitle: { en: 'Senior software engineer' } }))).toEqual(nextRound(job({ roleId: 'software-dev' })));
-  });
 });
 
 describe('results', () => {

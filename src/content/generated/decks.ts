@@ -171,7 +171,9 @@ export const rows: Record<string, ChipRow> = {
           "en": "More people finished their task",
           "fr": "Plus de gens ont terminé leur tâche"
         },
-        "onlyFor": "ux",
+        "onlyFor": [
+          "ux"
+        ],
         "formsEn": {
           "n": "helping about {n}% of people complete their tasks"
         },
@@ -188,12 +190,112 @@ export const rows: Record<string, ChipRow> = {
           "en": "More sign-ups",
           "fr": "Plus d’inscriptions"
         },
-        "onlyFor": "ux",
+        "onlyFor": [
+          "ux"
+        ],
         "formsEn": {
           "n": "increasing sign-ups by about {n}%"
         },
         "formsFr": {
           "n": "ce qui a augmenté les inscriptions d’environ {n} %"
+        }
+      },
+      {
+        "id": "faster",
+        "en": "cutting response time",
+        "fr": "ce qui a réduit le temps de réponse",
+        "skills": [],
+        "label": {
+          "en": "Faster responses",
+          "fr": "Des réponses plus rapides"
+        },
+        "onlyFor": [
+          "DV6",
+          "DV7",
+          "DV11",
+          "DV13",
+          "DV14",
+          "DV15"
+        ],
+        "formsEn": {
+          "n": "cutting response time by about {n}%"
+        },
+        "formsFr": {
+          "n": "ce qui a réduit le temps de réponse d’environ {n} %"
+        }
+      },
+      {
+        "id": "uptime",
+        "en": "improving uptime",
+        "fr": "ce qui a amélioré la disponibilité du service",
+        "skills": [],
+        "label": {
+          "en": "Fewer outages",
+          "fr": "Moins de pannes"
+        },
+        "onlyFor": [
+          "DV10",
+          "DV11",
+          "DV12",
+          "DV13",
+          "DV14",
+          "DV15",
+          "DV16"
+        ],
+        "formsEn": {
+          "n": "keeping the service online {n}% of the time"
+        },
+        "formsFr": {
+          "n": "ce qui a assuré une disponibilité de {n} %"
+        }
+      },
+      {
+        "id": "deploys",
+        "en": "letting the team release more often",
+        "fr": "ce qui a permis à l’équipe de déployer plus souvent",
+        "skills": [],
+        "label": {
+          "en": "More frequent releases",
+          "fr": "Des mises en ligne plus fréquentes"
+        },
+        "onlyFor": [
+          "DV10",
+          "DV11",
+          "DV14",
+          "DV15",
+          "DV16"
+        ],
+        "formsEn": {
+          "n": "letting the team release about {n} times a week"
+        },
+        "formsFr": {
+          "n": "ce qui a permis à l’équipe de déployer environ {n} fois par semaine"
+        }
+      },
+      {
+        "id": "cost",
+        "en": "cutting costs",
+        "fr": "ce qui a réduit les coûts",
+        "skills": [],
+        "label": {
+          "en": "Lower costs",
+          "fr": "Des coûts plus bas"
+        },
+        "onlyFor": [
+          "DV7",
+          "DV10",
+          "DV11",
+          "DV13",
+          "DV14",
+          "DV16",
+          "DV17",
+          "DV18"
+        ],
+        "formsEn": {
+          "n": "cutting costs by about {n}%"
+        },
+        "formsFr": {
+          "n": "ce qui a réduit les coûts d’environ {n} %"
         }
       },
       {
@@ -237,6 +339,22 @@ export const rows: Record<string, ChipRow> = {
           "en": "Easier to use",
           "fr": "Plus facile à utiliser"
         },
+        "onlyFor": [
+          "ux",
+          "DV1",
+          "DV2",
+          "DV4",
+          "DV5",
+          "DV6",
+          "DV8",
+          "DV9",
+          "AD1",
+          "AD2",
+          "AD3",
+          "AD4",
+          "DV13",
+          "DV18"
+        ],
         "formsEn": {
           "n": "making it easier to use for about {n} people"
         },
@@ -253,7 +371,20 @@ export const rows: Record<string, ChipRow> = {
           "en": "We delivered sooner",
           "fr": "On a livré plus tôt"
         },
-        "onlyFor": "dev",
+        "onlyFor": [
+          "DV1",
+          "DV2",
+          "DV4",
+          "DV5",
+          "DV6",
+          "DV8",
+          "DV9",
+          "AD1",
+          "AD2",
+          "AD3",
+          "AD4",
+          "DV17"
+        ],
         "formsEn": {
           "n": "helping the team deliver about {n} days sooner"
         },
@@ -276,6 +407,23 @@ export const rows: Record<string, ChipRow> = {
             "FR": "Moins de demandes de support"
           }
         },
+        "onlyFor": [
+          "ux",
+          "DV1",
+          "DV2",
+          "DV4",
+          "DV5",
+          "DV8",
+          "DV9",
+          "AD1",
+          "AD2",
+          "AD3",
+          "AD4",
+          "DV7",
+          "DV10",
+          "DV12",
+          "DV15"
+        ],
         "formsEn": {
           "n": "reducing support requests by about {n}%"
         },
@@ -5624,6 +5772,565 @@ export const rows: Record<string, ChipRow> = {
         "fr": "avec des conteneurs Docker",
         "skills": [
           "h.docker"
+        ]
+      }
+    ]
+  },
+  "DV11.what": {
+    "id": "DV11.what",
+    "question": {
+      "en": "What did you design?",
+      "fr": "Qu’avez-vous conçu ?"
+    },
+    "chips": [
+      {
+        "id": "service",
+        "en": "a new service",
+        "fr": "d’un nouveau service",
+        "skills": [],
+        "label": {
+          "en": "A new service",
+          "fr": "Un nouveau service"
+        }
+      },
+      {
+        "id": "feature",
+        "en": "a large feature",
+        "fr": "d’une grande fonctionnalité",
+        "skills": [],
+        "label": {
+          "en": "A large feature",
+          "fr": "Une grande fonctionnalité"
+        }
+      },
+      {
+        "id": "shared",
+        "en": "a system used by several teams",
+        "fr": "d’un système utilisé par plusieurs équipes",
+        "skills": [],
+        "label": {
+          "en": "A system used by several teams",
+          "fr": "Un système pour plusieurs équipes"
+        }
+      }
+    ]
+  },
+  "DV11.how": {
+    "id": "DV11.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "doc",
+        "en": "with a written design document",
+        "fr": "avec un document de conception",
+        "skills": []
+      },
+      {
+        "id": "options",
+        "en": "after comparing several options",
+        "fr": "après avoir comparé plusieurs options",
+        "skills": []
+      },
+      {
+        "id": "growth",
+        "en": "to support more users",
+        "fr": "pour servir plus de personnes",
+        "skills": []
+      }
+    ]
+  },
+  "DV12.how": {
+    "id": "DV12.how",
+    "question": {
+      "en": "What was your part?",
+      "fr": "Quel était votre rôle ?"
+    },
+    "chips": [
+      {
+        "id": "oncall",
+        "en": "while on call",
+        "fr": "pendant les gardes",
+        "skills": [],
+        "label": {
+          "en": "I was on call",
+          "fr": "J’étais de garde"
+        }
+      },
+      {
+        "id": "lead",
+        "en": "by coordinating the response",
+        "fr": "en coordonnant l’équipe",
+        "skills": [],
+        "label": {
+          "en": "I coordinated the response",
+          "fr": "Je coordonnais l’équipe"
+        }
+      },
+      {
+        "id": "logs",
+        "en": "using logs and alerts",
+        "fr": "à partir de journaux et d’alertes",
+        "skills": [],
+        "label": {
+          "en": "I read the logs and alerts",
+          "fr": "Je lisais les journaux et les alertes"
+        }
+      }
+    ]
+  },
+  "DV12.after": {
+    "id": "DV12.after",
+    "question": {
+      "en": "What did you do so it wouldn’t happen again?",
+      "fr": "Qu’avez-vous fait pour éviter que ça se reproduise ?"
+    },
+    "chips": [
+      {
+        "id": "review",
+        "en": "with a written review of the causes",
+        "fr": "avec un bilan écrit des causes",
+        "skills": []
+      },
+      {
+        "id": "alerts",
+        "en": "with new alerts",
+        "fr": "avec de nouvelles alertes",
+        "skills": []
+      },
+      {
+        "id": "guide",
+        "en": "with a guide for next time",
+        "fr": "avec un guide pour la prochaine fois",
+        "skills": []
+      }
+    ]
+  },
+  "DV13.what": {
+    "id": "DV13.what",
+    "question": {
+      "en": "What got faster?",
+      "fr": "Qu’est-ce qui est devenu plus rapide ?"
+    },
+    "chips": [
+      {
+        "id": "pages",
+        "en": "web pages",
+        "fr": {
+          "CA": "de pages Web",
+          "FR": "de pages web"
+        },
+        "skills": [],
+        "label": {
+          "en": "Web pages",
+          "fr": {
+            "CA": "Des pages Web",
+            "FR": "Des pages web"
+          }
+        }
+      },
+      {
+        "id": "api",
+        "en": "an API",
+        "fr": "d’une API",
+        "skills": [],
+        "label": {
+          "en": "An API",
+          "fr": "Une API"
+        }
+      },
+      {
+        "id": "queries",
+        "en": "database queries",
+        "fr": "de requêtes de base de données",
+        "skills": [],
+        "label": {
+          "en": "Database queries",
+          "fr": "Des requêtes de base de données"
+        }
+      }
+    ]
+  },
+  "DV13.how": {
+    "id": "DV13.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "measure",
+        "en": "after measuring the slow parts",
+        "fr": "après avoir mesuré les lenteurs",
+        "skills": []
+      },
+      {
+        "id": "cache",
+        "en": "with caching",
+        "fr": "avec une mise en cache",
+        "skills": []
+      },
+      {
+        "id": "code",
+        "en": "by simplifying the code",
+        "fr": "en simplifiant le code",
+        "skills": []
+      }
+    ]
+  },
+  "DV14.what": {
+    "id": "DV14.what",
+    "question": {
+      "en": "What did you move?",
+      "fr": "Qu’avez-vous transféré ?"
+    },
+    "chips": [
+      {
+        "id": "cloud",
+        "en": "services to the cloud",
+        "fr": {
+          "CA": "de services vers l’infonuagique",
+          "FR": "de services vers le cloud"
+        },
+        "skills": [],
+        "label": {
+          "en": "Services to the cloud",
+          "fr": {
+            "CA": "Des services vers l’infonuagique",
+            "FR": "Des services vers le cloud"
+          }
+        }
+      },
+      {
+        "id": "db",
+        "en": "data to a new database",
+        "fr": "de données vers une nouvelle base",
+        "skills": [],
+        "label": {
+          "en": "Data to a new database",
+          "fr": "Des données vers une nouvelle base"
+        }
+      },
+      {
+        "id": "framework",
+        "en": "an app to a newer framework",
+        "fr": {
+          "CA": "d’une application vers un cadriciel plus récent",
+          "FR": "d’une application vers un framework plus récent"
+        },
+        "skills": [],
+        "label": {
+          "en": "An app to a newer framework",
+          "fr": {
+            "CA": "Une application vers un nouveau cadriciel",
+            "FR": "Une application vers un nouveau framework"
+          }
+        }
+      }
+    ]
+  },
+  "DV14.how": {
+    "id": "DV14.how",
+    "question": {
+      "en": "How?",
+      "fr": "Comment ?"
+    },
+    "chips": [
+      {
+        "id": "steps",
+        "en": "step by step",
+        "fr": "étape par étape",
+        "skills": []
+      },
+      {
+        "id": "running",
+        "en": "without stopping the service",
+        "fr": "sans interrompre le service",
+        "skills": []
+      },
+      {
+        "id": "tests",
+        "en": "with tests at each stage",
+        "fr": "avec des tests à chaque étape",
+        "skills": []
+      }
+    ]
+  },
+  "DV15.what": {
+    "id": "DV15.what",
+    "question": {
+      "en": "What were you in charge of?",
+      "fr": "De quoi étiez-vous responsable ?"
+    },
+    "chips": [
+      {
+        "id": "service",
+        "en": "a service used in production",
+        "fr": "d’un service en production",
+        "skills": [],
+        "label": {
+          "en": "A service used in production",
+          "fr": "Un service en production"
+        }
+      },
+      {
+        "id": "feature",
+        "en": "a main feature of the product",
+        "fr": "d’une fonctionnalité principale du produit",
+        "skills": [],
+        "label": {
+          "en": "A main feature of the product",
+          "fr": "Une fonctionnalité principale"
+        }
+      },
+      {
+        "id": "library",
+        "en": "a library shared by several teams",
+        "fr": "d’une bibliothèque partagée par plusieurs équipes",
+        "skills": [],
+        "label": {
+          "en": "A library shared by several teams",
+          "fr": "Une bibliothèque partagée"
+        }
+      }
+    ]
+  },
+  "DV15.how": {
+    "id": "DV15.how",
+    "question": {
+      "en": "What did that include?",
+      "fr": "Qu’est-ce que ça comprenait ?"
+    },
+    "chips": [
+      {
+        "id": "launch",
+        "en": "from design to launch",
+        "fr": "de la conception à la mise en ligne",
+        "skills": []
+      },
+      {
+        "id": "upkeep",
+        "en": "including support and updates",
+        "fr": {
+          "CA": "y compris le soutien et les mises à jour",
+          "FR": "y compris le support et les mises à jour"
+        },
+        "skills": []
+      },
+      {
+        "id": "guide",
+        "en": "guiding others who worked on it",
+        "fr": "en guidant les collègues",
+        "skills": []
+      }
+    ]
+  },
+  "DV16.what": {
+    "id": "DV16.what",
+    "question": {
+      "en": "What did you automate?",
+      "fr": "Qu’avez-vous automatisé ?"
+    },
+    "chips": [
+      {
+        "id": "servers",
+        "en": "server setup",
+        "fr": "de la configuration de serveurs",
+        "skills": [],
+        "label": {
+          "en": "Server setup",
+          "fr": "La configuration de serveurs"
+        }
+      },
+      {
+        "id": "releases",
+        "en": "builds and releases",
+        "fr": "des compilations et des mises en ligne",
+        "skills": [],
+        "label": {
+          "en": "Builds and releases",
+          "fr": "Les compilations et les mises en ligne"
+        }
+      },
+      {
+        "id": "alerts",
+        "en": "monitoring and alerts",
+        "fr": "de la surveillance et des alertes",
+        "skills": [],
+        "label": {
+          "en": "Monitoring and alerts",
+          "fr": "La surveillance et les alertes"
+        }
+      }
+    ]
+  },
+  "DV16.how": {
+    "id": "DV16.how",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "terraform",
+        "en": "with Terraform",
+        "fr": "avec Terraform",
+        "skills": [
+          "h.terraform"
+        ]
+      },
+      {
+        "id": "kubernetes",
+        "en": "with Kubernetes",
+        "fr": "avec Kubernetes",
+        "skills": [
+          "h.kubernetes"
+        ]
+      },
+      {
+        "id": "actions",
+        "en": "with GitHub Actions",
+        "fr": "avec GitHub Actions",
+        "skills": [
+          "h.github-actions"
+        ]
+      },
+      {
+        "id": "jenkins",
+        "en": "with Jenkins",
+        "fr": "avec Jenkins",
+        "skills": [
+          "h.jenkins"
+        ]
+      }
+    ]
+  },
+  "DV17.for": {
+    "id": "DV17.for",
+    "question": {
+      "en": "For what?",
+      "fr": "Pour quoi ?"
+    },
+    "chips": [
+      {
+        "id": "reports",
+        "en": "reports and dashboards",
+        "fr": "pour des rapports et des tableaux de bord",
+        "skills": []
+      },
+      {
+        "id": "models",
+        "en": "machine learning models",
+        "fr": "pour des modèles d’apprentissage automatique",
+        "skills": []
+      },
+      {
+        "id": "apps",
+        "en": "apps and services",
+        "fr": "pour des applications et des services",
+        "skills": []
+      }
+    ]
+  },
+  "DV17.how": {
+    "id": "DV17.how",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "airflow",
+        "en": "with Apache Airflow",
+        "fr": "avec Apache Airflow",
+        "skills": [
+          "h.airflow"
+        ]
+      },
+      {
+        "id": "spark",
+        "en": "with Apache Spark",
+        "fr": "avec Apache Spark",
+        "skills": [
+          "h.spark"
+        ]
+      },
+      {
+        "id": "dbt",
+        "en": "with dbt",
+        "fr": "avec dbt",
+        "skills": [
+          "h.dbt"
+        ]
+      },
+      {
+        "id": "sql",
+        "en": "with SQL",
+        "fr": "avec SQL",
+        "skills": [
+          "h.sql"
+        ]
+      }
+    ]
+  },
+  "DV18.goal": {
+    "id": "DV18.goal",
+    "question": {
+      "en": "To do what?",
+      "fr": "Pour faire quoi ?"
+    },
+    "chips": [
+      {
+        "id": "predict",
+        "en": "to predict trends",
+        "fr": "pour prévoir des tendances",
+        "skills": []
+      },
+      {
+        "id": "sort",
+        "en": "to sort text or images",
+        "fr": "pour classer du texte ou des images",
+        "skills": []
+      },
+      {
+        "id": "recommend",
+        "en": "to recommend content",
+        "fr": "pour recommander des contenus",
+        "skills": []
+      }
+    ]
+  },
+  "DV18.how": {
+    "id": "DV18.how",
+    "question": {
+      "en": "With what?",
+      "fr": "Avec quoi ?"
+    },
+    "chips": [
+      {
+        "id": "sklearn",
+        "en": "with scikit-learn",
+        "fr": "avec scikit-learn",
+        "skills": [
+          "h.scikit-learn"
+        ]
+      },
+      {
+        "id": "pytorch",
+        "en": "with PyTorch",
+        "fr": "avec PyTorch",
+        "skills": [
+          "h.pytorch"
+        ]
+      },
+      {
+        "id": "tensorflow",
+        "en": "with TensorFlow",
+        "fr": "avec TensorFlow",
+        "skills": [
+          "h.tensorflow"
         ]
       }
     ]
@@ -11253,6 +11960,198 @@ export const cards: Card[] = [
     "skills": [
       "h.deployment",
       "s.responsibility"
+    ]
+  },
+  {
+    "id": "DV11",
+    "deck": "digital",
+    "front": {
+      "en": "You planned how the parts of a system would work together.",
+      "fr": "Vous planifiiez la façon dont les parties d’un système fonctionnent ensemble."
+    },
+    "en": {
+      "past": "Designed",
+      "present": "Design",
+      "rest": "{DV11.what|the architecture of software systems}[ {DV11.how}][, {task.result}]"
+    },
+    "fr": "Conception {DV11.what|d’architectures logicielles}[ {DV11.how}][, {task.result}]",
+    "rows": [
+      "DV11.what",
+      "DV11.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.system-design",
+      "h.software-dev",
+      "s.planning"
+    ]
+  },
+  {
+    "id": "DV12",
+    "deck": "digital",
+    "front": {
+      "en": "You helped bring a service back when it stopped working.",
+      "fr": "Vous aidiez à rétablir un service en panne."
+    },
+    "en": {
+      "past": "Resolved",
+      "present": "Resolve",
+      "rest": "production incidents[ {DV12.how}][ {DV12.after}][, {task.result}]"
+    },
+    "fr": "Résolution d’incidents en production[ {DV12.how}][ {DV12.after}][, {task.result}]",
+    "rows": [
+      "DV12.how",
+      "DV12.after",
+      "task.result"
+    ],
+    "skills": [
+      "h.incident-response",
+      "h.debugging",
+      "s.calm-under-pressure"
+    ]
+  },
+  {
+    "id": "DV13",
+    "deck": "digital",
+    "front": {
+      "en": "You made an app, a page or a search run faster.",
+      "fr": "Vous rendiez une application, une page ou une recherche plus rapide."
+    },
+    "en": {
+      "past": "Improved",
+      "present": "Improve",
+      "rest": "the speed of {DV13.what|an application}[ {DV13.how}][, {task.result}]"
+    },
+    "fr": "Amélioration de la vitesse {DV13.what|d’une application}[ {DV13.how}][, {task.result}]",
+    "rows": [
+      "DV13.what",
+      "DV13.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.performance-tuning",
+      "h.software-dev",
+      "s.problem-solving"
+    ]
+  },
+  {
+    "id": "DV14",
+    "deck": "digital",
+    "front": {
+      "en": "You moved a system or its data to something newer.",
+      "fr": "Vous transfériez un système ou ses données vers une solution plus récente."
+    },
+    "en": {
+      "past": "Migrated",
+      "present": "Migrate",
+      "rest": "{DV14.what|a system to newer technology}[ {DV14.how}][, {task.result}]"
+    },
+    "fr": "Migration {DV14.what|d’un système vers une technologie plus récente}[ {DV14.how}][, {task.result}]",
+    "rows": [
+      "DV14.what",
+      "DV14.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.system-migration",
+      "h.software-dev",
+      "s.planning"
+    ]
+  },
+  {
+    "id": "DV15",
+    "deck": "digital",
+    "front": {
+      "en": "You were the person in charge of one part of the code.",
+      "fr": "Vous étiez responsable d’une partie du code."
+    },
+    "en": {
+      "past": "Owned",
+      "present": "Own",
+      "rest": "{DV15.what|a part of the codebase}[ {DV15.how}][, {task.result}]"
+    },
+    "fr": "Prise en charge {DV15.what|d’une partie du code}[ {DV15.how}][, {task.result}]",
+    "rows": [
+      "DV15.what",
+      "DV15.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.technical-ownership",
+      "h.code-maintenance",
+      "s.responsibility"
+    ]
+  },
+  {
+    "id": "DV16",
+    "deck": "digital",
+    "front": {
+      "en": "You used code to set up servers, releases or alerts.",
+      "fr": "Vous utilisiez du code pour configurer des serveurs, des mises en ligne ou des alertes."
+    },
+    "en": {
+      "past": "Automated",
+      "present": "Automate",
+      "rest": "{DV16.what|server infrastructure}[ {DV16.how}][, {task.result}]"
+    },
+    "fr": "Automatisation {DV16.what|de l’infrastructure}[ {DV16.how}][, {task.result}]",
+    "rows": [
+      "DV16.what",
+      "DV16.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.infra-automation",
+      "h.deployment",
+      "s.reliability"
+    ]
+  },
+  {
+    "id": "DV17",
+    "deck": "digital",
+    "front": {
+      "en": "You built the steps that move and prepare data.",
+      "fr": "Vous créiez les étapes qui déplacent et préparent les données."
+    },
+    "en": {
+      "past": "Built",
+      "present": "Build",
+      "rest": "data pipelines[ for {DV17.for}][ {DV17.how}][, {task.result}]"
+    },
+    "fr": "Création de pipelines de données[ {DV17.for}][ {DV17.how}][, {task.result}]",
+    "rows": [
+      "DV17.for",
+      "DV17.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.data-pipelines",
+      "h.database-dev",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "DV18",
+    "deck": "digital",
+    "front": {
+      "en": "You trained a model to predict, sort or recommend something.",
+      "fr": "Vous entraîniez un modèle pour prédire, classer ou recommander."
+    },
+    "en": {
+      "past": "Trained and tested",
+      "present": "Train and test",
+      "rest": "machine learning models[ {DV18.goal}][ {DV18.how}][, {task.result}]"
+    },
+    "fr": "Entraînement et test de modèles d’apprentissage automatique[ {DV18.goal}][ {DV18.how}][, {task.result}]",
+    "rows": [
+      "DV18.goal",
+      "DV18.how",
+      "task.result"
+    ],
+    "skills": [
+      "h.ml-models",
+      "h.software-dev",
+      "s.problem-solving"
     ]
   },
   {

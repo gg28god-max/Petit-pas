@@ -1055,6 +1055,14 @@ export const kits: Kit[] = [
       "DV8",
       "DV9",
       "DV10",
+      "DV13",
+      "DV12",
+      "DV15",
+      "DV11",
+      "DV14",
+      "DV16",
+      "DV17",
+      "DV18",
       "AD1",
       "AD2",
       "AD3",
@@ -1095,6 +1103,33 @@ export const kits: Kit[] = [
           "DV9",
           "DV10",
           "T01"
+        ]
+      },
+      {
+        "name": {
+          "en": "Run and improve systems",
+          "fr": "Exploiter et améliorer des systèmes"
+        },
+        "cards": [
+          "DV11",
+          "DV13",
+          "DV12",
+          "DV14",
+          "DV15"
+        ]
+      },
+      {
+        "name": {
+          "en": "Cloud, data and AI",
+          "fr": {
+            "CA": "Infonuagique, données et IA",
+            "FR": "Cloud, données et IA"
+          }
+        },
+        "cards": [
+          "DV16",
+          "DV17",
+          "DV18"
         ]
       },
       {
@@ -1188,6 +1223,29 @@ export const kits: Kit[] = [
       },
       {
         "name": {
+          "en": "Data and machine learning",
+          "fr": "Données et apprentissage automatique"
+        },
+        "skills": [
+          "h.pandas",
+          "h.numpy",
+          "h.scikit-learn",
+          "h.pytorch",
+          "h.tensorflow",
+          "h.hugging-face",
+          "h.mlflow",
+          "h.jupyter",
+          "h.spark",
+          "h.airflow",
+          "h.dbt",
+          "h.kafka",
+          "h.snowflake",
+          "h.bigquery",
+          "h.databricks"
+        ]
+      },
+      {
+        "name": {
           "en": "Code and teamwork",
           "fr": "Code et travail d’équipe"
         },
@@ -1225,7 +1283,13 @@ export const kits: Kit[] = [
           "h.jenkins",
           "h.vercel",
           "h.netlify",
-          "h.linux"
+          "h.linux",
+          "h.ansible",
+          "h.helm",
+          "h.prometheus",
+          "h.grafana",
+          "h.datadog",
+          "h.sentry"
         ]
       },
       {
@@ -1570,6 +1634,191 @@ export const kits: Kit[] = [
         ]
       },
       {
+        "id": "devops",
+        "role": "software-dev",
+        "en": "DevOps engineer",
+        "fr": {
+          "f": {
+            "CA": "Spécialiste DevOps",
+            "FR": "Ingénieure DevOps"
+          },
+          "m": {
+            "CA": "Spécialiste DevOps",
+            "FR": "Ingénieur DevOps"
+          }
+        },
+        "gloss": {
+          "en": "Keep services running and make releases automatic",
+          "fr": "Assurer le bon fonctionnement des services et automatiser les mises en ligne"
+        },
+        "also": [
+          "devops",
+          "dev ops engineer",
+          "devops specialist",
+          "devops developer",
+          "site reliability engineer",
+          "sre",
+          "platform engineer",
+          "infrastructure engineer",
+          "cloud engineer",
+          "release engineer",
+          "ingenieure infrastructure",
+          "ingenieur infrastructure",
+          "ingenieure cloud",
+          "ingenieur cloud"
+        ],
+        "tools": [
+          "h.docker",
+          "h.kubernetes",
+          "h.terraform",
+          "h.aws",
+          "h.linux",
+          "h.github-actions",
+          "h.prometheus"
+        ],
+        "topics": [
+          "k.cicd",
+          "k.cloud",
+          "k.infra-code",
+          "k.monitoring"
+        ],
+        "cards": [
+          "DV16",
+          "DV10",
+          "DV12",
+          "DV14"
+        ],
+        "scenarios": [
+          "TS3",
+          "TS4"
+        ],
+        "certs": [
+          "in.aws-cloud",
+          "in.azure",
+          "in.aws-dev"
+        ]
+      },
+      {
+        "id": "data-engineer",
+        "role": "software-dev",
+        "en": "Data engineer",
+        "fr": {
+          "f": {
+            "CA": "Spécialiste en ingénierie de données",
+            "FR": "Ingénieure données"
+          },
+          "m": {
+            "CA": "Spécialiste en ingénierie de données",
+            "FR": "Ingénieur données"
+          }
+        },
+        "gloss": {
+          "en": "Build the systems that collect, move and store data",
+          "fr": "Créer les systèmes qui recueillent, déplacent et conservent les données"
+        },
+        "also": [
+          "data engineering",
+          "big data engineer",
+          "etl developer",
+          "data platform engineer",
+          "data pipeline engineer",
+          "ingenieure de donnees",
+          "ingenieur de donnees",
+          "ingenieure data",
+          "ingenieur data"
+        ],
+        "tools": [
+          "h.python",
+          "h.sql",
+          "h.spark",
+          "h.airflow",
+          "h.dbt",
+          "h.kafka"
+        ],
+        "topics": [
+          "k.etl",
+          "k.data-warehouse",
+          "k.data-modelling",
+          "k.databases"
+        ],
+        "cards": [
+          "DV17",
+          "DV7",
+          "DV14",
+          "DV13"
+        ],
+        "scenarios": [
+          "TS3",
+          "TS4"
+        ],
+        "certs": [
+          "in.aws-cloud",
+          "in.azure"
+        ]
+      },
+      {
+        "id": "ml-engineer",
+        "role": "software-dev",
+        "en": "Machine learning engineer",
+        "fr": {
+          "f": {
+            "CA": "Spécialiste en apprentissage automatique",
+            "FR": "Ingénieure machine learning"
+          },
+          "m": {
+            "CA": "Spécialiste en apprentissage automatique",
+            "FR": "Ingénieur machine learning"
+          }
+        },
+        "gloss": {
+          "en": "Train models and put them in real products",
+          "fr": "Entraîner des modèles et les intégrer à de vrais produits"
+        },
+        "also": [
+          "ml engineer",
+          "ai engineer",
+          "ai developer",
+          "mlops engineer",
+          "deep learning engineer",
+          "machine learning developer",
+          "applied scientist",
+          "ingenieure en apprentissage automatique",
+          "ingenieur en apprentissage automatique",
+          "ingenieure ia",
+          "ingenieur ia",
+          "developpeuse ia",
+          "developpeur ia"
+        ],
+        "tools": [
+          "h.python",
+          "h.pytorch",
+          "h.scikit-learn",
+          "h.tensorflow",
+          "h.pandas",
+          "h.jupyter"
+        ],
+        "topics": [
+          "k.machine-learning",
+          "k.statistics",
+          "k.data-quality",
+          "k.algorithms"
+        ],
+        "cards": [
+          "DV18",
+          "DV17",
+          "DV6",
+          "DV13"
+        ],
+        "scenarios": [
+          "TS3",
+          "TS4"
+        ],
+        "certs": [
+          "in.aws-cloud",
+          "in.azure"
+        ]
+      },
+      {
         "id": "fullstack",
         "role": "software-dev",
         "en": "Full-stack developer",
@@ -1737,7 +1986,22 @@ export const kits: Kit[] = [
           "k.architecture",
           "k.microservices",
           "k.cloud",
-          "k.cicd"
+          "k.cicd",
+          "k.infra-code",
+          "k.monitoring"
+        ]
+      },
+      {
+        "name": {
+          "en": "Data and machine learning",
+          "fr": "Données et apprentissage automatique"
+        },
+        "skills": [
+          "k.etl",
+          "k.data-warehouse",
+          "k.data-quality",
+          "k.machine-learning",
+          "k.statistics"
         ]
       }
     ],
@@ -1828,7 +2092,8 @@ export const kits: Kit[] = [
         "usedIn": [
           "DV1",
           "DV5",
-          "DV10"
+          "DV10",
+          "DV13"
         ]
       },
       {
@@ -1854,6 +2119,8 @@ export const kits: Kit[] = [
           "DV1",
           "DV3",
           "DV7",
+          "DV14",
+          "DV17",
           "AD3"
         ]
       },
@@ -1862,6 +2129,7 @@ export const kits: Kit[] = [
         "usedIn": [
           "DV1",
           "DV7",
+          "DV17",
           "AD3"
         ]
       },
@@ -1948,6 +2216,8 @@ export const kits: Kit[] = [
           "DV3",
           "DV6",
           "DV7",
+          "DV11",
+          "DV14",
           "AD2"
         ]
       },
@@ -1957,14 +2227,17 @@ export const kits: Kit[] = [
           "DV1",
           "DV3",
           "DV6",
-          "DV10"
+          "DV10",
+          "DV11"
         ]
       },
       {
         "skill": "k.cloud",
         "usedIn": [
           "DV1",
-          "DV10"
+          "DV10",
+          "DV14",
+          "DV16"
         ]
       },
       {
@@ -1973,7 +2246,60 @@ export const kits: Kit[] = [
           "DV4",
           "DV8",
           "DV10",
+          "DV16",
           "AD4"
+        ]
+      },
+      {
+        "skill": "k.infra-code",
+        "usedIn": [
+          "DV4",
+          "DV16"
+        ]
+      },
+      {
+        "skill": "k.monitoring",
+        "usedIn": [
+          "DV2",
+          "DV12",
+          "DV13",
+          "DV16"
+        ]
+      },
+      {
+        "skill": "k.etl",
+        "usedIn": [
+          "DV1",
+          "DV17"
+        ]
+      },
+      {
+        "skill": "k.data-warehouse",
+        "usedIn": [
+          "DV1",
+          "DV17"
+        ]
+      },
+      {
+        "skill": "k.data-quality",
+        "usedIn": [
+          "DV2",
+          "DV17",
+          "DV18"
+        ]
+      },
+      {
+        "skill": "k.machine-learning",
+        "usedIn": [
+          "DV1",
+          "DV18"
+        ]
+      },
+      {
+        "skill": "k.statistics",
+        "usedIn": [
+          "DV1",
+          "DV18"
         ]
       }
     ],
@@ -4101,6 +4427,70 @@ export const canDo: CanDo[] = [
       "fr": "Je sais mettre en ligne une application ou une mise à jour"
     },
     "skill": "h.deployment"
+  },
+  {
+    "card": "DV11",
+    "text": {
+      "en": "I can plan how the parts of a system fit together",
+      "fr": "Je sais planifier la façon dont les parties d’un système s’assemblent"
+    },
+    "skill": "h.system-design"
+  },
+  {
+    "card": "DV12",
+    "text": {
+      "en": "I can help bring a service back when it stops working",
+      "fr": "Je sais aider à rétablir un service en panne"
+    },
+    "skill": "h.incident-response"
+  },
+  {
+    "card": "DV13",
+    "text": {
+      "en": "I can find what is slow and make it faster",
+      "fr": "Je sais trouver ce qui est lent et l’accélérer"
+    },
+    "skill": "h.performance-tuning"
+  },
+  {
+    "card": "DV14",
+    "text": {
+      "en": "I can move a system or its data to something newer",
+      "fr": "Je sais transférer un système ou ses données vers une solution plus récente"
+    },
+    "skill": "h.system-migration"
+  },
+  {
+    "card": "DV15",
+    "text": {
+      "en": "I can take charge of one part of the code",
+      "fr": "Je sais prendre en charge une partie du code"
+    },
+    "skill": "h.technical-ownership"
+  },
+  {
+    "card": "DV16",
+    "text": {
+      "en": "I can set up servers or releases with code",
+      "fr": "Je sais configurer des serveurs ou des mises en ligne avec du code"
+    },
+    "skill": "h.infra-automation"
+  },
+  {
+    "card": "DV17",
+    "text": {
+      "en": "I can build steps that move and prepare data",
+      "fr": "Je sais créer des étapes qui déplacent et préparent des données"
+    },
+    "skill": "h.data-pipelines"
+  },
+  {
+    "card": "DV18",
+    "text": {
+      "en": "I can train a model and check its results",
+      "fr": "Je sais entraîner un modèle et vérifier ses résultats"
+    },
+    "skill": "h.ml-models"
   },
   {
     "card": "AD1",

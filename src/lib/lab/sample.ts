@@ -1,7 +1,7 @@
 import { isSenior } from '@/lib/roles/senior';
 import walkthrough from '../../../tests/fixtures/walkthrough.json';
 import { stepKey, timeline } from '@/lib/journey/engine';
-import { kitForRole, kitGroups } from '@/lib/kits';
+import { kitForRole, kitGroups, specialtyOf } from '@/lib/kits';
 import { closestJob, keepsTyped, type ClosestJob } from '@/lib/roles/match';
 import { ALL_STEPS } from '@/lib/journey/steps';
 import { CvState, type CvState as State } from '@/store/schema';
@@ -63,8 +63,8 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, t
     if (early < 1) Object.assign(exp, { choice: undefined, kind: undefined });
   }
   if (title) Object.assign(target, { roleId: closest?.roleId, focus: closest?.focus, customTitle: keepsTyped(title, closest) ? { [s.settings.cvLocale]: title } : undefined });
-  // Nothing ticked yet, so the link opens on the tasks a senior title gets first (R-120).
-  if (isSenior(target)) s.canDo = [];
+  // Nothing ticked yet, so the link opens on the tasks a senior title or a track gets first (R-120, R-121).
+  if (isSenior(target) || specialtyOf(target)) s.canDo = [];
   const itemId = def.per === 'experience' ? target.id : def.per === 'education' ? s.education[0]?.id : undefined;
   s.progress.cursor = itemId ? { stepId, itemId } : { stepId };
   s.progress.returnTo = undefined;

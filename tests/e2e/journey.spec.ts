@@ -430,25 +430,25 @@ test.describe('role kits (R-76)', () => {
     await open(page, '/en/play');
     const field = page.getByLabel('Your role, or what you did');
     const closest = page.getByRole('group', { name: 'Which job is closest?' });
-    await field.fill('DevOps engineer');
-    await expect(page.locator('[data-title-pick]')).toHaveText('DevOps engineer');
+    await field.fill('Firmware engineer');
+    await expect(page.locator('[data-title-pick]')).toHaveText('Firmware engineer');
     await closest.getByRole('button', { name: /^Software developer/ }).click();
-    await expect(page.locator('[data-title-pick]')).toHaveText('DevOps engineer');
+    await expect(page.locator('[data-title-pick]')).toHaveText('Firmware engineer');
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.3b$/);
-    await expect(page.locator('[data-title-pick]')).toHaveText('DevOps engineer');
+    await expect(page.locator('[data-title-pick]')).toHaveText('Firmware engineer');
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.3c$/); // links to their work (R-118)
     await page.getByRole('button', { name: 'Skip for now' }).click();
     await expect(page).toHaveURL(/#S2\.4$/);
-    expect(await saved()).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'DevOps engineer' } });
+    expect(await saved()).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'Firmware engineer' } });
     // Back shows both answers. "None of these" is an answer too, and it stays.
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await page.getByRole('button', { name: 'Back', exact: true }).click();
-    await expect(field).toHaveValue('DevOps engineer');
+    await expect(field).toHaveValue('Firmware engineer');
     await expect(closest.getByRole('button', { name: /^Software developer/ })).toHaveAttribute('aria-pressed', 'true');
     await closest.getByRole('button', { name: 'None of these' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
@@ -568,8 +568,8 @@ test.describe('role kits (R-76)', () => {
     await seed(page, skillsStep('S2.4b', 'software-dev'));
     await open(page, '/en/play');
     const groups = page.locator('main h2 button[aria-expanded]');
-    await expect(groups).toHaveCount(8);
-    for (let i = 0; i < 8; i++) {
+    await expect(groups).toHaveCount(9);
+    for (let i = 0; i < 9; i++) {
       if ((await groups.nth(i).getAttribute('aria-expanded')) === 'false') await groups.nth(i).click();
       await expect(page.locator('main')).not.toContainText(/Cash|Point-of-sale|Payment|Inventory|Merchandising|Childcare|Food/);
     }

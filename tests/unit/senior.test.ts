@@ -5,7 +5,7 @@ import { toCvView, toPlainText } from '@/lib/cv/view';
 import { blankEducation, blankExperience } from '@/lib/journey/actions';
 import { timeline } from '@/lib/journey/engine';
 import { fullQueue } from '@/lib/journey/rounds';
-import { kitCanDoGroups } from '@/lib/kits';
+import { chipsFor, kitCanDoGroups } from '@/lib/kits';
 import { cleanLink, cvLinks, linkFields } from '@/lib/links';
 import { RESULT_ROW, splitPick, withAmount } from '@/lib/pattern/amount';
 import { NBSP } from '@/lib/typography';
@@ -99,7 +99,7 @@ describe('results', () => {
     for (const c of own) {
       if (c.id === 'UX5' || c.id === 'DV3') continue;
       expect(c.rows.at(-1), c.id).toBe(RESULT_ROW);
-      for (const chip of allRows[RESULT_ROW]!.chips) {
+      for (const chip of chipsFor(allRows[RESULT_ROW]!, c.id)) {
         for (const [lang, market] of [['en', 'CA'], ['en', 'US'], ['fr', 'CA'], ['fr', 'FR']] as const) {
           // The longest line this card can write: three details and a result with a number.
           const picks = Object.fromEntries(c.rows.slice(0, -1).slice(0, 3).map((id) => [id, [[...allRows[id]!.chips].sort((a, b) => cardLine(c, { lang, market, picks: { [id]: [b.id] } }).length - cardLine(c, { lang, market, picks: { [id]: [a.id] } }).length)[0]!.id]]));

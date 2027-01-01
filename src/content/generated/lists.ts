@@ -2859,6 +2859,36 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "fr": "pour des services en ligne et des applications"
     }
   },
+  "devops": {
+    "field": {
+      "en": "DevOps and infrastructure",
+      "fr": "en DevOps et infrastructure"
+    },
+    "where": {
+      "en": "for online services",
+      "fr": "pour des services en ligne"
+    }
+  },
+  "data-engineer": {
+    "field": {
+      "en": "data engineering",
+      "fr": "en ingénierie de données"
+    },
+    "where": {
+      "en": "for reports and products",
+      "fr": "pour des rapports et des produits"
+    }
+  },
+  "ml-engineer": {
+    "field": {
+      "en": "machine learning",
+      "fr": "en apprentissage automatique"
+    },
+    "where": {
+      "en": "for digital products",
+      "fr": "pour des produits numériques"
+    }
+  },
   "fullstack": {
     "field": {
       "en": "full-stack development",

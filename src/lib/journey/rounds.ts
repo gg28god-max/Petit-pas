@@ -89,8 +89,8 @@ function takeTurns(lists: string[][]): string[] {
 
 const DEPTH_RANK: Record<'owned' | 'solo' | 'tried', number> = { owned: 0, solo: 1, tried: 3 };
 
-/** What a senior title is judged on: research that changed something, workshops, design systems, critique (R-120). Asked first for one. */
-const SENIOR_CARDS = ['UX12', 'UX14', 'UX13', 'UX15'];
+/** What a senior title is judged on, asked first for one: research, workshops, design systems and critique (R-120); system design, ownership, incidents and speed (R-121). */
+const SENIOR_CARDS = ['UX12', 'UX14', 'UX13', 'UX15', 'DV11', 'DV15', 'DV12', 'DV13'];
 
 /** The kit's first round: S2.4c picks (owned -> solo -> unset -> tried), then primary & secondary specialty cards, then the kit's other first cards. */
 function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canDo' | 'canDoDepth' | 'customTitle'>): string[] {

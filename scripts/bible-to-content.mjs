@@ -149,8 +149,10 @@ sharedSimpleRow('team · Who with? · Avec qui ?');
   for (const [chipId, , , enCell, frCell, kitId] of tables(block(`### ${heading}`))[0].rows) {
     const chip = rows['task.result'].chips.find((c) => c.id === chipId);
     if (!enCell?.includes('{n}') || !frCell?.includes('{n}')) fail('task.result', `chip ${chipId} has no {n}`);
-    if (!['ux', 'dev', 'all'].includes(kitId)) fail('task.result', `chip ${chipId}: offered to "${kitId}"?`);
-    if (kitId !== 'all') chip.onlyFor = kitId;
+    const offered = (kitId ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+    for (const x of offered) if (!/^(all|ux|dev|[A-Z]{2}\d{1,2})$/.test(x)) fail('task.result', `chip ${chipId}: offered to "${x}"?`);
+    if (!offered.length) fail('task.result', `chip ${chipId}: offered to nobody`);
+    if (!offered.includes('all')) chip.onlyFor = offered;
     chip.formsEn = { n: polish(enCell ?? '') };
     chip.formsFr = { n: fr(frCell ?? '', `task.result ${chipId}`) };
   }

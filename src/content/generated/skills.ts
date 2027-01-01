@@ -2356,6 +2356,22 @@ export const skills: Skill[] = [
     "proper": false
   },
   {
+    "id": "k.infra-code",
+    "name": {
+      "en": "Infrastructure as code (IaC)",
+      "fr": "Infrastructure en tant que code (IaC)"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.monitoring",
+    "name": {
+      "en": "Monitoring and alerts",
+      "fr": "Surveillance et alertes"
+    },
+    "proper": false
+  },
+  {
     "id": "k.cloud",
     "name": {
       "en": "Cloud computing basics",
@@ -4018,6 +4034,54 @@ export const skills: Skill[] = [
     "proper": true
   },
   {
+    "id": "h.ansible",
+    "name": {
+      "en": "Ansible",
+      "fr": "Ansible"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.helm",
+    "name": {
+      "en": "Helm",
+      "fr": "Helm"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.prometheus",
+    "name": {
+      "en": "Prometheus",
+      "fr": "Prometheus"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.grafana",
+    "name": {
+      "en": "Grafana",
+      "fr": "Grafana"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.datadog",
+    "name": {
+      "en": "Datadog",
+      "fr": "Datadog"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.sentry",
+    "name": {
+      "en": "Sentry",
+      "fr": "Sentry"
+    },
+    "proper": true
+  },
+  {
     "id": "h.jenkins",
     "name": {
       "en": "Jenkins",
@@ -5205,6 +5269,52 @@ export const skills: Skill[] = [
     ]
   },
   {
+    "id": "h.kafka",
+    "name": {
+      "en": "Apache Kafka",
+      "fr": "Apache Kafka"
+    },
+    "proper": true,
+    "also": [
+      "kafka"
+    ]
+  },
+  {
+    "id": "h.pytorch",
+    "name": {
+      "en": "PyTorch",
+      "fr": "PyTorch"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.tensorflow",
+    "name": {
+      "en": "TensorFlow",
+      "fr": "TensorFlow"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.mlflow",
+    "name": {
+      "en": "MLflow",
+      "fr": "MLflow"
+    },
+    "proper": true
+  },
+  {
+    "id": "h.hugging-face",
+    "name": {
+      "en": "Hugging Face",
+      "fr": "Hugging Face"
+    },
+    "proper": true,
+    "also": [
+      "huggingface"
+    ]
+  },
+  {
     "id": "h.alteryx",
     "name": {
       "en": "Alteryx",
@@ -6003,6 +6113,70 @@ export const skills: Skill[] = [
     "name": {
       "en": "App deployment (CI/CD)",
       "fr": "Déploiement applicatif (CI/CD)"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.system-design",
+    "name": {
+      "en": "System design",
+      "fr": "Conception de systèmes"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.incident-response",
+    "name": {
+      "en": "Incident response",
+      "fr": "Gestion d’incidents"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.performance-tuning",
+    "name": {
+      "en": "Performance optimization",
+      "fr": "Optimisation des performances"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.system-migration",
+    "name": {
+      "en": "System migrations",
+      "fr": "Migration de systèmes"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.technical-ownership",
+    "name": {
+      "en": "Technical ownership",
+      "fr": "Responsabilité technique"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.infra-automation",
+    "name": {
+      "en": "Infrastructure automation",
+      "fr": "Automatisation de l’infrastructure"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.data-pipelines",
+    "name": {
+      "en": "Data pipelines",
+      "fr": "Pipelines de données"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.ml-models",
+    "name": {
+      "en": "Machine learning models",
+      "fr": "Modèles d’apprentissage automatique"
     },
     "proper": false
   },

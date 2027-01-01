@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { Plus } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { flyToCv } from '@/components/cv/fly-to-cv';
@@ -8,7 +9,7 @@ import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { pickEn, pickFr } from '@/content/pick';
-import { RESULT_ROW, splitPick, withAmount } from '@/lib/pattern/amount';
+import { formatAmount, RESULT_ROW, splitPick, takesDecimals, withAmount } from '@/lib/pattern/amount';
 import type { Chip as ChipT, Lang, Market } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor, oneTimeRow } from '@/lib/cards';
@@ -209,6 +210,10 @@ const chipLabel = (chip: ChipT, ui: Lang, market: Market, say: (t: { en: string;
 const RESULT_QUESTION = {
   tasks: 'journey.result_tasks',
   signups: 'journey.result_signups',
+  faster: 'journey.result_faster',
+  uptime: 'journey.result_uptime',
+  deploys: 'journey.result_deploys',
+  cost: 'journey.result_cost',
   time: 'journey.result_time',
   errors: 'journey.result_errors',
   easier: 'journey.result_easier',
@@ -219,18 +224,20 @@ const RESULT_QUESTION = {
 /** A number for the result, if the person has one (R-118). A number that can't be right is left off the line. */
 function ResultAmount({ chipId, n, onChange, onEnter }: { chipId: string; n?: number; onChange: (pick: string) => void; onEnter: () => void }) {
   const t = useMarketT();
-  const [typed, setTyped] = useState(n ? String(n) : '');
+  const lang = useLocale() as Lang;
+  const decimals = takesDecimals(chipId);
+  const [typed, setTyped] = useState(n ? (decimals ? formatAmount(n, lang) : String(n)) : '');
   const label = RESULT_QUESTION[chipId as keyof typeof RESULT_QUESTION];
   if (!label) return null;
   return (
     <TextField
       label={t(label)}
       help={t('journey.result_help')}
-      inputMode="numeric"
+      inputMode={decimals ? 'decimal' : 'numeric'}
       autoComplete="off"
       value={typed}
       onChange={(value) => {
-        const digits = value.replace(/\D/g, '').slice(0, 7);
+        const digits = value.replace(decimals ? /[^\d.,]/g : /\D/g, '').slice(0, 7);
         setTyped(digits);
         onChange(withAmount(chipId, digits));
       }}

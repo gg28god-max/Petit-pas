@@ -294,6 +294,10 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | result_time | About how many hours a week? (optional) | Environ combien d'heures par semaine ? (facultatif) |
 | result_tasks | About what percentage finished? (optional) | Environ quel pourcentage a terminé ? (facultatif) |
 | result_signups | By about what percentage? (optional) | D'environ quel pourcentage ? (facultatif) |
+| result_faster | By about what percentage? (optional) | D'environ quel pourcentage ? (facultatif) |
+| result_uptime | Online what percentage of the time? (optional) | En ligne quel pourcentage du temps ? (facultatif) |
+| result_deploys | About how many times a week? (optional) | Environ combien de fois par semaine ? (facultatif) |
+| result_cost | By about what percentage? (optional) | D'environ quel pourcentage ? (facultatif) |
 | result_errors | By about what percentage? (optional) | D'environ quel pourcentage ? (facultatif) |
 | result_easier | For about how many people? (optional) | Pour environ combien de personnes ? (facultatif) |
 | result_sooner | About how many days sooner? (optional) | Environ combien de jours plus tôt ? (facultatif) |
@@ -796,17 +800,21 @@ Choosing "customers" also adds `s.customer-service` as a skill signal.
 
 ### task.result · What got better? · Qu'est-ce que ça a donné ?
 
-The last question for the tasks of the UX and software kits (R-118). One result, in words. Then the person may add a number: it is typed, kept with the choice, and written where `{n}` is. Cards that already ask for their own result (UX5, DV3) don't use this row. "Offered to" names the kit whose tasks show the choice, or all (R-120).
+The last question for the tasks of the UX and software kits (R-118). One result, in words. Then the person may add a number: it is typed, kept with the choice, and written where `{n}` is. Cards that already ask for their own result (UX5, DV3) don't use this row. "Offered to" names the kit or the tasks that show the choice, or all (R-120, R-121). Never more than six at once. "Fewer outages" takes a number with decimals: 99.9 and 99 are not the same.
 
 | Chip | En (CV text) | Fr (CV text) | En, with a number | Fr, with a number | Offered to |
 |---|---|---|---|---|---|
 | tasks | helping more people complete their tasks · label: More people finished their task | ce qui a aidé plus de gens à terminer leur tâche · label: Plus de gens ont terminé leur tâche | helping about {n}% of people complete their tasks | ce qui a aidé environ {n} % des gens à terminer leur tâche | ux |
 | signups | increasing sign-ups · label: More sign-ups | ce qui a augmenté les inscriptions · label: Plus d'inscriptions | increasing sign-ups by about {n}% | ce qui a augmenté les inscriptions d'environ {n} % | ux |
+| faster | cutting response time · label: Faster responses | ce qui a réduit le temps de réponse · label: Des réponses plus rapides | cutting response time by about {n}% | ce qui a réduit le temps de réponse d'environ {n} % | DV6, DV7, DV11, DV13, DV14, DV15 |
+| uptime | improving uptime · label: Fewer outages | ce qui a amélioré la disponibilité du service · label: Moins de pannes | keeping the service online {n}% of the time | ce qui a assuré une disponibilité de {n} % | DV10, DV11, DV12, DV13, DV14, DV15, DV16 |
+| deploys | letting the team release more often · label: More frequent releases | ce qui a permis à l'équipe de déployer plus souvent · label: Des mises en ligne plus fréquentes | letting the team release about {n} times a week | ce qui a permis à l'équipe de déployer environ {n} fois par semaine | DV10, DV11, DV14, DV15, DV16 |
+| cost | cutting costs · label: Lower costs | ce qui a réduit les coûts · label: Des coûts plus bas | cutting costs by about {n}% | ce qui a réduit les coûts d'environ {n} % | DV7, DV10, DV11, DV13, DV14, DV16, DV17, DV18 |
 | time | saving the team time · label: It saved time | ce qui a fait gagner du temps à l'équipe · label: On a gagné du temps | saving the team about {n} hours a week | ce qui a fait gagner environ {n} heures par semaine à l'équipe | all |
 | errors | reducing errors · label: Fewer errors | ce qui a réduit les erreurs · label: Moins d'erreurs | reducing errors by about {n}% | ce qui a réduit les erreurs d'environ {n} % | all |
-| easier | making the product easier to use · label: Easier to use | ce qui a facilité l'utilisation · label: Plus facile à utiliser | making it easier to use for about {n} people | ce qui a facilité l'utilisation pour environ {n} personnes | all |
-| sooner | helping the team deliver sooner · label: We delivered sooner | ce qui a aidé l'équipe à livrer plus tôt · label: On a livré plus tôt | helping the team deliver about {n} days sooner | ce qui a aidé l'équipe à livrer environ {n} jours plus tôt | dev |
-| support | reducing support requests · label: Fewer support requests | ce qui a réduit les demandes de soutien · label: Moins de demandes de soutien · *France:* ce qui a réduit les demandes de support · label: Moins de demandes de support | reducing support requests by about {n}% | ce qui a réduit les demandes de soutien d'environ {n} % · *France:* ce qui a réduit les demandes de support d'environ {n} % | all |
+| easier | making the product easier to use · label: Easier to use | ce qui a facilité l'utilisation · label: Plus facile à utiliser | making it easier to use for about {n} people | ce qui a facilité l'utilisation pour environ {n} personnes | ux, DV1, DV2, DV4, DV5, DV6, DV8, DV9, AD1, AD2, AD3, AD4, DV13, DV18 |
+| sooner | helping the team deliver sooner · label: We delivered sooner | ce qui a aidé l'équipe à livrer plus tôt · label: On a livré plus tôt | helping the team deliver about {n} days sooner | ce qui a aidé l'équipe à livrer environ {n} jours plus tôt | DV1, DV2, DV4, DV5, DV6, DV8, DV9, AD1, AD2, AD3, AD4, DV17 |
+| support | reducing support requests · label: Fewer support requests | ce qui a réduit les demandes de soutien · label: Moins de demandes de soutien · *France:* ce qui a réduit les demandes de support · label: Moins de demandes de support | reducing support requests by about {n}% | ce qui a réduit les demandes de soutien d'environ {n} % · *France:* ce qui a réduit les demandes de support d'environ {n} % | ux, DV1, DV2, DV4, DV5, DV8, DV9, AD1, AD2, AD3, AD4, DV7, DV10, DV12, DV15 |
 
 ### Tool rows
 
@@ -1255,7 +1263,7 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 |---|---|---|---|---|---|---|
 | it | IT support / Soutien informatique · *France:* Support informatique | support | IT1, IT2, IT3, IT4, T03 | T01, T02 | TS1, TS2 | digital |
 | ux | UX and UI design / Design UX et UI | ux-designer | UX1, UX2, UX3, UX4, UX5 | UX6, UX7, UX8, UX9, UX14, UX10, UX11, UX12, UX13, UX15, T01 | TS6, TS7 | digital |
-| dev | Web and software development / Développement Web et logiciel · *France:* Développement web et logiciel | webdev, software-dev | DV1, DV2, DV3, DV4, DV5 | DV6, DV7, DV8, DV9, DV10, AD1, AD2, AD3, AD4, T01 | TS3, SC6 | digital |
+| dev | Web and software development / Développement Web et logiciel · *France:* Développement web et logiciel | webdev, software-dev | DV1, DV2, DV3, DV4, DV5 | DV6, DV7, DV8, DV9, DV10, DV13, DV12, DV15, DV11, DV14, DV16, DV17, DV18, AD1, AD2, AD3, AD4, T01 | TS3, SC6 | digital |
 | qa | Software testing / Test de logiciels | qa-tester | QA1, QA2, QA3, QA4, QA5 | T01, T02, T03 | TS4, TS5 | digital |
 | data | Data analysis / Analyse de données | data-analyst | DA1, DA2, DA3, DA4, DA5 | T01, T02, T03 | TS8, TS9 | digital |
 | pm | Project coordination / Coordination de projets | project-coordinator | PC1, PC2, PC3, PC4, PC5 | T01, T02, T03 | TS10, TS2 | digital |
@@ -1298,6 +1306,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | DV8 | You wrote automated tests to make sure code kept working. / Vous écriviez des tests automatisés pour vérifier que le code continuait de fonctionner. | En: **Wrote / Write** · `{DV8.what\|automated tests}[ {DV8.when}][, {task.result}]`<br>Fr: `Écriture {DV8.what\|de tests automatisés}[ {DV8.when}][, {task.result}]` | DV8.what, DV8.when, task.result | h.automated-testing, h.software-testing, s.reliability |
 | DV9 | You reviewed a teammate's code and suggested improvements. / Vous relisiez le code de collègues et proposiez des améliorations. | En: **Reviewed / Review** · `teammates' code[ {DV9.focus}][ {often}][, {task.result}]`<br>Fr: `Revue de code de collègues[ {DV9.focus}][, {often}][, {task.result}]` | DV9.focus, often, task.result | h.code-review, s.teamwork, s.attention-to-detail |
 | DV10 | You published an app, a site or an update online. / Vous mettiez en ligne une application, un site ou une mise à jour. | En: **Deployed / Deploy** · `{DV10.what\|updates and apps}[ {DV10.how}][, {task.result}]`<br>Fr: `Déploiement {DV10.what\|d'applications et de mises à jour}[ {DV10.how}][, {task.result}]` | DV10.what, DV10.how, task.result | h.deployment, s.responsibility |
+| DV11 | You planned how the parts of a system would work together. / Vous planifiiez la façon dont les parties d'un système fonctionnent ensemble. | En: **Designed / Design** · `{DV11.what\|the architecture of software systems}[ {DV11.how}][, {task.result}]`<br>Fr: `Conception {DV11.what\|d'architectures logicielles}[ {DV11.how}][, {task.result}]` | DV11.what, DV11.how, task.result | h.system-design, h.software-dev, s.planning |
+| DV12 | You helped bring a service back when it stopped working. / Vous aidiez à rétablir un service en panne. | En: **Resolved / Resolve** · `production incidents[ {DV12.how}][ {DV12.after}][, {task.result}]`<br>Fr: `Résolution d'incidents en production[ {DV12.how}][ {DV12.after}][, {task.result}]` | DV12.how, DV12.after, task.result | h.incident-response, h.debugging, s.calm-under-pressure |
+| DV13 | You made an app, a page or a search run faster. / Vous rendiez une application, une page ou une recherche plus rapide. | En: **Improved / Improve** · `the speed of {DV13.what\|an application}[ {DV13.how}][, {task.result}]`<br>Fr: `Amélioration de la vitesse {DV13.what\|d'une application}[ {DV13.how}][, {task.result}]` | DV13.what, DV13.how, task.result | h.performance-tuning, h.software-dev, s.problem-solving |
+| DV14 | You moved a system or its data to something newer. / Vous transfériez un système ou ses données vers une solution plus récente. | En: **Migrated / Migrate** · `{DV14.what\|a system to newer technology}[ {DV14.how}][, {task.result}]`<br>Fr: `Migration {DV14.what\|d'un système vers une technologie plus récente}[ {DV14.how}][, {task.result}]` | DV14.what, DV14.how, task.result | h.system-migration, h.software-dev, s.planning |
+| DV15 | You were the person in charge of one part of the code. / Vous étiez responsable d'une partie du code. | En: **Owned / Own** · `{DV15.what\|a part of the codebase}[ {DV15.how}][, {task.result}]`<br>Fr: `Prise en charge {DV15.what\|d'une partie du code}[ {DV15.how}][, {task.result}]` | DV15.what, DV15.how, task.result | h.technical-ownership, h.code-maintenance, s.responsibility |
+| DV16 | You used code to set up servers, releases or alerts. / Vous utilisiez du code pour configurer des serveurs, des mises en ligne ou des alertes. | En: **Automated / Automate** · `{DV16.what\|server infrastructure}[ {DV16.how}][, {task.result}]`<br>Fr: `Automatisation {DV16.what\|de l'infrastructure}[ {DV16.how}][, {task.result}]` | DV16.what, DV16.how, task.result | h.infra-automation, h.deployment, s.reliability |
+| DV17 | You built the steps that move and prepare data. / Vous créiez les étapes qui déplacent et préparent les données. | En: **Built / Build** · `data pipelines[ for {DV17.for}][ {DV17.how}][, {task.result}]`<br>Fr: `Création de pipelines de données[ {DV17.for}][ {DV17.how}][, {task.result}]` | DV17.for, DV17.how, task.result | h.data-pipelines, h.database-dev, s.attention-to-detail |
+| DV18 | You trained a model to predict, sort or recommend something. / Vous entraîniez un modèle pour prédire, classer ou recommander. | En: **Trained and tested / Train and test** · `machine learning models[ {DV18.goal}][ {DV18.how}][, {task.result}]`<br>Fr: `Entraînement et test de modèles d'apprentissage automatique[ {DV18.goal}][ {DV18.how}][, {task.result}]` | DV18.goal, DV18.how, task.result | h.ml-models, h.software-dev, s.problem-solving |
 | AD1 | You built Android screens with Jetpack Compose or XML layouts. / Vous créiez des écrans Android avec Jetpack Compose ou des mises en page XML. | En: **Built / Build** · `Android screens[ {AD1.how}][ for {AD1.what}][, {task.result}]`<br>Fr: `Création d'écrans Android[ {AD1.how}][ {AD1.what}][, {task.result}]` | AD1.how, AD1.what, task.result | h.mobile-ui, h.android-dev, h.software-dev |
 | AD2 | You handled Android navigation, permissions and app states. / Vous gériez la navigation, les permissions et les états d'une application Android. | En: **Managed / Manage** · `{AD2.what\|Android navigation and app lifecycle}[ {AD2.how}][, {task.result}]`<br>Fr: `Gestion {AD2.what\|de la navigation et du cycle de vie Android}[ {AD2.how}][, {task.result}]` | AD2.what, AD2.how, task.result | h.android-dev, s.problem-solving |
 | AD3 | You saved app data locally on Android so it worked offline. / Vous sauvegardiez des données localement sur Android pour un usage hors ligne. | En: **Stored / Store** · `Android app data locally[ {AD3.how}] for offline use[, {task.result}]`<br>Fr: `Stockage local de données Android[ {AD3.how}] pour un usage hors ligne[, {task.result}]` | AD3.how, task.result | h.offline-storage, h.android-dev, h.database-dev |
@@ -1388,6 +1404,22 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | DV9.focus | What did you check? / Qu'avez-vous vérifié ? | clarity: for clarity and bugs → pour la clarté et les bogues · *France:* pour la clarté et les bugs · tests: for missing tests and edge cases → pour les tests et les cas limites · pr: through pull requests → au moyen de demandes de fusion | |
 | DV10.what | What did you publish? / Qu'avez-vous mis en ligne ? | site: websites and web apps → de sites et d'applications Web (label: Sites et applis Web) · *France:* de sites et d'applications web (label: Sites et applis web) · api: back-end services → de services back-end (label: Services back-end) · mobile: mobile app updates → de mises à jour mobiles (label: Mises à jour mobiles) | |
 | DV10.how | How? / Comment ? | ci: using CI/CD pipelines → avec des pipelines CI/CD · cloud: on cloud hosting → sur un hébergement infonuagique · *France:* sur un hébergement cloud · docker: with Docker containers → avec des conteneurs Docker | Skills: docker h.docker |
+| DV11.what | What did you design? / Qu'avez-vous conçu ? | service: a new service → d'un nouveau service (label: Un nouveau service) · feature: a large feature → d'une grande fonctionnalité (label: Une grande fonctionnalité) · shared: a system used by several teams → d'un système utilisé par plusieurs équipes (label: Un système pour plusieurs équipes) | |
+| DV11.how | How? / Comment ? | doc: with a written design document → avec un document de conception · options: after comparing several options → après avoir comparé plusieurs options · growth: to support more users → pour servir plus de personnes | |
+| DV12.how | What was your part? / Quel était votre rôle ? | oncall: while on call (label: I was on call) → pendant les gardes (label: J'étais de garde) · lead: by coordinating the response (label: I coordinated the response) → en coordonnant l'équipe (label: Je coordonnais l'équipe) · logs: using logs and alerts (label: I read the logs and alerts) → à partir de journaux et d'alertes (label: Je lisais les journaux et les alertes) | |
+| DV12.after | What did you do so it wouldn't happen again? / Qu'avez-vous fait pour éviter que ça se reproduise ? | review: with a written review of the causes → avec un bilan écrit des causes · alerts: with new alerts → avec de nouvelles alertes · guide: with a guide for next time → avec un guide pour la prochaine fois | |
+| DV13.what | What got faster? / Qu'est-ce qui est devenu plus rapide ? | pages: web pages → de pages Web (label: Des pages Web) · *France:* de pages web (label: Des pages web) · api: an API → d'une API (label: Une API) · queries: database queries → de requêtes de base de données (label: Des requêtes de base de données) | |
+| DV13.how | How? / Comment ? | measure: after measuring the slow parts → après avoir mesuré les lenteurs · cache: with caching → avec une mise en cache · code: by simplifying the code → en simplifiant le code | |
+| DV14.what | What did you move? / Qu'avez-vous transféré ? | cloud: services to the cloud → de services vers l'infonuagique (label: Des services vers l'infonuagique) · *France:* de services vers le cloud (label: Des services vers le cloud) · db: data to a new database → de données vers une nouvelle base (label: Des données vers une nouvelle base) · framework: an app to a newer framework → d'une application vers un cadriciel plus récent (label: Une application vers un nouveau cadriciel) · *France:* d'une application vers un framework plus récent (label: Une application vers un nouveau framework) | |
+| DV14.how | How? / Comment ? | steps: step by step → étape par étape · running: without stopping the service → sans interrompre le service · tests: with tests at each stage → avec des tests à chaque étape | |
+| DV15.what | What were you in charge of? / De quoi étiez-vous responsable ? | service: a service used in production → d'un service en production (label: Un service en production) · feature: a main feature of the product → d'une fonctionnalité principale du produit (label: Une fonctionnalité principale) · library: a library shared by several teams → d'une bibliothèque partagée par plusieurs équipes (label: Une bibliothèque partagée) | |
+| DV15.how | What did that include? / Qu'est-ce que ça comprenait ? | launch: from design to launch → de la conception à la mise en ligne · upkeep: including support and updates → y compris le soutien et les mises à jour · *France:* y compris le support et les mises à jour · guide: guiding others who worked on it → en guidant les collègues | |
+| DV16.what | What did you automate? / Qu'avez-vous automatisé ? | servers: server setup → de la configuration de serveurs (label: La configuration de serveurs) · releases: builds and releases → des compilations et des mises en ligne (label: Les compilations et les mises en ligne) · alerts: monitoring and alerts → de la surveillance et des alertes (label: La surveillance et les alertes) | |
+| DV16.how | With what? / Avec quoi ? | terraform: with Terraform → avec Terraform · kubernetes: with Kubernetes → avec Kubernetes · actions: with GitHub Actions → avec GitHub Actions · jenkins: with Jenkins → avec Jenkins | Skills: terraform h.terraform · kubernetes h.kubernetes · actions h.github-actions · jenkins h.jenkins |
+| DV17.for | For what? / Pour quoi ? | reports: reports and dashboards → pour des rapports et des tableaux de bord · models: machine learning models → pour des modèles d'apprentissage automatique · apps: apps and services → pour des applications et des services | |
+| DV17.how | With what? / Avec quoi ? | airflow: with Apache Airflow → avec Apache Airflow · spark: with Apache Spark → avec Apache Spark · dbt: with dbt → avec dbt · sql: with SQL → avec SQL | Skills: airflow h.airflow · spark h.spark · dbt h.dbt · sql h.sql |
+| DV18.goal | To do what? / Pour faire quoi ? | predict: to predict trends → pour prévoir des tendances · sort: to sort text or images → pour classer du texte ou des images · recommend: to recommend content → pour recommander des contenus | |
+| DV18.how | With what? / Avec quoi ? | sklearn: with scikit-learn → avec scikit-learn · pytorch: with PyTorch → avec PyTorch · tensorflow: with TensorFlow → avec TensorFlow | Skills: sklearn h.scikit-learn · pytorch h.pytorch · tensorflow h.tensorflow |
 | AD1.how | With what? / Avec quoi ? | compose: with Jetpack Compose → avec Jetpack Compose · xml: with XML layouts → avec des mises en page XML · material: following Material Design → selon Material Design | Skills: compose h.jetpack-compose |
 | AD1.what | For what? / Pour quoi ? | phones: phones and tablets → pour téléphones et tablettes · dark: light and dark themes → avec mode clair et sombre · lists: forms and scrolling lists → pour formulaires et listes | |
 | AD2.what | What did you handle? / Qu'avez-vous géré ? | nav: multi-screen navigation → de la navigation entre écrans (label: Navigation entre écrans) · perms: camera, location or notification permissions → des permissions d'appareil (label: Permissions d'appareil) · state: screen rotation and app lifecycle → des rotations d'écran et du cycle de vie (label: Cycle de vie) | |
@@ -1469,6 +1501,9 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | mobile | software-dev | Mobile developer | Développeuse mobile · Développeur mobile | Build apps for phones and tablets / Créer des applications pour téléphones et tablettes | mobile engineer, mobile dev, mobile programmer, mobile app developer, app developer, react native developer, flutter developer, developpeuse d applications mobiles, developpeur d applications mobiles, programmeuse mobile, programmeur mobile, dev mobile | h.react-native, h.flutter, h.kotlin, h.swift, h.android-studio, h.xcode | k.mobile-guidelines, k.apis, k.oop | AD1, AD2, AD3 | TS3, TS4 | in.meta-android, in.meta-front |
 | frontend | webdev, software-dev | Front-end developer | Développeuse front-end · Développeur front-end | Build the part of a website people see and use / Créer la partie d'un site que les gens voient et utilisent | frontend developer, front end engineer, frontend engineer, front end dev, frontend dev, react developer, ui developer, developpeuse frontend, developpeur frontend, developpeuse frontale, developpeur frontal, integratrice web, integrateur web | h.html-css, h.javascript, h.typescript, h.react, h.vue, h.tailwind | k.responsive, k.accessibility, k.web-performance, k.seo | DV1, DV5, DV6, DV4 | TS3, SC6 | in.meta-front, in.cpacc |
 | backend | software-dev | Back-end developer | Développeuse back-end · Développeur back-end | Build the part that stores data and runs behind a site or an app / Créer la partie qui garde les données et fait fonctionner un site ou une application | backend developer, back end engineer, backend engineer, back end dev, backend dev, node developer, api developer, server side developer, developpeuse backend, developpeur backend, developpeuse dorsale, developpeur dorsal | h.sql, h.postgresql, h.nodejs, h.python, h.java, h.docker | k.apis, k.databases, k.data-modelling, k.security, k.architecture | DV6, DV7, DV8, DV10 | TS3, TS4 | in.aws-dev, in.aws-cloud, in.azure |
+| devops | software-dev | DevOps engineer | Spécialiste DevOps · Spécialiste DevOps · *France:* Ingénieure DevOps · Ingénieur DevOps | Keep services running and make releases automatic / Assurer le bon fonctionnement des services et automatiser les mises en ligne | devops, dev ops engineer, devops specialist, devops developer, site reliability engineer, sre, platform engineer, infrastructure engineer, cloud engineer, release engineer, ingenieure infrastructure, ingenieur infrastructure, ingenieure cloud, ingenieur cloud | h.docker, h.kubernetes, h.terraform, h.aws, h.linux, h.github-actions, h.prometheus | k.cicd, k.cloud, k.infra-code, k.monitoring | DV16, DV10, DV12, DV14 | TS3, TS4 | in.aws-cloud, in.azure, in.aws-dev |
+| data-engineer | software-dev | Data engineer | Spécialiste en ingénierie de données · Spécialiste en ingénierie de données · *France:* Ingénieure données · Ingénieur données | Build the systems that collect, move and store data / Créer les systèmes qui recueillent, déplacent et conservent les données | data engineering, big data engineer, etl developer, data platform engineer, data pipeline engineer, ingenieure de donnees, ingenieur de donnees, ingenieure data, ingenieur data | h.python, h.sql, h.spark, h.airflow, h.dbt, h.kafka | k.etl, k.data-warehouse, k.data-modelling, k.databases | DV17, DV7, DV14, DV13 | TS3, TS4 | in.aws-cloud, in.azure |
+| ml-engineer | software-dev | Machine learning engineer | Spécialiste en apprentissage automatique · Spécialiste en apprentissage automatique · *France:* Ingénieure machine learning · Ingénieur machine learning | Train models and put them in real products / Entraîner des modèles et les intégrer à de vrais produits | ml engineer, ai engineer, ai developer, mlops engineer, deep learning engineer, machine learning developer, applied scientist, ingenieure en apprentissage automatique, ingenieur en apprentissage automatique, ingenieure ia, ingenieur ia, developpeuse ia, developpeur ia | h.python, h.pytorch, h.scikit-learn, h.tensorflow, h.pandas, h.jupyter | k.machine-learning, k.statistics, k.data-quality, k.algorithms | DV18, DV17, DV6, DV13 | TS3, TS4 | in.aws-cloud, in.azure |
 | fullstack | software-dev | Full-stack developer | Développeuse full-stack · Développeur full-stack | Build both the screens people use and the back-end behind them / Créer autant les écrans que la partie serveur | fullstack developer, full stack developer, fullstack engineer, full stack engineer, full stack dev, fullstack dev, developpeuse fullstack, developpeur fullstack, developpeuse pile complete, developpeur pile complete | h.javascript, h.typescript, h.react, h.nodejs, h.sql, h.docker | k.apis, k.databases, k.responsive, k.architecture | DV1, DV6, DV7, DV10 | TS3, SC6 | in.aws-cloud, in.meta-front, in.aws-dev |
 | games | software-dev | Game developer | Développeuse de jeux vidéo · Développeur de jeux vidéo | Build video games / Créer des jeux vidéo | game dev, game programmer, games developer, video game developer, gameplay programmer, unity developer, unreal developer, developpeuse de jeux, developpeur de jeux, programmeuse de jeux, programmeur de jeux | h.unity, h.unreal-engine, h.godot, h.csharp, h.cpp | k.algorithms, k.oop, k.debugging | DV1, DV2, DV3 | TS3, SC6 | |
 | ux-research | ux-designer | UX researcher | Chercheuse UX · Chercheur UX | Interview people, test ideas and guide design choices / Mener des entrevues, tester des idées et guider les choix de design · *France:* Mener des entretiens, tester des idées et guider les choix de design | user researcher, ux research, usability researcher, chercheuse en experience utilisateur, chercheur en experience utilisateur, recherchiste ux | h.maze, h.usertesting, h.dovetail, h.hotjar, h.google-forms, h.miro | k.interviews, k.usability-tests, k.surveys, k.journey-maps, k.personas | UX6, UX3, UX12, UX5 | TS6, TS9 | in.nng, in.google-ux |
@@ -1498,8 +1533,9 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | dev | Programming languages / Langages de programmation | h.html-css, h.javascript, h.typescript, h.python, h.java, h.csharp, h.cpp, h.c, h.php, h.go, h.kotlin, h.swift, h.rust, h.ruby, h.dart, h.scala, h.bash, h.powershell |
 | dev | Frameworks and libraries / Cadriciels et bibliothèques · *France:* Frameworks et bibliothèques | h.react, h.nextjs, h.angular, h.vue, h.svelte, h.nodejs, h.express, h.nestjs, h.django, h.flask, h.fastapi, h.spring-boot, h.dotnet, h.laravel, h.symfony, h.rails, h.tailwind, h.bootstrap, h.jquery |
 | dev | Databases / Bases de données | h.sql, h.postgresql, h.mysql, h.sqlite, h.sql-server, h.oracle-database, h.mongodb, h.redis, h.firebase, h.supabase, h.elasticsearch |
+| dev | Data and machine learning / Données et apprentissage automatique | h.pandas, h.numpy, h.scikit-learn, h.pytorch, h.tensorflow, h.hugging-face, h.mlflow, h.jupyter, h.spark, h.airflow, h.dbt, h.kafka, h.snowflake, h.bigquery, h.databricks |
 | dev | Code and teamwork / Code et travail d'équipe | h.version-control, h.github, h.gitlab, h.bitbucket, h.vs-code, h.visual-studio, h.intellij, h.jira, h.confluence, h.postman, h.figma, h.storybook |
-| dev | Cloud and going live / Infonuagique et mise en ligne · *France:* Cloud et mise en ligne | h.docker, h.aws, h.azure, h.google-cloud, h.kubernetes, h.terraform, h.github-actions, h.jenkins, h.vercel, h.netlify, h.linux |
+| dev | Cloud and going live / Infonuagique et mise en ligne · *France:* Cloud et mise en ligne | h.docker, h.aws, h.azure, h.google-cloud, h.kubernetes, h.terraform, h.github-actions, h.jenkins, h.vercel, h.netlify, h.linux, h.ansible, h.helm, h.prometheus, h.grafana, h.datadog, h.sentry |
 | dev | Mobile apps and games / Applications mobiles et jeux | h.react-native, h.flutter, h.android-studio, h.jetpack-compose, h.xcode, h.swiftui, h.unity, h.unreal-engine, h.godot |
 | dev | Testing / Tests | h.browser-tools, h.jest, h.vitest, h.cypress, h.playwright, h.selenium, h.junit, h.pytest |
 | dev | AI assistants / Assistants IA | h.github-copilot, h.claude-code, h.cursor, h.chatgpt, h.claude, h.gemini |
@@ -1556,10 +1592,11 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | ux | From idea to screen / De l'idée à l'écran | k.user-flows (UX1 UX2 UX7), k.info-architecture (UX1 UX7), k.interaction (UX2 UX8), k.design-systems (UX4 UX8 UX10 UX13), k.ux-writing (UX1 UX5 UX11), k.mobile-guidelines (UX1 UX4 UX8) |
 | ux | Working with a team / Travail en équipe | k.design-thinking (UX1 UX2 UX3 UX6 UX14), k.handoff (UX2 UX4 UX10), k.agile (UX2 UX5 UX10) |
 | dev | Writing code / Écriture de code | k.algorithms (DV1 DV2), k.oop (DV1 DV3 AD2), k.clean-code (DV1 DV3 DV9), k.debugging (DV2 DV8 AD4), k.design-patterns (DV1 DV3 DV9 AD2) |
-| dev | Web and apps / Web et applications | k.responsive (DV1 DV5 AD1), k.accessibility (DV1 DV5 AD1), k.http (DV1 DV2 DV6), k.apis (DV1 DV3 DV6 AD3), k.graphql (DV1 DV3 DV6), k.web-performance (DV1 DV5 DV10), k.seo (DV1 DV10), k.mobile-guidelines (DV1 DV5 AD1 AD2 AD4) |
-| dev | Data and security / Données et sécurité | k.databases (DV1 DV3 DV7 AD3), k.data-modelling (DV1 DV7 AD3), k.security (DV1 DV3 DV6 DV7), k.web-security (DV1 DV3 DV6), k.access (DV1 DV6 AD2), k.privacy (DV1 DV7 AD2) |
+| dev | Web and apps / Web et applications | k.responsive (DV1 DV5 AD1), k.accessibility (DV1 DV5 AD1), k.http (DV1 DV2 DV6), k.apis (DV1 DV3 DV6 AD3), k.graphql (DV1 DV3 DV6), k.web-performance (DV1 DV5 DV10 DV13), k.seo (DV1 DV10), k.mobile-guidelines (DV1 DV5 AD1 AD2 AD4) |
+| dev | Data and security / Données et sécurité | k.databases (DV1 DV3 DV7 DV14 DV17 AD3), k.data-modelling (DV1 DV7 DV17 AD3), k.security (DV1 DV3 DV6 DV7), k.web-security (DV1 DV3 DV6), k.access (DV1 DV6 AD2), k.privacy (DV1 DV7 AD2) |
 | dev | How teams build / Travail en équipe | k.lifecycle (DV1 DV2 DV4 DV10 AD4), k.agile (DV1 DV4 DV9), k.code-review (DV3 DV4 DV9), k.tests (DV2 DV5 DV8 AD4), k.tdd (DV1 DV2 DV8) |
-| dev | Bigger systems / Grands systèmes | k.architecture (DV1 DV3 DV6 DV7 AD2), k.microservices (DV1 DV3 DV6 DV10), k.cloud (DV1 DV10), k.cicd (DV4 DV8 DV10 AD4) |
+| dev | Bigger systems / Grands systèmes | k.architecture (DV1 DV3 DV6 DV7 DV11 DV14 AD2), k.microservices (DV1 DV3 DV6 DV10 DV11), k.cloud (DV1 DV10 DV14 DV16), k.cicd (DV4 DV8 DV10 DV16 AD4), k.infra-code (DV4 DV16), k.monitoring (DV2 DV12 DV13 DV16) |
+| dev | Data and machine learning / Données et apprentissage automatique | k.etl (DV1 DV17), k.data-warehouse (DV1 DV17), k.data-quality (DV2 DV17 DV18), k.machine-learning (DV1 DV18), k.statistics (DV1 DV18) |
 | qa | Ways to test / Façons de tester | k.tests (QA1 QA2 QA4), k.test-design (QA2), k.exploratory (QA1), k.regression-tests (QA4), k.mobile-tests (QA1), k.api-tests (QA1), k.performance-tests (QA1), k.test-automation (QA1 QA4) |
 | qa | Bugs / Bogues · *France:* Bugs | k.bug-priority (QA3), k.root-cause (QA3), k.debugging (QA3) |
 | qa | What makes a good product / Ce qui fait un bon produit | k.accessibility (QA1 QA5), k.usability (QA5), k.responsive (QA1), k.acceptance (QA2) |
@@ -1612,6 +1649,14 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | DV8 | I can write automated tests to catch bugs / Je sais écrire des tests automatisés pour repérer les bogues · *France:* Je sais écrire des tests automatisés pour repérer les bugs | h.automated-testing |
 | DV9 | I can review a teammate's code and suggest fixes / Je sais relire le code de collègues et proposer des améliorations | h.code-review |
 | DV10 | I can publish an app or update online / Je sais mettre en ligne une application ou une mise à jour | h.deployment |
+| DV11 | I can plan how the parts of a system fit together / Je sais planifier la façon dont les parties d'un système s'assemblent | h.system-design |
+| DV12 | I can help bring a service back when it stops working / Je sais aider à rétablir un service en panne | h.incident-response |
+| DV13 | I can find what is slow and make it faster / Je sais trouver ce qui est lent et l'accélérer | h.performance-tuning |
+| DV14 | I can move a system or its data to something newer / Je sais transférer un système ou ses données vers une solution plus récente | h.system-migration |
+| DV15 | I can take charge of one part of the code / Je sais prendre en charge une partie du code | h.technical-ownership |
+| DV16 | I can set up servers or releases with code / Je sais configurer des serveurs ou des mises en ligne avec du code | h.infra-automation |
+| DV17 | I can build steps that move and prepare data / Je sais créer des étapes qui déplacent et préparent des données | h.data-pipelines |
+| DV18 | I can train a model and check its results / Je sais entraîner un modèle et vérifier ses résultats | h.ml-models |
 | AD1 | I can build Android screens with Jetpack Compose or XML / Je sais créer des écrans Android avec Jetpack Compose ou XML | h.mobile-ui |
 | AD2 | I can handle Android navigation, permissions and app states / Je sais gérer la navigation, les permissions et les états Android | h.android-dev |
 | AD3 | I can store Android app data locally for offline use / Je sais stocker des données Android localement pour un usage hors ligne | h.offline-storage |
@@ -1662,6 +1707,8 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 | dev | Build and connect / Créer et connecter | DV1, DV6, DV7 |
 | dev | Test and debug / Tester et déboguer | DV2, DV5, DV8 |
 | dev | Ship and collaborate / Livrer et collaborer | DV3, DV4, DV9, DV10, T01 |
+| dev | Run and improve systems / Exploiter et améliorer des systèmes | DV11, DV13, DV12, DV14, DV15 |
+| dev | Cloud, data and AI / Infonuagique, données et IA · *France:* Cloud, données et IA | DV16, DV17, DV18 |
 | dev | Android apps / Applications Android | AD1, AD2, AD3, AD4 |
 
 **What people count on you for** (S2.4d). The 6 people skills shown first for each kit. The sentences are in section 10.1. "Show me more" opens the others, 6 at a time.
@@ -2119,6 +2166,8 @@ What someone knows, used by the role kits (section 8.7). It is suggested only wh
 | k.cicd | Continuous integration and delivery (CI/CD) | Intégration et déploiement continus (CI/CD) |
 | k.architecture | Software architecture | Architecture logicielle |
 | k.microservices | Microservices | Microservices |
+| k.infra-code | Infrastructure as code (IaC) | Infrastructure en tant que code (IaC) |
+| k.monitoring | Monitoring and alerts | Surveillance et alertes |
 | k.cloud | Cloud computing basics | Notions d'infonuagique · *France:* Notions de cloud |
 | k.heuristics | Usability heuristics (Nielsen) | Heuristiques d'utilisabilité (Nielsen) |
 | k.colour | Colour theory | Théorie des couleurs |
@@ -2311,6 +2360,12 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.docker ✱ | Docker | Docker |
 | h.kubernetes ✱ | Kubernetes | Kubernetes |
 | h.terraform ✱ | Terraform | Terraform |
+| h.ansible ✱ | Ansible | Ansible |
+| h.helm ✱ | Helm | Helm |
+| h.prometheus ✱ | Prometheus | Prometheus |
+| h.grafana ✱ | Grafana | Grafana |
+| h.datadog ✱ | Datadog | Datadog |
+| h.sentry ✱ | Sentry | Sentry |
 | h.jenkins ✱ | Jenkins | Jenkins |
 | h.github-actions ✱ | GitHub Actions | GitHub Actions |
 | h.vercel ✱ | Vercel | Vercel |
@@ -2442,6 +2497,11 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.spark ✱ | Apache Spark | Apache Spark |
 | h.dbt ✱ | dbt | dbt |
 | h.airflow ✱ | Apache Airflow | Apache Airflow |
+| h.kafka ✱ | Apache Kafka | Apache Kafka |
+| h.pytorch ✱ | PyTorch | PyTorch |
+| h.tensorflow ✱ | TensorFlow | TensorFlow |
+| h.mlflow ✱ | MLflow | MLflow |
+| h.hugging-face ✱ | Hugging Face | Hugging Face |
 | h.alteryx ✱ | Alteryx | Alteryx |
 | h.ms-fabric ✱ | Microsoft Fabric | Microsoft Fabric |
 | h.talend ✱ | Talend | Talend |
@@ -2534,6 +2594,14 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.automated-testing | Automated testing | Tests automatisés |
 | h.code-review | Peer code reviews | Revue de code en équipe |
 | h.deployment | App deployment (CI/CD) | Déploiement applicatif (CI/CD) |
+| h.system-design | System design | Conception de systèmes |
+| h.incident-response | Incident response | Gestion d'incidents |
+| h.performance-tuning | Performance optimization | Optimisation des performances |
+| h.system-migration | System migrations | Migration de systèmes |
+| h.technical-ownership | Technical ownership | Responsabilité technique |
+| h.infra-automation | Infrastructure automation | Automatisation de l'infrastructure |
+| h.data-pipelines | Data pipelines | Pipelines de données |
+| h.ml-models | Machine learning models | Modèles d'apprentissage automatique |
 | h.android-dev | Android development | Développement Android |
 | h.mobile-ui | Mobile UI and layouts | Interfaces mobiles |
 | h.offline-storage | Local data storage | Stockage local de données |
@@ -2621,6 +2689,8 @@ Shown in the kits (section 8.7) and found by the search box. Not in the S3.4 gro
 | h.jupyter | jupyter notebook, jupyterlab |
 | h.spark | pyspark, spark |
 | h.airflow | airflow |
+| h.kafka | kafka |
+| h.hugging-face | huggingface |
 | h.spss | ibm spss |
 | h.tag-manager | gtm |
 | h.power-bi | powerbi |
@@ -2894,6 +2964,9 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | mobile (specialty) | mobile app development / for phones and tablets | en développement mobile / pour téléphones et tablettes |
 | frontend (specialty) | front-end development / for websites and apps | en développement front-end / pour des sites et des applications |
 | backend (specialty) | back-end development / for online services and apps | en développement back-end / pour des services en ligne et des applications |
+| devops (specialty) | DevOps and infrastructure / for online services | en DevOps et infrastructure / pour des services en ligne |
+| data-engineer (specialty) | data engineering / for reports and products | en ingénierie de données / pour des rapports et des produits |
+| ml-engineer (specialty) | machine learning / for digital products | en apprentissage automatique / pour des produits numériques |
 | fullstack (specialty) | full-stack development / for websites and apps | en développement full-stack / pour des sites et des applications |
 | games (specialty) | game development / for video games | en développement de jeux vidéo / pour des jeux vidéo |
 | qa (role kit) | software testing / for websites and apps | en test de logiciels / pour des sites et des applications |

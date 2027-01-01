@@ -126,6 +126,20 @@ const TOOL_TO_TOPICS: Record<string, readonly string[]> = {
   'h.google-cloud': ['k.cloud', 'k.architecture'],
   'h.github-actions': ['k.cicd', 'k.tests'],
   'h.jenkins': ['k.cicd'],
+  'h.terraform': ['k.infra-code', 'k.cloud'],
+  'h.ansible': ['k.infra-code'],
+  'h.helm': ['k.infra-code', 'k.cloud'],
+  'h.prometheus': ['k.monitoring'],
+  'h.grafana': ['k.monitoring'],
+  'h.datadog': ['k.monitoring'],
+  'h.sentry': ['k.monitoring', 'k.debugging'],
+  'h.airflow': ['k.etl'],
+  'h.spark': ['k.etl', 'k.data-warehouse'],
+  'h.dbt': ['k.etl', 'k.data-modelling'],
+  'h.kafka': ['k.etl'],
+  'h.pytorch': ['k.machine-learning'],
+  'h.tensorflow': ['k.machine-learning'],
+  'h.scikit-learn': ['k.machine-learning', 'k.statistics'],
   'h.vercel': ['k.cloud', 'k.web-performance'],
   'h.netlify': ['k.cloud'],
 };
@@ -168,7 +182,24 @@ const TOOL_TO_CARDS: Record<string, readonly string[]> = {
   'h.playwright': ['DV8'],
   'h.junit': ['DV8'],
   'h.pytest': ['DV8'],
-  'h.docker': ['DV10'],
+  'h.docker': ['DV10', 'DV16'],
+  'h.kubernetes': ['DV16', 'DV10'],
+  'h.terraform': ['DV16'],
+  'h.ansible': ['DV16'],
+  'h.helm': ['DV16'],
+  'h.prometheus': ['DV12', 'DV16'],
+  'h.grafana': ['DV12', 'DV16'],
+  'h.datadog': ['DV12', 'DV13'],
+  'h.sentry': ['DV12'],
+  'h.airflow': ['DV17'],
+  'h.spark': ['DV17'],
+  'h.dbt': ['DV17'],
+  'h.kafka': ['DV17'],
+  'h.pytorch': ['DV18'],
+  'h.tensorflow': ['DV18'],
+  'h.scikit-learn': ['DV18'],
+  'h.hugging-face': ['DV18'],
+  'h.mlflow': ['DV18'],
   'h.github-actions': ['DV10', 'DV8'],
   'h.aws': ['DV10'],
   'h.vercel': ['DV10'],
@@ -256,14 +287,21 @@ export function kitCanDoCardIds(exp: Pick<Experience, 'roleId' | 'alsoFocus'> | 
 /** The choices of a question that fit the task: some results are only for design, others only for software (R-120). One already picked stays. */
 export function chipsFor(row: ChipRow, cardId: string, picked: readonly string[] = []): Chip[] {
   const kitId = kits.find((k) => k.cards.includes(cardId) || k.more.includes(cardId))?.id;
-  return row.chips.filter((c) => !c.onlyFor || c.onlyFor === kitId || picked.some((p) => splitPick(p).id === c.id));
+  return row.chips.filter((c) => !c.onlyFor || c.onlyFor.includes(cardId) || (kitId && c.onlyFor.includes(kitId)) || picked.some((p) => splitPick(p).id === c.id));
 }
 
-/** Tasks written for one platform: only for the tracks that name them. An iOS or back-end developer never built "Android screens". */
-const PLATFORM_CARDS: ReadonlySet<string> = new Set(kits.flatMap((k) => k.canDoGroups?.find((g) => g.name.en === 'Android apps')?.cards ?? []));
+const groupCards = (name: string): ReadonlySet<string> => new Set(kits.flatMap((k) => k.canDoGroups?.find((g) => g.name.en === name)?.cards ?? []));
+/** Tasks written for one platform or one line of work: only for the tracks that name them. A back-end developer never built "Android screens". */
+const ANDROID_CARDS = groupCards('Android apps');
+const TRACK_CARDS: ReadonlySet<string> = new Set([...ANDROID_CARDS, ...groupCards('Cloud, data and AI')]);
+/** Tracks with no screens to check (R-121). */
+const NO_SCREENS = new Set(['devops', 'data-engineer', 'ml-engineer']);
 
-export const outOfTrack = (exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined, cardId: string): boolean =>
-  PLATFORM_CARDS.has(cardId) && ![specialtyOf(exp), ...alsoSpecialties(exp)].some((x) => x?.cards?.includes(cardId) || x?.id === 'mobile');
+export function outOfTrack(exp: Pick<Experience, 'roleId' | 'focus' | 'alsoFocus'> | undefined, cardId: string): boolean {
+  const tracks = [specialtyOf(exp), ...alsoSpecialties(exp)].flatMap((x) => x ?? []);
+  if (cardId === 'DV5') return tracks.length > 0 && tracks.every((x) => NO_SCREENS.has(x.id));
+  return TRACK_CARDS.has(cardId) && !tracks.some((x) => x.cards?.includes(cardId) || (x.id === 'mobile' && ANDROID_CARDS.has(cardId)));
+}
 
 export type CascadeSignals = {
   toolPicks?: readonly string[];
@@ -299,8 +337,9 @@ export function kitCanDoGroups(
   signals?: CascadeSignals,
 ): CanDoGroup[] {
   const kit = kitForRole(exp?.roleId);
-  // With a track picked, groups of another platform are left out. An all-around developer can still open them.
-  const groups = (kit?.canDoGroups ?? []).filter((g) => !specialtyOf(exp) || !g.cards.every((id) => outOfTrack(exp, id)));
+  // With a track picked, tasks of another track are left out. An all-around developer can still open them.
+  const all = kit?.canDoGroups ?? [];
+  const groups = specialtyOf(exp) ? all.map((g) => ({ ...g, cards: g.cards.filter((id) => !outOfTrack(exp, id)) })).filter((g) => g.cards.length) : all;
   const bonus = crossPillars(exp);
   const primary = specialtyOf(exp)?.cards ?? [];
   const secondary = alsoSpecialties(exp).flatMap((x) => x.cards ?? []).filter((id) => !primary.includes(id));

@@ -49,6 +49,9 @@ export const GROUP_ICONS: Record<string, ClayIconName> = {
   'Test and debug': 'bug',
   'Ship and collaborate': 'cloud',
   'Android apps': 'phone',
+  'Run and improve systems': 'gear',
+  'Cloud, data and AI': 'database',
+  'Data and machine learning': 'chart',
   // Software testing
   'Test cases and bugs': 'bug',
   'Automated tests': 'gear',

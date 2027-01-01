@@ -32,16 +32,17 @@ describe('the closest job (R-114)', () => {
 
   it('picks it for them only when there is no doubt', () => {
     for (const [text, en] of [['night nurse', 'Nurse'], ['Infirmière de nuit', 'Nurse'], ['Night security guard', 'Security guard'], ['head chef', 'Cook'], ['Pastry chef', 'Baker'], ['game tester', 'Software tester']] as const) expect(closestJob(text)?.en, text).toBe(en);
-    for (const text of ['tour manager', 'school bus driver', 'machine learning engineer', 'developer', 'cash', '']) expect(closestJob(text), text).toBeUndefined();
+    for (const text of ['tour manager', 'school bus driver', 'firmware engineer', 'developer', 'cash', '']) expect(closestJob(text), text).toBeUndefined();
   });
 
   it('finds the two that found nothing before', () => {
     expect(names('front-end developer')[0]).toBe('Front-end developer');
-    expect(names('machine learning engineer')).toEqual(['Software developer']);
+    expect(names('machine learning engineer')[0]).toBe('Machine learning engineer');
   });
 
   it('never offers a specialty for a word every developer shares', () => {
-    expect(names('devops engineer')).toEqual(['Software developer']);
+    expect(names('devops engineer')[0]).toBe('DevOps engineer'); // a track of its own since R-121
+    expect(names('firmware engineer')).toEqual(['Software developer']);
     expect(names('welder')).toEqual([]);
   });
 
@@ -111,7 +112,7 @@ describe('specialties (R-115)', () => {
   it('open from a check link', () => {
     expect(sampleAt('S2.4b', undefined, 1, false, 'Android developer')!.experiences[0]).toMatchObject({ roleId: 'software-dev', focus: 'android', customTitle: undefined });
     expect(sampleAt('S2.3', undefined, 1, false, 'Pastry chef')!.experiences[0]).toMatchObject({ roleId: 'baker', customTitle: { en: 'Pastry chef' } });
-    expect(sampleAt('S2.4b', 'software-dev', 1, false, 'DevOps engineer')!.experiences[0]).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'DevOps engineer' } });
+    expect(sampleAt('S2.4b', 'software-dev', 1, false, 'Firmware engineer')!.experiences[0]).toMatchObject({ roleId: 'software-dev', customTitle: { en: 'Firmware engineer' } });
     expect(sampleAt('S2.3b', 'software-dev')!.progress.cursor).toMatchObject({ stepId: 'S2.3b' });
   });
 

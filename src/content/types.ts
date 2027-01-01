@@ -39,7 +39,7 @@ export const Chip = z.object({
   // Named forms, used as {row@form}. English and French have their own form names (bible section 7).
   formsEn: z.record(z.string(), text).optional(),
   formsFr: z.record(z.string(), Fr).optional(),
-  onlyFor: z.string().optional(), // the one kit whose tasks offer this chip (R-120)
+  onlyFor: z.array(z.string()).optional(), // the kits or the cards that offer this chip (R-120, R-121)
   label: T.optional(), // button text; default = CV text with a capital letter
   proof: Proof.optional(),
   skills: z.array(SkillId).default([]),
