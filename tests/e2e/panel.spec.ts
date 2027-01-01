@@ -117,6 +117,8 @@ test('skills picked on this screen show in the panel, with a word on what happen
   await expect(page).toHaveURL(/#S2\.4c$/);
   await expect(line('topics')).toHaveText('Knowledge: Usability principles');
   // "I can…" is never printed: it shows the task it can become.
+  // The groups start closed, so the hint says to open one.
+  await expect(page.getByText('Open a group, then tap what you can do.')).toBeVisible();
   await page.getByRole('button', { name: /^Structure and sketch/ }).click();
   await page.getByRole('button', { name: 'I can sketch a screen' }).click();
   await expect(panel.locator('[data-may] li')).toHaveText(['Sketch screen layouts before development']);

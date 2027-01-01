@@ -376,6 +376,7 @@
     "pick_topics_hint": "Choisissez-en autant que vous voulez. Les bases comptent.",
     "pick_used_hint": "Choisissez-en autant que vous voulez. Même une seule fois, ça compte.",
     "pick_can_hint": "Touchez une phrase pour voir son nom en recrutement.",
+    "pick_can_groups_hint": "Ouvrez un groupe, puis touchez ce que vous savez faire.",
     "pick_can_depth": "À quel point l’avez-vous fait? (facultatif)",
     "depth_tried": "Essayé dans un cours ou un petit projet",
     "depth_solo": "Fait en autonomie sur un vrai projet",

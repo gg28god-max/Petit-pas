@@ -497,6 +497,8 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: /^Selling methods/ }).click();
     await page.getByRole('button', { name: 'Handling objections' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
+    // No groups for this job: the hint stays about the sentences.
+    await expect(page.getByText('Tap one to see what recruiters call it.')).toBeVisible();
     await page.getByRole('button', { name: 'I can talk about price and close a sale' }).click();
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();

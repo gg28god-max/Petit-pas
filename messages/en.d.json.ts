@@ -397,6 +397,7 @@ declare const messages: {
     "pick_topics_hint": "Pick as many as you like. The basics count.",
     "pick_used_hint": "Pick as many as you like. Once is enough.",
     "pick_can_hint": "Tap one to see what recruiters call it.",
+    "pick_can_groups_hint": "Open a group, then tap what you can do.",
     "pick_can_depth": "How far have you taken it? (optional)",
     "depth_tried": "Tried it in a course or small project",
     "depth_solo": "Did it on my own on a real project",

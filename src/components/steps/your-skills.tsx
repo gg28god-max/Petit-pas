@@ -288,7 +288,7 @@ export function PickCanStep({ entry, state, nav, frame }: StepProps) {
     <StepFrame
       {...frame}
       question={t('questions.S2_4c')}
-      hint={t('journey.pick_can_hint')}
+      hint={t(pillars.length ? 'journey.pick_can_groups_hint' : 'journey.pick_can_hint')}
       note={picked.some(own) ? t('journey.picked_can') : undefined}
       ways={
         <Button variant="ghost" size="sm" onClick={() => save(picked.filter((id) => !own(id)))}>

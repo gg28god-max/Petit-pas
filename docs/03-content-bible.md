@@ -465,6 +465,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | pick_topics_hint | Pick as many as you like. The basics count. | Choisissez-en autant que vous voulez. Les bases comptent. |
 | pick_used_hint | Pick as many as you like. Once is enough. | Choisissez-en autant que vous voulez. Même une seule fois, ça compte. |
 | pick_can_hint | Tap one to see what recruiters call it. | Touchez une phrase pour voir son nom en recrutement. |
+| pick_can_groups_hint | Open a group, then tap what you can do. | Ouvrez un groupe, puis touchez ce que vous savez faire. |
 | pick_can_depth | How far have you taken it? (optional) | À quel point l'avez-vous fait ? (facultatif) |
 | depth_tried | Tried it in a course or small project | Essayé dans un cours ou un petit projet |
 | depth_solo | Did it on my own on a real project | Fait en autonomie sur un vrai projet |
