@@ -1,4 +1,4 @@
-import { cardLine } from '@/lib/cv/line';
+import { answerLine } from '@/lib/cv/line';
 import { cardFor, orderedCards } from '@/lib/cards';
 import type { Cursor, CvState } from '@/store/schema';
 import { asksNothing, ALL_STEPS, NEW_ITEM, LESSONS_ON, STAGES, STEPS, type Stage, type StepDef } from './steps';
@@ -172,6 +172,6 @@ export function canDownload(s: CvState): boolean {
 export function experienceLines(exp: CvState['experiences'][number], lang: 'en' | 'fr', market: CvState['settings']['market']) {
   return visibleCards(exp).flatMap((answer) => {
     const card = cardFor(exp, answer.cardId);
-    return card ? [{ answer, text: cardLine(card, { lang, market, picks: answer.picks, present: exp.current }) }] : [];
+    return card ? [{ answer, text: answerLine(card, answer, { lang, market, present: exp.current }) }] : [];
   });
 }

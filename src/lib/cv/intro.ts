@@ -13,6 +13,7 @@ import type { CvState, Experience } from '@/store/schema';
 import { rowsForState } from './dynamic-rows';
 import { experiencesIn, introField, introFieldOptions } from './intro-fields';
 import { cardLine } from './line';
+import { ownWords } from './own-words';
 import { dateKey, roleTitle } from './role-title';
 
 // The intro (bible section 14, R-123): who the person is, one example, their skills, and sometimes what they look for.
@@ -91,7 +92,7 @@ export function introExamples(state: CvState, lang: Lang, market: Market): Intro
       const result = picks[RESULT_ROW]?.[0];
       const score = (result ? (splitPick(result).n !== undefined ? 8 : 4) : 0) + (answer.sort === 'lots' ? 2 : 0) + (Object.values(picks).some((ids) => ids.length) ? 1 : 0);
       // Always the past: it is an example of what the person did.
-      return [{ id: `${exp.id}:${answer.cardId}`, text: cardLine(card, { lang, market, picks, rows: rowsForState(undefined, answer.picks) }), score }];
+      return [{ id: `${exp.id}:${answer.cardId}`, text: ownWords(answer.own, lang)?.replace(/\.$/, '') ?? cardLine(card, { lang, market, picks, rows: rowsForState(undefined, answer.picks) }), score }];
     }),
   );
   return all
@@ -130,8 +131,11 @@ export function introSkills(state: CvState): string[] {
 export const asksGoal = (state: CvState): boolean =>
   Boolean(studying(state)) || !state.experiences.some((e) => e.kind === 'paid') || !state.profile.duration || state.profile.duration === 'lt1';
 
-/** The whole intro. Empty when stage 6 has not been answered. */
-export function introText(state: CvState, lang: Lang, market: Market): string {
+/** The intro on the CV: the person's own words when they changed it (R-126). Empty when stage 6 has not been answered. */
+export const introText = (state: CvState, lang: Lang, market: Market): string => ownWords(state.profile.own, lang) ?? introSuggestion(state, lang, market);
+
+/** The intro built from the answers. */
+export function introSuggestion(state: CvState, lang: Lang, market: Market): string {
   const who = introWho(state, lang, market);
   if (!who) return '';
   const sentences = [who];

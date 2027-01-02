@@ -56,14 +56,14 @@ test('the checklist asks for a missing end date and a link, and comes back', asy
   await seed(page, at('S7.1', undefined, asRole('ux-designer')));
   await open(page, '/en/play');
   const row = (name: string) => page.locator('#step li').filter({ hasText: name });
-  await row('Your job dates are complete').getByRole('button', { name: 'Fix this' }).click();
+  await row('A job is missing its start or end date').getByRole('button', { name: 'Add dates' }).click();
   await expect(page).toHaveURL(/#S2\.4$/);
   await page.getByRole('button', { name: 'Skip for now' }).click();
   await expect(page).toHaveURL(/#S7\.1$/);
-  await row('Your portfolio link is there').getByRole('button', { name: 'Fix this' }).click();
+  await row('no link to your portfolio').getByRole('button', { name: 'Add a link' }).click();
   await expect(page).toHaveURL(/#S2\.3c$/);
   await page.locator('#step input').first().fill('amina.design');
   await page.locator('#step input').first().press('Enter');
   await expect(page).toHaveURL(/#S7\.1$/);
-  await expect(row('Your portfolio link is there').getByRole('button')).toHaveCount(0);
+  await expect(row('Your portfolio link is on your CV')).toBeVisible();
 });

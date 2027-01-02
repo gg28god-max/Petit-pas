@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { CardId, DeckId, IntroFieldId, Lang, Market, RowId, SkillId } from '@/content/types';
 
-// Saved state, version 1 (SDD section 8.1). Choices only, never sentences: lines are rebuilt from content.
+// Saved state, version 1 (SDD section 8.1). Choices, not sentences: lines are rebuilt from content.
+// The one exception is what the person wrote in place of a line or the intro (`own`, R-126).
 // Every part has a default, so a save that only holds settings (CP3) still loads.
 export { Lang, Market };
 
@@ -33,6 +34,9 @@ const sharedResult = (picks: unknown): unknown => {
   return Array.isArray(old) && !('task.result' in rest) ? { ...rest, 'task.result': old.slice(0, 1) } : rest;
 };
 
+/** The person's own words in place of a built text, for each CV language (R-126). */
+const Own = z.object({ en: z.string(), fr: z.string() }).partial().optional();
+
 export const CardAnswer = z.object({
   cardId: CardId,
   sort: Sort,
@@ -40,6 +44,7 @@ export const CardAnswer = z.object({
   picks: z.preprocess(sharedResult, z.record(RowId, z.array(z.string())).default({})),
   order: z.number().int().default(0),
   hidden: z.boolean().default(false), // R-23
+  own: Own,
 });
 export type CardAnswer = z.infer<typeof CardAnswer>;
 
@@ -144,6 +149,7 @@ export const CvState = z.object({
       example: z.string().optional(), // the line of the CV used in the intro, as "<experience id>:<card id>"; without one, the strongest (R-123)
       skills: z.array(SkillId).max(3).optional(), // without a choice, the first ones of the CV
       goal: z.string().optional(),
+      own: Own, // the whole intro
     })
     .default({ fields: [] }),
   progress: Progress.default(Progress.parse({})),

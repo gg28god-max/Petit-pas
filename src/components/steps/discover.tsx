@@ -3,6 +3,7 @@
 import { useLocale } from 'next-intl';
 import { Plus } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { EditText } from '@/components/cv/edit-text';
 import { flyToCv } from '@/components/cv/fly-to-cv';
 import { type SortDecision, SortDeck } from '@/components/deck/sort-deck';
 import { StepFrame } from '@/components/shell/step-frame';
@@ -15,7 +16,9 @@ import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor, oneTimeRow } from '@/lib/cards';
 import { rowsForState } from '@/lib/cv/dynamic-rows';
 import { cardLine, cardLineParts } from '@/lib/cv/line';
+import { ownWords, writeOwn } from '@/lib/cv/own-words';
 import { experienceEntry } from '@/lib/cv/view';
+import type { FilledPart } from '@/lib/pattern/fill';
 import { experienceHere } from '@/lib/journey/actions';
 import { visibleCards } from '@/lib/journey/engine';
 import { addedTasks, levelUpCards, MAX_CHIPS, MORE_TASKS, nextRound, remaining, scenesLeft, worldsFor } from '@/lib/journey/rounds';
@@ -49,19 +52,7 @@ export function LinePreview({ text, meaning, cv }: { text: string; meaning?: str
  * "Did you do anything else?" (R-116): the next tasks as a short list to tick, after the cards. A tick is saved at once.
  * Coming back shows what was ticked here, still ticked.
  */
-function MoreTasks({
-  exp,
-  canDo,
-  canDoDepth,
-  nav,
-  writes,
-}: {
-  exp: Experience;
-  canDo: string[];
-  canDoDepth?: CvState['canDoDepth'];
-  nav: StepProps['nav'];
-  writes: (d: SortDecision) => boolean;
-}) {
+function MoreTasks({ exp, canDo, canDoDepth, nav, writes }: { exp: Experience; canDo: string[]; canDoDepth?: CvState['canDoDepth']; nav: StepProps['nav']; writes: (d: SortDecision) => boolean }) {
   const t = useMarketT();
   const say = useSay();
   const play = useSound();
@@ -113,7 +104,7 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
   // Coming back to cards already sorted opens on the list after them: more tasks are offered, never required.
   const back = !kitCards && Boolean(exp?.sortDone && exp.cards.length);
   const [round, setRound] = useState<string[]>(() =>
-    back ? [] : kitCards ?? (exp ? nextRound({ ...exp, canDo: state.canDo, canDoDepth: state.canDoDepth }) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 })),
+    back ? [] : (kitCards ?? (exp ? nextRound({ ...exp, canDo: state.canDo, canDoDepth: state.canDoDepth }) : nextRound({ decks: [], stuck: [], cards: [], rounds: 1 }))),
   );
   const [stuckOpen, setStuckOpen] = useState(false);
 
@@ -193,7 +184,9 @@ export function SortStep({ entry, state, nav, frame }: StepProps) {
         </div>
       ) : null}
       {roundDone ? (
-        exp ? <MoreTasks exp={exp} canDo={state.canDo} canDoDepth={state.canDoDepth} nav={nav} writes={writes} /> : null
+        exp ? (
+          <MoreTasks exp={exp} canDo={state.canDo} canDoDepth={state.canDoDepth} nav={nav} writes={writes} />
+        ) : null
       ) : (
         <SortDeck cards={deckCards} decisions={decisions} onChange={onChange} onKeep={(card, d) => writes(d) && flyToCv(card)} />
       )}
@@ -342,13 +335,15 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
     );
   }
 
-  const showDone = upgraded || cardDone;
+  // A line in their own words (R-126) has no blanks to fill: it is shown as it is.
+  const own = ownWords(answer?.own, cv);
+  const showDone = upgraded || cardDone || Boolean(own);
   const stepBack = () => {
     setHoveredChipId(undefined);
-    if (upgraded) {
+    if (upgraded && !own) {
       setUpgraded(false);
       setRowIndex(Math.max(0, (card?.rows.length ?? 1) - 1));
-    } else if (rowAt > 0) {
+    } else if (rowAt > 0 && !own) {
       let before = rowAt - 1;
       while (before > 0 && !askable(before)) before--;
       setRowIndex(before);
@@ -363,13 +358,28 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
   const sectionKey = exp?.kind === 'volunteer' ? 'journey.part_volunteer' : exp?.kind === 'other' ? 'journey.part_other' : 'journey.part_work';
   const entryView = exp ? experienceEntry(exp, cv, market, false, dynamicRows) : undefined;
   const roleSubtitle = [entryView?.title, exp?.place.trim()].filter(Boolean).join(' · ') || undefined;
-  const partsWith = (previewChipId?: string) =>
-    cardLineParts(card, { lang: cv, market, picks, present: exp?.current, rows: dynamicRows, activeRowId: !showDone ? row?.id : undefined, previewChipId });
-  const parts = partsWith(!showDone ? hoveredChipId : undefined);
+  const partsWith = (previewChipId?: string) => cardLineParts(card, { lang: cv, market, picks, present: exp?.current, rows: dynamicRows, activeRowId: !showDone ? row?.id : undefined, previewChipId });
+  const parts: FilledPart[] = own ? [{ kind: 'text', text: own }] : partsWith(!showDone ? hoveredChipId : undefined);
   const sizes = !showDone && row ? [partsWith(), ...chips.map((chip) => partsWith(chip.id))] : [];
   const totalSlots = Math.min(card.rows.length - (hasResult ? 1 : 0), MAX_CHIPS) + (hasResult ? 1 : 0);
   const result = isResult ? splitPick(picks[RESULT_ROW]?.[0] ?? '') : undefined;
   const filledSlots = card.rows.filter((rId) => (picks[rId]?.length ?? 0) > 0).length;
+
+  const paper = (
+    <PaperSnippet
+      sectionHeading={t(sectionKey)}
+      roleSubtitle={roleSubtitle}
+      parts={parts}
+      sizes={sizes}
+      meaning={ui !== cv && !(own && !ownWords(answer?.own, ui)) ? (ownWords(answer?.own, ui) ?? line(ui)) : undefined}
+      cv={cv}
+      justLandedRowId={lastLanded.rowId}
+      landSeq={lastLanded.seq}
+      totalSlots={totalSlots}
+      filledSlots={filledSlots}
+      done={showDone}
+    />
+  );
 
   return (
     <StepFrame
@@ -381,7 +391,7 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       achieved={showDone}
       {...topAt(cardIndex / targets.length)}
       left={t('common.left_small', { n: targets.length - cardIndex })}
-      onBack={upgraded || rowIndex > 0 || cardIndex > 0 ? stepBack : frame.onBack}
+      onBack={(!own && (upgraded || rowIndex > 0)) || cardIndex > 0 ? stepBack : frame.onBack}
       ways={
         !showDone ? (
           <Button
@@ -399,19 +409,25 @@ export function LevelUpStep({ entry, state, nav, frame, topAt, ui, cv, market }:
       onContinue={showDone ? nextCard : row?.multi || result?.id ? nextRow : undefined}
       continueLabel={showDone ? t('journey.next_card') : undefined}
     >
-      <PaperSnippet
-        sectionHeading={t(sectionKey)}
-        roleSubtitle={roleSubtitle}
-        parts={parts}
-        sizes={sizes}
-        meaning={ui !== cv ? line(ui) : undefined}
-        cv={cv}
-        justLandedRowId={lastLanded.rowId}
-        landSeq={lastLanded.seq}
-        totalSlots={totalSlots}
-        filledSlots={filledSlots}
-        done={showDone}
-      />
+      {showDone ? (
+        <EditText
+          key={cardId}
+          text={own ?? line(cv)}
+          suggestion={line(cv)}
+          own={Boolean(own)}
+          lang={cv}
+          onWrite={(words) =>
+            nav.apply((d) => {
+              const a = experienceHere(d).cards.find((c) => c.cardId === cardId);
+              if (a) writeOwn(a, cv, words, line(cv));
+            })
+          }
+        >
+          <div className="w-full">{paper}</div>
+        </EditText>
+      ) : (
+        paper
+      )}
       {!showDone && row ? (
         <div role="group" aria-label={say(row.question)} className="flex flex-wrap gap-2">
           {chips.map((chip) => {

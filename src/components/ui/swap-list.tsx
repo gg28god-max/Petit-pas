@@ -29,7 +29,7 @@ function SwapCard({ id, lit, className, onGrab, children }: { id: string; lit: b
       whileDrag={{ scale: 1.02, boxShadow: '0 14px 28px -8px rgb(0 0 0 / 0.7)' }}
       onPointerDown={(e) => {
         const target = e.target as Element;
-        if (e.button !== 0 || target.closest('button')) return;
+        if (e.button !== 0 || target.closest('button, textarea')) return;
         if (e.pointerType !== 'mouse' && !target.closest('[data-grip]')) return;
         onGrab(e);
         controls.start(e);

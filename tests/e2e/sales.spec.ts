@@ -53,6 +53,6 @@ for (const [lang, chip, shown] of [['en', 'I beat my target', /over sales target
 test('the checklist asks for LinkedIn', async ({ page }) => {
   await seed(page, at('S7.1', undefined, rep({ cards: [{ cardId: 'SA4', sort: 'lots', picks: {}, order: 0, hidden: false }], sortDone: true })));
   await open(page, '/en/play');
-  await page.locator('#step li').filter({ hasText: 'Your LinkedIn link is there' }).getByRole('button', { name: 'Fix this' }).click();
+  await page.locator('#step li').filter({ hasText: 'no link to your LinkedIn profile' }).getByRole('button', { name: 'Add a link' }).click();
   await expect(page).toHaveURL(/#S2\.3c$/);
 });

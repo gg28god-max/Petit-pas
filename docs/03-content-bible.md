@@ -462,7 +462,13 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | goal | What you're looking for (optional) | Ce que vous cherchez (facultatif) |
 | lt1_note | Less than a year? Leave this empty. Your example says more. | Moins d'un an ? Laissez ce choix vide. Votre exemple en dit plus. |
 | another_example | Try another example | Essayer un autre exemple |
-| fix_this | Fix this † | Corriger |
+| edit_text | Edit the text | Modifier le texte |
+| edit_line | Edit this line | Modifier cette ligne |
+| edit_label | Your text | Votre texte |
+| edit_done | Done | Terminé |
+| use_suggestion | Use the suggested text | Reprendre le texte proposé |
+| own_note | These are your own words. Your other answers won't change them. | Ce sont vos mots. Vos autres réponses ne les changeront pas. |
+| read_edit | Read and edit my CV | Relire et modifier mon CV |
 | basics | (basics) † | (notions) |
 | lesson | Quick lesson | Petite leçon |
 | tap_reveal | Tap the card to see the other side. | Touchez la carte pour voir l'autre côté. |
@@ -3119,21 +3125,21 @@ The example is the strongest line first: with a number, then with a result, then
 
 ## 15. Ready-to-fly checklist (S7.1)
 
-Each item shows ✓, or "Fix this" / « Corriger » and "Good for now" / « C'est bon pour l'instant ».
+An item that is done shows ✓ and its first text. An item that is not done says what is missing, with one button that names the action (R-127). Nothing blocks: "Continue" always works.
 
-| Check | En | Fr | "Fix this" opens |
-|---|---|---|---|
-| contact | Name, phone and email are there | Nom, téléphone et courriel sont là · *France:* Nom, téléphone et e-mail sont là | Stage 1 |
-| experience | At least one experience with 2 or more lines | Au moins une expérience avec 2 lignes ou plus | Stage 2 |
-| dates | Your job dates are complete | Les dates de vos emplois sont complètes | Step S2.4, for the first paid job with a start or an end missing. A year is enough. Only with a paid job |
-| links | A link to your work is there | Un lien vers votre travail est là | Step S2.3c. Only for a role of the software kit |
-| portfolio | Your portfolio link is there | Le lien vers votre portfolio est là | Step S2.3c. Only for a role of the UX kit: LinkedIn alone is not enough (R-120) |
-| linkedin | Your LinkedIn link is there | Le lien vers votre profil LinkedIn est là | Step S2.3c. Only for a role of the sales kit (R-124) |
-| skills | At least 3 skills | Au moins 3 compétences | Stage 3 |
-| education | Education is added | La formation est ajoutée | Stage 4 |
-| pages | It fits on one page | Il tient sur une page | CV view |
-| language | Typed text is in the CV language | Les textes saisis sont dans la langue du CV | CV view |
-| spelling | No spelling mistakes spotted in the words you typed | Aucune faute repérée dans les mots que vous avez écrits | Here, one row for each word, under the title `spell_title` |
+| Check | En | Fr | Missing, en | Missing, fr | Button, en | Button, fr | The button opens |
+|---|---|---|---|---|---|---|---|
+| contact | Your name, phone and email are on your CV | Votre nom, votre téléphone et votre courriel sont sur votre CV · *France:* Votre nom, votre téléphone et votre e-mail sont sur votre CV | Your name, phone or email is missing | Il manque votre nom, votre téléphone ou votre courriel · *France:* Il manque votre nom, votre téléphone ou votre e-mail | Add it | Ajouter | Stage 1 |
+| experience | You have at least 2 lines about what you did | Vous avez au moins 2 lignes sur ce que vous avez fait | You have fewer than 2 lines about what you did | Vous avez moins de 2 lignes sur ce que vous avez fait | Add lines | Ajouter des lignes | Stage 2 |
+| dates | Your jobs have their dates | Vos emplois ont leurs dates | A job is missing its start or end date | Il manque la date de début ou de fin d'un emploi | Add dates | Ajouter les dates | Step S2.4, for the first paid job with a start or an end missing. Its title is shown under the text. A year is enough. Only with a paid job |
+| links | A link to your work is on your CV | Un lien vers votre travail est sur votre CV | There's no link to your work yet | Il n'y a pas encore de lien vers votre travail | Add a link | Ajouter un lien | Step S2.3c. Only for a role of the software kit |
+| portfolio | Your portfolio link is on your CV | Le lien vers votre portfolio est sur votre CV | There's no link to your portfolio yet | Il n'y a pas encore de lien vers votre portfolio | Add a link | Ajouter un lien | Step S2.3c. Only for a role of the UX kit: LinkedIn alone is not enough (R-120) |
+| linkedin | Your LinkedIn link is on your CV | Le lien vers votre profil LinkedIn est sur votre CV | There's no link to your LinkedIn profile yet | Il n'y a pas encore de lien vers votre profil LinkedIn | Add a link | Ajouter un lien | Step S2.3c. Only for a role of the sales kit (R-124) |
+| skills | You have at least 3 skills | Vous avez au moins 3 compétences | You have fewer than 3 skills | Vous avez moins de 3 compétences | Add skills | Ajouter des compétences | Stage 3 |
+| education | Your education is on your CV | Votre formation est sur votre CV | Your education is missing | Il manque votre formation | Add education | Ajouter une formation | Stage 4 |
+| pages | Your CV fits on one page | Votre CV tient sur une page | Your CV is longer than one page | Votre CV dépasse une page | Make it shorter | Raccourcir | CV view |
+| language | The words you typed are in your CV's language | Vos textes sont dans la langue de votre CV | A job title you typed is in another language | Un titre d'emploi que vous avez écrit est dans une autre langue | Check it | Vérifier | CV view |
+| spelling | No spelling mistakes spotted in the words you typed | Aucune faute repérée dans les mots que vous avez écrits | | | | | Here, one row for each word, under the title `spell_title` |
 
 ---
 

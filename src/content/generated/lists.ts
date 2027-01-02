@@ -3342,87 +3342,170 @@ export const introPatterns: Record<'titleYears' | 'titlePlace' | 'titleFor' | 't
   }
 };
 
-export const checklist: Array<{ id: string; text: T; opens: string }> = [
+export const checklist: Array<{ id: string; text: T; todo?: T; action?: T; opens: string }> = [
   {
     "id": "contact",
     "text": {
-      "en": "Name, phone and email are there",
+      "en": "Your name, phone and email are on your CV",
       "fr": {
-        "CA": "Nom, téléphone et courriel sont là",
-        "FR": "Nom, téléphone et e-mail sont là"
+        "CA": "Votre nom, votre téléphone et votre courriel sont sur votre CV",
+        "FR": "Votre nom, votre téléphone et votre e-mail sont sur votre CV"
       }
+    },
+    "todo": {
+      "en": "Your name, phone or email is missing",
+      "fr": {
+        "CA": "Il manque votre nom, votre téléphone ou votre courriel",
+        "FR": "Il manque votre nom, votre téléphone ou votre e-mail"
+      }
+    },
+    "action": {
+      "en": "Add it",
+      "fr": "Ajouter"
     },
     "opens": "Stage 1"
   },
   {
     "id": "experience",
     "text": {
-      "en": "At least one experience with 2 or more lines",
-      "fr": "Au moins une expérience avec 2 lignes ou plus"
+      "en": "You have at least 2 lines about what you did",
+      "fr": "Vous avez au moins 2 lignes sur ce que vous avez fait"
+    },
+    "todo": {
+      "en": "You have fewer than 2 lines about what you did",
+      "fr": "Vous avez moins de 2 lignes sur ce que vous avez fait"
+    },
+    "action": {
+      "en": "Add lines",
+      "fr": "Ajouter des lignes"
     },
     "opens": "Stage 2"
   },
   {
     "id": "dates",
     "text": {
-      "en": "Your job dates are complete",
-      "fr": "Les dates de vos emplois sont complètes"
+      "en": "Your jobs have their dates",
+      "fr": "Vos emplois ont leurs dates"
     },
-    "opens": "Step S2.4, for the first paid job with a start or an end missing. A year is enough. Only with a paid job"
+    "todo": {
+      "en": "A job is missing its start or end date",
+      "fr": "Il manque la date de début ou de fin d’un emploi"
+    },
+    "action": {
+      "en": "Add dates",
+      "fr": "Ajouter les dates"
+    },
+    "opens": "Step S2.4, for the first paid job with a start or an end missing. Its title is shown under the text. A year is enough. Only with a paid job"
   },
   {
     "id": "links",
     "text": {
-      "en": "A link to your work is there",
-      "fr": "Un lien vers votre travail est là"
+      "en": "A link to your work is on your CV",
+      "fr": "Un lien vers votre travail est sur votre CV"
+    },
+    "todo": {
+      "en": "There’s no link to your work yet",
+      "fr": "Il n’y a pas encore de lien vers votre travail"
+    },
+    "action": {
+      "en": "Add a link",
+      "fr": "Ajouter un lien"
     },
     "opens": "Step S2.3c. Only for a role of the software kit"
   },
   {
     "id": "portfolio",
     "text": {
-      "en": "Your portfolio link is there",
-      "fr": "Le lien vers votre portfolio est là"
+      "en": "Your portfolio link is on your CV",
+      "fr": "Le lien vers votre portfolio est sur votre CV"
+    },
+    "todo": {
+      "en": "There’s no link to your portfolio yet",
+      "fr": "Il n’y a pas encore de lien vers votre portfolio"
+    },
+    "action": {
+      "en": "Add a link",
+      "fr": "Ajouter un lien"
     },
     "opens": "Step S2.3c. Only for a role of the UX kit: LinkedIn alone is not enough (R-120)"
   },
   {
     "id": "linkedin",
     "text": {
-      "en": "Your LinkedIn link is there",
-      "fr": "Le lien vers votre profil LinkedIn est là"
+      "en": "Your LinkedIn link is on your CV",
+      "fr": "Le lien vers votre profil LinkedIn est sur votre CV"
+    },
+    "todo": {
+      "en": "There’s no link to your LinkedIn profile yet",
+      "fr": "Il n’y a pas encore de lien vers votre profil LinkedIn"
+    },
+    "action": {
+      "en": "Add a link",
+      "fr": "Ajouter un lien"
     },
     "opens": "Step S2.3c. Only for a role of the sales kit (R-124)"
   },
   {
     "id": "skills",
     "text": {
-      "en": "At least 3 skills",
-      "fr": "Au moins 3 compétences"
+      "en": "You have at least 3 skills",
+      "fr": "Vous avez au moins 3 compétences"
+    },
+    "todo": {
+      "en": "You have fewer than 3 skills",
+      "fr": "Vous avez moins de 3 compétences"
+    },
+    "action": {
+      "en": "Add skills",
+      "fr": "Ajouter des compétences"
     },
     "opens": "Stage 3"
   },
   {
     "id": "education",
     "text": {
-      "en": "Education is added",
-      "fr": "La formation est ajoutée"
+      "en": "Your education is on your CV",
+      "fr": "Votre formation est sur votre CV"
+    },
+    "todo": {
+      "en": "Your education is missing",
+      "fr": "Il manque votre formation"
+    },
+    "action": {
+      "en": "Add education",
+      "fr": "Ajouter une formation"
     },
     "opens": "Stage 4"
   },
   {
     "id": "pages",
     "text": {
-      "en": "It fits on one page",
-      "fr": "Il tient sur une page"
+      "en": "Your CV fits on one page",
+      "fr": "Votre CV tient sur une page"
+    },
+    "todo": {
+      "en": "Your CV is longer than one page",
+      "fr": "Votre CV dépasse une page"
+    },
+    "action": {
+      "en": "Make it shorter",
+      "fr": "Raccourcir"
     },
     "opens": "CV view"
   },
   {
     "id": "language",
     "text": {
-      "en": "Typed text is in the CV language",
-      "fr": "Les textes saisis sont dans la langue du CV"
+      "en": "The words you typed are in your CV’s language",
+      "fr": "Vos textes sont dans la langue de votre CV"
+    },
+    "todo": {
+      "en": "A job title you typed is in another language",
+      "fr": "Un titre d’emploi que vous avez écrit est dans une autre langue"
+    },
+    "action": {
+      "en": "Check it",
+      "fr": "Vérifier"
     },
     "opens": "CV view"
   },

@@ -44,11 +44,12 @@ export function suggest(word: string, lang: Lang, market: Market = 'CA'): string
 }
 
 export function findSlips(typed: Typed[], kept: CvState['keptWords'], market: Market = 'CA'): Slip[] {
-  return typed.flatMap((t) =>
-    [...new Set(wordsOf(t.text))].flatMap((word) => {
-      if (kept.includes(word.toLocaleLowerCase('fr'))) return [];
+  return typed.flatMap((t) => {
+    const ours = new Set(wordsOf(t.built ?? '').map((w) => w.toLocaleLowerCase('fr')));
+    return [...new Set(wordsOf(t.text))].flatMap((word) => {
+      if (kept.includes(word.toLocaleLowerCase('fr')) || ours.has(word.toLocaleLowerCase('fr'))) return [];
       const better = suggest(word, t.lang, market);
       return better ? [{ ...t, word, better }] : [];
-    }),
-  );
+    });
+  });
 }

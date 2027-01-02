@@ -367,15 +367,15 @@ const TIPS: Record<StepKind, TipEntry> = {
   introReview: {
     sketch: 'magnifier',
     tip: {
-      en: 'Read it out loud once. If it sounds natural and honest to you, it is ready for your CV.',
-      fr: 'Relisez-le une fois à voix haute : s’il vous paraît naturel et fidèle à qui vous êtes, il est prêt.',
+      en: 'Read it out loud once. If a word doesn’t sound like you, change it.',
+      fr: 'Relisez-le une fois à voix haute : si un mot ne vous ressemble pas, changez-le.',
     },
   },
   checklist: {
     sketch: 'magnifier',
     tip: {
-      en: 'One clean, airy page beats two crowded ones. Tap any item to polish it, or head straight to download.',
-      fr: 'Une page claire et aérée vaut mieux que deux pages chargées. Touchez un élément pour le peaufiner, ou passez au téléchargement.',
+      en: 'One clean, airy page beats two crowded ones. Add what is missing, or head straight to download.',
+      fr: 'Une page claire et aérée vaut mieux que deux pages chargées. Ajoutez ce qui manque, ou passez au téléchargement.',
     },
   },
   download: {

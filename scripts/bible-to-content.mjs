@@ -714,7 +714,12 @@ const introPatterns = Object.fromEntries(introTables[4].rows.map(([id, en, frTex
 
 // ---------- sections 15 to 17 ----------
 
-const checklist = tables(block('## 15. '))[0].rows.map(([id, en, frCell, opens]) => ({ id, text: { en: polish(en), fr: fr(frCell, id) }, opens }));
+const checklist = tables(block('## 15. '))[0].rows.map(([id, en, frCell, todoEn, todoFr, doEn, doFr, opens]) => ({
+  id,
+  text: { en: polish(en), fr: fr(frCell, id) },
+  ...(todoEn ? { todo: { en: polish(todoEn), fr: fr(todoFr, id) }, action: { en: polish(doEn), fr: fr(doFr, id) } } : {}),
+  opens,
+}));
 const credits = tables(block('## 16. '))[0].rows.map(([en, frText]) => ({ en: polish(en), fr: polish(frText) }));
 const checkWords = Object.fromEntries(
   // spell_en and spell_fr are for scripts/spelling.mjs.
@@ -809,7 +814,7 @@ write(
     `export const introGoals: Array<{ id: string; text: T }> = ${json(introGoals)};\n\n` +
     `export const introStudents: Record<string, T> = ${json(introStudents)};\n\n` +
     `export const introPatterns: Record<'titleYears' | 'titlePlace' | 'titleFor' | 'title' | 'student' | 'field' | 'example' | 'skills' | 'goal', T> = ${json(introPatterns)};\n\n` +
-    `export const checklist: Array<{ id: string; text: T; opens: string }> = ${json(checklist)};\n\n` +
+    `export const checklist: Array<{ id: string; text: T; todo?: T; action?: T; opens: string }> = ${json(checklist)};\n\n` +
     `export const credits: T[] = ${json(credits)};\n\n` +
     `export const cvWords: Record<string, T> = ${json(cvWords)};\n\n` +
     `export const checkWords: Record<'playful_email' | 'title_en' | 'title_fr', string[]> = ${json(checkWords)};\n`,

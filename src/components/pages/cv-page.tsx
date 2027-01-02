@@ -4,12 +4,15 @@ import { useState } from 'react';
 import { CvPreview } from '@/components/cv/cv-preview';
 import { DownloadPanel } from '@/components/cv/download-panel';
 import { SpellingPanel } from '@/components/cv/spelling';
+import { EditText } from '@/components/cv/edit-text';
 import { LineList } from '@/components/cv/line-list';
 import { useCvState, useNav } from '@/components/journey/use-journey';
 import { TextField } from '@/components/steps/parts';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { useMarketT } from '@/i18n/use-market-t';
+import { introSuggestion, introText } from '@/lib/cv/intro';
+import { ownWords, writeOwn } from '@/lib/cv/own-words';
 import { experienceEntry } from '@/lib/cv/view';
 import type { CvState, Experience } from '@/store/schema';
 
@@ -61,6 +64,26 @@ function LineControls({ id, exp, state }: { id: string; exp: Experience; state: 
   );
 }
 
+/** The intro, in the person's own words if they like (R-126). */
+function IntroControls({ state }: { state: CvState }) {
+  const t = useMarketT();
+  const nav = useNav();
+  const { cvLocale: cv, market } = state.settings;
+  const text = introText(state, cv, market);
+  const suggestion = introSuggestion(state, cv, market);
+  if (!text) return null;
+  return (
+    <section id="intro-text" className="flex scroll-mt-24 flex-col gap-2 rounded-card bg-card p-4 shadow-raise">
+      <h2 className="font-semibold">{t('journey.part_profile')}</h2>
+      <EditText text={text} suggestion={suggestion} own={Boolean(ownWords(state.profile.own, cv))} lang={cv} onWrite={(words) => nav.apply((d) => writeOwn(d.profile, cv, words, suggestion))}>
+        <p lang={cv} className="break-words">
+          {text}
+        </p>
+      </EditText>
+    </section>
+  );
+}
+
 /** The full CV (SDD section 4): preview, line controls, download and copy. */
 export function CvPage() {
   const t = useMarketT();
@@ -70,9 +93,12 @@ export function CvPage() {
       <div className="flex flex-col gap-4">
         <h1 className="display text-4xl sm:text-5xl">{t('common.your_cv')}</h1>
         <CvPreview state={state} />
-        {state.experiences.filter((e) => e.cards.some((c) => c.sort !== 'not')).map((exp, i) => (
-          <LineControls key={exp.id} id={`lines-${i + 1}`} exp={exp} state={state} />
-        ))}
+        <IntroControls state={state} />
+        {state.experiences
+          .filter((e) => e.cards.some((c) => c.sort !== 'not'))
+          .map((exp, i) => (
+            <LineControls key={exp.id} id={`lines-${i + 1}`} exp={exp} state={state} />
+          ))}
       </div>
       <aside data-spell-home tabIndex={-1} className="flex flex-col gap-4 xl:sticky xl:top-8 xl:self-start">
         <SpellingPanel state={state} />

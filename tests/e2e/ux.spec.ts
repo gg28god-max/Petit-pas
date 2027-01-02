@@ -39,6 +39,6 @@ test('LinkedIn alone is not a portfolio', async ({ page }) => {
     s.contact.links = { linkedin: 'linkedin.com/in/amina' };
   }));
   await open(page, '/en/play');
-  await expect(page.locator('#step li').filter({ hasText: 'Your portfolio link is there' }).getByRole('button', { name: 'Fix this' })).toBeVisible();
-  await expect(page.getByText('A link to your work is there')).toHaveCount(0);
+  await expect(page.locator('#step li').filter({ hasText: 'no link to your portfolio' }).getByRole('button', { name: 'Add a link' })).toBeVisible();
+  await expect(page.getByText('A link to your work is on your CV')).toHaveCount(0);
 });

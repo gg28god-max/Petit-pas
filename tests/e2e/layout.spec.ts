@@ -72,6 +72,6 @@ test('the last check fits a narrow phone in French', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await seed(page, at('S7.1', 'fkhhbcuv', (s) => void (s.contact.phone = '')));
   await open(page, '/fr/play');
-  await expect(page.getByRole('button', { name: 'C’est bon pour l’instant' }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Ajouter', exact: true }).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

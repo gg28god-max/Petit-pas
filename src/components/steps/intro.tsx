@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { EditText } from '@/components/cv/edit-text';
 import { ClayIcon, type ClayIconName } from '@/components/icons/clay-icon';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
@@ -10,7 +11,8 @@ import type { IntroFieldId } from '@/content/types';
 import { useMarketT } from '@/i18n/use-market-t';
 import { WORLD_ICONS } from './experience';
 import { introDuration, introField } from '@/lib/cv/intro-fields';
-import { asksGoal, INTRO_SKILLS_MAX, introExample, introExamples, introFieldChoices, introSkillOptions, introSkills, introText, introWho } from '@/lib/cv/intro';
+import { asksGoal, INTRO_SKILLS_MAX, introExample, introExamples, introFieldChoices, introSkillOptions, introSkills, introSuggestion, introText, introWho } from '@/lib/cv/intro';
+import { ownWords, writeOwn } from '@/lib/cv/own-words';
 import { skillOf } from '@/lib/skills/infer';
 import type { CvState } from '@/store/schema';
 import { ChipGroup, ChoiceButton, ChoiceList } from './parts';
@@ -44,12 +46,13 @@ const INTRO_FIELD_ICONS: Record<IntroFieldId, ClayIconName> = {
 type Words = Pick<StepProps, 'cv' | 'ui' | 'market'>;
 
 /** The words as they will be on the CV, with their meaning when the app is in the other language. */
-function Preview({ state, write = introText, cv, ui, market }: { state: CvState; write?: typeof introText } & Words) {
+function Preview({ state, write = introSuggestion, cv, ui, market }: { state: CvState; write?: typeof introText } & Words) {
   const text = write(state, cv, market);
   if (!text) return null;
-  const meaning = ui !== cv ? write(state, ui, market) : undefined;
+  // A text they wrote has no translation, unless they wrote that one too.
+  const meaning = ui !== cv && !(write === introText && ownWords(state.profile.own, cv) && !ownWords(state.profile.own, ui)) ? write(state, ui, market) : undefined;
   return (
-    <div id="intro-preview" className="rounded-card bg-card p-4 shadow-raise">
+    <div id="intro-preview" className="w-full rounded-card bg-card p-4 shadow-raise">
       <p lang={cv} className="text-lg font-semibold">
         {text}
       </p>
@@ -174,10 +177,12 @@ export function Intro2Step({ state, nav, frame, cv, ui, market }: StepProps) {
   );
 }
 
-/** S6.3: the intro. "Good for now" or "Try another example". */
+/** S6.3: the intro. "Good for now", "Try another example", or their own words (R-126). */
 export function IntroReviewStep({ state, nav, frame, cv, ui, market }: StepProps) {
   const t = useMarketT();
   const text = introText(state, cv, market);
+  const own = Boolean(ownWords(state.profile.own, cv));
+  const suggestion = introSuggestion(state, cv, market);
   const examples = introExamples(state, cv, market);
   const now = examples.findIndex((x) => x.id === introExample(state, cv, market)?.id);
   return (
@@ -186,7 +191,7 @@ export function IntroReviewStep({ state, nav, frame, cv, ui, market }: StepProps
       question={t('questions.S6_3')}
       mood="eager-ready"
       ways={
-        text && examples.length > 1 ? (
+        text && !own && examples.length > 1 ? (
           <Button variant="ghost" size="sm" onClick={() => nav.apply((d) => void (d.profile.example = examples[(now + 1) % examples.length]!.id))}>
             {t('journey.another_example')}
           </Button>
@@ -195,7 +200,9 @@ export function IntroReviewStep({ state, nav, frame, cv, ui, market }: StepProps
       onContinue={() => nav.finish()}
       continueLabel={t('common.good_for_now')}
     >
-      {text ? <Preview state={state} cv={cv} ui={ui} market={market} /> : <p className="text-muted-foreground">{t('journey.example_line')}</p>}
+      <EditText text={text} suggestion={suggestion} own={own} lang={cv} onWrite={(words) => nav.apply((d) => writeOwn(d.profile, cv, words, suggestion))}>
+        {text ? <Preview state={state} write={introText} cv={cv} ui={ui} market={market} /> : <p className="text-muted-foreground">{t('journey.example_line')}</p>}
+      </EditText>
     </StepFrame>
   );
 }

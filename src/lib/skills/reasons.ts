@@ -3,7 +3,7 @@ import { cards, rows } from '@/content/generated/decks';
 import { scenarios, toolLadder } from '@/content/generated/skills';
 import type { Lang, T } from '@/content/types';
 import { cardFor } from '@/lib/cards';
-import { cardLine } from '@/lib/cv/line';
+import { answerLine } from '@/lib/cv/line';
 import { skillById } from '@/lib/skills/infer';
 import type { CvState } from '@/store/schema';
 
@@ -28,7 +28,7 @@ function reasonsFor(state: CvState, skillId: string, lang: Lang, experienceId?: 
           const shows = cards.find((c) => c.id === a.cardId)?.skills.includes(skillId);
           const chip = Object.entries(a.picks).some(([rowId, ids]) => rows[rowId]?.chips.some((c) => ids.includes(c.id) && c.skills?.includes(skillId)));
           if (!card || !(shows || chip || usedIn.includes(a.cardId))) return [];
-          return [{ key: `${exp.id}:${a.cardId}`, lots: a.sort === 'lots', text: cardLine(card, { lang, market, picks: a.picks, present: exp.current }) }];
+          return [{ key: `${exp.id}:${a.cardId}`, lots: a.sort === 'lots', text: answerLine(card, a, { lang, market, present: exp.current }) }];
         }),
     )
     .sort((a, b) => Number(b.lots) - Number(a.lots));

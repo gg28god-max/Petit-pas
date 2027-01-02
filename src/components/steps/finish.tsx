@@ -1,17 +1,18 @@
 'use client';
 
-import { Check } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Check, Pencil } from 'lucide-react';
+import { useEffect } from 'react';
 import { DownloadPanel, loadPdf } from '@/components/cv/download-panel';
 import { STEP_CHANGE } from '@/components/journey/use-journey';
 import { SpellingRows, useSpelling } from '@/components/cv/spelling';
 import { StepFrame } from '@/components/shell/step-frame';
 import { Button } from '@/components/ui/button';
 import { checklist } from '@/content/generated/lists';
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { useMarketT } from '@/i18n/use-market-t';
 import { toCvView } from '@/lib/cv/view';
 import { changeAnswer, openStage } from '@/lib/journey/actions';
+import { roleTitle } from '@/lib/cv/role-title';
 import { visibleCards } from '@/lib/journey/engine';
 import type { Stage } from '@/lib/journey/steps';
 import { cvLinks, linksJob, needsPortfolio, onlyLinkedin } from '@/lib/links';
@@ -43,14 +44,15 @@ export function checks(state: CvState, pageCount: number | null): Record<string,
   };
 }
 
-/** S7.1: a friendly checklist. Each item: ✓, or "Fix this" and "Good for now". */
-export function ChecklistStep({ state, nav, frame }: StepProps) {
+/** S7.1: a friendly checklist. Each item: ✓, or what is missing and one button for it (R-127). */
+export function ChecklistStep({ state, nav, frame, ui, market }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const router = useRouter();
   const pageCount = useUi((s) => s.pageCount);
-  const [okay, setOkay] = useState<string[]>([]);
   const spelling = useSpelling(state);
+  const undated = undatedJob(state);
+  const undatedTitle = undated && roleTitle(undated, ui, market).title;
   const done = { ...checks(state, pageCount), spelling: spelling.slips.length === 0 };
 
   // Measure the page count quietly, so "It fits on one page" is true to the PDF (R-57).
@@ -75,7 +77,7 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
   };
 
   const fix = (opens: string) => {
-    if (opens.startsWith('Step S2.4')) return fixStep('S2.4', undatedJob(state)?.id);
+    if (opens.startsWith('Step S2.4')) return fixStep('S2.4', undated?.id);
     if (opens.startsWith('Step S2.3c')) return fixStep('S2.3c', state.experiences[linksJob(state)]?.id);
     const stage = opens.match(/Stage (\d)/)?.[1];
     if (stage) {
@@ -94,7 +96,7 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
           if (item.id === 'links' && (linksJob(state) === -1 || needsPortfolio(state) || onlyLinkedin(state))) return null;
           if (item.id === 'linkedin' && !onlyLinkedin(state)) return null;
           if (item.id === 'portfolio' && !needsPortfolio(state)) return null;
-          const ok = done[item.id as keyof typeof done] || okay.includes(item.id);
+          const ok = done[item.id as keyof typeof done];
           return (
             <li
               key={item.id}
@@ -104,20 +106,22 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
               className={cn('flex flex-col gap-2 rounded-card bg-card p-3 shadow-raise', !isSpelling && 'sm:flex-row sm:items-center')}
             >
               <span className="flex flex-1 items-center gap-2 font-semibold">
-                {ok ? <Check aria-hidden="true" className="size-5 shrink-0 text-mint" strokeWidth={3} /> : <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-dashed border-line" />}
+                {ok ? (
+                  <Check aria-hidden="true" className="size-5 shrink-0 text-mint" strokeWidth={3} />
+                ) : (
+                  <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-dashed border-line" />
+                )}
                 {/* "No mistakes" above a list of mistakes would confuse. */}
-                {isSpelling && !ok ? t('journey.spell_title') : say(item.text)}
+                <span className="min-w-0">
+                  {isSpelling && !ok ? t('journey.spell_title') : say(ok ? item.text : (item.todo ?? item.text))}
+                  {item.id === 'dates' && !ok && undatedTitle ? <span className="block text-sm font-normal text-muted-foreground">{undatedTitle}</span> : null}
+                </span>
               </span>
               {isSpelling ? <SpellingRows slips={spelling.slips} /> : null}
-              {!ok && !isSpelling ? (
-                <span className="flex flex-wrap gap-2">
-                  <Button variant="outline" size="sm" onClick={() => fix(item.opens)}>
-                    {t('journey.fix_this')}
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={() => setOkay((o) => [...o, item.id])}>
-                    {t('common.good_for_now')}
-                  </Button>
-                </span>
+              {!ok && item.action ? (
+                <Button variant="outline" size="sm" className="self-start sm:self-auto" onClick={() => fix(item.opens)}>
+                  {say(item.action)}
+                </Button>
               ) : null}
             </li>
           );
@@ -133,6 +137,12 @@ export function DownloadStep({ entry, state, nav, frame }: StepProps) {
   const first = !state.progress.completed.includes(entry.key);
   return (
     <StepFrame {...frame} question={t('questions.S7_2')} mood="proud" bird achieved onSkip={undefined}>
+      <Button asChild variant="outline" size="lg">
+        <Link href="/cv">
+          <Pencil aria-hidden="true" />
+          {t('journey.read_edit')}
+        </Link>
+      </Button>
       <DownloadPanel state={state} onDone={first ? () => nav.finish() : undefined} />
     </StepFrame>
   );

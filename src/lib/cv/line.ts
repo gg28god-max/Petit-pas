@@ -3,6 +3,8 @@ import { rows as allRows } from '@/content/generated/decks';
 import type { Card, ChipRow, Lang, Market } from '@/content/types';
 import { type FilledPart, fillPattern, fillPatternParts, type Picks } from '@/lib/pattern/fill';
 import { frTypography } from '@/lib/typography';
+import type { CardAnswer } from '@/store/schema';
+import { ownWords } from './own-words';
 
 export type LineOptions = {
   lang: Lang;
@@ -30,6 +32,9 @@ export function cardLine(card: Card, o: LineOptions): string {
   }
   return frTypography(fillPattern(pickFr(card.fr, o.market), fill), o.market);
 }
+
+/** The line as it is on the CV: the person's own words when they changed it (R-126). */
+export const answerLine = (card: Card, answer: CardAnswer, o: Omit<LineOptions, 'picks'>): string => ownWords(answer.own, o.lang) ?? cardLine(card, { ...o, picks: answer.picks });
 
 /**
  * Segment-aware CV line for the live Paper Snippet builder (S2.6):

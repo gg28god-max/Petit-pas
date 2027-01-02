@@ -806,7 +806,7 @@ test.describe('ready to fly (stage 7)', () => {
   test('the checklist passes for a full CV that fits on one page', async ({ page }) => {
     await seed(page, stage7('S7.1'));
     await open(page, '/en/play');
-    await expect(page.getByRole('button', { name: 'Fix this' })).toHaveCount(0, { timeout: 15_000 });
+    await expect(page.locator('#step li').getByRole('button')).toHaveCount(0, { timeout: 15_000 });
   });
 
   test('downloads a real PDF with the right name, then celebrates once', async ({ page }) => {

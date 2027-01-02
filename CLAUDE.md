@@ -39,7 +39,7 @@ If documents disagree: PRD wins on *what*, the content bible on *words*, the SDD
 
 - **English and French together.** Every content item and message key exists in both, or the build fails (`npm run content:check`).
 - French: Québec wording by default, France variant where it differs (France and "somewhere else" use it; the United States uses Québec wording). English: Canadian spelling; American words for the United States are in bible 0.4. « vous », gender-neutral wording, CV lines start with a noun of action.
-- **Store choices, not sentences.** Card and chip IDs in the store; lines are rebuilt from content.
+- **Store choices, not sentences.** Card and chip IDs in the store; lines are rebuilt from content. The one exception is `own`: words the person wrote in place of ours (R-126).
 - Content lives in `src/content/` and `messages/`, copied from the content bible. Don't invent user-facing text in components. `messages/*.json` are generated: edit the bible, then run `npm run messages`.
 - Sound is **off** at first visit. Respect reduced motion (`MotionConfig reducedMotion`) and calm mode.
 - Accessibility: WCAG 2.2 AA, keyboard for everything, 48 px targets, colour never the only signal.

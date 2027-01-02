@@ -32,10 +32,11 @@ export function useMeaningOf(state: CvState): MeaningOf {
   const { cvLocale: cv, market } = state.settings;
   const meanings = new Map<string, string>();
   if (ui !== cv) {
-    for (const s of toCvView(state, ui, market).sections) {
-      for (const l of s.lines) meanings.set(l.key, l.text);
-      for (const e of s.entries) for (const b of e.bullets) meanings.set(b.key, b.text);
-    }
+    const linesOf = (lang: Lang) => toCvView(state, lang, market).sections.flatMap((s) => [...s.lines, ...s.entries.flatMap((e) => e.bullets)]);
+    for (const l of linesOf(ui)) meanings.set(l.key, l.text);
+    // A line in their own words (`built`, R-126) has no translation, unless they wrote that one too.
+    const mine = new Set(linesOf(ui).filter((l) => l.built !== undefined).map((l) => l.key));
+    for (const l of linesOf(cv)) if (l.built !== undefined && !mine.has(l.key)) meanings.delete(l.key);
   }
   return function meaningOf(key, text) {
     const m = meanings.get(key);

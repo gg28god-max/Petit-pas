@@ -13,15 +13,17 @@ import { chosenSkills, skillOf } from '@/lib/skills/infer';
 import { frTypography } from '@/lib/typography';
 import type { CvState, Experience } from '@/store/schema';
 import { rowsForState } from './dynamic-rows';
-import { introText } from './intro';
+import { introSuggestion, introText } from './intro';
 import { cardLine } from './line';
 import { LANGUAGE_LEVELS } from './levels';
+import { ownWords } from './own-words';
 import { dateKey, roleTitle } from './role-title';
 
 // The CV model (SDD section 11). The preview, the PDF and the plain text all read it (R-60).
 
 export type SectionId = 'profile' | 'education' | 'work' | 'volunteer' | 'other' | 'skills' | 'languages' | 'certs';
-export type CvLine = { text: string; key: string; hidden?: boolean };
+/** `built`: the suggested text, when the person wrote their own (R-126). */
+export type CvLine = { text: string; key: string; hidden?: boolean; built?: string };
 export type CvEntry = {
   key: string;
   title: string;
@@ -70,7 +72,10 @@ export function experienceEntry(
   const bullets = answers.flatMap((a) => {
     const card = cardFor(exp, a.cardId);
     const rows = customRows ?? rowsForState(undefined, a.picks);
-    return card ? [{ key: `${exp.id}:${a.cardId}`, text: cardLine(card, { lang, market, picks: a.picks, present: exp.current, rows }), hidden: a.hidden }] : [];
+    if (!card) return [];
+    const built = cardLine(card, { lang, market, picks: a.picks, present: exp.current, rows });
+    const own = ownWords(a.own, lang);
+    return [{ key: `${exp.id}:${a.cardId}`, text: own ?? built, hidden: a.hidden, ...(own ? { built } : {}) }];
   });
   return { key: exp.id, title, otherLang, subtitle: [exp.place.trim(), dates].filter(Boolean).join(' | '), bullets };
 }
@@ -176,7 +181,7 @@ export function toCvView(state: CvState, lang: Lang, market: Market, withHidden 
     ? ['profile', 'education', 'work', 'volunteer', 'other', 'skills', 'languages', 'certs']
     : ['profile', 'work', 'volunteer', 'other', 'education', 'skills', 'languages', 'certs'];
   const all: Record<SectionId, CvSection> = {
-    profile: section('profile', 'h_profile', [], intro ? [{ key: 'intro', text: intro }] : []),
+    profile: section('profile', 'h_profile', [], intro ? [{ key: 'intro', text: intro, ...(ownWords(state.profile.own, lang) ? { built: introSuggestion(state, lang, market) } : {}) }] : []),
     education: section('education', 'h_education', edu),
     work: section('work', 'h_work', work),
     volunteer: section('volunteer', 'h_volunteer', volunteer),
