@@ -2949,6 +2949,62 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "fr": "auprès d’entreprises et de particuliers"
     }
   },
+  "account-executive": {
+    "field": {
+      "en": "business sales",
+      "fr": "en vente aux entreprises"
+    },
+    "where": {
+      "en": "from first meeting to signed contract",
+      "fr": "du premier contact à la signature"
+    }
+  },
+  "sales-development": {
+    "field": {
+      "en": "business development",
+      "fr": {
+        "CA": "en développement des affaires",
+        "FR": "en développement commercial"
+      }
+    },
+    "where": {
+      "en": "with new clients",
+      "fr": "auprès d’une nouvelle clientèle"
+    }
+  },
+  "account-manager": {
+    "field": {
+      "en": "account management",
+      "fr": "en gestion de comptes"
+    },
+    "where": {
+      "en": "with existing clients",
+      "fr": "auprès de la clientèle existante"
+    }
+  },
+  "field-sales": {
+    "field": {
+      "en": "outside sales",
+      "fr": {
+        "CA": "en vente sur la route",
+        "FR": "en vente terrain"
+      }
+    },
+    "where": {
+      "en": "with clients on site",
+      "fr": "sur place, chez la clientèle"
+    }
+  },
+  "technical-sales": {
+    "field": {
+      "en": "technical sales",
+      "fr": "en vente technique"
+    },
+    "where": {
+      "en": "for technical products",
+      "fr": "pour des produits techniques"
+    }
+  },
   "city": {
     "field": {
       "en": "urban and environmental project",
@@ -3329,6 +3385,14 @@ export const checklist: Array<{ id: string; text: T; opens: string }> = [
       "fr": "Le lien vers votre portfolio est là"
     },
     "opens": "Step S2.3c. Only for a role of the UX kit: LinkedIn alone is not enough (R-120)"
+  },
+  {
+    "id": "linkedin",
+    "text": {
+      "en": "Your LinkedIn link is there",
+      "fr": "Le lien vers votre profil LinkedIn est là"
+    },
+    "opens": "Step S2.3c. Only for a role of the sales kit (R-124)"
   },
   {
     "id": "skills",

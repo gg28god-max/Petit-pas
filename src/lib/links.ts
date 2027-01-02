@@ -1,7 +1,7 @@
 import { kitForRole } from '@/lib/kits';
 import type { CvState } from '@/store/schema';
 
-// Links to someone's work (R-118): portfolio, GitHub, LinkedIn. Asked once, for the roles where recruiters look for them.
+// Links to someone's work (R-118, R-124): portfolio, GitHub, LinkedIn. Asked once, for the roles where recruiters look for them.
 
 export type LinkId = 'site' | 'github' | 'linkedin';
 
@@ -9,6 +9,7 @@ export type LinkId = 'site' | 'github' | 'linkedin';
 const BY_KIT: Record<string, readonly LinkId[]> = {
   ux: ['site', 'linkedin'],
   dev: ['github', 'linkedin', 'site'],
+  sales: ['linkedin'],
 };
 const ALL: readonly LinkId[] = ['site', 'github', 'linkedin'];
 
@@ -21,8 +22,14 @@ const kitWithLinks = (roleId: string | undefined) => {
   return id && BY_KIT[id] ? id : undefined;
 };
 
-/** The job the question is asked with: the first one in design or software. -1 when there is none. */
-export const linksJob = (s: Jobs): number => s.experiences.findIndex((e) => kitWithLinks(e.roleId));
+/** The job the question is asked with: the first one in design or software, then in sales, which has fewer links. -1 when there is none. */
+export const linksJob = (s: Jobs): number => {
+  const kits = s.experiences.map((e) => kitWithLinks(e.roleId));
+  const withWork = kits.findIndex((id) => id && id !== 'sales');
+  return withWork === -1 ? kits.indexOf('sales') : withWork;
+};
+/** In sales there is no work to show, only a LinkedIn profile (R-124). */
+export const onlyLinkedin = (s: Jobs): boolean => kitWithLinks(s.experiences[linksJob(s)]?.roleId) === 'sales';
 /** A designer needs a portfolio (R-120). For a developer, any link to their work will do. */
 export const needsPortfolio = (s: Jobs): boolean => kitWithLinks(s.experiences[linksJob(s)]?.roleId) === 'ux';
 export const asksLinks = (s: Jobs, index: number): boolean => index === linksJob(s);

@@ -219,6 +219,17 @@ const RESULT_QUESTION = {
   easier: 'journey.result_easier',
   sooner: 'journey.result_sooner',
   support: 'journey.result_support',
+  target: 'journey.result_target',
+  above: 'journey.result_above',
+  growth: 'journey.result_growth',
+  won: 'journey.result_won',
+  clients: 'journey.result_clients',
+  meetings: 'journey.result_meetings',
+  loyal: 'journey.result_loyal',
+  more: 'journey.result_more',
+  referrals: 'journey.result_referrals',
+  quicker: 'journey.result_quicker',
+  team: 'journey.result_team',
 } as const;
 
 /** A number for the result, if the person has one (R-118). A number that can't be right is left off the line. */

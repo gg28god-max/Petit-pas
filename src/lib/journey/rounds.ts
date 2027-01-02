@@ -89,8 +89,8 @@ function takeTurns(lists: string[][]): string[] {
 
 const DEPTH_RANK: Record<'owned' | 'solo' | 'tried', number> = { owned: 0, solo: 1, tried: 3 };
 
-/** What a senior title is judged on, asked first for one: research, workshops, design systems and critique (R-120); system design, ownership, incidents and speed (R-121). */
-const SENIOR_CARDS = ['UX12', 'UX14', 'UX13', 'UX15', 'DV11', 'DV15', 'DV12', 'DV13'];
+/** What a senior title is judged on, asked first for one: research, workshops, design systems and critique (R-120); system design, ownership, incidents and speed (R-121); territory, key accounts, forecasts and coaching (R-124). */
+const SENIOR_CARDS = ['UX12', 'UX14', 'UX13', 'UX15', 'DV11', 'DV15', 'DV12', 'DV13', 'SA9', 'SA10', 'SA12', 'SA11'];
 
 /** The kit's first round: S2.4c picks (owned -> solo -> unset -> tried), then primary & secondary specialty cards, then the kit's other first cards. */
 function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canDo' | 'canDoDepth' | 'customTitle'>): string[] {
@@ -112,7 +112,7 @@ function kitFirst(exp: Pick<QueueInput, 'roleId' | 'focus' | 'alsoFocus' | 'canD
 
 /** Everyday tasks that don't belong in an office job on a computer: stock, and keys or cash. */
 const NOT_AT_A_DESK = new Set(['U04', 'U08']);
-const DESK_KITS = new Set(['ux', 'dev', 'qa', 'data', 'pm']);
+const DESK_KITS = new Set(['ux', 'dev', 'qa', 'data', 'pm', 'sales']);
 
 /** All cards for an experience in the order they will be shown. */
 export function fullQueue(exp: QueueInput): string[] {

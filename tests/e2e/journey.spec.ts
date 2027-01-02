@@ -328,7 +328,7 @@ test.describe('role kits (R-76)', () => {
     ['software-dev', 'DV1', 'Programming languages', ['Python', 'Java', 'JavaScript', 'HTML and CSS']],
     ['qa-tester', 'QA1', 'Test cases and bugs', ['Jira', 'Microsoft Excel', 'Azure DevOps', 'TestRail']],
     ['data-analyst', 'DA1', 'Spreadsheets and lists', ['Microsoft Excel', 'Google Sheets', 'Power Query']],
-    ['sales-rep', 'SA1', 'Client databases (CRM)', ['Customer databases (CRM)', 'Salesforce', 'HubSpot']],
+    ['sales-rep', 'SA1', 'Client databases (CRM)', ['Salesforce', 'Customer databases (CRM)', 'HubSpot']],
     ['urban-planning-assistant', 'UP1', 'Maps and GIS', ['ArcGIS', 'QGIS', 'ArcGIS Online', 'ArcGIS StoryMaps']],
     ['project-coordinator', 'PC1', 'Planning and tracking', ['Jira', 'Trello', 'Microsoft Project', 'Asana']],
   ] as const)
@@ -496,6 +496,12 @@ test.describe('role kits (R-76)', () => {
     await page.getByLabel('Your role, or what you did').fill('sales rep');
     await page.getByRole('button', { name: /Sales representative/ }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
+    // The type of sales, then LinkedIn (R-124).
+    await expect(page).toHaveURL(/#S2\.3b$/);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page).toHaveURL(/#S2\.3c$/);
+    await page.locator('#step').getByRole('textbox').fill('amina');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/#S2\.4b$/);
     await page.getByRole('button', { name: /^Client databases/ }).click();
@@ -504,8 +510,7 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: /^Selling methods/ }).click();
     await page.getByRole('button', { name: 'Handling objections' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
-    // No groups for this job: the hint stays about the sentences.
-    await expect(page.getByText('Tap one to see what recruiters call it.')).toBeVisible();
+    await page.getByRole('button', { name: /^Present and close/ }).click();
     await page.getByRole('button', { name: 'I can talk about price and close a sale' }).click();
     await expectNoAxeViolations(page);
     await page.getByRole('button', { name: 'Continue' }).click();

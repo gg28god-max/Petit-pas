@@ -293,7 +293,7 @@ export function chipsFor(row: ChipRow, cardId: string, picked: readonly string[]
 const groupCards = (name: string): ReadonlySet<string> => new Set(kits.flatMap((k) => k.canDoGroups?.find((g) => g.name.en === name)?.cards ?? []));
 /** Tasks written for one platform or one line of work: only for the tracks that name them. A back-end developer never built "Android screens". */
 const ANDROID_CARDS = groupCards('Android apps');
-const TRACK_CARDS: ReadonlySet<string> = new Set([...ANDROID_CARDS, ...groupCards('Cloud, data and AI')]);
+const TRACK_CARDS: ReadonlySet<string> = new Set([...ANDROID_CARDS, ...groupCards('Cloud, data and AI'), 'SA16', 'SA17']);
 /** Tracks with no screens to check (R-121). */
 const NO_SCREENS = new Set(['devops', 'data-engineer', 'ml-engineer']);
 

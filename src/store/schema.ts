@@ -25,11 +25,19 @@ export type YearMonth = z.infer<typeof YearMonth>;
 export const Sort = z.enum(['not', 'did', 'lots']);
 export type Sort = z.infer<typeof Sort>;
 
+/** Two sales cards had their own result row before R-124. What was chosen there is kept, under the row all results share. */
+const sharedResult = (picks: unknown): unknown => {
+  if (!picks || typeof picks !== 'object') return picks;
+  const { 'SA4.result': a, 'SA5.result': b, ...rest } = picks as Record<string, unknown>;
+  const old = a ?? b;
+  return Array.isArray(old) && !('task.result' in rest) ? { ...rest, 'task.result': old.slice(0, 1) } : rest;
+};
+
 export const CardAnswer = z.object({
   cardId: CardId,
   sort: Sort,
   // Chosen chip IDs per row. [] means "I don't know" was chosen; a missing row was not asked yet.
-  picks: z.record(RowId, z.array(z.string())).default({}),
+  picks: z.preprocess(sharedResult, z.record(RowId, z.array(z.string())).default({})),
   order: z.number().int().default(0),
   hidden: z.boolean().default(false), // R-23
 });

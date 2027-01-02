@@ -145,7 +145,7 @@ describe('role kits (R-76)', () => {
     for (const place of decks) {
       const exp = { decks: [place.id], stuck: [], roleId: 'sales-rep' };
       expect(nextRound({ ...exp, cards: [], rounds: 1 })).toEqual(own);
-      expect(nextRound({ ...exp, cards: own.map((cardId) => ({ cardId })), rounds: 2 }).slice(0, 4)).toEqual(['SA6', 'SA7', 'SA8', 'T02']);
+      expect(nextRound({ ...exp, cards: own.map((cardId) => ({ cardId })), rounds: 2 }).slice(0, 4)).toEqual(['SA6', 'SA7', 'SA8', 'SA13']);
     }
     const kit = kits.find((k) => k.id === 'sales')!;
     const s = support(Object.fromEntries(own.map((id) => [id, 'did' as const])), 'sales-rep');

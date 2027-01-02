@@ -48,8 +48,8 @@ describe('content shapes (zod)', () => {
     expect(skills.filter((s) => s.id.startsWith('s.'))).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('s.') && (s.proofs?.length ?? 0) === 3)).toHaveLength(24);
     expect(skills.filter((s) => s.id.startsWith('h.') && s.group)).toHaveLength(110);
-    expect(skills.filter((s) => s.id.startsWith('h.') && !s.group)).toHaveLength(312);
-    expect(skills.filter((s) => s.id.startsWith('k.'))).toHaveLength(158);
+    expect(skills.filter((s) => s.id.startsWith('h.') && !s.group)).toHaveLength(319);
+    expect(skills.filter((s) => s.id.startsWith('k.'))).toHaveLength(161);
     expect(new Set(languages.map((l) => l.code)).size).toBe(languages.length);
   });
 

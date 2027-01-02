@@ -56,7 +56,7 @@ const CARD_TO_SCENE: Record<string, CardSceneId> = {
   R11: 'keys',
   R12: 'keys',
 
-  // Office & sales (O01–O12, SA1–SA8)
+  // Office & sales (O01–O12, SA1–SA17)
   O01: 'comms',
   O02: 'calendar',
   O03: 'charts',
@@ -77,6 +77,15 @@ const CARD_TO_SCENE: Record<string, CardSceneId> = {
   SA6: 'guide',
   SA7: 'guide',
   SA8: 'charts',
+  SA9: 'guide',
+  SA10: 'present',
+  SA11: 'train',
+  SA12: 'charts',
+  SA13: 'fix',
+  SA14: 'inspect',
+  SA15: 'present',
+  SA16: 'stock',
+  SA17: 'inspect',
 
   // Urban planning and environment (UP1–UP8)
   UP1: 'inspect',

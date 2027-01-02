@@ -93,6 +93,10 @@ export const GROUP_ICONS: Record<string, ClayIconName> = {
   'Keeping clients': 'heart',
   'Targets and forecasts': 'chart',
   'Rules and contracts': 'shield',
+  'Find clients': 'magnifier',
+  'Present and close': 'coin',
+  'Keep and grow accounts': 'heart',
+  'Track and lead': 'chart',
   // Urban planning and environment
   'Maps and GIS': 'map',
   'Field data': 'phone',

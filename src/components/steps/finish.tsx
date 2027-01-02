@@ -14,7 +14,7 @@ import { toCvView } from '@/lib/cv/view';
 import { changeAnswer, openStage } from '@/lib/journey/actions';
 import { visibleCards } from '@/lib/journey/engine';
 import type { Stage } from '@/lib/journey/steps';
-import { cvLinks, linksJob, needsPortfolio } from '@/lib/links';
+import { cvLinks, linksJob, needsPortfolio, onlyLinkedin } from '@/lib/links';
 import { chosenSkills } from '@/lib/skills/infer';
 import { cn } from '@/lib/utils';
 import type { CvState } from '@/store/schema';
@@ -34,6 +34,7 @@ export function checks(state: CvState, pageCount: number | null): Record<string,
     experience: state.experiences.some((e) => visibleCards(e).length >= 2),
     dates: !undatedJob(state),
     links: cvLinks(state).length > 0,
+    linkedin: cvLinks(state).some((l) => l.id === 'linkedin'),
     portfolio: cvLinks(state).some((l) => l.id === 'site'),
     skills: chosenSkills(state).length >= 3,
     education: state.education.some((e) => e.levelId),
@@ -90,7 +91,8 @@ export function ChecklistStep({ state, nav, frame }: StepProps) {
           const isSpelling = item.id === 'spelling';
           if (isSpelling && !spelling.typed) return null; // nothing typed, nothing to check
           if (item.id === 'dates' && !state.experiences.some((e) => e.kind === 'paid')) return null;
-          if (item.id === 'links' && (linksJob(state) === -1 || needsPortfolio(state))) return null;
+          if (item.id === 'links' && (linksJob(state) === -1 || needsPortfolio(state) || onlyLinkedin(state))) return null;
+          if (item.id === 'linkedin' && !onlyLinkedin(state)) return null;
           if (item.id === 'portfolio' && !needsPortfolio(state)) return null;
           const ok = done[item.id as keyof typeof done] || okay.includes(item.id);
           return (

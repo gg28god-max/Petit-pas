@@ -3033,6 +3033,14 @@ export const skills: Skill[] = [
     "proper": false
   },
   {
+    "id": "k.qualification",
+    "name": {
+      "en": "Deal qualification (BANT, MEDDIC)",
+      "fr": "Qualification des ventes (BANT, MEDDIC)"
+    },
+    "proper": false
+  },
+  {
     "id": "k.value-selling",
     "name": {
       "en": "Value-based selling",
@@ -3115,6 +3123,25 @@ export const skills: Skill[] = [
     "name": {
       "en": "Sales targets and quotas",
       "fr": "Objectifs et quotas de vente"
+    },
+    "proper": false
+  },
+  {
+    "id": "k.territory-planning",
+    "name": {
+      "en": "Territory planning",
+      "fr": {
+        "CA": "Planification de territoire",
+        "FR": "Organisation de secteur"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "k.account-plans",
+    "name": {
+      "en": "Account plans",
+      "fr": "Plans de comptes"
     },
     "proper": false
   },
@@ -6177,6 +6204,65 @@ export const skills: Skill[] = [
     "name": {
       "en": "Machine learning models",
       "fr": "Modèles d’apprentissage automatique"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.territory-management",
+    "name": {
+      "en": "Territory and portfolio management",
+      "fr": {
+        "CA": "Gestion de territoire et de portefeuille",
+        "FR": "Gestion de secteur et de portefeuille"
+      }
+    },
+    "proper": false
+  },
+  {
+    "id": "h.account-planning",
+    "name": {
+      "en": "Account planning",
+      "fr": "Planification de comptes"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.sales-coaching",
+    "name": {
+      "en": "Sales coaching",
+      "fr": "Accompagnement en vente"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.sales-forecasting",
+    "name": {
+      "en": "Sales forecasting",
+      "fr": "Prévision des ventes"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.market-watch",
+    "name": {
+      "en": "Competitor tracking",
+      "fr": "Veille concurrentielle"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.trade-shows",
+    "name": {
+      "en": "Trade shows and events",
+      "fr": "Salons et événements professionnels"
+    },
+    "proper": false
+  },
+  {
+    "id": "h.technical-sales",
+    "name": {
+      "en": "Technical demos and product trials",
+      "fr": "Démonstrations techniques et essais de produits"
     },
     "proper": false
   },

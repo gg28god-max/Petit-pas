@@ -23,7 +23,7 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, t
     const groups = { tools: kitGroups({ roleId: job, focus: closest?.focus }, 'tools'), topics: kitGroups({ roleId: job, focus: closest?.focus }, 'topics') };
     const cards = kit.cards.map((cardId, order) => ({ cardId, sort: 'lots' as const, picks: {}, order, hidden: false }));
     s.certificates = []; // the sample's own goes with its café job
-    s.experiences = Array.from({ length: Math.min(Math.max(Math.trunc(jobs) || 1, 1), 5) }, (_, i) => ({ ...first, id: i ? `${first.id}${i}` : first.id, decks: ['digital'], worlds: [TECH.has(job!) ? 'tech' : 'digital'], roleId: job, current: false, cards }));
+    s.experiences = Array.from({ length: Math.min(Math.max(Math.trunc(jobs) || 1, 1), 5) }, (_, i) => ({ ...first, id: i ? `${first.id}${i}` : first.id, decks: [kit.world], worlds: [kit.world === 'office' ? 'office' : TECH.has(job!) ? 'tech' : 'digital'], roleId: job, current: false, cards }));
     // Inside a job, the one before it is the sample's own café job, so its tab has something else to show (R-112).
     if (def.per === 'experience' && s.experiences.length > 1) {
       const last = s.experiences.at(-1)!;
@@ -45,7 +45,7 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, t
     s.countOn = answered('S2.4d') ? kit.strengths.slice(0, 2) : [];
     // The intro is written from the lines and the skills, so its links need some (R-123).
     if (def.stage >= 6) {
-      const best: Record<string, string> = { ux: 'tasks:85', dev: 'errors:30' };
+      const best: Record<string, string> = { ux: 'tasks:85', dev: 'errors:30', sales: 'won:40' };
       const of = s.experiences[0]!.cards;
       if (best[kit.id]) of[2]!.picks = { [RESULT_ROW]: [best[kit.id]!] };
       const ids = [...groups.tools.flatMap((g) => g.skills.slice(0, 1)).slice(0, 3), ...groups.topics.flatMap((g) => g.skills.slice(0, 1)).slice(0, 2), ...kit.strengths.slice(0, 2)];

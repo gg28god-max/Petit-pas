@@ -82,7 +82,9 @@ export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: Step
         ? t('journey.focus_general_dev')
         : exp?.roleId === 'webdev'
           ? t('journey.focus_general_webdev')
-          : t('journey.focus_general', { role: broadTitle });
+          : exp?.roleId === 'sales-rep'
+            ? t('journey.focus_general_sales')
+            : t('journey.focus_general', { role: broadTitle });
   const generalHint =
     exp?.roleId === 'ux-designer'
       ? t('journey.focus_general_ux_hint')
@@ -90,7 +92,9 @@ export function RoleFocusStep({ entry, state, nav, frame, ui, cv, market }: Step
         ? t('journey.focus_general_dev_hint')
         : exp?.roleId === 'webdev'
           ? t('journey.focus_general_webdev_hint')
-          : t('journey.focus_general_hint');
+          : exp?.roleId === 'sales-rep'
+            ? t('journey.focus_general_sales_hint')
+            : t('journey.focus_general_hint');
   const outsideHeading = kit?.id === 'ux' ? t('journey.focus_outside_ux') : t('journey.focus_outside_dev');
 
   const experienceHere = (d: typeof state) => d.experiences.find((e) => e.id === entry.itemId)!;

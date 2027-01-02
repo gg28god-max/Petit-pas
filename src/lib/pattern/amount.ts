@@ -7,7 +7,7 @@ import type { Lang } from '@/content/types';
 export const RESULT_ROW = 'task.result';
 
 /** Results told in percent can't go over 100. */
-const PERCENT = new Set(['errors', 'support', 'tasks', 'faster', 'cost', 'uptime'])
+const PERCENT = new Set(['errors', 'support', 'tasks', 'faster', 'cost', 'uptime', 'target', 'won', 'loyal'])
 /** 99.9% and 99% of the time online are not the same (R-121). */
 export const takesDecimals = (chipId: string): boolean => chipId === 'uptime';
 /** From 2, so "about 2 hours" is always a plural in both languages. */

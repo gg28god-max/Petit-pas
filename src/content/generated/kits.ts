@@ -3340,7 +3340,68 @@ export const kits: Kit[] = [
       "SA6",
       "SA7",
       "SA8",
+      "SA13",
+      "SA9",
+      "SA15",
+      "SA14",
+      "SA12",
+      "SA10",
+      "SA11",
+      "SA16",
+      "SA17",
       "T02"
+    ],
+    "canDoGroups": [
+      {
+        "name": {
+          "en": "Find clients",
+          "fr": "Trouver une clientèle"
+        },
+        "cards": [
+          "SA1",
+          "SA2",
+          "SA15",
+          "SA14"
+        ]
+      },
+      {
+        "name": {
+          "en": "Present and close",
+          "fr": "Présenter et conclure"
+        },
+        "cards": [
+          "SA3",
+          "SA4",
+          "SA7",
+          "SA17"
+        ]
+      },
+      {
+        "name": {
+          "en": "Keep and grow accounts",
+          "fr": "Fidéliser et développer"
+        },
+        "cards": [
+          "SA5",
+          "SA13",
+          "SA9",
+          "SA10",
+          "SA16"
+        ]
+      },
+      {
+        "name": {
+          "en": "Track and lead",
+          "fr": "Suivre et diriger"
+        },
+        "cards": [
+          "SA6",
+          "SA8",
+          "SA12",
+          "SA11",
+          "T02"
+        ]
+      }
     ],
     "tools": [
       {
@@ -3472,8 +3533,349 @@ export const kits: Kit[] = [
         ]
       }
     ],
-    "inAds": {},
-    "specialties": [],
+    "inAds": {
+      "sales-rep": [
+        "h.salesforce",
+        "h.ms-suite",
+        "h.ms-excel",
+        "h.slides",
+        "h.ms-outlook"
+      ]
+    },
+    "specialties": [
+      {
+        "id": "account-executive",
+        "role": "sales-rep",
+        "en": "Account executive",
+        "fr": {
+          "f": {
+            "CA": "Directrice de comptes",
+            "FR": "Ingénieure commerciale"
+          },
+          "m": {
+            "CA": "Directeur de comptes",
+            "FR": "Ingénieur commercial"
+          }
+        },
+        "gloss": {
+          "en": "Take a sale from the first meeting to the signed contract",
+          "fr": {
+            "CA": "Mener une vente de la première rencontre à la signature",
+            "FR": "Mener une vente du premier rendez-vous à la signature"
+          }
+        },
+        "also": [
+          "sales executive",
+          "account exec",
+          "enterprise account executive",
+          "commercial account executive",
+          "sales consultant",
+          "inside sales account executive",
+          "executive de comptes",
+          "executif de comptes"
+        ],
+        "tools": [
+          "h.salesforce",
+          "h.hubspot",
+          "h.zoom",
+          "h.gong",
+          "h.docusign",
+          "h.slides"
+        ],
+        "topics": [
+          "k.sales-cycle",
+          "k.consultative",
+          "k.qualification",
+          "k.negotiation-methods",
+          "k.closing"
+        ],
+        "cards": [
+          "SA4",
+          "SA2",
+          "SA3",
+          "SA7"
+        ],
+        "scenarios": [
+          "TS11",
+          "TS12"
+        ],
+        "certs": [
+          "in.hubspot-sales",
+          "in.salesforce"
+        ]
+      },
+      {
+        "id": "sales-development",
+        "role": "sales-rep",
+        "en": "Sales development representative",
+        "fr": {
+          "f": {
+            "CA": "Représentante en développement des affaires",
+            "FR": "Chargée de développement commercial"
+          },
+          "m": {
+            "CA": "Représentant en développement des affaires",
+            "FR": "Chargé de développement commercial"
+          }
+        },
+        "gloss": {
+          "en": "Find new clients and book the first meeting",
+          "fr": {
+            "CA": "Trouver une nouvelle clientèle et fixer la première rencontre",
+            "FR": "Trouver une nouvelle clientèle et fixer le premier rendez-vous"
+          }
+        },
+        "also": [
+          "sdr",
+          "bdr",
+          "sales development rep",
+          "business development representative",
+          "business development rep",
+          "business development manager",
+          "business development specialist",
+          "business developer",
+          "lead generation specialist",
+          "lead generation representative",
+          "conseillere en developpement des affaires",
+          "conseiller en developpement des affaires",
+          "developpeuse des affaires",
+          "developpeur des affaires",
+          "chargee de prospection",
+          "charge de prospection"
+        ],
+        "tools": [
+          "h.sales-navigator",
+          "h.hubspot",
+          "h.outreach",
+          "h.salesloft",
+          "h.apollo",
+          "h.zoominfo"
+        ],
+        "topics": [
+          "k.prospecting-methods",
+          "k.cold-calls",
+          "k.social-selling",
+          "k.lead-qualification",
+          "k.qualification"
+        ],
+        "cards": [
+          "SA1",
+          "SA2",
+          "SA6",
+          "SA8"
+        ],
+        "scenarios": [
+          "TS11",
+          "TS12"
+        ],
+        "certs": [
+          "in.hubspot-sales",
+          "in.salesforce"
+        ]
+      },
+      {
+        "id": "account-manager",
+        "role": "sales-rep",
+        "en": "Account manager",
+        "fr": {
+          "f": {
+            "CA": "Gestionnaire de comptes",
+            "FR": "Responsable de comptes"
+          },
+          "m": {
+            "CA": "Gestionnaire de comptes",
+            "FR": "Responsable de comptes"
+          }
+        },
+        "gloss": {
+          "en": "Look after existing clients and help them grow",
+          "fr": "S’occuper de la clientèle existante et l’aider à grandir"
+        },
+        "also": [
+          "key account manager",
+          "national account manager",
+          "strategic account manager",
+          "client account manager",
+          "customer success manager",
+          "client success manager",
+          "client manager",
+          "gestionnaire de comptes majeurs",
+          "gestionnaire de comptes cles",
+          "responsable grands comptes",
+          "responsable de comptes cles",
+          "responsable de clientele",
+          "chargee de comptes",
+          "charge de comptes",
+          "chargee de clientele",
+          "charge de clientele"
+        ],
+        "tools": [
+          "h.salesforce",
+          "h.hubspot",
+          "h.ms-excel",
+          "h.slides",
+          "h.ms-teams"
+        ],
+        "topics": [
+          "k.key-accounts",
+          "k.retention",
+          "k.account-plans",
+          "k.upselling",
+          "k.satisfaction"
+        ],
+        "cards": [
+          "SA5",
+          "SA10",
+          "SA4",
+          "SA13"
+        ],
+        "scenarios": [
+          "TS11",
+          "TS12"
+        ],
+        "certs": [
+          "in.hubspot-sales",
+          "in.salesforce"
+        ]
+      },
+      {
+        "id": "field-sales",
+        "role": "sales-rep",
+        "en": "Outside sales representative",
+        "fr": {
+          "f": {
+            "CA": "Représentante sur la route",
+            "FR": "Commerciale itinérante"
+          },
+          "m": {
+            "CA": "Représentant sur la route",
+            "FR": "Commercial itinérant"
+          }
+        },
+        "gloss": {
+          "en": "Visit clients and stores in your own area",
+          "fr": {
+            "CA": "Visiter la clientèle et les commerces d’un territoire",
+            "FR": "Visiter la clientèle et les commerces d’un secteur"
+          }
+        },
+        "also": [
+          "outside sales rep",
+          "field sales representative",
+          "field sales rep",
+          "field sales",
+          "outside sales",
+          "territory manager",
+          "territory sales manager",
+          "territory representative",
+          "territory sales representative",
+          "route sales representative",
+          "wholesale sales representative",
+          "medical sales representative",
+          "pharmaceutical sales representative",
+          "representante des ventes externes",
+          "representant des ventes externes",
+          "commerciale terrain",
+          "commercial terrain",
+          "representante pharmaceutique",
+          "representant pharmaceutique"
+        ],
+        "tools": [
+          "h.salesforce",
+          "h.ms-excel",
+          "h.google-sheets",
+          "h.slides",
+          "h.ms-outlook"
+        ],
+        "topics": [
+          "k.territory-planning",
+          "k.product-knowledge",
+          "k.key-accounts",
+          "k.segmentation"
+        ],
+        "cards": [
+          "SA9",
+          "SA1",
+          "SA16",
+          "SA15"
+        ],
+        "scenarios": [
+          "TS11",
+          "TS12"
+        ],
+        "certs": [
+          "in.hubspot-sales",
+          "in.salesforce"
+        ]
+      },
+      {
+        "id": "technical-sales",
+        "role": "sales-rep",
+        "en": "Technical sales representative",
+        "fr": {
+          "f": {
+            "CA": "Représentante technico-commerciale",
+            "FR": "Technico-commerciale"
+          },
+          "m": {
+            "CA": "Représentant technico-commercial",
+            "FR": "Technico-commercial"
+          }
+        },
+        "gloss": {
+          "en": "Explain technical products and show they fit",
+          "fr": "Expliquer des produits techniques et montrer qu’ils conviennent"
+        },
+        "also": [
+          "technical sales rep",
+          "technical sales",
+          "technical sales specialist",
+          "technical sales engineer",
+          "sales engineer",
+          "presales engineer",
+          "pre sales engineer",
+          "presales consultant",
+          "solutions engineer",
+          "solution engineer",
+          "solutions consultant",
+          "representante technique",
+          "representant technique",
+          "conseillere technico commerciale",
+          "conseiller technico commercial",
+          "ingenieure technico commerciale",
+          "ingenieur technico commercial",
+          "ingenieure avant vente",
+          "ingenieur avant vente"
+        ],
+        "tools": [
+          "h.salesforce",
+          "h.zoom",
+          "h.loom",
+          "h.slides",
+          "h.ms-excel"
+        ],
+        "topics": [
+          "k.product-knowledge",
+          "k.consultative",
+          "k.value-selling",
+          "k.objections"
+        ],
+        "cards": [
+          "SA17",
+          "SA2",
+          "SA3",
+          "SA7"
+        ],
+        "scenarios": [
+          "TS11",
+          "TS12"
+        ],
+        "certs": [
+          "in.hubspot-sales",
+          "in.salesforce"
+        ]
+      }
+    ],
     "topics": [
       {
         "name": {
@@ -3486,7 +3888,8 @@ export const kits: Kit[] = [
           "k.social-selling",
           "k.lead-qualification",
           "k.segmentation",
-          "k.market-research"
+          "k.market-research",
+          "k.territory-planning"
         ]
       },
       {
@@ -3499,6 +3902,7 @@ export const kits: Kit[] = [
           "k.product-knowledge",
           "k.consultative",
           "k.spin",
+          "k.qualification",
           "k.value-selling",
           "k.objections",
           "k.negotiation-methods",
@@ -3513,6 +3917,7 @@ export const kits: Kit[] = [
         "skills": [
           "k.retention",
           "k.key-accounts",
+          "k.account-plans",
           "k.upselling",
           "k.referrals",
           "k.satisfaction"
@@ -3574,14 +3979,23 @@ export const kits: Kit[] = [
         "skill": "k.segmentation",
         "usedIn": [
           "SA1",
-          "SA2"
+          "SA2",
+          "SA9"
         ]
       },
       {
         "skill": "k.market-research",
         "usedIn": [
           "SA1",
-          "SA3"
+          "SA3",
+          "SA14"
+        ]
+      },
+      {
+        "skill": "k.territory-planning",
+        "usedIn": [
+          "SA1",
+          "SA9"
         ]
       },
       {
@@ -3596,7 +4010,8 @@ export const kits: Kit[] = [
         "skill": "k.product-knowledge",
         "usedIn": [
           "SA2",
-          "SA3"
+          "SA3",
+          "SA17"
         ]
       },
       {
@@ -3613,6 +4028,13 @@ export const kits: Kit[] = [
         ]
       },
       {
+        "skill": "k.qualification",
+        "usedIn": [
+          "SA2",
+          "SA4"
+        ]
+      },
+      {
         "skill": "k.value-selling",
         "usedIn": [
           "SA3",
@@ -3623,7 +4045,8 @@ export const kits: Kit[] = [
         "skill": "k.objections",
         "usedIn": [
           "SA3",
-          "SA4"
+          "SA4",
+          "SA11"
         ]
       },
       {
@@ -3641,21 +4064,31 @@ export const kits: Kit[] = [
       {
         "skill": "k.retention",
         "usedIn": [
-          "SA5"
+          "SA5",
+          "SA13"
         ]
       },
       {
         "skill": "k.key-accounts",
         "usedIn": [
           "SA4",
-          "SA5"
+          "SA5",
+          "SA10"
+        ]
+      },
+      {
+        "skill": "k.account-plans",
+        "usedIn": [
+          "SA5",
+          "SA10"
         ]
       },
       {
         "skill": "k.upselling",
         "usedIn": [
           "SA4",
-          "SA5"
+          "SA5",
+          "SA10"
         ]
       },
       {
@@ -3667,46 +4100,54 @@ export const kits: Kit[] = [
       {
         "skill": "k.satisfaction",
         "usedIn": [
-          "SA5"
+          "SA5",
+          "SA13"
         ]
       },
       {
         "skill": "k.sales-targets",
         "usedIn": [
-          "SA4"
+          "SA4",
+          "SA8",
+          "SA9"
         ]
       },
       {
         "skill": "k.pipeline",
         "usedIn": [
           "SA1",
-          "SA4"
+          "SA4",
+          "SA12"
         ]
       },
       {
         "skill": "k.forecasting",
         "usedIn": [
-          "SA4"
+          "SA4",
+          "SA12"
         ]
       },
       {
         "skill": "k.kpis",
         "usedIn": [
           "SA1",
-          "SA4"
+          "SA4",
+          "SA8"
         ]
       },
       {
         "skill": "k.pricing",
         "usedIn": [
-          "SA4"
+          "SA4",
+          "SA7"
         ]
       },
       {
         "skill": "k.sales-contracts",
         "usedIn": [
           "SA4",
-          "SA5"
+          "SA5",
+          "SA7"
         ]
       },
       {
@@ -3725,7 +4166,8 @@ export const kits: Kit[] = [
         "skill": "k.privacy",
         "usedIn": [
           "SA1",
-          "SA5"
+          "SA5",
+          "SA6"
         ]
       }
     ],
@@ -4737,6 +5179,81 @@ export const canDo: CanDo[] = [
       "fr": "Je sais comparer mes résultats à un objectif"
     },
     "skill": "h.sales-tracking"
+  },
+  {
+    "card": "SA9",
+    "text": {
+      "en": "I can look after an area or a list of clients",
+      "fr": {
+        "CA": "Je sais m’occuper d’un territoire ou d’une liste de comptes",
+        "FR": "Je sais m’occuper d’un secteur ou d’un portefeuille de comptes"
+      }
+    },
+    "skill": "h.territory-management"
+  },
+  {
+    "card": "SA10",
+    "text": {
+      "en": "I can plan what’s next with an important client",
+      "fr": "Je sais planifier la suite avec un compte important"
+    },
+    "skill": "h.account-planning"
+  },
+  {
+    "card": "SA11",
+    "text": {
+      "en": "I can help a colleague sell better",
+      "fr": "Je sais aider des collègues à mieux vendre"
+    },
+    "skill": "h.sales-coaching"
+  },
+  {
+    "card": "SA12",
+    "text": {
+      "en": "I can estimate the sales to come",
+      "fr": "Je sais estimer les ventes à venir"
+    },
+    "skill": "h.sales-forecasting"
+  },
+  {
+    "card": "SA13",
+    "text": {
+      "en": "I can solve a client’s problem after a sale",
+      "fr": "Je sais régler un problème après une vente"
+    },
+    "skill": "s.problem-solving"
+  },
+  {
+    "card": "SA14",
+    "text": {
+      "en": "I can keep an eye on competitors",
+      "fr": "Je sais surveiller la concurrence"
+    },
+    "skill": "h.market-watch"
+  },
+  {
+    "card": "SA15",
+    "text": {
+      "en": "I can represent a company at an event",
+      "fr": "Je sais représenter une entreprise à un événement"
+    },
+    "skill": "h.trade-shows"
+  },
+  {
+    "card": "SA16",
+    "text": {
+      "en": "I can look after stock and displays in stores",
+      "fr": "Je sais m’occuper des stocks et des présentoirs en magasin"
+    },
+    "skill": "h.merchandising"
+  },
+  {
+    "card": "SA17",
+    "text": {
+      "en": "I can run a technical demo or a product test",
+      "fr": "Je sais mener une démonstration technique ou un essai de produit"
+    },
+    "skill": "h.technical-sales"
   },
   {
     "card": "UP1",

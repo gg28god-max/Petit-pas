@@ -330,6 +330,54 @@ export const samples: Array<{ card: string; chips: string[]; en: string; frCA: s
     "frCA": "Suivi des ventes mensuelles par rapport aux objectifs dans Excel"
   },
   {
+    "card": "SA9",
+    "chips": [
+      "territory",
+      "mid"
+    ],
+    "en": "Managed a sales territory (20 to 100 clients)",
+    "frCA": "Gestion d’un territoire de vente (20 à 100 comptes)",
+    "frFR": "Gestion d’un secteur commercial (20 à 100 comptes)"
+  },
+  {
+    "card": "SA10",
+    "chips": [
+      "key",
+      "plan"
+    ],
+    "en": "Led account reviews with key accounts to plan the year ahead",
+    "frCA": "Animation de revues de comptes avec des comptes importants pour planifier l’année à venir",
+    "frFR": "Animation de revues de comptes avec de grands comptes pour planifier l’année à venir"
+  },
+  {
+    "card": "SA11",
+    "chips": [
+      "pitch",
+      "listen"
+    ],
+    "en": "Coached sales colleagues on their sales pitch by listening to their calls",
+    "frCA": "Accompagnement de collègues en vente dans leur argumentaire de vente en écoutant leurs appels"
+  },
+  {
+    "card": "SA12",
+    "chips": [
+      "quarter",
+      "excel"
+    ],
+    "en": "Forecasted quarterly sales in Excel",
+    "frCA": "Prévision des ventes trimestrielles dans Excel"
+  },
+  {
+    "card": "SA16",
+    "chips": [
+      "displays",
+      "grocery"
+    ],
+    "en": "Managed product displays in grocery stores",
+    "frCA": "Gestion de présentoirs de produits dans des épiceries",
+    "frFR": "Gestion de présentoirs de produits dans des supermarchés"
+  },
+  {
     "card": "UP1",
     "chips": [],
     "en": "Observed and documented site conditions",
