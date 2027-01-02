@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { WORLD_ICONS } from '@/components/steps/experience';
 import { introFields } from '@/content/generated/lists';
 import { introFieldOptions } from '@/lib/cv/intro-fields';
-import { introText } from '@/lib/cv/view';
+import { introText } from '@/lib/cv/intro';
 import { blankExperience } from '@/lib/journey/actions';
 import { choose } from '@/lib/journey/kinds';
 import { decksOf, pickedWorlds, WORLD_DECKS, worldsToShow, type WorldId } from '@/lib/journey/worlds';

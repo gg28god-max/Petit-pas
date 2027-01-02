@@ -26,6 +26,10 @@ function fieldsOf(e: Experience): IntroFieldId[] {
   return ids.filter((id) => introFields[id]);
 }
 
+/** The jobs a field is about. Someone never asked the place has "universal". */
+export const experiencesIn = (state: Pick<CvState, 'experiences'>, field: IntroFieldId): Experience[] =>
+  state.experiences.filter((e) => (fieldsOf(e).length ? fieldsOf(e) : ['universal']).includes(field));
+
 const allFields = (state: Input): IntroFieldId[] => [...new Set(state.experiences.flatMap(fieldsOf))];
 
 /** The choices at S6.1, up to 3. With no experience, the universal one. */
@@ -56,8 +60,7 @@ export function introField(state: Input): IntroFieldId | undefined {
  * Months worked in two jobs at once count once. Undefined when there are no dates to count.
  */
 export function introDuration(state: Pick<CvState, 'experiences'>, field: IntroFieldId, now = new Date()): string | undefined {
-  const spans = state.experiences
-    .filter((e) => (fieldsOf(e).length ? fieldsOf(e) : ['universal']).includes(field))
+  const spans = experiencesIn(state, field)
     .flatMap((e) => {
       const end = e.current ? { year: now.getFullYear(), month: now.getMonth() + 1 } : e.end;
       // Without a month, the middle of the year.

@@ -95,7 +95,7 @@ Used in English when the person is applying in the United States. Whole words on
 | Stage 3 start | thinking | You've already found some skills. Let's find a few more. | Vous avez déjà trouvé des compétences. On en cherche quelques autres. |
 | Stage 4 start | cosy | A quick one: what you've studied. | Une étape rapide : vos études. |
 | Stage 5 start | happy | Little extras that can make a big difference. | Des petits plus qui peuvent tout changer. |
-| Stage 6 start | thinking | Two sentences to introduce you. I'll help with the words. | Deux phrases pour vous présenter. Je vous aide avec les mots. |
+| Stage 6 start | thinking | A few short sentences to introduce you. I'll write them from your answers. | Quelques phrases courtes pour vous présenter. Je les écris avec vos réponses. |
 | Stage 7 start | proud | Look at you. Let's check it and send it off. | Regardez-moi ça. On vérifie, puis on l'envoie. |
 | Deck intro, shops | thinking | Picture a busy Saturday at the counter. | Imaginez un samedi achalandé au comptoir. · *France:* Imaginez un samedi chargé au comptoir. |
 | Deck intro, office | thinking | Picture a Monday morning at your desk. | Imaginez un lundi matin à votre bureau. |
@@ -244,7 +244,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | about_3 | Find the skills you already have. | Trouvez les compétences que vous avez déjà. |
 | about_4 | School and courses. | Études et formations. |
 | about_5 | Languages and certificates. | Langues et certificats. |
-| about_6 | Two sentences for the top of your CV. We write them last. | Deux phrases pour le haut de votre CV. On les écrit à la fin. |
+| about_6 | A few sentences for the top of your CV. We write them last. | Quelques phrases pour le haut de votre CV. On les écrit à la fin. |
 | about_7 | A last check, then download your CV. | Une dernière vérification, puis téléchargez votre CV. |
 | on_cv | On your CV | Sur votre CV |
 | on_cv_part | On your CV: {part} | Sur votre CV : {part} |
@@ -321,7 +321,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | part_languages | Languages | Langues |
 | part_certs | Certifications | Certifications |
 | part_help_contact | Who you are and how to reach you | Qui vous êtes et comment vous joindre |
-| part_help_profile | Two sentences about you | Deux phrases sur vous |
+| part_help_profile | A few sentences about you | Quelques phrases sur vous |
 | part_help_work | Your jobs and what you did there | Vos emplois et ce que vous y avez fait |
 | part_help_volunteer | Your volunteer work | Vos activités bénévoles |
 | part_help_other | School, clubs, family and projects | École, clubs, famille et projets |
@@ -444,8 +444,11 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | year_expected | Which year do you expect to finish? | En quelle année pensez-vous terminer ? |
 | other_language | Another language | Une autre langue |
 | no_certs | None for now † | Aucun pour l'instant |
-| strengths | Your two personal skills | Vos deux compétences personnelles |
-| goal | What you're looking for | Ce que vous cherchez |
+| intro_example | Your best example | Votre meilleur exemple |
+| intro_skills_pick | Up to 3 skills to show first | Jusqu'à 3 compétences à montrer en premier |
+| goal | What you're looking for (optional) | Ce que vous cherchez (facultatif) |
+| lt1_note | Less than a year? Leave this empty. Your example says more. | Moins d'un an ? Laissez ce choix vide. Votre exemple en dit plus. |
+| another_example | Try another example | Essayer un autre exemple |
 | fix_this | Fix this † | Corriger |
 | basics | (basics) † | (notions) |
 | lesson | Quick lesson | Petite leçon |
@@ -542,8 +545,8 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | s5_2 | How well | Votre niveau |
 | s5_3 | Certificates | Vos certificats |
 | s6_1 | Your experience | Votre expérience |
-| s6_2 | Two personal skills | Deux compétences personnelles |
-| s6_3 | What you're looking for | Ce que vous cherchez |
+| s6_2 | Your best example | Votre meilleur exemple |
+| s6_3 | Your skills | Vos compétences |
 | s7_1 | A last check | Une dernière vérification |
 | s7_2 | Your CV as a PDF | Votre CV en PDF |
 | s7_3 | Plain text | Texte brut |
@@ -572,9 +575,9 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | s5_1_cv | English, Spanish | Français, Espagnol |
 | s5_2_cv | Spanish: Intermediate | Espagnol : intermédiaire |
 | s5_3_cv | Babysitting course · *United States:* Babysitting certification | Cours de gardiens avertis · *France:* PSC1 (prévention et secours civiques) · *United States:* Certification en garde d'enfants |
-| s6_1_cv | 1 to 2 years of childcare experience… | 1 à 2 ans d'expérience en garde d'enfants… |
-| s6_2_cv | Strengths: reliability and calm under pressure | Atouts : fiabilité et sang-froid |
-| s6_3_cv | Looking for a part-time job | À la recherche d'un emploi à temps partiel |
+| s6_1_cv | Babysitter with 1 to 2 years of experience… | Gardienne d'enfants avec 1 à 2 ans d'expérience… · *France:* Baby-sitter avec 1 à 2 ans d'expérience… |
+| s6_2_cv | Cared for 2 or 3 children, including meals | Exemple : garde de 2 ou 3 enfants : repas |
+| s6_3_cv | Skilled in childcare and homework help | Compétences clés : garde d'enfants et aide aux devoirs |
 | s7_1_cv | Your phone number is there | Votre numéro de téléphone est là |
 | s7_2_cv | Amina-Diallo-CV-EN.pdf · *United States:* Amina-Diallo-Resume-EN.pdf | Amina-Diallo-CV-FR.pdf |
 | s7_3_cv | To paste into an online job form | À coller dans un formulaire en ligne |
@@ -681,13 +684,13 @@ Spot the problem. Each item shows a small CV drawing with 3 tappable areas.
 | 3 | "Excel ★★★★☆" | The stars | Software can't read stars. It can search for the word "Excel". / Un logiciel ne lit pas les étoiles. Il peut chercher le mot « Excel ». |
 | Outro | | | Good news: your CV already avoids all three. / Bonne nouvelle : votre CV évite déjà ces trois pièges. |
 
-### L8. An intro in two sentences · Se présenter en deux phrases
+### L8. An intro that shows your work · Un profil qui montre votre travail
 
 | # | Type | English | Français |
 |---|---|---|---|
-| 1 | Put in order | "Customer service experience in busy cafés" → "Strengths: staying calm in a rush" → "Looking for a full-time job in Montréal". Reason: Experience first, strengths next, goal last. | « Expérience en service à la clientèle dans des cafés animés » → « Atout : le sang-froid pendant le rush » → « À la recherche d'un emploi à temps plein à Montréal ». Raison : l'expérience, puis les atouts, puis l'objectif. |
-| 2 | A or B | A: I am a hard-working person who loves people. B: Customer service experience in busy cafés. Strengths: conflict resolution and reliability. → **B**. Reason: B shows; A only claims. | A : Je suis une personne travaillante qui aime les gens. B : Expérience en service à la clientèle dans des cafés animés. Atouts : résolution de conflits et fiabilité. → **B**. Raison : B montre ; A affirme seulement. · *France:* A : Je suis une personne motivée qui aime le contact. |
-| 3 | True or false | Your intro should be long. → **False**. Two sentences is plenty. | Votre profil doit être long. → **Faux**. Deux phrases suffisent. |
+| 1 | Put in order | "Barista with 1 to 2 years of experience in cafés" → "Trained new staff on the espresso machine" → "Skilled in cash handling and food safety". Reason: Who you are, then an example, then your skills. | « Barista avec 1 à 2 ans d'expérience dans des cafés » → « Exemple : formation de l'équipe à la machine à espresso » → « Compétences clés : gestion de la caisse et hygiène alimentaire ». Raison : qui vous êtes, puis un exemple, puis vos compétences. |
+| 2 | A or B | A: I am a hard-working person who loves people. B: Barista with 1 to 2 years of experience in cafés. Trained new staff on the espresso machine. → **B**. Reason: B shows; A only claims. | A : Je suis une personne travaillante qui aime les gens. B : Barista avec 1 à 2 ans d'expérience dans des cafés. Exemple : formation de l'équipe à la machine à espresso. → **B**. Raison : B montre ; A affirme seulement. · *France:* A : Je suis une personne motivée qui aime le contact. |
+| 3 | True or false | Your intro should be long. → **False**. A few short sentences are plenty. | Votre profil doit être long. → **Faux**. Quelques phrases courtes suffisent. |
 | Outro | | Now let's write yours. I've already got ideas from your answers. | À vous maintenant. J'ai déjà des idées grâce à vos réponses. |
 
 ---
@@ -1908,8 +1911,8 @@ With a role kit (section 8.7), the kit's two situations are shown instead.
 | S5.2 | How well? / À quel niveau ? | A deck, one language at a time (section 12). Only with two languages or more. With one picked at S5.1, `map_one_language` shows above "Continue" |
 | S5.3 | Any certificates? / Avez-vous des certificats ? | Section 13, by market, plus "None for now" / « Aucun pour l'instant ». Optional year |
 | S6.1 | How would you sum up your experience? / Comment résumeriez-vous votre expérience ? | Section 14 |
-| S6.2 | Pick two personal skills and what you're looking for. / Choisissez deux compétences personnelles et ce que vous cherchez. | Section 14 |
-| S6.3 | Here's your intro. / Voici votre profil. | Good for now · Try another wording |
+| S6.2 | What shows your work best? / Qu'est-ce qui montre le mieux votre travail ? | Section 14 |
+| S6.3 | Here's your intro. / Voici votre profil. | Good for now · Try another example |
 | S7.1 | Let's check a few things. / On vérifie quelques points. | Section 15 |
 | S7.2 | Your CV is ready. / Votre CV est prêt. | Download PDF · Copy as plain text · Save a copy |
 
@@ -2927,7 +2930,9 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 
 ## 14. Your intro (stage 6)
 
-**Sentence 1:** "[{duration} of ]{field} experience {where}." / « {duration|Expérience} {field} {where}. » One option per place the user picked at S2.2, up to 3 (R-95). The deck's own row is for people who were not asked the place, and for older CVs. A role kit (section 8.7) has its own row, used in place of "digital" for that job.
+The intro is written from earlier answers: who the person is, one example of their work, their skills, and sometimes what they look for (R-123). The person checks each part and can change it.
+
+**Who you are.** The job title comes first, as the CV shows it: the latest paid job in the field chosen at S6.1. The field and place words below follow it. One option per place the user picked at S2.2, up to 3 (R-95), when it changes the sentence. The deck's own row is for people who were not asked the place, and for older CVs. A role kit (section 8.7) has its own row, used in place of "digital" for that job.
 
 | Deck | En field / where | Fr field / where |
 |---|---|---|
@@ -2984,11 +2989,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | More than 8 years / Plus de 8 ans | More than 8 years | Plus de 8 ans d'expérience |
 | More than 10 years / Plus de 10 ans | More than 10 years | Plus de 10 ans d'expérience |
 
-The chip is preselected from the dates of the jobs the sentence is about, when they exist. Choosing another field changes it. Example: "1 to 2 years of customer service experience in shops, cafés and restaurants." / « 1 à 2 ans d'expérience en service à la clientèle dans le commerce et la restauration. »
-
-IT support: "1 to 2 years of IT support experience with hardware and software." / « 1 à 2 ans d'expérience en soutien informatique pour le matériel et les logiciels. »
-
-**Sentence 2:** "Strengths: {s1} and {s2}; looking for {goal}[ in {city}]." / « Atouts : {s1} et {s2} ; à la recherche {goal}[ à {city}]. » The strengths are the top two confirmed soft skills, and the user can swap them.
+The chip is preselected from the dates of the jobs the sentence is about, when they exist. Choosing another field changes it. "Less than a year" is not offered and never written: it makes a CV weaker (R-123).
 
 | Goal chip | En | Fr |
 |---|---|---|
@@ -2998,7 +2999,34 @@ IT support: "1 to 2 years of IT support experience with hardware and software." 
 | internship | an internship | d'un stage |
 | volunteer | a volunteer role | d'une mission de bénévolat |
 
+The goal is asked, and written, only for someone still studying, with no paid job, or with less than a year of experience. It is optional.
+
 "[ à {city}]" uses the city typed at S1.2. It is the only typed text the builder touches: « à Le Havre » becomes « au Havre » (SDD section 7.5).
+
+| Studying now | Levels (section 11) | En | Fr |
+|---|---|---|---|
+| middle | fr.brevet | Middle school student | Élève au collège |
+| high | ca.hs, us.hs, us.ged, ot.secondary, fr.bac, fr.bacpro | High school student | Élève du secondaire · *France:* Élève au lycée |
+| vocational | ca.dep, ca.trade, us.trade, fr.cap, ot.vocational | Vocational student | Formation professionnelle en cours |
+| college | ca.dec, ca.aec, us.ccert, us.associate, ot.college | College student | Études collégiales en cours · *France:* Études supérieures en cours |
+| higher | fr.bts, fr.but | College student | Études supérieures en cours |
+| university | ca.ucert, ca.bachelor, us.bachelor, fr.licence, ot.bachelor | University student | Études universitaires en cours |
+| master | ca.master, us.master, fr.master, ot.master | Master's student | Maîtrise en cours · *France:* Master en cours |
+| other | ca.foreign, us.foreign, fr.foreign, ot.other | Student | Études en cours |
+
+| Sentence | En | Fr | When |
+|---|---|---|---|
+| titleYears | {title} with {duration} of experience {where}. | {title} avec {duration} {where}. | A title and the years. No place for a role kit: the title says it |
+| titlePlace | {title} with experience {where}. | {title} avec de l'expérience {where}. | A title, no years |
+| titleFor | {title} {where}. | {title} {where}. | A title from a role kit whose place starts with "for", no years: "UX designer for websites and apps." |
+| title | {title}. | {title}. | A title, no years, and words that don't follow a title well ("in busy environments", "with spreadsheets and charts") |
+| student | {student} with {field} experience {where}. | {student}, avec de l'expérience {field} {where}. | Studying now, and no paid job in this field |
+| field | [{duration} of ]{field} experience {where}. | {duration\|Expérience} {field} {where}. | No title in the CV's language |
+| example | {example}. | Exemple : {example}. | The example, a line of the CV with one detail for each question, so it is shorter. "On occasion" and "fewer than 5 people" are left out |
+| skills | Skilled in {skills}. | Compétences clés : {skills}. | Up to 3 tools or topics on the CV, never one marked "basics" |
+| goal | Looking for {goal}[ in {city}]. | À la recherche {goal}[ à {city}]. | See the goal chips |
+
+The example is the strongest line first: with a number, then with a result, then a task done a lot. "Try another example" goes to the next line.
 
 ---
 

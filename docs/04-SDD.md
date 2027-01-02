@@ -328,7 +328,7 @@ const CvState = z.object({
                                 level: z.enum(['native', 'fluent', 'intermediate', 'basic']) })),
   certificates: z.array(z.object({ certId: z.string(), year: z.number().optional() })),
   profile: z.object({ duration: z.string().optional(), fields: z.array(IntroFieldId).max(3),   // a deck, or a role kit
-                      strengths: z.array(SkillId).max(2), goal: z.string().optional(), variant: z.number() }),
+                      example: z.string().optional(), skills: z.array(SkillId).max(3).optional(), goal: z.string().optional() }),   // R-123
   progress: z.object({
     completed: z.array(z.string()),             // step keys, e.g. "S2.5#<experience id>"
     cursor: z.object({ stepId: z.string(), expId: z.string().optional() }),
@@ -526,7 +526,7 @@ suggest(skill) = signals(skill) >= 2 && actions(skill) >= 1      // basics never
 - **Skills found (S2.7).** `foundSkills`: skills from this experience's cards and chips that pass the rule, using all signals so far. At most 6, most signals first. One already added stays, ticked, unless an earlier experience showed it. If none pass: `no_skill_yet`.
 - **Each skill** is one row with a tick (`skill-ticks.tsx`, R-102). Under the name stands a reason from `skillReasons`: the CV line of a card that shows the skill, in the app language, or else the person's answer to a situation, a tool level or a sentence they picked. Two skills get different reasons when they can. No tick saves nothing, so the skill comes back at S3.6.
 - **Skill list (S3.6).** Added skills, passing skills not yet decided, and directly claimed tools. The CV holds as many as `skillsMax` says (R-78), and the user orders them by grabbing a card or with "Move up" and "Move down" (`swap-list.tsx`), each among its own type.
-- **Intro strengths (stage 6)** start with the two added soft skills that have the most signals. The user can swap them.
+- **Intro skills (stage 6)** start with the first 3 tools and topics on the CV, without the ones marked "basics" (R-123). The user can swap them.
 
 ---
 
@@ -1018,3 +1018,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 9, 11 Design and software roles | No links, no results, Android tasks for every developer, education first with one job | `src/lib/links.ts` has the links, their order for each kit and the clean-up; `contact.links` is optional, so older CVs open. `task.result` (bible 7) is the last row of the UX and software cards. A number is kept with the choice, `errors:30`, read by `splitPick` in `src/lib/pattern/amount.ts`, and written with the chip's form `n`; still no sentence in the store. `outOfTrack` in `kits.ts` and `NOT_AT_A_DESK` in `rounds.ts` leave tasks out. `experienced` in `view.ts` decides the order of the CV. "Fix this" for dates and links uses `changeAnswer`, like the tabs | R-118, the user's request on 1 Jan 2027 |
 | 7, 9 UX tasks and results | One list of results for both kits. Seniority only changed the order of the CV | `onlyFor` on a chip, filtered by `chipsFor` in `kits.ts`; a saved pick always shows. `isSenior` in `src/lib/roles/senior.ts` is shared by `view.ts` and `rounds.ts` (`SENIOR_CARDS`) | R-120, the user's request on 1 Jan 2027 |
 | 7, 9 Software tasks and results | A result fitted one kit. Only Android tasks were kept for their track | `onlyFor` is a list of kits or cards. `TRACK_CARDS` in `kits.ts` holds the tasks of one track. `uptime:99.9`: the one amount with decimals (`takesDecimals`) | R-121, the user's request on 1 Jan 2027 |
+| 11 Intro | Two sentences: field and years, then two strengths and a goal | `src/lib/cv/intro.ts` writes it: `introWho`, `introExamples` (sorted by strength, one chip for each row), `introSkills`, `asksGoal`. The store keeps the line as `profile.example` ("experience:card") and `profile.skills`; `strengths` and `variant` are gone and ignored in older CVs. `makePdf` builds again with smaller margins when the CV is over a page, and keeps that only if it saves one | R-123, the user's request on 2 Jan 2027 |

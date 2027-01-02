@@ -65,6 +65,6 @@ test.describe('applying in the United States (R-105)', () => {
     await open(page, '/en/cv');
     const cv = page.getByRole('article', { name: 'Your resume' });
     await expect(cv).toHaveAttribute('lang', 'en-US');
-    for (const text of ['General laborer', 'GED (high school equivalency)', 'OSHA 10-hour card', 'Driver’s license']) await expect(cv.getByText(text)).toBeVisible();
+    for (const text of ['General laborer', 'GED (high school equivalency)', 'OSHA 10-hour card', 'Driver’s license']) await expect(cv.getByText(text, { exact: true })).toBeVisible();
   });
 });

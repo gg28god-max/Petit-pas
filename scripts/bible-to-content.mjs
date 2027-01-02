@@ -704,13 +704,13 @@ const introDurations = introTables[1].rows.map(([labelCell, en, frText], i) => (
   label: both(labelCell, 'duration'),
   text: { en: polish(en), fr: polish(frText) },
 }));
-// The two sentence patterns: **Sentence N:** "English" / « French ».
-const introPatterns = [1, 2].map((n) => {
-  const m = [].concat(block('## 14. ')).join('\n').match(new RegExp(`\\*\\*Sentence ${n}:\\*\\* "([^"]+)" / « (.+?) »`));
-  if (!m) throw new Error(`content: cannot read intro sentence ${n}`);
-  return { en: polish(m[1]), fr: polish(m[2]) };
-});
 const introGoals = introTables[2].rows.map(([id, en, frCell]) => ({ id, text: { en: polish(en), fr: fr(frCell, id) } }));
+/** What someone still studying is called, by education level. */
+const introStudents = Object.fromEntries(
+  introTables[3].rows.flatMap(([id, levels, en, frCell]) => levels.split(',').map((level) => [level.trim(), { en: polish(en), fr: fr(frCell, id) }])),
+);
+for (const level of education) if (!introStudents[level.id]) fail(level.id, 'no "studying now" wording in section 14');
+const introPatterns = Object.fromEntries(introTables[4].rows.map(([id, en, frText]) => [id, { en: polish(en), fr: polish(frText) }]));
 
 // ---------- sections 15 to 17 ----------
 
@@ -807,7 +807,8 @@ write(
     `export const introFields: Record<string, { field: T; where: T }> = ${json(introFields)};\n\n` +
     `export const introDurations: Array<{ id: string; label: T; text: T }> = ${json(introDurations)};\n\n` +
     `export const introGoals: Array<{ id: string; text: T }> = ${json(introGoals)};\n\n` +
-    `export const introPatterns: [T, T] = ${json(introPatterns)};\n\n` +
+    `export const introStudents: Record<string, T> = ${json(introStudents)};\n\n` +
+    `export const introPatterns: Record<'titleYears' | 'titlePlace' | 'titleFor' | 'title' | 'student' | 'field' | 'example' | 'skills' | 'goal', T> = ${json(introPatterns)};\n\n` +
     `export const checklist: Array<{ id: string; text: T; opens: string }> = ${json(checklist)};\n\n` +
     `export const credits: T[] = ${json(credits)};\n\n` +
     `export const cvWords: Record<string, T> = ${json(cvWords)};\n\n` +

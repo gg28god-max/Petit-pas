@@ -1,24 +1,22 @@
 import enMessages from '../../../messages/en.json';
 import frMessages from '../../../messages/fr.json';
 import { cardFor, orderedCards } from '@/lib/cards';
-import { roleById } from '@/content/roles';
-import { certificates, cvWords, education as educationLevels, introDurations, introFields, introGoals, introPatterns, languageLadder, languages as languageNames } from '@/content/generated/lists';
+import { certificates, cvWords, education as educationLevels, languageLadder, languages as languageNames } from '@/content/generated/lists';
 import { skillLabels } from '@/content/generated/skills';
-import { inNorthAmerica, pick, pickEn, pickFr } from '@/content/pick';
+import { inNorthAmerica, pick } from '@/content/pick';
 import type { ChipRow, Lang, Market } from '@/content/types';
 import { formatRange } from '@/lib/dates';
 import { visibleCards } from '@/lib/journey/engine';
-import { specialtyOf } from '@/lib/kits';
 import { cvLinks } from '@/lib/links';
 import { isSenior } from '@/lib/roles/senior';
-import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
-import { chosenSkills, skillById, skillOf } from '@/lib/skills/infer';
+import { chosenSkills, skillOf } from '@/lib/skills/infer';
 import { frTypography } from '@/lib/typography';
 import type { CvState, Experience } from '@/store/schema';
 import { rowsForState } from './dynamic-rows';
-import { introField } from './intro-fields';
+import { introText } from './intro';
 import { cardLine } from './line';
 import { LANGUAGE_LEVELS } from './levels';
+import { dateKey, roleTitle } from './role-title';
 
 // The CV model (SDD section 11). The preview, the PDF and the plain text all read it (R-60).
 
@@ -57,21 +55,6 @@ const word = (key: string, lang: Lang, market: Market) => {
 };
 const typo = (text: string, lang: Lang, market: Market) => (lang === 'fr' ? frTypography(text, market) : text);
 
-function roleTitle(exp: Experience, lang: Lang, market: Market): { title: string; otherLang?: boolean } {
-  const own = Boolean(exp.customTitle?.en?.trim() || exp.customTitle?.fr?.trim());
-  if (exp.roleId && !own) {
-    const role = specialtyOf(exp) ?? roleById(exp.roleId, exp.decks);
-    if (role) return { title: lang === 'en' ? pickEn(role.en, market) : pickFr(role.fr[exp.titleForm], market) };
-  }
-  const typed = exp.customTitle;
-  if (typed?.[lang]?.trim()) return { title: typed[lang].trim() };
-  const other = typed?.[lang === 'en' ? 'fr' : 'en']?.trim();
-  if (other) return { title: other, otherLang: true };
-  return { title: '' };
-}
-
-const dateKey = (e: Experience) => (e.current ? 999999 : (e.end ?? e.start) ? ((e.end ?? e.start)!.year * 100 + ((e.end ?? e.start)!.month ?? 0)) : 0);
-
 export function experienceEntry(
   exp: Experience,
   lang: Lang,
@@ -108,41 +91,6 @@ function educationEntries(state: CvState, lang: Lang, market: Market): CvEntry[]
         bullets: [],
       };
     });
-}
-
-/** The two intro sentences (bible section 14). Empty when stage 6 has not been answered. */
-export function introText(state: CvState, lang: Lang, market: Market, variant = state.profile.variant): string {
-  const p = state.profile;
-  // The field the user chose at S6.1 always leads (the others are kept only as options).
-  const field = introField(state);
-  const sentences: string[] = [];
-  const f = field ? introFields[field] : undefined;
-  if (f) {
-    const duration = introDurations.find((d) => d.id === p.duration);
-    const first = fillValues(pick(introPatterns[0], lang, market), {
-      duration: duration ? pick(duration.text, lang, market) : undefined,
-      field: pick(f.field, lang, market),
-      where: pick(f.where, lang, market),
-    });
-    // Without a duration the English sentence starts with the field ("customer service…"): capitalize it.
-    sentences.push(first.charAt(0).toLocaleUpperCase(lang) + first.slice(1));
-  }
-  const goal = introGoals.find((g) => g.id === p.goal);
-  const strengths = p.strengths.map((id) => skillById.get(id)).filter((s) => s !== undefined);
-  // "Try another wording" (S6.3) swaps the two strengths (bible section 14).
-  if (variant % 2 === 1) strengths.reverse();
-  if (goal && strengths.length === 2) {
-    const name = (s: (typeof strengths)[number]) => {
-      const n = pick(s.name, lang, market);
-      return lang === 'fr' && !s.proper ? n.charAt(0).toLocaleLowerCase('fr') + n.slice(1) : n.charAt(0).toLocaleLowerCase('en') + n.slice(1);
-    };
-    const city = state.contact.city.split(',')[0]?.trim();
-    const values = { s1: name(strengths[0]!), s2: name(strengths[1]!), goal: pick(goal.text, lang, market), city };
-    let text = pick(introPatterns[1], lang, market);
-    if (lang === 'fr' && city) text = text.replace('[ à {city}]', ` ${frCityAfterA(city)}`);
-    sentences.push(fillValues(text, values));
-  }
-  return typo(sentences.join(' '), lang, market);
 }
 
 export type SkillKind = 'hard' | 'knowledge' | 'soft';

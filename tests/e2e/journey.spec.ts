@@ -685,7 +685,7 @@ test.describe('role kits (R-76)', () => {
     await seed(page, itSupport('S6.1', undefined, (s) => { s.profile.fields = ['digital']; }));
     await open(page, '/en/play');
     await page.getByRole('button', { name: '1 to 2 years' }).click();
-    await expect(page.getByText('1 to 2 years of IT support experience with hardware and software.').first()).toBeVisible();
+    await expect(page.getByText('IT support assistant with 1 to 2 years of experience.').first()).toBeVisible();
     await expect(page.getByText(/digital content/i)).toHaveCount(0);
   });
 
@@ -694,12 +694,13 @@ test.describe('role kits (R-76)', () => {
       const it = { ...s.experiences[0]!, start: { year: 2024, month: 1 }, end: { year: 2024, month: 7 } };
       const cafe = { ...it, id: 'cafe0001', decks: ['shops' as const], worlds: ['shops' as const], roleId: 'barista', start: { year: 2019, month: 1 }, end: { year: 2023, month: 1 } };
       s.experiences = [it, cafe];
-      s.profile = { fields: [], strengths: [], variant: 0 };
+      s.profile = { fields: [] };
     }));
     await open(page, '/en/play');
-    await expect(page.getByText('Less than a year of IT support experience with hardware and software.').first()).toBeVisible();
+    await expect(page.locator('#intro-preview')).toHaveText('IT support assistant.');
+    await expect(page.getByRole('button', { name: 'Less than a year' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Customer service in shops' }).click();
-    await expect(page.getByText('More than 3 years of customer service experience in shops, cafés and restaurants.').first()).toBeVisible();
+    await expect(page.getByText('Barista with more than 3 years of experience in shops, cafés and restaurants.').first()).toBeVisible();
   });
 
   test('stage 3 goes from tools to knowledge to two situations, then groups the skills', async ({ page }) => {
@@ -904,15 +905,15 @@ test.describe('roadmap (R-13)', () => {
     const card = page.getByRole('main');
     await expect(card.getByText('Find the skills you already have.')).toBeVisible();
     await road.getByRole('button', { name: /^Profile/ }).click();
-    await expect(card.getByText('Two sentences for the top of your CV. We write them last.')).toBeVisible();
-    await expect(road.getByText('Two personal skills')).toBeVisible();
+    await expect(card.getByText('A few sentences for the top of your CV. We write them last.')).toBeVisible();
+    await expect(road.getByText('Your best example')).toBeVisible();
     // One at a time. A stage further on can be read, but not started yet. Tapping it again closes it.
     await expect(card.getByText('Find the skills you already have.')).toHaveCount(0);
     await expect(road.getByRole('button', { name: /^Profile/ })).toHaveAttribute('aria-expanded', 'true');
     await expect(road.getByRole('button', { name: /^(Look again|Open this step)$/ })).toHaveCount(0);
     await road.getByRole('button', { name: /^Profile/ }).click();
     await expect(road.getByRole('button', { name: /^Profile/ })).toHaveAttribute('aria-expanded', 'false');
-    await expect(road.getByText('Two personal skills')).toHaveCount(0);
+    await expect(road.getByText('Your best example')).toHaveCount(0);
     await expect(page).toHaveURL(/\/en\/path$/);
 
     // Coming back to the roadmap always starts on the next step, not on the last stop tapped.
@@ -1017,7 +1018,7 @@ test.describe('the CV map (R-79)', () => {
   test('names the part of the CV on the question, lights it on the map, and shows the empty parts too', async ({ page }) => {
     await seed(page, at('S4.1', 'new', (s) => {
       s.education = [];
-      s.profile = { fields: [], strengths: [], variant: 0 };
+      s.profile = { fields: [] };
       s.progress.completed = ['stage-0', 'stage-1', 'stage-2', 'stage-3'];
     }));
     await open(page, '/en/play');
@@ -1133,6 +1134,7 @@ test.describe('accessibility scan of journey screens, WCAG 2.2 AA (axe)', () => 
     ['IT kit: knowledge', '/fr/play', () => itSupport('S3.5b')],
     ['IT kit: skill list', '/fr/play', () => itSupport('S3.6', undefined, (s) => { s.knowledge = ['k.os', 'k.privacy']; })],
     ['languages', '/fr/play', () => at('S5.2')],
+    ['intro example', '/fr/play', () => at('S6.2')],
     ['intro review', '/en/play', () => at('S6.3')],
     ['checklist', '/fr/play', () => stage7('S7.1')],
     ['download', '/en/play', () => stage7('S7.2')],

@@ -41,9 +41,13 @@ const s = StyleSheet.create({
   bullet: { width: 12 },
   bulletText: { flex: 1 },
   line: { lineHeight: LINE, marginBottom: 2 },
+  // A CV a few lines too long: smaller margins, same text size (R-123).
+  pageTight: { paddingVertical: 36 },
+  headingTight: { marginTop: 9, marginBottom: 4 },
+  entryTight: { marginBottom: 6 },
 });
 
-function CvDocument({ view, onPages }: { view: CvView; onPages: (n: number) => void }) {
+function CvDocument({ view, tight, onPages }: { view: CvView; tight: boolean; onPages: (n: number) => void }) {
   return (
     <Document
       title={view.name ? `${view.name} – ${view.doc}` : view.doc}
@@ -53,7 +57,7 @@ function CvDocument({ view, onPages }: { view: CvView; onPages: (n: number) => v
       producer="Petit Pas"
       language={view.langTag}
     >
-      <Page size={view.paper} style={s.page}>
+      <Page size={view.paper} style={tight ? [s.page, s.pageTight] : s.page}>
         {/* Contact details sit in the page body, never in a header or footer (R-52). */}
         {view.name ? <Text style={s.name}>{view.name}</Text> : null}
         {view.contactLine ? <Text style={s.contact}>{view.contactLine}</Text> : null}
@@ -77,7 +81,7 @@ function CvDocument({ view, onPages }: { view: CvView; onPages: (n: number) => v
               </Text>
             )),
             ...section.entries.map((entry, i) => (
-              <View key={entry.key} style={i === section.entries.length - 1 ? undefined : s.entry} wrap={entry.bullets.length > 4}>
+              <View key={entry.key} style={i === section.entries.length - 1 ? undefined : tight ? s.entryTight : s.entry} wrap={entry.bullets.length > 4}>
                 {entry.title ? <Text style={s.title}>{entry.title}</Text> : null}
                 {entry.subtitle ? <Text style={s.subtitle}>{entry.subtitle}</Text> : null}
                 {entry.bullets.map((b) => (
@@ -93,7 +97,7 @@ function CvDocument({ view, onPages }: { view: CvView; onPages: (n: number) => v
             <View key={section.id}>
               {/* A heading never sits alone at the bottom of a page: it stays with its first item. */}
               <View wrap={false}>
-                <Text style={s.heading}>{section.heading}</Text>
+                <Text style={tight ? [s.heading, s.headingTight] : s.heading}>{section.heading}</Text>
                 {items[0]}
               </View>
               {items.slice(1)}
@@ -114,10 +118,16 @@ function CvDocument({ view, onPages }: { view: CvView; onPages: (n: number) => v
   );
 }
 
-/** Builds the PDF from the CV model. Returns the file and its page count. */
+/** Builds the PDF from the CV model. Returns the file and its page count. Margins get smaller only when that saves a page. */
 export async function makePdf(view: CvView, origin: string): Promise<{ blob: Blob; pages: number }> {
   registerFonts(origin);
-  let pages = 1;
-  const blob = await pdf(<CvDocument view={view} onPages={(n) => (pages = n)} />).toBlob();
-  return { blob, pages };
+  const build = async (tight: boolean) => {
+    let pages = 1;
+    const blob = await pdf(<CvDocument view={view} tight={tight} onPages={(n) => (pages = n)} />).toBlob();
+    return { blob, pages };
+  };
+  const normal = await build(false);
+  if (normal.pages === 1) return normal;
+  const tight = await build(true);
+  return tight.pages < normal.pages ? tight : normal;
 }

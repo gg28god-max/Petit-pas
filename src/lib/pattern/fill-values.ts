@@ -24,7 +24,7 @@ export function fillValues(pattern: string, values: Record<string, string | unde
       if (!empty) out += piece;
     }
   }
-  const clean = tidy(out);
+  const clean = tidy(out.trim().replace(/\s+\.$/, '.'));
   return keepStop && /\.$/.test(out.trim()) ? `${clean}.` : clean;
 }
 

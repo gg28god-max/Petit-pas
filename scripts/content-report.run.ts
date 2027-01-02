@@ -8,7 +8,7 @@ import { cards, decks, rows } from '@/content/generated/decks';
 import { canDo, kits } from '@/content/generated/kits';
 import { introDurations, introFields, introGoals } from '@/content/generated/lists';
 import { skills } from '@/content/generated/skills';
-import { introText } from '@/lib/cv/view';
+import { introText } from '@/lib/cv/intro';
 import { outsideFamily } from '@/lib/cards';
 import { cardLine } from '@/lib/cv/line';
 import { defaultState } from '@/store/schema';
@@ -62,13 +62,12 @@ it('writes the content review file', () => {
   // The intro (bible section 14), built exactly as the app builds it.
   out.push('## Intro sentences (stage 6)', '');
   out.push('| Field | Duration | Goal | English | Québec French | France French |', '|---|---|---|---|---|---|');
-  const strengths = ['s.teamwork', 's.reliability'];
   for (const field of Object.keys(introFields)) {
     for (const [i, duration] of [undefined, ...introDurations.map((d) => d.id)].entries()) {
       const goal = introGoals[i % introGoals.length]!.id;
       const s = defaultState();
       s.contact.city = i % 2 ? 'Le Havre' : 'Montréal, QC';
-      s.profile = { fields: [field as never], duration, strengths, goal, variant: 0 };
+      s.profile = { fields: [field as never], duration, goal };
       out.push(`| ${field} | ${duration ?? '—'} | ${goal}, ${s.contact.city} | ${cell(introText(s, 'en', 'CA'))} | ${cell(introText(s, 'fr', 'CA'))} | ${cell(introText(s, 'fr', 'FR'))} |`);
       total += 1;
     }

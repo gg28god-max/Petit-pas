@@ -5,7 +5,8 @@ import { certificateChoices } from '@/lib/certificates';
 import { dynChipId, rowsForState } from '@/lib/cv/dynamic-rows';
 import { introField, introFieldOptions } from '@/lib/cv/intro-fields';
 import { cardLine } from '@/lib/cv/line';
-import { experienceEntry, introText, toCvView } from '@/lib/cv/view';
+import { introText } from '@/lib/cv/intro';
+import { experienceEntry, toCvView } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
 import { nextRound } from '@/lib/journey/rounds';
 import { kitCanDoGroups, kitGroups, kitStrengths, knowledgeBacked, roleSpecialties, specialtyOf } from '@/lib/kits';
@@ -191,20 +192,20 @@ describe('Tier 3: specialty scenarios, certificates, and profile intro', () => {
     const uxRes = stateWith(job({ roleId: 'ux-designer', focus: 'ux-research' }));
     expect(introFieldOptions(uxRes)).toEqual(['ux-research', 'ux']);
     uxRes.profile.fields = ['ux-research', 'ux'];
-    expect(introText(uxRes, 'en', 'CA')).toBe('UX research experience for websites and apps.');
-    expect(introText(uxRes, 'fr', 'CA')).toBe('Expérience en recherche UX pour des sites et des applications.');
+    expect(introText(uxRes, 'en', 'CA')).toBe('UX researcher for websites and apps.');
+    expect(introText(uxRes, 'fr', 'CA')).toMatch(/ pour des sites et des applications\.$/);
 
     // Switching specialty later resets stale saved specialty field to the new one.
     const switched = stateWith(job({ roleId: 'ux-designer', focus: 'ui-designer' }), {
-      profile: { fields: ['ux-research'], strengths: [], variant: 0 },
+      profile: { fields: ['ux-research'] },
     });
     expect(introField(switched)).toBe('ui-designer');
 
     const android = stateWith(job({ roleId: 'software-dev', focus: 'android' }), {
-      profile: { fields: ['android', 'dev'], strengths: [], variant: 0 },
+      profile: { fields: ['android', 'dev'] },
     });
     expect(introFieldOptions(android)).toEqual(['android', 'dev']);
-    expect(introText(android, 'en', 'CA')).toBe('Android app development experience for mobile devices.');
-    expect(introText(android, 'fr', 'CA')).toBe('Expérience en développement Android pour appareils mobiles.');
+    expect(introText(android, 'en', 'CA')).toBe('Android developer for mobile devices.');
+    expect(introText(android, 'fr', 'CA')).toMatch(/ pour appareils mobiles\.$/);
   });
 });

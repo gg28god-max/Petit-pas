@@ -133,11 +133,11 @@ export const CvState = z.object({
     .object({
       duration: z.string().optional(),
       fields: z.array(IntroFieldId).max(3).default([]),
-      strengths: z.array(SkillId).max(2).default([]),
+      example: z.string().optional(), // the line of the CV used in the intro, as "<experience id>:<card id>"; without one, the strongest (R-123)
+      skills: z.array(SkillId).max(3).optional(), // without a choice, the first ones of the CV
       goal: z.string().optional(),
-      variant: z.number().int().default(0),
     })
-    .default({ fields: [], strengths: [], variant: 0 }),
+    .default({ fields: [] }),
   progress: Progress.default(Progress.parse({})),
 });
 export type CvState = z.infer<typeof CvState>;

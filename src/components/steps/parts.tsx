@@ -144,7 +144,7 @@ export function ChoiceButton({
           <span
             className={cn(
               'mt-1 block text-sm font-medium',
-              selected ? 'text-primary-foreground/95' : 'text-muted-foreground',
+              selected ? 'text-primary-foreground' : 'text-muted-foreground',
             )}
           >
             {hint}

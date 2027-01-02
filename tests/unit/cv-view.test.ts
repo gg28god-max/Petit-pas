@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { blankEducation, blankExperience } from '@/lib/journey/actions';
-import { introText, pdfFileName, toCvView, toPlainText } from '@/lib/cv/view';
+import { pdfFileName, toCvView, toPlainText } from '@/lib/cv/view';
 import { fillValues, frCityAfterA } from '@/lib/pattern/fill-values';
 import { defaultState } from '@/store/schema';
 import { NBSP } from '@/lib/typography';
@@ -31,7 +31,7 @@ function sample() {
     { skillId: 's.active-listening', status: 'added', order: 1 },
     { skillId: 's.empathy', status: 'notNow', order: 2 },
   ];
-  s.profile = { duration: 'y1to2', fields: ['shops'], strengths: ['s.teamwork', 's.active-listening'], goal: 'fulltime', variant: 0 };
+  s.profile = { duration: 'y1to2', fields: ['shops'], goal: 'fulltime' };
   return s;
 }
 
@@ -43,30 +43,6 @@ describe('CV model', () => {
     expect(work.entries[0]!.bullets).toHaveLength(2);
     expect(work.entries[0]!.subtitle).toBe('Café du Coin, Montréal | June 2024 – Present');
     expect(view.paper).toBe('LETTER');
-  });
-
-  it('writes the intro from choices (bible section 14)', () => {
-    expect(introText(sample(), 'en', 'CA')).toBe(
-      '1 to 2 years of customer service experience in shops, cafés and restaurants. Strengths: teamwork and active listening; looking for a full-time job in Montréal.',
-    );
-    expect(introText(sample(), 'fr', 'FR')).toContain('1 à 2 ans d’expérience en relation client');
-    expect(introText(sample(), 'fr', 'CA')).toContain(`Atouts${NBSP}: travail d’équipe`);
-  });
-
-  it('starts the intro with a capital when no duration is chosen', () => {
-    const s = sample();
-    s.profile.duration = undefined;
-    expect(introText(s, 'en', 'CA')).toMatch(/^Customer service experience in shops/);
-    expect(introText(s, 'fr', 'CA')).toMatch(/^Expérience en service à la clientèle/);
-  });
-
-  it('"Try another wording" keeps the chosen field and swaps the strengths', () => {
-    const s = sample();
-    s.profile.fields = ['shops', 'caring'];
-    s.profile.variant = 1;
-    const text = introText(s, 'en', 'CA');
-    expect(text).toContain('customer service experience in shops');
-    expect(text).toContain('Strengths: active listening and teamwork');
   });
 
   it('shows the status line of studies in progress', () => {

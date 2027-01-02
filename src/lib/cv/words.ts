@@ -41,7 +41,8 @@ export function landed(before: readonly CvWord[], after: readonly CvWord[]): (Pi
   const id = (w: CvWord) => `${w.part} ${w.key} ${w.text}`;
   const had = new Set(before.map(id));
   const fresh = after.filter((w) => !had.has(id(w)));
-  const first = fresh[0];
+  // The intro is written again from the answers (R-123): the news is the answer itself.
+  const first = fresh.find((w) => w.part !== 'profile') ?? fresh[0];
   if (!first) return undefined;
   return { part: first.part, keys: fresh.map((w) => w.key), text: first.list ? fresh.filter((w) => w.part === first.part).map((w) => w.text).join(', ') : first.text };
 }

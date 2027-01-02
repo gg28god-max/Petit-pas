@@ -349,19 +349,19 @@ const TIPS: Record<StepKind, TipEntry> = {
   intro1: {
     sketch: 'lightbulb',
     tip: {
-      en: 'Your intro is just 2 quick sentences at the top of your CV so a recruiter understands your background right away.',
-      fr: 'Votre profil tient en 2 courtes phrases en haut du CV pour qu’un recruteur saisisse vite votre parcours.',
+      en: 'Your intro is a few short sentences at the top of your CV, so a recruiter understands your background right away.',
+      fr: 'Votre profil tient en quelques phrases courtes en haut du CV, pour que votre parcours se comprenne vite.',
     },
     example: {
-      en: 'More than 2 years of customer service experience in cafés and shops.',
-      fr: 'Plus de 2 ans d’expérience en service à la clientèle dans le commerce.',
+      en: 'Barista with 1 to 2 years of experience in shops, cafés and restaurants.',
+      fr: 'Barista avec 1 à 2 ans d’expérience dans le commerce et la restauration.',
     },
   },
   intro2: {
     sketch: 'lightbulb',
     tip: {
-      en: 'Naming the kind of role you want helps recruiters immediately see where you fit on their team.',
-      fr: 'Préciser le type de poste recherché aide les recruteurs à voir tout de suite où vous auriez votre place.',
+      en: 'One real example says more than “hard-working”. Pick the one you would like to talk about in an interview.',
+      fr: 'Un vrai exemple en dit plus que « motivé ». Choisissez celui dont vous aimeriez parler en entrevue.',
     },
   },
   introReview: {

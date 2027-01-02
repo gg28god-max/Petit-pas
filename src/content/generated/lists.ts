@@ -3071,16 +3071,220 @@ export const introGoals: Array<{ id: string; text: T }> = [
   }
 ];
 
-export const introPatterns: [T, T] = [
-  {
+export const introStudents: Record<string, T> = {
+  "fr.brevet": {
+    "en": "Middle school student",
+    "fr": "Élève au collège"
+  },
+  "ca.hs": {
+    "en": "High school student",
+    "fr": {
+      "CA": "Élève du secondaire",
+      "FR": "Élève au lycée"
+    }
+  },
+  "us.hs": {
+    "en": "High school student",
+    "fr": {
+      "CA": "Élève du secondaire",
+      "FR": "Élève au lycée"
+    }
+  },
+  "us.ged": {
+    "en": "High school student",
+    "fr": {
+      "CA": "Élève du secondaire",
+      "FR": "Élève au lycée"
+    }
+  },
+  "ot.secondary": {
+    "en": "High school student",
+    "fr": {
+      "CA": "Élève du secondaire",
+      "FR": "Élève au lycée"
+    }
+  },
+  "fr.bac": {
+    "en": "High school student",
+    "fr": {
+      "CA": "Élève du secondaire",
+      "FR": "Élève au lycée"
+    }
+  },
+  "fr.bacpro": {
+    "en": "High school student",
+    "fr": {
+      "CA": "Élève du secondaire",
+      "FR": "Élève au lycée"
+    }
+  },
+  "ca.dep": {
+    "en": "Vocational student",
+    "fr": "Formation professionnelle en cours"
+  },
+  "ca.trade": {
+    "en": "Vocational student",
+    "fr": "Formation professionnelle en cours"
+  },
+  "us.trade": {
+    "en": "Vocational student",
+    "fr": "Formation professionnelle en cours"
+  },
+  "fr.cap": {
+    "en": "Vocational student",
+    "fr": "Formation professionnelle en cours"
+  },
+  "ot.vocational": {
+    "en": "Vocational student",
+    "fr": "Formation professionnelle en cours"
+  },
+  "ca.dec": {
+    "en": "College student",
+    "fr": {
+      "CA": "Études collégiales en cours",
+      "FR": "Études supérieures en cours"
+    }
+  },
+  "ca.aec": {
+    "en": "College student",
+    "fr": {
+      "CA": "Études collégiales en cours",
+      "FR": "Études supérieures en cours"
+    }
+  },
+  "us.ccert": {
+    "en": "College student",
+    "fr": {
+      "CA": "Études collégiales en cours",
+      "FR": "Études supérieures en cours"
+    }
+  },
+  "us.associate": {
+    "en": "College student",
+    "fr": {
+      "CA": "Études collégiales en cours",
+      "FR": "Études supérieures en cours"
+    }
+  },
+  "ot.college": {
+    "en": "College student",
+    "fr": {
+      "CA": "Études collégiales en cours",
+      "FR": "Études supérieures en cours"
+    }
+  },
+  "fr.bts": {
+    "en": "College student",
+    "fr": "Études supérieures en cours"
+  },
+  "fr.but": {
+    "en": "College student",
+    "fr": "Études supérieures en cours"
+  },
+  "ca.ucert": {
+    "en": "University student",
+    "fr": "Études universitaires en cours"
+  },
+  "ca.bachelor": {
+    "en": "University student",
+    "fr": "Études universitaires en cours"
+  },
+  "us.bachelor": {
+    "en": "University student",
+    "fr": "Études universitaires en cours"
+  },
+  "fr.licence": {
+    "en": "University student",
+    "fr": "Études universitaires en cours"
+  },
+  "ot.bachelor": {
+    "en": "University student",
+    "fr": "Études universitaires en cours"
+  },
+  "ca.master": {
+    "en": "Master’s student",
+    "fr": {
+      "CA": "Maîtrise en cours",
+      "FR": "Master en cours"
+    }
+  },
+  "us.master": {
+    "en": "Master’s student",
+    "fr": {
+      "CA": "Maîtrise en cours",
+      "FR": "Master en cours"
+    }
+  },
+  "fr.master": {
+    "en": "Master’s student",
+    "fr": {
+      "CA": "Maîtrise en cours",
+      "FR": "Master en cours"
+    }
+  },
+  "ot.master": {
+    "en": "Master’s student",
+    "fr": {
+      "CA": "Maîtrise en cours",
+      "FR": "Master en cours"
+    }
+  },
+  "ca.foreign": {
+    "en": "Student",
+    "fr": "Études en cours"
+  },
+  "us.foreign": {
+    "en": "Student",
+    "fr": "Études en cours"
+  },
+  "fr.foreign": {
+    "en": "Student",
+    "fr": "Études en cours"
+  },
+  "ot.other": {
+    "en": "Student",
+    "fr": "Études en cours"
+  }
+};
+
+export const introPatterns: Record<'titleYears' | 'titlePlace' | 'titleFor' | 'title' | 'student' | 'field' | 'example' | 'skills' | 'goal', T> = {
+  "titleYears": {
+    "en": "{title} with {duration} of experience {where}.",
+    "fr": "{title} avec {duration} {where}."
+  },
+  "titlePlace": {
+    "en": "{title} with experience {where}.",
+    "fr": "{title} avec de l’expérience {where}."
+  },
+  "titleFor": {
+    "en": "{title} {where}.",
+    "fr": "{title} {where}."
+  },
+  "title": {
+    "en": "{title}.",
+    "fr": "{title}."
+  },
+  "student": {
+    "en": "{student} with {field} experience {where}.",
+    "fr": "{student}, avec de l’expérience {field} {where}."
+  },
+  "field": {
     "en": "[{duration} of ]{field} experience {where}.",
     "fr": "{duration|Expérience} {field} {where}."
   },
-  {
-    "en": "Strengths: {s1} and {s2}; looking for {goal}[ in {city}].",
-    "fr": "Atouts : {s1} et {s2} ; à la recherche {goal}[ à {city}]."
+  "example": {
+    "en": "{example}.",
+    "fr": "Exemple : {example}."
+  },
+  "skills": {
+    "en": "Skilled in {skills}.",
+    "fr": "Compétences clés : {skills}."
+  },
+  "goal": {
+    "en": "Looking for {goal}[ in {city}].",
+    "fr": "À la recherche {goal}[ à {city}]."
   }
-];
+};
 
 export const checklist: Array<{ id: string; text: T; opens: string }> = [
   {

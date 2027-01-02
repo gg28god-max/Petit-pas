@@ -3,7 +3,8 @@ import { cards, decks } from '@/content/generated/decks';
 import { kits } from '@/content/generated/kits';
 import { catalogRoleById } from '@/content/roles';
 import { introDuration, introFieldOptions } from '@/lib/cv/intro-fields';
-import { introText, toCvView, toPlainText } from '@/lib/cv/view';
+import { introText, introWho } from '@/lib/cv/intro';
+import { toCvView, toPlainText } from '@/lib/cv/view';
 import { blankExperience } from '@/lib/journey/actions';
 import { current, timeline } from '@/lib/journey/engine';
 import { fullQueue, nextRound } from '@/lib/journey/rounds';
@@ -68,8 +69,8 @@ describe('role kits (R-76)', () => {
     expect(knowledgeOptions(s)).not.toContain('k.typography'); // goes with UX4, not done
     expect(steps(s, 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
     s.profile.fields = ['ux'];
-    expect(introText(s, 'en', 'CA')).toBe('UX and UI design experience for websites and apps.');
-    expect(introText(s, 'fr', 'CA')).toBe('Expérience en design UX et UI pour des sites et des applications.');
+    expect(introText(s, 'en', 'CA')).toBe('UX / UI designer for websites and apps. Sketched screen layouts before development.');
+    expect(introText(s, 'fr', 'CA')).toMatch(/^Designer UX\/UI pour des sites et des applications\. Exemple\u00a0: esquisse/);
   });
 
   it('asks tools, then knowledge, then the two kit situations', () => {
@@ -116,11 +117,11 @@ describe('role kits (R-76)', () => {
   });
 
   it.each([
-    ['webdev', 'DV', ['TS3', 'SC6'], 'Software and web development experience for websites and apps.', 'Expérience en développement Web et logiciel pour des sites et des applications.'],
-    ['software-dev', 'DV', ['TS3', 'SC6'], 'Software and web development experience for websites and apps.', 'Expérience en développement Web et logiciel pour des sites et des applications.'],
-    ['qa-tester', 'QA', ['TS4', 'TS5'], 'Software testing experience for websites and apps.', 'Expérience en test de logiciels pour des sites et des applications.'],
-    ['data-analyst', 'DA', ['TS8', 'TS9'], 'Data analysis experience with spreadsheets and charts.', 'Expérience en analyse de données avec des tableurs et des graphiques.'],
-    ['project-coordinator', 'PC', ['TS10', 'TS2'], 'Project coordination experience from planning to follow-up.', 'Expérience en coordination de projets de la planification au suivi.'],
+    ['webdev', 'DV', ['TS3', 'SC6'], 'Junior web developer for websites and apps.', 'Développeuse Web junior pour des sites et des applications.'],
+    ['software-dev', 'DV', ['TS3', 'SC6'], 'Software developer for websites and apps.', 'Développeuse logiciel pour des sites et des applications.'],
+    ['qa-tester', 'QA', ['TS4', 'TS5'], 'Software tester for websites and apps.', 'Testeuse logiciel pour des sites et des applications.'],
+    ['data-analyst', 'DA', ['TS8', 'TS9'], 'Data analyst.', 'Analyste de données.'],
+    ['project-coordinator', 'PC', ['TS10', 'TS2'], 'Project coordinator.', 'Coordonnatrice de projet.'],
   ])('gives %s its own cards, knowledge, situations and intro, wherever they worked', (roleId, prefix, situations, en, fr) => {
     const own = [1, 2, 3, 4, 5].map((n) => `${prefix}${n}`);
     const kit = kits.find((k) => k.roles.includes(roleId))!;
@@ -135,8 +136,8 @@ describe('role kits (R-76)', () => {
     expect(kits.find((k) => k.roles.includes(roleId))!.scenarios).toEqual(situations);
     expect(steps(s, 3)).toEqual(['S3.4', 'S3.5b', 'S3.5c', 'S3.5d', 'S3.6']);
     s.profile.fields = ['digital'];
-    expect(introText(s, 'en', 'CA')).toBe(en);
-    expect(introText(s, 'fr', 'CA')).toBe(fr);
+    expect(introWho(s, 'en', 'CA')).toBe(en);
+    expect(introWho(s, 'fr', 'CA')).toBe(fr);
   });
 
   it('gives a sales representative sales cards, tools, topics, situations and intro, wherever they worked', () => {
@@ -154,10 +155,10 @@ describe('role kits (R-76)', () => {
     s.experiences[0]!.decks = ['office', 'shops'];
     expect(introFieldOptions(s)).toEqual(['sales', 'shops']);
     s.profile.fields = ['office'];
-    expect(introText(s, 'en', 'CA')).toBe('Sales experience with businesses and individuals.');
-    expect(introText(s, 'fr', 'CA')).toBe('Expérience en vente auprès d’entreprises et de particuliers.');
+    expect(introText(s, 'en', 'CA')).toMatch(/^Sales representative\. /);
+    expect(introText(s, 'fr', 'CA')).toMatch(/^Représentante aux ventes\. /);
     s.experiences.push({ ...blankExperience('b'), decks: ['office'], roleId: 'admin' });
-    expect(introText(s, 'en', 'CA')).toContain('Administrative support experience');
+    expect(introText(s, 'en', 'CA')).toContain('Administrative assistant with experience in office settings.');
   });
 
   it('gives the urban planning and environment roles their own cards, topics, situations and intro', () => {
@@ -175,8 +176,8 @@ describe('role kits (R-76)', () => {
     expect(kit.scenarios).toEqual(['TS13', 'TS14']);
     s.experiences[0]!.decks = ['office'];
     s.profile.fields = ['city'];
-    expect(introText(s, 'en', 'CA')).toBe('Urban and environmental project experience for cities and communities.');
-    expect(introText(s, 'fr', 'CA')).toBe('Expérience en projets urbains et environnementaux au service des villes et des collectivités.');
+    expect(introText(s, 'en', 'CA')).toMatch(/^Urban planning assistant for cities and communities\. /);
+    expect(introText(s, 'fr', 'CA')).toMatch(/ au service des villes et des collectivités\. /);
   });
 
   it('keeps the second round close to the role too', () => {
@@ -196,27 +197,27 @@ describe('role kits (R-76)', () => {
     expect(introFieldOptions(s)).toEqual(['it']);
     s.profile.fields = ['it'];
     s.profile.duration = 'y1to2';
-    expect(introText(s, 'en', 'CA')).toBe('1 to 2 years of IT support experience with hardware and software.');
-    expect(introText(s, 'fr', 'CA')).toBe('1 à 2 ans d’expérience en soutien informatique pour le matériel et les logiciels.');
-    expect(introText(s, 'fr', 'FR')).toBe('1 à 2 ans d’expérience en support informatique pour le matériel et les logiciels.');
+    expect(introText(s, 'en', 'CA')).toBe('IT support assistant with 1 to 2 years of experience.');
+    expect(introText(s, 'fr', 'CA')).toBe('Technicienne en soutien informatique avec 1 à 2 ans d’expérience.');
+    expect(introText(s, 'fr', 'FR')).toBe('Technicienne support informatique avec 1 à 2 ans d’expérience.');
     s.profile.duration = undefined;
-    expect(introText(s, 'en', 'CA')).toBe('IT support experience with hardware and software.');
-    expect(introText(s, 'fr', 'CA')).toMatch(/^Expérience en soutien informatique/);
+    expect(introText(s, 'en', 'CA')).toBe('IT support assistant.');
+    expect(introText(s, 'fr', 'CA')).toBe('Technicienne en soutien informatique.');
   });
 
   it('keeps the intro in step with the roles', () => {
     // Saved before kits had their own wording.
     const s = support();
     s.profile.fields = ['digital'];
-    expect(introText(s, 'en', 'CA')).toContain('IT support experience');
+    expect(introText(s, 'en', 'CA')).toContain('IT support assistant');
     // Another digital job: both are offered, and the saved choice stays.
     s.experiences.push({ ...blankExperience('b'), decks: ['digital', 'shops'], roleId: 'copywriter' });
     expect(introFieldOptions(s)).toEqual(['it', 'digital', 'shops']);
-    expect(introText(s, 'en', 'CA')).toContain('Digital content and design experience');
+    expect(introText(s, 'en', 'CA')).toContain('Writer and editor with experience for clubs');
     // The IT support job is gone: its wording goes too.
     s.profile.fields = ['it'];
     s.experiences.shift();
-    expect(introText(s, 'en', 'CA')).toContain('Digital content and design experience');
+    expect(introText(s, 'en', 'CA')).toContain('Writer and editor with experience for clubs');
   });
 
   it('counts only the years of the jobs the intro is about', () => {

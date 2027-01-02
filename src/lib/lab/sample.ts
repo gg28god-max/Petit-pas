@@ -3,6 +3,7 @@ import walkthrough from '../../../tests/fixtures/walkthrough.json';
 import { stepKey, timeline } from '@/lib/journey/engine';
 import { kitForRole, kitGroups, specialtyOf } from '@/lib/kits';
 import { closestJob, keepsTyped, type ClosestJob } from '@/lib/roles/match';
+import { RESULT_ROW } from '@/lib/pattern/amount';
 import { ALL_STEPS } from '@/lib/journey/steps';
 import { CvState, type CvState as State } from '@/store/schema';
 
@@ -42,6 +43,14 @@ export function sampleAt(stepId: string, job?: string, jobs = 1, full = false, t
     if (full && stepId === 'S2.4e') s.knowledge = groups.topics.flatMap((g) => g.skills.slice(0, 4)).slice(0, 12);
     s.canDo = answered('S2.4c') ? kit.cards.slice(0, 2) : [];
     s.countOn = answered('S2.4d') ? kit.strengths.slice(0, 2) : [];
+    // The intro is written from the lines and the skills, so its links need some (R-123).
+    if (def.stage >= 6) {
+      const best: Record<string, string> = { ux: 'tasks:85', dev: 'errors:30' };
+      const of = s.experiences[0]!.cards;
+      if (best[kit.id]) of[2]!.picks = { [RESULT_ROW]: [best[kit.id]!] };
+      const ids = [...groups.tools.flatMap((g) => g.skills.slice(0, 1)).slice(0, 3), ...groups.topics.flatMap((g) => g.skills.slice(0, 1)).slice(0, 2), ...kit.strengths.slice(0, 2)];
+      s.skills = ids.map((skillId, order) => ({ skillId, status: 'added', order }));
+    }
     if (stepId.startsWith('S2.4') || stepId === 'S2.5') Object.assign(s.experiences.at(def.per === 'experience' ? -1 : 0)!, { cards: [], rounds: 1, sortDone: false });
   }
   const target = def.per === 'experience' && jobs > 1 ? s.experiences.at(-1)! : s.experiences[0]!;

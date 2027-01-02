@@ -339,24 +339,24 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'L8',
-    title: { en: 'An intro in two sentences', fr: 'Se présenter en deux phrases' },
+    title: { en: 'An intro that shows your work', fr: 'Un profil qui montre votre travail' },
     items: [
       {
         type: 'order',
         parts: [
           {
-            en: 'Customer service experience in busy cafés',
-            fr: 'Expérience en service à la clientèle dans des cafés animés',
+            en: 'Barista with 1 to 2 years of experience in cafés',
+            fr: 'Barista avec 1 à 2 ans d’expérience dans des cafés',
           },
-          { en: 'Strengths: staying calm in a rush', fr: 'Atout : le sang-froid pendant le rush' },
+          { en: 'Trained new staff on the espresso machine', fr: 'Exemple : formation de l’équipe à la machine à espresso' },
           {
-            en: 'Looking for a full-time job in Montréal',
-            fr: 'À la recherche d’un emploi à temps plein à Montréal',
+            en: 'Skilled in cash handling and food safety',
+            fr: 'Compétences clés : gestion de la caisse et hygiène alimentaire',
           },
         ],
         reason: {
-          en: 'Experience first, strengths next, goal last.',
-          fr: 'L’expérience, puis les atouts, puis l’objectif.',
+          en: 'Who you are, then an example, then your skills.',
+          fr: 'Qui vous êtes, puis un exemple, puis vos compétences.',
         },
       },
       {
@@ -369,8 +369,8 @@ export const lessons: Lesson[] = [
           },
         },
         b: {
-          en: 'Customer service experience in busy cafés. Strengths: conflict resolution and reliability.',
-          fr: 'Expérience en service à la clientèle dans des cafés animés. Atouts : résolution de conflits et fiabilité.',
+          en: 'Barista with 1 to 2 years of experience in cafés. Trained new staff on the espresso machine.',
+          fr: 'Barista avec 1 à 2 ans d’expérience dans des cafés. Exemple : formation de l’équipe à la machine à espresso.',
         },
         answer: 'b',
         reason: { en: 'B shows; A only claims.', fr: 'B montre ; A affirme seulement.' },
@@ -379,7 +379,7 @@ export const lessons: Lesson[] = [
         type: 'trueFalse',
         text: { en: 'Your intro should be long.', fr: 'Votre profil doit être long.' },
         answer: false,
-        reason: { en: 'Two sentences is plenty.', fr: 'Deux phrases suffisent.' },
+        reason: { en: 'A few short sentences are plenty.', fr: 'Quelques phrases courtes suffisent.' },
       },
     ],
     outro: {

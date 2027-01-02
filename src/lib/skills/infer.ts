@@ -137,12 +137,3 @@ export function chosenSkills(state: CvState): string[] {
     .map((s) => s.skillId);
   return added.slice(0, skillsMax(state));
 }
-
-/** The two added soft skills with the most signals, for the intro (SDD 10.3). */
-export function topSoftSkills(state: CvState): string[] {
-  const all = signals(state);
-  return chosenSkills(state)
-    .filter((id) => id.startsWith('s.'))
-    .sort((a, b) => (all.get(b)?.total ?? 0) - (all.get(a)?.total ?? 0))
-    .slice(0, 2);
-}
