@@ -119,13 +119,18 @@ function useAddressSync(stepId: string, onBrowserBack: () => void) {
     if (window.location.hash !== `#${stepId}`) window.history.replaceState(null, '', `#${stepId}`);
   }, [stepId]);
 
+  // One listener for the life of the page. The router redraws the page during this same event: a listener replaced then would never run.
+  const goBack = useRef(onBrowserBack);
+  useEffect(() => {
+    goBack.current = onBrowserBack;
+  });
   useEffect(() => {
     const onPop = () => {
-      if (window.location.hash !== `#${document.documentElement.dataset.step}`) onBrowserBack();
+      if (window.location.hash !== `#${document.documentElement.dataset.step}`) goBack.current();
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, [onBrowserBack]);
+  }, []);
 }
 
 export function Journey() {

@@ -50,6 +50,12 @@ test('a section starts over from zero, after a question', async ({ page }) => {
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page).toHaveURL(/#S5\.1$/);
   await page.getByRole('button', { name: 'Skip for now' }).click();
+  await expect(page).toHaveURL(/#S5\.2$/);
+  // And so does the browser's own Back.
+  await page.goBack();
+  await expect(page).toHaveURL(/#S5\.1$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Which languages');
+  await page.getByRole('button', { name: 'Skip for now' }).click();
   await page.getByRole('button', { name: 'Skip for now' }).click();
   await expect(page).toHaveURL(/\/en\/cv#part-languages$/);
   expect((await saved(page)).languages).toHaveLength(2);

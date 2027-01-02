@@ -845,7 +845,7 @@ test.describe('ready to fly (stage 7)', () => {
     await chooser.setFiles(file);
     await page.getByRole('dialog', { name: 'Open a copy' }).getByRole('button', { name: 'Continue' }).click();
     await open(page, '/en/cv');
-    await expect(page.getByRole('heading', { name: 'Amina Diallo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Amina Diallo', exact: true })).toBeVisible();
   });
 });
 
