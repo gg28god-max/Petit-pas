@@ -60,6 +60,8 @@ Used in English when the person is applying in the United States. Whole words on
 | modelling | modeling |
 | neighbour | neighbor |
 | neighbours | neighbors |
+| theatre | theater |
+| theatres | theaters |
 | neighbourhood | neighborhood |
 | neighbourhoods | neighborhoods |
 | parcels | packages |
@@ -360,6 +362,8 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | kind_school | A school project | Un projet scolaire |
 | kind_team | A team or a club | Une équipe ou un club |
 | kind_project | A personal project | Un projet personnel |
+| world_stores | Stores and grocery stores | Magasins et épiceries · *France:* Magasins et supermarchés |
+| world_food | Fast food, restaurants and cafés | Restauration rapide, restaurants et cafés |
 | world_shops | Shops, cafés and restaurants | Commerces, cafés et restaurants |
 | world_hotels | Hotels and tourism | Hôtels et tourisme |
 | world_office | Reception, accounting and office work | Accueil, comptabilité et travail de bureau |
@@ -376,13 +380,16 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | world_animals | Animal care | Soins aux animaux |
 | world_beauty | Hair, beauty and wellness | Coiffure, beauté et bien-être |
 | world_security | Security and public safety | Sécurité et protection du public |
-| world_events | Events, sports and community | Événements, sport et communautaire |
+| world_events | Movies, events and sports | Cinéma, événements et sport |
+| world_events_volunteer | Events, sports and community | Événements, sport et communautaire |
 | world_other | Something else | Autre chose |
 | role_other | Something else | Autre chose |
 | role_typed | Your role, in your own words | Votre rôle, dans vos mots |
 | role_search_label | Your role, or what you did | Votre rôle, ou ce que vous faisiez |
 | role_search_hint | Not sure? Type what you did. | Vous hésitez ? Écrivez vos tâches. |
 | role_search_placeholder | e.g. cashier, washed dishes | ex. vaisselle, livraison |
+| role_search_placeholder_stores | e.g. cashier, stocked shelves | ex. caisse, tablettes · *France:* ex. caisse, mise en rayon |
+| role_search_placeholder_food | e.g. took orders, barista | ex. comptoir, barista |
 | role_search_placeholder_shops | e.g. cashier, barista | ex. caisse, barista |
 | role_search_placeholder_hotels | e.g. front desk, housekeeping | ex. réception, ménage |
 | role_search_placeholder_office | e.g. receptionist, data entry | ex. réception, classement |
@@ -399,7 +406,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | role_search_placeholder_animals | e.g. dog walker, pet groomer | ex. refuge, toilettage |
 | role_search_placeholder_beauty | e.g. hairdresser, salon | ex. coiffure, esthétique |
 | role_search_placeholder_security | e.g. security guard, bouncer | ex. sécurité, surveillance |
-| role_search_placeholder_events | e.g. event planner, coach | ex. animation, entraînement |
+| role_search_placeholder_events | e.g. movie theatre, coach | ex. cinéma, entraînement |
 | role_matches_label | Suggested roles | Rôles suggérés |
 | role_on_cv | Your CV will say | Votre CV indiquera |
 | role_closest | Which job is closest? | Quel emploi s'en rapproche le plus ? |
@@ -1884,11 +1891,13 @@ A kit is a small set of cards, tools, knowledge and situations written for one r
 
 ### 8.8 First cards for each type of work
 
-The type of work picked at S2.2 decides the first cards (PRD R-111). A place in this table starts with these cards, in this order, then its deck follows. A place that is not here starts with its deck: shops, office and "Art, design and media" already fit. "Something else" starts with everyday cards.
+The type of work picked at S2.2 decides the first cards (PRD R-111). A place in this table starts with these cards, in this order, then its deck follows. A place that is not here starts with its deck: shops, office and "Art, design and media" already fit ("Shops, cafés and restaurants" is only for CVs saved before R-130). "Something else" starts with everyday cards.
 
 | Type of work | Deck | First cards |
 |---|---|---|
 | tech | digital | IT1, IT2, D05, D06, D11, T03 |
+| stores | shops | R02, R05, R06, ST1, R10, R08 |
+| food | shops | R04, R07, R01, R09, R02, R08 |
 | hotels | shops | HO1, HO2, HO3, CL1, U07, R02 |
 | teaching | school | S04, U06, S07, C08, S03, T01 |
 | childcare | caring | C01, S07, S04, C08, C05, U15 |
@@ -1901,7 +1910,7 @@ The type of work picked at S2.2 decides the first cards (PRD R-111). A place in 
 | animals | caring | C10, AN1, AN2, O06, U08, U15 |
 | beauty | shops | BE1, BE2, O02, BE3, R02, R06 |
 | security | universal | SE1, SE2, R11, SE3, U01, O01 |
-| events | school | S03, O09, D01, S09, U14, S08 |
+| events | school | EV1, S03, O09, U14, D01, S09 |
 
 **Cards that are in no deck.** They belong to the deck of their type of work.
 
@@ -1910,6 +1919,8 @@ The type of work picked at S2.2 decides the first cards (PRD R-111). A place in 
 | HO1 | You welcomed guests when they arrived or left. / Vous accueilliez les gens à leur arrivée ou à leur départ. | En: **Checked / Check** · `guests in and out[ {when}]`<br>Fr: `Accueil de la clientèle à l'arrivée et au départ[, {when}]` | when | h.phone-reception, s.customer-service, s.communication |
 | HO2 | You took or changed bookings. / Vous preniez ou modifiiez des réservations. | En: **Managed / Manage** · `guest bookings[ {HO2.how}][ {often}]`<br>Fr: `Gestion de réservations[ {HO2.how}][, {often}]` | HO2.how, often | h.scheduling, s.customer-service, s.attention-to-detail |
 | HO3 | You told visitors what to see, eat or do. / Vous conseilliez aux touristes quoi voir, manger ou faire. | En: **Recommended / Recommend** · `local places and activities to visitors[ {when}]`<br>Fr: `Conseils aux touristes sur les lieux et les activités de la région[, {when}]` | when | s.customer-service, s.communication, s.intercultural |
+| ST1 | You bagged what people bought, or carried it for them. / Vous emballiez les achats des gens, ou les transportiez pour eux. | En: **Bagged / Bag** · `purchases at the checkout[ {when}]`<br>Fr: `Emballage des achats à la caisse[, {when}]` | when | s.customer-service, s.attention-to-detail |
+| EV1 | You sold or checked tickets, and showed people where to go. / Vous vendiez ou vérifiiez des billets, et indiquiez aux gens où aller. | En: **Checked / Check** · `tickets and guided guests[ {when}]`<br>Fr: `Vérification des billets et orientation du public[, {when}]` | when | s.customer-service, s.attention-to-detail |
 | WH1 | You packed orders or put labels on them. / Vous emballiez ou étiquetiez des commandes. | En: **Packed / Pack** · `orders for shipping[ {team}][ {often}]`<br>Fr: `Emballage et étiquetage de commandes[, {team}][, {often}]` | team, often | h.packing, s.attention-to-detail |
 | WH2 | You loaded, unloaded or moved goods. / Vous chargiez, déchargiez ou déplaciez des marchandises. | En: **Loaded and unloaded / Load and unload** · `goods[ with {WH2.tool}][ {team}]`<br>Fr: `Chargement et déchargement de marchandises[ {WH2.tool}][, {team}]` | WH2.tool, team | h.receiving, s.teamwork |
 | WH3 | You worked on a production line. / Vous travailliez sur une chaîne de production. | En: **Worked / Work** · `on a production line[ {team}][ {when}]`<br>Fr: `Travail sur une chaîne de production[, {team}][, {when}]` | team, when | s.teamwork, s.reliability |
@@ -1942,7 +1953,7 @@ The type of work picked at S2.2 decides the first cards (PRD R-111). A place in 
 |---|---|---|---|
 | HO2.how | How? / Comment ? | phone: by phone → par téléphone · online: online → en ligne · desk: at the front desk → à la réception | |
 | WH2.tool | With what? / Avec quoi ? | jack: a pallet jack → avec un transpalette (label: Transpalette) · forklift: a forklift → avec un chariot élévateur (label: Chariot élévateur) · cart: a hand truck → avec un diable (label: Diable) | Skills: forklift h.forklift |
-| DL1.what | What did you deliver? / Que livriez-vous ? | parcels: parcels → de colis (label: Colis) · meals: meals → de repas (label: Repas) · groceries: groceries → de courses (label: Courses) | |
+| DL1.what | What did you deliver? / Que livriez-vous ? | parcels: parcels → de colis (label: Colis) · meals: meals → de repas (label: Repas) · groceries: groceries → de courses (label: Courses) · papers: newspapers and flyers → de journaux et de dépliants (label: Journaux et dépliants) · *France:* de journaux et de prospectus (label: Journaux et prospectus) | |
 | DL1.how | How? / Comment ? | car: by car or van → en voiture ou en camionnette · bike: by bike → à vélo · truck: by truck → en camion · foot: on foot → à pied | Skills: car h.driving · truck h.driving |
 | DL3.what | What did you check? / Que vérifiiez-vous ? | safety: lights, brakes and tires → éclairage, freins et pneus · load: the load → chargement | |
 | TR1.what | What was it? / C'était quoi ? | furniture: furniture → de meubles (label: Meubles) · doors: doors and windows → de portes et de fenêtres (label: Portes et fenêtres) · plumbing: plumbing fixtures → d'appareils de plomberie (label: Plomberie) · machines: machines → de machines (label: Machines) | |
@@ -1953,6 +1964,9 @@ The type of work picked at S2.2 decides the first cards (PRD R-111). A place in 
 
 **Samples (used in tests)**
 
+- ST1 + weekends → "Bagged purchases at the checkout on weekends" / « Emballage des achats à la caisse, les fins de semaine » · *France:* « Emballage des achats à la caisse, le week-end »
+- EV1 with no chip → "Checked tickets and guided guests" / « Vérification des billets et orientation du public »
+- DL1 + papers + foot → "Delivered newspapers and flyers on foot" / « Livraison de journaux et de dépliants à pied » · *France:* « Livraison de journaux et de prospectus à pied »
 - WH2 + forklift + small → "Loaded and unloaded goods with a forklift in a team of 2 to 5" / « Chargement et déchargement de marchandises avec un chariot élévateur, au sein d'une équipe de 2 à 5 personnes »
 - DL1 + meals + bike + daily → "Delivered meals by bike daily" / « Livraison de repas à vélo, au quotidien »
 - TR1 with no chip → "Installed and repaired equipment" / « Installation et réparation d'équipements »
@@ -2943,7 +2957,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | ca.lifeguard | National Lifeguard | Sauveteur national | lifeguard, camp |
 | | ca.bronzecross | Bronze Cross | Croix de bronze | lifeguard, camp |
 | | ca.babysitter | Babysitting course | Cours de gardiens avertis | babysitter, camp, daycare-educator, family-helper |
-| | ca.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | ca.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
 | | ca.mind | Mental Health First Aid | Premiers soins en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
 | | ca.securities | Canadian Securities Course (CSC) | Cours sur le commerce des valeurs mobilières au Canada (CCVM) | bank-teller |
 | | ca.oaths | Commissioner for oaths | Commissaire à l'assermentation | legal-assistant |
@@ -2969,7 +2983,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | us.coach | Coaching certification | Certification d'entraînement sportif | coach, team |
 | | us.lifeguard | Lifeguard certification | Certification de sauvetage aquatique | lifeguard, camp |
 | | us.babysitter | Babysitting certification | Certification en garde d'enfants | babysitter, camp, daycare-educator, family-helper |
-| | us.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | us.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
 | | us.mind | Mental Health First Aid | Premiers soins en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
 | | us.sie | Securities Industry Essentials (SIE) exam | Examen Securities Industry Essentials (SIE) | bank-teller |
 | | us.notary | Notary public | Notary public | legal-assistant, bank-teller |
@@ -2990,7 +3004,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | fr.bafa | Youth leader certificate (BAFA) | BAFA | basic, camp, youth-worker, babysitter, daycare-educator, teachers-aide, tutor, volunteer, seasonal |
 | | fr.bpjeps | Sports and activity leader (BPJEPS) | BPJEPS | coach, youth-worker, lifeguard, camp |
 | | fr.bnssa | Lifeguard (BNSSA) | BNSSA | lifeguard |
-| | fr.psc1 | First aid (PSC1) | PSC1 (prévention et secours civiques) | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | fr.psc1 | First aid (PSC1) | PSC1 (prévention et secours civiques) | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
 | | fr.sst | Workplace first aid (SST) | SST (sauveteur secouriste du travail) | basic, forklift, warehouse-clerk, order-picker, shipping-clerk, stock, production-worker, labourer, mover, construction, painter, electrician-apprentice, plumber-apprentice, maintenance, cleaner, housekeeper, janitor, security-guard, cook, kitchen, mechanic-helper, landscaper, farm-worker, psw, home-aide, hr-assistant, shift-lead |
 | | fr.mind | Mental health first aid (PSSM) | Premiers secours en santé mentale (PSSM) | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
 | | fr.pix | Digital skills certificate (Pix) | Certification Pix | receptionist, admin, clerk, data, csr, intern, bookkeeper, payroll-clerk, hr-assistant, medical-secretary, legal-assistant, library-clerk, bank-teller, dispatcher, student, support |
@@ -3006,7 +3020,7 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | ot.moving | Safe moving of people | Déplacement sécuritaire des personnes | psw, home-aide, nurse, caregiver |
 | | ot.coach | Coaching certificate | Certificat d'entraînement sportif | coach, team |
 | | ot.lifeguard | Lifeguard certificate | Certificat de sauvetage aquatique | lifeguard, camp |
-| | ot.firstaid | First aid | Premiers secours | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | ot.firstaid | First aid | Premiers secours | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
 | | ot.mind | Mental health first aid | Premiers secours en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
 | | ot.pesticide | Pesticide certificate | Certificat pour l'application de pesticides | landscaper, farm-worker |
 | | ot.licence | Driving licence | Permis de conduire | basic, delivery-driver, mover, sales-rep, landscaper, home-aide, community-worker, construction, mechanic-helper, electrician-apprentice, plumber-apprentice, painter, maintenance, petsitter, event-staff, family-helper |
@@ -3064,6 +3078,8 @@ The intro is written from earlier answers: who the person is, one example of the
 | school | teamwork and event planning / through school, clubs and sports | en travail d'équipe et en organisation d'événements / dans le cadre scolaire, associatif et sportif |
 | caring | caregiving / at home and in the community *(changed 29 Dec 2026: not everyone looked after both children and older adults)* | en soins et en entraide / à la maison et dans la communauté |
 | universal | working with people / in busy environments | auprès du public / dans des environnements animés |
+| stores | customer service / in stores and grocery stores | en service à la clientèle · *France:* en relation client / dans des magasins et des épiceries |
+| food | food service / in restaurants and cafés | en service alimentaire · *France:* en service / dans des restaurants et des cafés |
 | hotels | hospitality / in hotels and tourism | en accueil / dans l'hôtellerie et le tourisme |
 | tech | technology / with computers and software | en informatique / avec des ordinateurs et des logiciels |
 | teaching | learning support / in schools and camps | en soutien éducatif / dans des écoles et des camps · *France:* en soutien éducatif / dans des écoles et des centres de loisirs |
@@ -3077,7 +3093,7 @@ The intro is written from earlier answers: who the person is, one example of the
 | animals | animal care / at home and in the community | en soins aux animaux / à la maison et dans la communauté |
 | beauty | beauty and wellness / in salons and spas | en beauté et en bien-être / dans des salons et des spas |
 | security | security / in public and private places | en sécurité / dans des lieux publics et privés |
-| events | event and community / with groups and teams | en événements et en vie communautaire / avec des groupes et des équipes |
+| events | event and guest service / with groups and the public | en événements et en accueil / auprès de groupes et du public |
 | other | working with people / in busy environments | auprès du public / dans des environnements animés |
 | it (role kit) | IT support / with hardware and software | en soutien informatique · *France:* en support informatique / pour le matériel et les logiciels |
 | ux (role kit) | UX and UI design / for websites and apps | en design UX et UI / pour des sites et des applications |

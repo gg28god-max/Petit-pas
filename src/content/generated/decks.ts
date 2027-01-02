@@ -9869,6 +9869,22 @@ export const rows: Record<string, ChipRow> = {
           "en": "Groceries",
           "fr": "Courses"
         }
+      },
+      {
+        "id": "papers",
+        "en": "newspapers and flyers",
+        "fr": {
+          "CA": "de journaux et de dépliants",
+          "FR": "de journaux et de prospectus"
+        },
+        "skills": [],
+        "label": {
+          "en": "Newspapers and flyers",
+          "fr": {
+            "CA": "Journaux et dépliants",
+            "FR": "Journaux et prospectus"
+          }
+        }
       }
     ]
   },
@@ -14174,6 +14190,48 @@ export const cards: Card[] = [
     ]
   },
   {
+    "id": "ST1",
+    "deck": "shops",
+    "front": {
+      "en": "You bagged what people bought, or carried it for them.",
+      "fr": "Vous emballiez les achats des gens, ou les transportiez pour eux."
+    },
+    "en": {
+      "past": "Bagged",
+      "present": "Bag",
+      "rest": "purchases at the checkout[ {when}]"
+    },
+    "fr": "Emballage des achats à la caisse[, {when}]",
+    "rows": [
+      "when"
+    ],
+    "skills": [
+      "s.customer-service",
+      "s.attention-to-detail"
+    ]
+  },
+  {
+    "id": "EV1",
+    "deck": "school",
+    "front": {
+      "en": "You sold or checked tickets, and showed people where to go.",
+      "fr": "Vous vendiez ou vérifiiez des billets, et indiquiez aux gens où aller."
+    },
+    "en": {
+      "past": "Checked",
+      "present": "Check",
+      "rest": "tickets and guided guests[ {when}]"
+    },
+    "fr": "Vérification des billets et orientation du public[, {when}]",
+    "rows": [
+      "when"
+    ],
+    "skills": [
+      "s.customer-service",
+      "s.attention-to-detail"
+    ]
+  },
+  {
     "id": "WH1",
     "deck": "universal",
     "front": {
@@ -15525,6 +15583,22 @@ export const worldCards: Partial<Record<string, string[]>> = {
     "D11",
     "T03"
   ],
+  "stores": [
+    "R02",
+    "R05",
+    "R06",
+    "ST1",
+    "R10",
+    "R08"
+  ],
+  "food": [
+    "R04",
+    "R07",
+    "R01",
+    "R09",
+    "R02",
+    "R08"
+  ],
   "hotels": [
     "HO1",
     "HO2",
@@ -15622,11 +15696,11 @@ export const worldCards: Partial<Record<string, string[]>> = {
     "O01"
   ],
   "events": [
+    "EV1",
     "S03",
     "O09",
-    "D01",
-    "S09",
     "U14",
-    "S08"
+    "D01",
+    "S09"
   ]
 };

@@ -12,8 +12,8 @@ import { pick } from '@/content/pick';
 import { useMarketT } from '@/i18n/use-market-t';
 import { blankExperience, experienceHere } from '@/lib/journey/actions';
 import { CHOICE_IDS, choiceOf, choose, rolesForChoice, type Choice } from '@/lib/journey/kinds';
-import { decksOf, pickedWorlds, worldsToShow, type WorldId } from '@/lib/journey/worlds';
-import { closestJob, findExactJob, jobByIds, jobOf, keepsTyped, sameJob, suggestRolesFromCards, type JobMatch } from '@/lib/roles/match';
+import { decksOf, pickedWorlds, worldName, worldsToShow, type WorldId } from '@/lib/journey/worlds';
+import { closestJob, findExactJob, jobByIds, jobOf, keepsTyped, namesAPlace, sameJob, suggestRolesFromCards, type JobMatch } from '@/lib/roles/match';
 import { cn } from '@/lib/utils';
 import type { Experience, YearMonth } from '@/store/schema';
 import { ChoiceButton, ChoiceCard, ChoiceList, TextField } from './parts';
@@ -74,6 +74,8 @@ export function KindStep({ entry, state, nav, frame }: StepProps) {
 }
 
 export const WORLD_ICONS: Record<WorldId, ClayIconName> = {
+  stores: 'bag',
+  food: 'cup',
   shops: 'cup',
   hotels: 'globe',
   office: 'clipboard',
@@ -137,7 +139,7 @@ export function WorldStep({ entry, state, nav, frame }: StepProps) {
               icon={<ClayIcon name={WORLD_ICONS[id]} className="size-11" />}
               onClick={() => toggle(id)}
             >
-              {t(`journey.world_${id}`)}
+              {t(worldName(id, exp?.kind === 'volunteer'))}
             </ChoiceCard>
           ))}
         </div>
@@ -161,9 +163,11 @@ export function RoleStep({ entry, state, nav, frame, ui, cv, market }: StepProps
   const [wants, setWants] = useState<boolean | undefined>(saved ? true : undefined);
   const [form, setForm] = useState<'f' | 'm'>(exp?.titleForm ?? 'f');
   const job = chosen === undefined ? closestJob(text) : chosen;
-  const typed = Boolean(text.trim()) && (job ? (wants ?? keepsTyped(text, job)) : true);
+  // "Dollarama" is where they worked, not a title: nothing goes on the CV until a job, or "None of these", is picked.
+  const undecided = job === undefined && namesAPlace(text);
+  const typed = Boolean(text.trim()) && !undecided && (job ? (wants ?? keepsTyped(text, job)) : true);
 
-  const canSave = Boolean(job || text.trim());
+  const canSave = Boolean(job || (text.trim() && !undecided));
   const question = afterTasks ? t('journey.role_after_question') : t(`questions.S2_3${kindSuffix(exp)}`);
 
   const write = (e: Experience) => {

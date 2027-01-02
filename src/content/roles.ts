@@ -29,8 +29,8 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   cashier: {
     gloss: { en: 'Take payments and greet customers', fr: 'Encaisser les paiements et accueillir' },
     aliases: {
-      en: ['cash', 'register', 'checkout', 'till', 'pos', 'cash girl', 'cash boy', 'ring up'],
-      fr: ['caisse', 'encaissement', 'comptoir', 'hotesse de caisse', 'hote de caisse'],
+      en: ['cash', 'register', 'checkout', 'till', 'pos', 'cash girl', 'cash boy', 'ring up', 'dollarama', 'dollar store', 'dollar tree', 'walmart', 'costco', 'canadian tire', 'giant tiger', 'winners', 'depanneur', 'convenience store', 'corner store'],
+      fr: ['caisse', 'encaissement', 'comptoir', 'hotesse de caisse', 'hote de caisse', 'dollarama', 'magasin a un dollar', 'walmart', 'costco', 'canadian tire', 'tigre geant', 'winners', 'depanneur', 'epicerie'],
     },
     decks: ['shops'],
     skills: ['h.cash-handling', 'h.pos', 'h.payment-processing', 'h.cash-reconciliation', 's.customer-service'],
@@ -39,8 +39,8 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   sales: {
     gloss: { en: 'Help shoppers and keep shelves neat', fr: 'Conseiller les clients en magasin' },
     aliases: {
-      en: ['retail', 'shop worker', 'store clerk', 'salesperson', 'clothing store', 'floor staff', 'helped customers'],
-      fr: ['vendeuse', 'vendeur', 'vente', 'magasin', 'boutique', 'commis de magasin', 'service clientele'],
+      en: ['retail', 'shop worker', 'store clerk', 'salesperson', 'clothing store', 'floor staff', 'helped customers', 'dollarama', 'dollar store', 'dollar tree', 'walmart', 'costco', 'canadian tire', 'giant tiger', 'winners', 'convenience store', 'clothes shop'],
+      fr: ['vendeuse', 'vendeur', 'vente', 'magasin', 'boutique', 'commis de magasin', 'service clientele', 'dollarama', 'magasin a un dollar', 'walmart', 'costco', 'canadian tire', 'tigre geant', 'winners'],
     },
     decks: ['shops'],
     skills: ['s.customer-service', 's.communication', 'h.merchandising', 'h.stocking', 'h.pos'],
@@ -69,8 +69,8 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   cook: {
     gloss: { en: 'Cook meals and run a kitchen station', fr: 'Préparer et cuire les plats en cuisine' },
     aliases: {
-      en: ['chef', 'head chef', 'sous chef', 'line cook', 'grill', 'frying', 'cooking', 'fast food cook', 'kitchen'],
-      fr: ['cuisine', 'chef', 'cuisson', 'plaque', 'restauration rapide'],
+      en: ['chef', 'head chef', 'sous chef', 'line cook', 'grill', 'frying', 'cooking', 'fast food cook', 'kitchen', 'mcdonalds', 'pizza cook', 'pizza'],
+      fr: ['cuisine', 'chef', 'cuisson', 'plaque', 'cuisine rapide', 'mcdonalds', 'pizza', 'pizzaiolo'],
     },
     decks: ['shops'],
     skills: ['h.food-prep', 'h.food-safety', 'h.cleaning-standards', 's.time-management', 's.calm-under-pressure'],
@@ -99,8 +99,8 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   stock: {
     gloss: { en: 'Restock shelves and receive deliveries', fr: 'Remplir les rayons et recevoir les livraisons' },
     aliases: {
-      en: ['stocker', 'shelving', 'restocking', 'grocery', 'merchandising', 'backroom', 'inventory'],
-      fr: ['tablettes', 'rayons', 'marchandise', 'inventaire', 'epicerie', 'mise en rayon', 'commis epicerie'],
+      en: ['stocker', 'shelving', 'restocking', 'grocery', 'merchandising', 'backroom', 'inventory', 'dollarama', 'dollar store', 'dollar tree', 'walmart', 'costco', 'canadian tire', 'giant tiger', 'winners', 'shelf stocker', 'stocked shelves', 'night crew'],
+      fr: ['tablettes', 'rayons', 'marchandise', 'inventaire', 'epicerie', 'mise en rayon', 'commis epicerie', 'dollarama', 'magasin a un dollar', 'walmart', 'costco', 'canadian tire', 'tigre geant', 'winners', 'tabletteuse', 'tabletteur'],
     },
     decks: ['shops'],
     skills: ['h.stocking', 'h.receiving', 'h.inventory', 'h.merchandising', 's.organization'],
@@ -149,8 +149,8 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   csr: {
     gloss: { en: 'Answer questions and solve problems for clients', fr: 'Répondre aux clients par téléphone, clavardage ou courriel' },
     aliases: {
-      en: ['customer support', 'call center', 'call centre', 'client service', 'helpdesk', 'support rep', 'phone support', 'chat support'],
-      fr: ['service clientele', 'centre appels', 'support client', 'teleconseiller', 'teleconseillere', 'clavardage', 'reclamations'],
+      en: ['customer support', 'call center', 'call centre', 'client service', 'helpdesk', 'support rep', 'phone support', 'chat support', 'call center', 'phone agent'],
+      fr: ['service clientele', 'centre appels', 'support client', 'teleconseiller', 'teleconseillere', 'clavardage', 'reclamations', 'centre d appels'],
     },
     decks: ['office'],
     skills: ['s.customer-service', 'h.phone-reception', 'h.crm', 's.problem-solving', 's.conflict-resolution', 's.active-listening'],
@@ -189,7 +189,7 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   designer: {
     gloss: { en: 'Design posters, logos, layouts and visuals', fr: 'Créer des visuels, affiches, logos et mises en page' },
     aliases: {
-      en: ['canva', 'photoshop', 'illustrator', 'posters', 'flyers', 'logos', 'visual design', 'branding'],
+      en: ['canva', 'photoshop', 'illustrator', 'posters', 'flyer design', 'logos', 'visual design', 'branding'],
       fr: ['design graphique', 'canva', 'photoshop', 'affiches', 'logos', 'infographiste', 'visuels'],
     },
     decks: ['digital'],
@@ -310,7 +310,7 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
     gloss: { en: 'Short-term work during summer, holidays or harvest', fr: 'Emploi d’été, des Fêtes ou saisonnier' },
     aliases: {
       en: ['summer job', 'holiday job', 'temp worker', 'temporary', 'festival', 'snow removal', 'lawn'],
-      fr: ['emploi ete', 'saisonnier', 'temporaire', 'temps des fetes', 'job ete'],
+      fr: ['emploi ete', 'saisonnier', 'temporaire', 'temps des fetes', 'job ete', 'deneigement'],
     },
     decks: ['school', 'shops'],
     skills: ['s.adaptability', 's.reliability', 's.teamwork'],
@@ -428,8 +428,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     },
     gloss: { en: 'Take orders and serve food at a counter', fr: 'Prendre les commandes et servir au comptoir' },
     aliases: {
-      en: ['fast food', 'counter', 'mcdonalds', 'subway', 'takeout', 'drive thru', 'crew member', 'deli'],
-      fr: ['restauration rapide', 'comptoir', 'fast food', 'mcdo', 'equipier', 'polyvalente', 'charcuterie'],
+      en: ['fast food', 'counter', 'mcdonalds', 'subway', 'takeout', 'drive thru', 'crew member', 'deli', 'mcdonald', 'mcdonald s', 'mcdonalds crew', 'burger king', 'a&w', 'wendys', 'kfc', 'dairy queen', 'harveys', 'pizza', 'pizzeria', 'ice cream shop', 'ice cream'],
+      fr: ['restauration rapide', 'comptoir', 'fast food', 'mcdo', 'equipier', 'polyvalente', 'charcuterie', 'mcdonald', 'mcdonalds', 'burger king', 'a&w', 'valentine', 'quick', 'pizza', 'pizzeria', 'cremerie', 'creme glacee', 'glacier', 'equipiere'],
     },
     decks: ['shops'],
     skills: ['h.order-taking', 'h.pos', 'h.food-safety', 's.customer-service', 's.calm-under-pressure'],
@@ -457,8 +457,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     },
     gloss: { en: 'Stock aisles, bag groceries and help shoppers', fr: 'Remplir les allées et aider la clientèle en épicerie' },
     aliases: {
-      en: ['supermarket', 'bagger', 'produce clerk', 'iga', 'metro', 'maxi', 'grocery store', 'aisles'],
-      fr: ['epicerie', 'supermarche', 'emballeur', 'emballeuse', 'fruits et legumes', 'rayons', 'metro', 'iga'],
+      en: ['supermarket', 'bagger', 'produce clerk', 'iga', 'metro', 'maxi', 'grocery store', 'aisles', 'grocery bagger', 'bagged groceries', 'supermarket clerk', 'loblaws', 'no frills', 'sobeys', 'safeway', 'food basics', 'provigo', 'super c'],
+      fr: ['epicerie', 'supermarche', 'emballeur', 'emballeuse', 'fruits et legumes', 'rayons', 'metro', 'iga', 'provigo', 'super c', 'loblaws', 'emballeuse epicerie', 'carrefour', 'leclerc', 'auchan', 'lidl'],
     },
     decks: ['shops'],
     skills: ['h.stocking', 'h.merchandising', 's.customer-service', 's.reliability'],
@@ -578,8 +578,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     },
     gloss: { en: 'Deliver orders or parcels safely on time', fr: 'Livrer des colis ou commandes dans les délais' },
     aliases: {
-      en: ['driver', 'drove a van', 'courier', 'uber eats', 'doordash', 'food delivery', 'parcel', 'route driver', 'bike courier'],
-      fr: ['livraison', 'chauffeur', 'camionnette', 'uber eats', 'coursier', 'coursiere', 'colis', 'velo', 'conduire'],
+      en: ['driver', 'drove a van', 'courier', 'uber eats', 'doordash', 'food delivery', 'parcel', 'route driver', 'bike courier', 'pizza delivery', 'skip the dishes'],
+      fr: ['livraison', 'chauffeur', 'camionnette', 'uber eats', 'coursier', 'coursiere', 'colis', 'velo', 'conduire', 'livraison pizza'],
     },
     decks: ['shops'],
     skills: ['h.deliveries', 'h.driving', 's.time-management', 's.reliability', 's.customer-service', 's.organization'],
@@ -1191,8 +1191,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     fr: { f: 'Paysagiste', m: 'Paysagiste' },
     gloss: { en: 'Care for lawns, gardens, trees and outdoor grounds', fr: 'Entretenir les pelouses, jardins et espaces verts' },
     aliases: {
-      en: ['gardener', 'lawn care', 'mowing', 'groundskeeping', 'snow shoveling', 'horticulture', 'nursery'],
-      fr: ['jardinier', 'jardiniere', 'pelouse', 'espaces verts', 'horticulture', 'deneigement', 'gazon'],
+      en: ['gardener', 'lawn care', 'mowing', 'groundskeeping', 'snow shoveling', 'horticulture', 'nursery', 'lawn mowing', 'mowed lawns', 'cut grass'],
+      fr: ['jardinier', 'jardiniere', 'pelouse', 'espaces verts', 'horticulture', 'deneigement', 'gazon', 'tonte de pelouse', 'gazon'],
     },
     decks: ['shops'],
     skills: ['h.gardening', 's.reliability', 's.teamwork', 's.time-management', 's.attention-to-detail'],
@@ -1408,8 +1408,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     fr: { f: 'Entraîneuse sportive', m: 'Entraîneur sportif' },
     gloss: { en: 'Lead practices, teach skills and encourage players', fr: 'Diriger les entraînements et encourager les joueurs' },
     aliases: {
-      en: ['coach', 'soccer coach', 'basketball coach', 'fitness', 'swim instructor', 'gym trainer', 'dance teacher'],
-      fr: ['coach', 'entraineur', 'entraineuse', 'sport', 'moniteur natation', 'prof de danse', 'mise en forme'],
+      en: ['coach', 'soccer coach', 'basketball coach', 'fitness', 'gym trainer', 'dance teacher', 'ski instructor', 'skating instructor'],
+      fr: ['coach', 'entraineur', 'entraineuse', 'sport', 'prof de danse', 'mise en forme', 'monitrice de ski', 'moniteur de ski', 'patinage'],
     },
     decks: ['school'],
     skills: ['s.leadership', 's.mentoring', 's.communication', 'h.youth-activities', 's.planning'],
@@ -1444,6 +1444,111 @@ const EXTRA_ROLES: CatalogRole[] = [
     skills: ['s.calm-under-pressure', 's.conflict-resolution', 's.communication', 's.responsibility'],
     kindHint: 'paid',
   },
+  // Common student jobs (R-130).
+  {
+    id: 'cinema-attendant',
+    en: 'Movie theatre attendant',
+    fr: { f: { CA: 'Préposée de cinéma', FR: 'Agente d’accueil de cinéma' }, m: { CA: 'Préposé de cinéma', FR: 'Agent d’accueil de cinéma' } },
+    gloss: { en: 'Check tickets, sell snacks and clean theatres', fr: 'Vérifier les billets, vendre des collations et nettoyer les salles' },
+    aliases: {
+      en: ['cinema', 'movies', 'movie theater', 'movie theatre', 'cineplex', 'popcorn', 'concession stand', 'ticket seller', 'ticket checker', 'usher'],
+      fr: ['cinema', 'cineplex', 'guzzo', 'pathe', 'ugc', 'mais souffle', 'pop corn', 'billets', 'ouvreuse', 'ouvreur'],
+    },
+    decks: ['school', 'shops'],
+    skills: ['s.customer-service', 'h.cash-handling', 'h.cleaning-standards', 's.attention-to-detail', 's.teamwork'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'park-attendant',
+    en: 'Amusement park attendant',
+    fr: { f: { CA: 'Préposée aux manèges', FR: 'Opératrice de manèges' }, m: { CA: 'Préposé aux manèges', FR: 'Opérateur de manèges' } },
+    gloss: { en: 'Run rides and games, and keep visitors safe', fr: 'Faire fonctionner les manèges et veiller à la sécurité' },
+    aliases: {
+      en: ['amusement park', 'theme park', 'rides', 'ride operator', 'la ronde', 'canada s wonderland', 'water park', 'arcade', 'fair'],
+      fr: ['parc d attractions', 'parc d amusement', 'manege', 'maneges', 'la ronde', 'glissades d eau', 'parc aquatique', 'arcade', 'fete foraine'],
+    },
+    decks: ['school', 'shops'],
+    skills: ['s.customer-service', 's.responsibility', 's.attention-to-detail', 's.calm-under-pressure', 's.teamwork'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'gas-attendant',
+    en: 'Gas station attendant',
+    fr: { f: 'Pompiste', m: 'Pompiste' },
+    gloss: { en: 'Serve drivers, take payments and keep the station clean', fr: 'Servir les automobilistes, encaisser et garder les lieux propres' },
+    aliases: {
+      en: ['gas station', 'gas bar', 'petrol station', 'pumped gas', 'esso', 'shell', 'petro canada', 'ultramar'],
+      fr: ['station service', 'station essence', 'essence', 'esso', 'shell', 'petro canada', 'ultramar', 'couche tard'],
+    },
+    decks: ['shops'],
+    skills: ['h.cash-handling', 'h.payment-processing', 'h.cleaning-standards', 's.customer-service', 's.reliability'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'car-washer',
+    en: 'Car wash attendant',
+    fr: { f: { CA: 'Préposée au lave-auto', FR: 'Laveuse de véhicules' }, m: { CA: 'Préposé au lave-auto', FR: 'Laveur de véhicules' } },
+    gloss: { en: 'Wash and dry cars, inside and out', fr: 'Laver et sécher des véhicules, à l’intérieur et à l’extérieur' },
+    aliases: {
+      en: ['car wash', 'washed cars', 'car detailing', 'auto detailing'],
+      fr: ['lave auto', 'lavage auto', 'lavage de voitures', 'esthetique automobile'],
+    },
+    decks: ['universal'],
+    skills: ['h.cleaning-standards', 's.attention-to-detail', 's.customer-service', 's.reliability'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'newspaper-carrier',
+    en: 'Newspaper carrier',
+    fr: { f: { CA: 'Camelot', FR: 'Porteuse de journaux' }, m: { CA: 'Camelot', FR: 'Porteur de journaux' } },
+    gloss: { en: 'Deliver newspapers or flyers door to door', fr: 'Livrer des journaux ou des dépliants de porte en porte' },
+    aliases: {
+      en: ['paper route', 'paper boy', 'paper girl', 'newspaper', 'newspapers', 'newspaper delivery', 'delivered newspapers', 'flyers', 'flyer delivery', 'publisac'],
+      fr: ['journaux', 'journal', 'livraison de journaux', 'circulaires', 'publisac', 'depliants', 'prospectus'],
+    },
+    decks: ['universal'],
+    skills: ['h.deliveries', 's.reliability', 's.time-management', 's.organization'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'telemarketer',
+    en: 'Telemarketer',
+    fr: { f: { CA: 'Agente de télémarketing', FR: 'Téléprospectrice' }, m: { CA: 'Agent de télémarketing', FR: 'Téléprospecteur' } },
+    gloss: { en: 'Call people to offer a product or ask questions', fr: 'Appeler des gens pour offrir un produit ou poser des questions' },
+    aliases: {
+      en: ['telemarketing', 'phone sales', 'sold by phone', 'phone surveys', 'survey calls', 'cold calls'],
+      fr: ['telemarketing', 'televente', 'vente par telephone', 'sondages telephoniques', 'sondage', 'teleprospection'],
+    },
+    decks: ['office'],
+    skills: ['s.communication', 's.active-listening', 's.customer-service', 'h.data-entry', 's.calm-under-pressure'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'brand-ambassador',
+    en: 'Brand ambassador',
+    fr: { f: 'Ambassadrice de marque', m: 'Ambassadeur de marque' },
+    gloss: { en: 'Present a product and hand out samples', fr: 'Présenter un produit et offrir des échantillons' },
+    aliases: {
+      en: ['promoter', 'product demonstrator', 'food samples', 'handed out samples', 'street team', 'mascot'],
+      fr: ['promotion', 'demonstratrice', 'demonstrateur', 'degustation', 'echantillons', 'mascotte'],
+    },
+    decks: ['shops', 'school'],
+    skills: ['s.communication', 's.customer-service', 'h.public-speaking', 's.adaptability'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'swim-instructor',
+    en: 'Swimming instructor',
+    fr: { f: 'Monitrice de natation', m: 'Moniteur de natation' },
+    gloss: { en: 'Teach swimming and keep swimmers safe', fr: 'Enseigner la natation et veiller à la sécurité' },
+    aliases: {
+      en: ['swim instructor', 'swim teacher', 'swimming lessons', 'swimming teacher', 'taught swimming'],
+      fr: ['cours de natation', 'prof de natation', 'professeure de natation', 'moniteur natation'],
+    },
+    decks: ['school', 'caring'],
+    skills: ['s.communication', 's.patience', 's.responsibility', 'h.youth-activities', 'h.first-aid'],
+    kindHint: 'paid',
+  },
   {
     id: 'event-staff',
     en: 'Event staff',
@@ -1453,8 +1558,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     },
     gloss: { en: 'Set up venues, scan tickets and guide guests', fr: 'Installer les lieux, scanner les billets et guider le public' },
     aliases: {
-      en: ['festival', 'concert', 'usher', 'ticket taker', 'box office', 'stagehand', 'event helper', 'catering'],
-      fr: ['festival', 'spectacle', 'billetterie', 'placard', 'placeur', 'placeuse', 'evenement', 'traiteur'],
+      en: ['festival', 'concert', 'usher', 'ticket taker', 'box office', 'stagehand', 'event helper', 'catering', 'arena', 'stadium', 'coat check'],
+      fr: ['festival', 'spectacle', 'billetterie', 'placard', 'placeur', 'placeuse', 'evenement', 'traiteur', 'arena', 'stade', 'vestiaire'],
     },
     decks: ['school', 'shops'],
     skills: ['h.event-planning', 's.customer-service', 's.teamwork', 's.adaptability'],

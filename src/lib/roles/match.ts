@@ -263,6 +263,12 @@ export function keepsTyped(text: string, job: ClosestJob | undefined): boolean {
   return looksLikeTitle(text) && !titles.some((x) => ` ${x} `.includes(` ${q} `)) && !(everyday && [...everyday.en, ...everyday.fr].map(normalizeText).includes(q));
 }
 
+/** A search word of ours that is no job title: a store, a restaurant or a place ("Dollarama", "gas station"). The person picks the job first (R-130). */
+export function namesAPlace(text: string): boolean {
+  const q = normalizeText(text);
+  return Boolean(q) && !looksLikeTitle(text) && roleCatalog.some((r) => [...r.aliases.en, ...r.aliases.fr].map(normalizeText).includes(q));
+}
+
 const cardMap = new Map(allCards.map((c) => [c.id, c]));
 
 /**

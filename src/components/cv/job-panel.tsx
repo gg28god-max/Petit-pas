@@ -9,6 +9,7 @@ import { useSay } from '@/components/steps/say';
 import { useMarketT } from '@/i18n/use-market-t';
 import { cardFor } from '@/lib/cards';
 import type { JobEdits, JobPanel as Panel, JobTab, SkillLine } from '@/lib/cv/job-panel';
+import { worldName } from '@/lib/journey/worlds';
 import { cn } from '@/lib/utils';
 import type { Experience } from '@/store/schema';
 
@@ -16,7 +17,7 @@ import type { Experience } from '@/store/schema';
 export function useTab(tab: Panel['tab']): Array<{ id: string; icon: ClayIconName; name: string }> {
   const t = useMarketT();
   if (!tab) return [];
-  if ('worlds' in tab) return tab.worlds.map((id) => ({ id, icon: WORLD_ICONS[id], name: t(`journey.world_${id}`) }));
+  if ('worlds' in tab) return tab.worlds.map((id) => ({ id, icon: WORLD_ICONS[id], name: t(worldName(id, tab.volunteer)) }));
   return [{ id: tab.choice, icon: CHOICE_ICONS[tab.choice], name: t(`journey.kind_${tab.choice}`) }];
 }
 

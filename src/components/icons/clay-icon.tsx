@@ -239,6 +239,23 @@ const ICONS = {
     ),
   },
 
+  bag: {
+    halo: (
+      <>
+        <path d="M24 22 V17 C24 12.5 27.5 9.5 32 9.5 C36.5 9.5 40 12.5 40 17 V22" />
+        <path d="M16.5 20 H47.5 L51 47 C51.5 51 49 53.5 45 53.5 H19 C15 53.5 12.5 51 13 47 Z" />
+      </>
+    ),
+    art: (
+      <>
+        <path d="M16.5 20 H47.5 L51 47 C51.5 51 49 53.5 45 53.5 H19 C15 53.5 12.5 51 13 47 Z" fill={PAPER} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+        <path d="M16.5 20 H47.5 L48.3 26.5 H15.7 Z" fill={INK} />
+        <path d="M24.5 20 V17 C24.5 12.8 27.8 10 32 10 C36.2 10 39.5 12.8 39.5 17 V20" fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
+        {cuteFace(32, 37)}
+      </>
+    ),
+  },
+
   clipboard: {
     halo: (
       <>

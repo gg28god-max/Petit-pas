@@ -1293,7 +1293,7 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
 
   test('every kind of place, and only the likely ones (R-95)', async ({ page, isMobile }) => {
     const places = page.locator('#step [role=group] button');
-    for (const [choice, kind, count] of [['paid', 'paid', 18], ['volunteer', 'volunteer', 12], ['project', 'other', 6]] as const)
+    for (const [choice, kind, count] of [['paid', 'paid', 19], ['volunteer', 'volunteer', 13], ['project', 'other', 6]] as const)
       for (const width of isMobile ? [320, 390] : [1024, 1440]) {
         await page.setViewportSize({ width, height: 800 });
         await page.goto('/fr/about');

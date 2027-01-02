@@ -456,6 +456,31 @@ export const samples: Array<{ card: string; chips: string[]; en: string; frCA: s
     "frFR": "Participation à l’organisation d’un jardin partagé"
   },
   {
+    "card": "ST1",
+    "chips": [
+      "weekends"
+    ],
+    "en": "Bagged purchases at the checkout on weekends",
+    "frCA": "Emballage des achats à la caisse, les fins de semaine",
+    "frFR": "Emballage des achats à la caisse, le week-end"
+  },
+  {
+    "card": "EV1",
+    "chips": [],
+    "en": "Checked tickets and guided guests",
+    "frCA": "Vérification des billets et orientation du public"
+  },
+  {
+    "card": "DL1",
+    "chips": [
+      "papers",
+      "foot"
+    ],
+    "en": "Delivered newspapers and flyers on foot",
+    "frCA": "Livraison de journaux et de dépliants à pied",
+    "frFR": "Livraison de journaux et de prospectus à pied"
+  },
+  {
     "card": "WH2",
     "chips": [
       "forklift",

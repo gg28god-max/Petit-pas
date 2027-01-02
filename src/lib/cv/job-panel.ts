@@ -44,7 +44,7 @@ export type SkillLine = {
 export type JobPanel = {
   paid: boolean;
   /** The tab: the types of work, or the kind of experience until one is picked. */
-  tab: { worlds: WorldId[] } | { choice: Choice } | null;
+  tab: { worlds: WorldId[]; volunteer?: boolean } | { choice: Choice } | null;
   title: string;
   place: string;
   dates: string;
@@ -191,7 +191,7 @@ export function jobPanel(state: CvState, entry: Entry, lang: Lang, market: Marke
 
   return {
     paid: !exp?.kind || exp.kind === 'paid',
-    tab: worlds.length ? { worlds } : choice ? { choice } : null,
+    tab: worlds.length ? { worlds, ...(exp?.kind === 'volunteer' ? { volunteer: true } : {}) } : choice ? { choice } : null,
     title,
     place,
     dates,

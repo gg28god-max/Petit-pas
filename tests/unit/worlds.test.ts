@@ -34,9 +34,9 @@ describe('every kind of place (R-95)', () => {
 
   it('shows the likely places for the kind of experience, and keeps the picked ones', () => {
     const exp = blankExperience('e1');
-    expect(worldsToShow(exp)).toHaveLength(18);
+    expect(worldsToShow(exp)).toHaveLength(19);
     choose(exp, 'volunteer');
-    expect(worldsToShow(exp)).toHaveLength(12);
+    expect(worldsToShow(exp)).toHaveLength(13);
     choose(exp, 'project');
     expect(worldsToShow(exp)).toHaveLength(6);
     exp.worlds = ['shops'];
@@ -46,6 +46,9 @@ describe('every kind of place (R-95)', () => {
 
   it('works with a CV saved before', () => {
     expect(pickedWorlds({ worlds: ['school', 'office'] })).toEqual(['office']);
+    // Stores and restaurants were one type of work (R-130): the old answer stays, and is only offered to those who have it.
+    expect(worldsToShow({ kind: 'paid', worlds: ['shops'] }).at(-1)).toBe('shops');
+    expect(worldsToShow({ kind: 'paid' })).not.toContain('shops');
     expect(introFieldOptions(cv(['school'], ['school']))).toEqual(['school']);
     // The intro was chosen when a warehouse still spoke like a shop.
     const s = cv(['warehouse'], ['shops']);

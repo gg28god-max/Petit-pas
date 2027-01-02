@@ -13,6 +13,8 @@ export const usWords: Record<string, string> = {
   "modelling": "modeling",
   "neighbour": "neighbor",
   "neighbours": "neighbors",
+  "theatre": "theater",
+  "theatres": "theaters",
   "neighbourhood": "neighborhood",
   "neighbourhoods": "neighborhoods",
   "parcels": "packages",

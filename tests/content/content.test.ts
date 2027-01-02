@@ -41,7 +41,7 @@ describe('content shapes (zod)', () => {
   it('has the counts the PRD expects', () => {
     expect(decks.flatMap((d) => d.cards)).toHaveLength(76);
     // Decks, then kits, then the first cards of each type of work (R-111).
-    expect(cards).toHaveLength(76 + new Set(kits.flatMap((k) => [...k.cards, ...k.more])).size + 28);
+    expect(cards).toHaveLength(76 + new Set(kits.flatMap((k) => [...k.cards, ...k.more])).size + 30);
     expect(decks).toHaveLength(6);
     expect(decks.flatMap((d) => d.roles)).toHaveLength(34);
     expect(decks.flatMap((d) => d.scenes)).toHaveLength(24);

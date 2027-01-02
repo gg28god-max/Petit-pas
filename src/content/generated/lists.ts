@@ -562,6 +562,7 @@ export const certificates: Certificate[] = [
       "camp",
       "coach",
       "lifeguard",
+      "swim-instructor",
       "teachers-aide",
       "security-guard",
       "family-helper",
@@ -1001,6 +1002,7 @@ export const certificates: Certificate[] = [
       "camp",
       "coach",
       "lifeguard",
+      "swim-instructor",
       "teachers-aide",
       "security-guard",
       "family-helper",
@@ -1349,6 +1351,7 @@ export const certificates: Certificate[] = [
       "camp",
       "coach",
       "lifeguard",
+      "swim-instructor",
       "teachers-aide",
       "security-guard",
       "family-helper",
@@ -1670,6 +1673,7 @@ export const certificates: Certificate[] = [
       "camp",
       "coach",
       "lifeguard",
+      "swim-instructor",
       "teachers-aide",
       "security-guard",
       "family-helper",
@@ -2583,6 +2587,32 @@ export const introFields: Record<string, { field: T; where: T }> = {
       "fr": "dans des environnements animés"
     }
   },
+  "stores": {
+    "field": {
+      "en": "customer service",
+      "fr": {
+        "CA": "en service à la clientèle",
+        "FR": "en relation client"
+      }
+    },
+    "where": {
+      "en": "in stores and grocery stores",
+      "fr": "dans des magasins et des épiceries"
+    }
+  },
+  "food": {
+    "field": {
+      "en": "food service",
+      "fr": {
+        "CA": "en service alimentaire",
+        "FR": "en service"
+      }
+    },
+    "where": {
+      "en": "in restaurants and cafés",
+      "fr": "dans des restaurants et des cafés"
+    }
+  },
   "hotels": {
     "field": {
       "en": "hospitality",
@@ -2715,12 +2745,12 @@ export const introFields: Record<string, { field: T; where: T }> = {
   },
   "events": {
     "field": {
-      "en": "event and community",
-      "fr": "en événements et en vie communautaire"
+      "en": "event and guest service",
+      "fr": "en événements et en accueil"
     },
     "where": {
-      "en": "with groups and teams",
-      "fr": "avec des groupes et des équipes"
+      "en": "with groups and the public",
+      "fr": "auprès de groupes et du public"
     }
   },
   "other": {
