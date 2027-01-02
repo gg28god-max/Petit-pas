@@ -33,36 +33,21 @@ export function scenarioIds(state: CvState): string[] {
   return scenariosByDeck[first ?? 'universal'] ?? scenariosByDeck.universal ?? [];
 }
 
-/** S3.1 to S3.3, S3.5c and S3.5d: superpower tiles. No wrong answer; then "Has this happened to you for real?" (R-24). */
+/** S3.1 to S3.3, S3.5c and S3.5d: superpower tiles. No wrong answer, and one tap: the skill waits for a yes on the skill list (R-125). */
 export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
   const t = useMarketT();
   const say = useSay();
   const id = scenarioIds(state)[entry.def.scenario ?? 0];
   const scenario = scenarios.find((s) => s.id === id);
   const saved = state.scenarioAnswers.find((a) => a.scenarioId === id);
-  const [option, setOption] = useState<string | null>(null);
   if (!scenario) return null;
 
-  const save = (optionId: string | null, real?: boolean) =>
+  const save = (optionId: string | null) =>
     nav.finish((d) => {
       d.scenarioAnswers = d.scenarioAnswers.filter((a) => a.scenarioId !== scenario.id);
-      d.scenarioAnswers.push({ scenarioId: scenario.id, optionId, real });
+      // Same answer as before R-125: what they said then still counts.
+      d.scenarioAnswers.push({ scenarioId: scenario.id, optionId, real: saved?.optionId === optionId ? saved.real : undefined });
     });
-
-  if (option) {
-    return (
-      <StepFrame {...frame} stepKey={`${frame.stepKey}:real`} question={t('journey.for_real')} mood="thinking" onBack={() => setOption(null)}>
-        <ChoiceList>
-          <ChoiceButton icon={<ClayIcon name="star" className="size-11" />} onClick={() => save(option, true)}>
-            {t('journey.yes')}
-          </ChoiceButton>
-          <ChoiceButton icon={<ClayIcon name="bulb" className="size-11" />} onClick={() => save(option, false)}>
-            {t('journey.not_yet')}
-          </ChoiceButton>
-        </ChoiceList>
-      </StepFrame>
-    );
-  }
 
   return (
     <StepFrame
@@ -81,7 +66,7 @@ export function ScenarioStep({ entry, state, nav, frame }: StepProps) {
             key={o.id}
             icon={<ClayIcon name={SENTENCE_ICONS[o.skill] ?? 'star'} className="size-11" />}
             selected={saved?.optionId === o.id}
-            onClick={() => setOption(o.id)}
+            onClick={() => save(o.id)}
           >
             {say(o.text)}
           </ChoiceButton>

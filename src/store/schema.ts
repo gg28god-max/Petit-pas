@@ -116,7 +116,7 @@ export const CvState = z.object({
     .default({ name: '', city: '', phone: '', email: '' }),
   experiences: z.array(Experience).default([]),
   scenarioAnswers: z
-    .array(z.object({ scenarioId: z.string(), optionId: z.string().nullable(), real: z.boolean().optional() }))
+    .array(z.object({ scenarioId: z.string(), optionId: z.string().nullable(), real: z.boolean().optional() })) // real: only in CVs from before R-125, when a second screen asked
     .default([]),
   canDo: z.array(CardId).default([]), // S2.4c: "I can…" sentences tapped, saved as the card each one leads to (R-77)
   canDoDepth: z.record(CardId, z.enum(['tried', 'solo', 'owned'])).default({}), // S2.4c optional 1-tap autonomy drill-down

@@ -503,7 +503,7 @@ The app suggests a skill only when two things the user said point to it.
 | Chip with a `proof` mark | **proof** for each of the card's skills |
 | Chip with `skills` | **action** for those skills |
 | Superpower option picked | **tile** for its skill |
-| "Yes, for real" after a superpower | **action** for its skill |
+| "Yes, for real" after a superpower (CVs from before R-125) | **action** for its skill |
 | Tool ladder "I can do it on my own" | **action** |
 | Tool ladder "I've shown someone else how" | **action** + **proof** (responsibility) |
 | Tool ladder "I've tried it with help" | **basics** (never counted) |
@@ -1020,3 +1020,4 @@ Where the build differs from the sections above, and why. Each one is listed in 
 | 7, 9 Software tasks and results | A result fitted one kit. Only Android tasks were kept for their track | `onlyFor` is a list of kits or cards. `TRACK_CARDS` in `kits.ts` holds the tasks of one track. `uptime:99.9`: the one amount with decimals (`takesDecimals`) | R-121, the user's request on 1 Jan 2027 |
 | 11 Intro | Two sentences: field and years, then two strengths and a goal | `src/lib/cv/intro.ts` writes it: `introWho`, `introExamples` (sorted by strength, one chip for each row), `introSkills`, `asksGoal`. The store keeps the line as `profile.example` ("experience:card") and `profile.skills`; `strengths` and `variant` are gone and ignored in older CVs. `makePdf` builds again with smaller margins when the CV is over a page, and keeps that only if it saves one | R-123, the user's request on 2 Jan 2027 |
 | 7, 8, 9 Sales | Eight tasks, no tracks, two result rows of their own | `task.result` is on every sales card. `SA4.result` and `SA5.result` are gone from content; `sharedResult` in `schema.ts` moves a saved choice to `task.result` when a CV is read, so nothing is lost and the version stays 1. `linksJob` prefers a design or software job, and `onlyLinkedin` in `links.ts` changes the question and the checklist line for sales. `TRACK_CARDS` also holds SA16 and SA17 | R-124, the user's request on 2 Jan 2027 |
+| 10 Situations | A second screen asked if it was real | `ScenarioStep` saves on the first tap. `pickedWithoutExample` in `infer.ts` includes the situations' skills. `real` stays in the schema for older CVs | R-125, the user's decision on 2 Jan 2027 |

@@ -723,15 +723,14 @@ test.describe('role kits (R-76)', () => {
     await page.getByRole('button', { name: 'Network and Wi-Fi basics' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: 'Stay calm and check the basics' }).click();
-    await page.getByRole('button', { name: 'Yes', exact: true }).click();
+    // One tap: nothing asks if it was "for real" (R-125).
     await expect(page).toHaveURL(/#S3\.5d$/);
     await page.getByRole('button', { name: 'Sort them by what blocks people most' }).click();
-    await page.getByRole('button', { name: 'Not yet' }).click();
     await expect(page).toHaveURL(/#S3\.6$/);
     for (const name of ['Practical skills', 'Knowledge', 'Personal skills']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
     await page.getByRole('button', { name: /^Network and Wi-Fi basics/ }).click();
-    // One situation that never happened is not enough to name a skill (R-24).
-    await expect(page.getByRole('button', { name: /^Time management/ })).toHaveCount(0);
+    // One situation is not proof: its skill waits apart, not ticked (R-24, R-25, R-125).
+    await expect(page.getByRole('list', { name: 'You also picked these' }).getByRole('button', { name: /^Time management/ })).toHaveAttribute('aria-pressed', 'false');
     await open(page, '/en/cv');
     await expect(page.getByRole('article', { name: 'Your CV' }).getByText('Knowledge: Network and Wi-Fi basics')).toBeVisible();
   });

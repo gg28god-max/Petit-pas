@@ -446,9 +446,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | no_month | I don't remember the month † | Je ne me souviens plus du mois |
 | another_yes | Yes, another one † | Oui, une autre |
 | no_wrong | There's no wrong answer. † | Il n'y a pas de mauvaise réponse. |
-| for_real | Has this happened to you for real? † | Est-ce que c'est déjà arrivé pour vrai ? · *France:* Est-ce que c'est déjà arrivé pour de vrai ? |
 | yes | Yes † | Oui |
-| not_yet | Not yet † | Pas encore |
 | tools_none | None of these for now | Aucun pour l'instant |
 | edu_done | Finished † | Terminé |
 | edu_studying | Still studying † | En cours |
@@ -1928,7 +1926,7 @@ The type of work picked at S2.2 decides the first cards (PRD R-111). A place in 
 
 ### 9.1 Superpower scenarios
 
-Each screen says: "There's no wrong answer." / « Il n'y a pas de mauvaise réponse. » Then a short follow-up asks: "Has this happened to you for real?" / « Est-ce que c'est déjà arrivé pour vrai ? » · *France:* « Est-ce que c'est déjà arrivé pour de vrai ? » with "Yes" / « Oui » and "Not yet" / « Pas encore ». A yes adds an action signal (R-24).
+Each screen says: "There's no wrong answer." / « Il n'y a pas de mauvaise réponse. » One tap and the next question comes. The skill waits under "You also picked these" on the skill list, unless a task already shows it (R-125).
 
 | ID | Scenario (En / Fr) | Options → skill |
 |---|---|---|

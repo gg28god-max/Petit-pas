@@ -89,6 +89,14 @@ describe('your skills (R-77)', () => {
     expect(pickedWithoutExample(s)).not.toContain('s.creativity');
   });
 
+  it('gives the skill of a situation back at the end, unless a CV from before says it was real (R-125)', () => {
+    const s = person(job('a', 'sales-rep'));
+    s.scenarioAnswers = [{ scenarioId: 'TS11', optionId: 'o1' }, { scenarioId: 'TS12', optionId: null }];
+    expect([pendingSuggestions(s), pickedWithoutExample(s)]).toEqual([[], ['s.active-listening']]);
+    s.scenarioAnswers[0]!.real = true;
+    expect([pendingSuggestions(s), pickedWithoutExample(s)]).toEqual([['s.active-listening'], []]);
+  });
+
   it('orders Craft Pillars for UX, Software Dev, and Android specialty, and records 1-tap drill-down proof', () => {
     const uxPillars = kitCanDoGroups(job('a', 'ux-designer'));
     expect(uxPillars.map((g) => g.name.en)).toEqual(['Understand users', 'Structure and sketch', 'Design and systems', 'Ship with a team']);

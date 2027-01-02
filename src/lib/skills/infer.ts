@@ -112,6 +112,9 @@ export function foundSkills(state: CvState, experienceId: string): string[] {
     .slice(0, 6);
 }
 
+/** Skills behind the answers to "what would you do first?" (S3.1 to S3.3, S3.5c, S3.5d). */
+const scenarioSkills = (state: CvState) => state.scenarioAnswers.flatMap((a) => scenarios.find((s) => s.id === a.scenarioId)?.options.find((o) => o.id === a.optionId)?.skill ?? []);
+
 /** Skills that pass and are not decided yet (for S3.6). */
 export function pendingSuggestions(state: CvState): string[] {
   const all = signals(state);
@@ -122,11 +125,11 @@ export function pendingSuggestions(state: CvState): string[] {
     .map(([id]) => id);
 }
 
-/** Skills the person picked before the cards (R-77) with no example yet. Shown at S3.6, so no pick is silently lost. */
+/** Skills the person picked before the cards (R-77) or in a situation (R-125) with no example yet. Shown at S3.6, so no pick is silently lost. */
 export function pickedWithoutExample(state: CvState): string[] {
   const all = signals(state);
   const done = decided(state);
-  return [...new Set([...canDoSkills(state), ...state.countOn, ...bestOf(state, 'topics')])].filter((id) => !passes(all.get(id)) && !done.has(id) && skillOf(state, id));
+  return [...new Set([...canDoSkills(state), ...state.countOn, ...bestOf(state, 'topics'), ...scenarioSkills(state)])].filter((id) => !passes(all.get(id)) && !done.has(id) && skillOf(state, id));
 }
 
 /** The skills shown on the CV, as many as it has room for (R-78), in the user's order (R-30: tools taught first, then on my own). */
