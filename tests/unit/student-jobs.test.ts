@@ -16,6 +16,9 @@ it('finds the jobs students type, in both languages', () => {
     ['amusement park', 'park-attendant'], ['parc d’attractions', 'park-attendant'], ['gas station', 'gas-attendant'], ['station-service', 'gas-attendant'],
     ['car wash', 'car-washer'], ['lave-auto', 'car-washer'], ['paper route', 'newspaper-carrier'], ['flyers', 'newspaper-carrier'], ['camelot', 'newspaper-carrier'],
     ['telemarketer', 'telemarketer'], ['brand ambassador', 'brand-ambassador'], ['swimming instructor', 'swim-instructor'], ['cours de natation', 'swim-instructor'],
+    ['social worker', 'social-worker'], ['travail social', 'social-worker'], ['travailleuse sociale', 'social-worker'],
+    ['early child care', 'childcare-worker'], ['childcare worker', 'childcare-worker'], ['aide-éducatrice', 'childcare-worker'], ['early childhood educator', 'daycare-educator'],
+    ['store clerk', 'store-clerk'], ['store associate', 'store-clerk'], ['commis de magasin', 'store-clerk'],
     ['mcdonald', 'counter-clerk'], ['McDonald’s', 'counter-clerk'], ['restauration rapide', 'counter-clerk'], ['ice cream', 'counter-clerk'], ['pizza delivery', 'delivery-driver'],
     ['grocery store', 'grocery-clerk'], ['grocery bagger', 'grocery-clerk'], ['lawn mowing', 'landscaper'], ['ski instructor', 'coach'], ['call centre', 'csr'],
     ['babysitter', 'babysitter'], ['lifeguard', 'lifeguard'], ['day camp', 'camp'], ['tim hortons', 'barista'],
@@ -25,7 +28,7 @@ it('finds the jobs students type, in both languages', () => {
 
 it('a store name offers the jobs people do there, and is never the title', () => {
   for (const text of ['Dollarama', 'dollar store', 'Walmart', 'Costco', 'magasin à un dollar']) {
-    expect(first(text, 3).sort(), text).toEqual(['cashier', 'sales', 'stock']);
+    expect(first(text, 4).sort(), text).toEqual(['cashier', 'sales', 'stock', 'store-clerk']);
     expect(closestJob(text), text).toBeUndefined();
     expect(namesAPlace(text), text).toBe(true);
     expect(keepsTyped(text, { roleId: 'cashier' }), text).toBe(false);

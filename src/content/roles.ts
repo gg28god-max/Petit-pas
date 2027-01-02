@@ -39,8 +39,8 @@ const DECK_ROLE_META: Record<string, RoleMeta> = {
   sales: {
     gloss: { en: 'Help shoppers and keep shelves neat', fr: 'Conseiller les clients en magasin' },
     aliases: {
-      en: ['retail', 'shop worker', 'store clerk', 'salesperson', 'clothing store', 'floor staff', 'helped customers', 'dollarama', 'dollar store', 'dollar tree', 'walmart', 'costco', 'canadian tire', 'giant tiger', 'winners', 'convenience store', 'clothes shop'],
-      fr: ['vendeuse', 'vendeur', 'vente', 'magasin', 'boutique', 'commis de magasin', 'service clientele', 'dollarama', 'magasin a un dollar', 'walmart', 'costco', 'canadian tire', 'tigre geant', 'winners'],
+      en: ['retail', 'shop worker', 'salesperson', 'clothing store', 'floor staff', 'helped customers', 'dollarama', 'dollar store', 'dollar tree', 'walmart', 'costco', 'canadian tire', 'giant tiger', 'winners', 'convenience store', 'clothes shop'],
+      fr: ['vendeuse', 'vendeur', 'vente', 'magasin', 'boutique', 'service clientele', 'dollarama', 'magasin a un dollar', 'walmart', 'costco', 'canadian tire', 'tigre geant', 'winners'],
     },
     decks: ['shops'],
     skills: ['s.customer-service', 's.communication', 'h.merchandising', 'h.stocking', 'h.pos'],
@@ -983,8 +983,8 @@ const EXTRA_ROLES: CatalogRole[] = [
     },
     gloss: { en: 'Plan activities and care for young children in daycare', fr: 'Accompagner et animer des tout-petits en garderie' },
     aliases: {
-      en: ['daycare', 'cpe', 'preschool', 'childcare worker', 'kindergarten', 'nursery', 'ece'],
-      fr: ['garderie', 'cpe', 'creche', 'petite enfance', 'enfants', 'aide educatrice'],
+      en: ['daycare', 'cpe', 'preschool', 'early childcare', 'kindergarten', 'nursery', 'ece'],
+      fr: ['garderie', 'cpe', 'creche', 'petite enfance', 'enfants'],
     },
     decks: ['caring', 'school'],
     skills: ['h.childcare', 'h.youth-activities', 'h.first-aid', 's.patience', 's.creativity'],
@@ -1010,12 +1010,12 @@ const EXTRA_ROLES: CatalogRole[] = [
     id: 'community-worker',
     en: 'Community support worker',
     fr: {
-      f: { CA: 'Intervenante communautaire', FR: 'Travailleuse sociale' },
-      m: { CA: 'Intervenant communautaire', FR: 'Travailleur social' },
+      f: { CA: 'Intervenante communautaire', FR: 'Intervenante sociale' },
+      m: { CA: 'Intervenant communautaire', FR: 'Intervenant social' },
     },
     gloss: { en: 'Help people access services and local support', fr: 'Soutenir les personnes et orienter vers les ressources' },
     aliases: {
-      en: ['social worker', 'shelter', 'outreach', 'nonprofit', 'caseworker', 'settlement worker', 'newcomers'],
+      en: ['social services', 'shelter', 'outreach', 'nonprofit', 'caseworker', 'settlement worker', 'newcomers'],
       fr: ['communautaire', 'accueil immigrants', 'refuge', 'organisme', 'soutien', 'relation aide'],
     },
     decks: ['caring', 'office'],
@@ -1442,6 +1442,52 @@ const EXTRA_ROLES: CatalogRole[] = [
     },
     decks: ['school'],
     skills: ['s.calm-under-pressure', 's.conflict-resolution', 's.communication', 's.responsibility'],
+    kindHint: 'paid',
+  },
+  // Asked for on 2 Jan 2027 (R-131).
+  {
+    id: 'social-worker',
+    en: 'Social worker',
+    fr: { f: 'Travailleuse sociale', m: 'Travailleur social' },
+    gloss: { en: 'Assess needs and help people through hard times', fr: 'Évaluer les besoins et accompagner les personnes en difficulté' },
+    aliases: {
+      en: ['social work', 'case management', 'case manager', 'child protection', 'family services', 'clsc'],
+      fr: ['travail social', 'service social', 'assistante sociale', 'assistant social', 'protection de la jeunesse', 'dpj', 'clsc'],
+    },
+    decks: ['caring', 'office'],
+    skills: ['s.empathy', 's.active-listening', 's.discretion', 's.conflict-resolution', 'h.report-writing'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'childcare-worker',
+    en: 'Childcare worker',
+    fr: {
+      f: { CA: 'Aide-éducatrice', FR: 'Auxiliaire petite enfance' },
+      m: { CA: 'Aide-éducateur', FR: 'Auxiliaire petite enfance' },
+    },
+    gloss: { en: 'Care for young children: play, meals and naps', fr: 'S’occuper de tout-petits : jeux, repas et siestes' },
+    aliases: {
+      en: ['daycare', 'daycare worker', 'daycare assistant', 'early child care', 'early childcare', 'child care', 'childcare assistant', 'nursery assistant', 'ece assistant'],
+      fr: ['garderie', 'aide en garderie', 'aide educatrice', 'aide educateur', 'creche', 'petite enfance', 'cpe', 'service de garde'],
+    },
+    decks: ['caring', 'school'],
+    skills: ['h.childcare', 'h.first-aid', 's.patience', 's.responsibility', 's.attention-to-detail'],
+    kindHint: 'paid',
+  },
+  {
+    id: 'store-clerk',
+    en: 'Store clerk',
+    fr: {
+      f: { CA: 'Commis de magasin', FR: 'Employée polyvalente de magasin' },
+      m: { CA: 'Commis de magasin', FR: 'Employé polyvalent de magasin' },
+    },
+    gloss: { en: 'A bit of everything: cash, shelves and customers', fr: { CA: 'Un peu de tout : caisse, tablettes et clientèle', FR: 'Un peu de tout : caisse, rayons et clientèle' } },
+    aliases: {
+      en: ['store associate', 'store worker', 'store employee', 'dollarama', 'dollar store', 'dollar tree', 'walmart', 'costco', 'canadian tire', 'giant tiger', 'winners', 'convenience store', 'corner store'],
+      fr: ['employe de magasin', 'employee de magasin', 'associe de magasin', 'dollarama', 'magasin a un dollar', 'walmart', 'costco', 'canadian tire', 'tigre geant', 'winners', 'depanneur'],
+    },
+    decks: ['shops'],
+    skills: ['h.cash-handling', 'h.pos', 'h.stocking', 's.customer-service', 's.reliability'],
     kindHint: 'paid',
   },
   // Common student jobs (R-130).

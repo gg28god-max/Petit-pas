@@ -2956,9 +2956,9 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | ca.nccp | National Coaching Certification Program (NCCP) | Programme national de certification des entraîneurs (PNCE) | coach, team |
 | | ca.lifeguard | National Lifeguard | Sauveteur national | lifeguard, camp |
 | | ca.bronzecross | Bronze Cross | Croix de bronze | lifeguard, camp |
-| | ca.babysitter | Babysitting course | Cours de gardiens avertis | babysitter, camp, daycare-educator, family-helper |
-| | ca.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
-| | ca.mind | Mental Health First Aid | Premiers soins en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
+| | ca.babysitter | Babysitting course | Cours de gardiens avertis | babysitter, camp, daycare-educator, childcare-worker, family-helper |
+| | ca.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, childcare-worker, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | ca.mind | Mental Health First Aid | Premiers soins en santé mentale | youth-worker, social-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
 | | ca.securities | Canadian Securities Course (CSC) | Cours sur le commerce des valeurs mobilières au Canada (CCVM) | bank-teller |
 | | ca.oaths | Commissioner for oaths | Commissaire à l'assermentation | legal-assistant |
 | | ca.translator | Certified translator title | Titre de traduction agréée | translator |
@@ -2979,12 +2979,12 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | us.hha | Home Health Aide certificate (HHA) | Certificat Home Health Aide (HHA) | home-aide, psw, caregiver |
 | | us.pharmacy | Certified Pharmacy Technician (CPhT) | Certified Pharmacy Technician (CPhT) | pharmacy-tech |
 | | us.dental | Certified Dental Assistant (CDA) | Certified Dental Assistant (CDA) | dental-assistant |
-| | us.child | Child Development Associate (CDA) | Child Development Associate (CDA) | daycare-educator, teachers-aide |
+| | us.child | Child Development Associate (CDA) | Child Development Associate (CDA) | daycare-educator, childcare-worker, teachers-aide |
 | | us.coach | Coaching certification | Certification d'entraînement sportif | coach, team |
 | | us.lifeguard | Lifeguard certification | Certification de sauvetage aquatique | lifeguard, camp |
-| | us.babysitter | Babysitting certification | Certification en garde d'enfants | babysitter, camp, daycare-educator, family-helper |
-| | us.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
-| | us.mind | Mental Health First Aid | Premiers soins en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
+| | us.babysitter | Babysitting certification | Certification en garde d'enfants | babysitter, camp, daycare-educator, childcare-worker, family-helper |
+| | us.firstaid | First aid and CPR | Secourisme et RCR | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, childcare-worker, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | us.mind | Mental Health First Aid | Premiers soins en santé mentale | youth-worker, social-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
 | | us.sie | Securities Industry Essentials (SIE) exam | Examen Securities Industry Essentials (SIE) | bank-teller |
 | | us.notary | Notary public | Notary public | legal-assistant, bank-teller |
 | | us.translator | ATA-certified translator title | Titre de traduction certifiée (ATA) | translator |
@@ -3001,12 +3001,12 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | fr.ssiap | Fire safety (SSIAP 1) | SSIAP 1 | security-guard |
 | | fr.prap | Safe moving of people (PRAP 2S) | PRAP 2S | psw, home-aide, nurse, caregiver |
 | | fr.afgsu | Emergency care (AFGSU 2) | AFGSU niveau 2 | psw, nurse, dental-assistant, pharmacy-tech, medical-secretary |
-| | fr.bafa | Youth leader certificate (BAFA) | BAFA | basic, camp, youth-worker, babysitter, daycare-educator, teachers-aide, tutor, volunteer, seasonal |
+| | fr.bafa | Youth leader certificate (BAFA) | BAFA | basic, camp, youth-worker, babysitter, daycare-educator, childcare-worker, teachers-aide, tutor, volunteer, seasonal |
 | | fr.bpjeps | Sports and activity leader (BPJEPS) | BPJEPS | coach, youth-worker, lifeguard, camp |
 | | fr.bnssa | Lifeguard (BNSSA) | BNSSA | lifeguard |
-| | fr.psc1 | First aid (PSC1) | PSC1 (prévention et secours civiques) | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | fr.psc1 | First aid (PSC1) | PSC1 (prévention et secours civiques) | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, childcare-worker, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
 | | fr.sst | Workplace first aid (SST) | SST (sauveteur secouriste du travail) | basic, forklift, warehouse-clerk, order-picker, shipping-clerk, stock, production-worker, labourer, mover, construction, painter, electrician-apprentice, plumber-apprentice, maintenance, cleaner, housekeeper, janitor, security-guard, cook, kitchen, mechanic-helper, landscaper, farm-worker, psw, home-aide, hr-assistant, shift-lead |
-| | fr.mind | Mental health first aid (PSSM) | Premiers secours en santé mentale (PSSM) | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
+| | fr.mind | Mental health first aid (PSSM) | Premiers secours en santé mentale (PSSM) | youth-worker, social-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
 | | fr.pix | Digital skills certificate (Pix) | Certification Pix | receptionist, admin, clerk, data, csr, intern, bookkeeper, payroll-clerk, hr-assistant, medical-secretary, legal-assistant, library-clerk, bank-teller, dispatcher, student, support |
 | | fr.voltaire | French spelling certificate (Voltaire) | Certificat Voltaire | copywriter, translator, admin, receptionist, legal-assistant, medical-secretary, csr, library-clerk |
 | | fr.certiphyto | Pesticide certificate (Certiphyto) | Certiphyto | landscaper, farm-worker |
@@ -3020,8 +3020,8 @@ The English CV keeps the French acronyms (DEC, BTS) because employers search for
 | | ot.moving | Safe moving of people | Déplacement sécuritaire des personnes | psw, home-aide, nurse, caregiver |
 | | ot.coach | Coaching certificate | Certificat d'entraînement sportif | coach, team |
 | | ot.lifeguard | Lifeguard certificate | Certificat de sauvetage aquatique | lifeguard, camp |
-| | ot.firstaid | First aid | Premiers secours | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
-| | ot.mind | Mental health first aid | Premiers secours en santé mentale | youth-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
+| | ot.firstaid | First aid | Premiers secours | basic, babysitter, caregiver, psw, home-aide, nurse, daycare-educator, childcare-worker, youth-worker, camp, coach, lifeguard, swim-instructor, teachers-aide, security-guard, family-helper, household-manager, volunteer, community-volunteer, community-worker, shelter-volunteer, dental-assistant, tour-guide, event-staff, event-organizer, referee, team, hotel-desk, construction, labourer, environmental-educator, seasonal |
+| | ot.mind | Mental health first aid | Premiers secours en santé mentale | youth-worker, social-worker, community-worker, shelter-volunteer, peer-mentor, hr-assistant, teachers-aide, community-volunteer, community-engagement |
 | | ot.pesticide | Pesticide certificate | Certificat pour l'application de pesticides | landscaper, farm-worker |
 | | ot.licence | Driving licence | Permis de conduire | basic, delivery-driver, mover, sales-rep, landscaper, home-aide, community-worker, construction, mechanic-helper, electrician-apprentice, plumber-apprentice, painter, maintenance, petsitter, event-staff, family-helper |
 | Every country | in.google-ux | Google UX Design Certificate | Certificat Google UX Design | ux-designer, designer |

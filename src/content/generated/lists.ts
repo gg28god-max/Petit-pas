@@ -540,6 +540,7 @@ export const certificates: Certificate[] = [
       "babysitter",
       "camp",
       "daycare-educator",
+      "childcare-worker",
       "family-helper"
     ]
   },
@@ -558,6 +559,7 @@ export const certificates: Certificate[] = [
       "home-aide",
       "nurse",
       "daycare-educator",
+      "childcare-worker",
       "youth-worker",
       "camp",
       "coach",
@@ -594,6 +596,7 @@ export const certificates: Certificate[] = [
     "basic": false,
     "roles": [
       "youth-worker",
+      "social-worker",
       "community-worker",
       "shelter-volunteer",
       "peer-mentor",
@@ -939,6 +942,7 @@ export const certificates: Certificate[] = [
     "basic": false,
     "roles": [
       "daycare-educator",
+      "childcare-worker",
       "teachers-aide"
     ]
   },
@@ -980,6 +984,7 @@ export const certificates: Certificate[] = [
       "babysitter",
       "camp",
       "daycare-educator",
+      "childcare-worker",
       "family-helper"
     ]
   },
@@ -998,6 +1003,7 @@ export const certificates: Certificate[] = [
       "home-aide",
       "nurse",
       "daycare-educator",
+      "childcare-worker",
       "youth-worker",
       "camp",
       "coach",
@@ -1034,6 +1040,7 @@ export const certificates: Certificate[] = [
     "basic": false,
     "roles": [
       "youth-worker",
+      "social-worker",
       "community-worker",
       "shelter-volunteer",
       "peer-mentor",
@@ -1299,6 +1306,7 @@ export const certificates: Certificate[] = [
       "youth-worker",
       "babysitter",
       "daycare-educator",
+      "childcare-worker",
       "teachers-aide",
       "tutor",
       "volunteer",
@@ -1347,6 +1355,7 @@ export const certificates: Certificate[] = [
       "home-aide",
       "nurse",
       "daycare-educator",
+      "childcare-worker",
       "youth-worker",
       "camp",
       "coach",
@@ -1420,6 +1429,7 @@ export const certificates: Certificate[] = [
     "basic": false,
     "roles": [
       "youth-worker",
+      "social-worker",
       "community-worker",
       "shelter-volunteer",
       "peer-mentor",
@@ -1669,6 +1679,7 @@ export const certificates: Certificate[] = [
       "home-aide",
       "nurse",
       "daycare-educator",
+      "childcare-worker",
       "youth-worker",
       "camp",
       "coach",
@@ -1705,6 +1716,7 @@ export const certificates: Certificate[] = [
     "basic": false,
     "roles": [
       "youth-worker",
+      "social-worker",
       "community-worker",
       "shelter-volunteer",
       "peer-mentor",

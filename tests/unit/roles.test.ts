@@ -63,7 +63,7 @@ describe('synonym & bilingual role search', () => {
   it('finds the sales representative by its many names, and keeps shop sales apart', () => {
     for (const text of ['sales rep', 'sales representative', 'account executive', 'inside sales', 'BDR', 'représentant aux ventes', 'commercial', 'business development'])
       expect(searchRoles(text)[0]?.role.id, text).toBe('sales-rep');
-    for (const text of ['sales associate', 'store clerk', 'vendeur']) expect(searchRoles(text)[0]?.role.id, text).toBe('sales');
+    for (const text of ['sales associate', 'shop worker', 'vendeur']) expect(searchRoles(text)[0]?.role.id, text).toBe('sales');
   });
 
   it('finds urban planning and environment roles by a field of study, in both languages', () => {
