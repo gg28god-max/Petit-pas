@@ -37,6 +37,9 @@ type UiStore = {
   /** The step where Folio moves because the CV just got a name (R-97). */
   cheerAt: string | null;
   setCheerAt: (stepKey: string | null) => void;
+  /** The full CV is about to open again (R-128): the question page stays blank, so no other question flashes by. */
+  leaving: boolean;
+  setLeaving: (leaving: boolean) => void;
   /** Pages in the last PDF made (R-57). Null until one is made. */
   pageCount: number | null;
   setPageCount: (n: number) => void;
@@ -66,6 +69,8 @@ export const useUi = create<UiStore>()((set) => ({
   },
   cheerAt: null,
   setCheerAt: (cheerAt) => set({ cheerAt }),
+  leaving: false,
+  setLeaving: (leaving) => set({ leaving }),
   pageCount: null,
   setPageCount: (pageCount) => set({ pageCount }),
 }));

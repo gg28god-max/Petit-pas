@@ -29,7 +29,7 @@ async function finger(page: Page, from: { x: number; y: number }, to: { x: numbe
 
 test.beforeEach(async ({ page }) => {
   await seed(page, firstJob());
-  await open(page, '/en/cv');
+  await open(page, '/en/cv#lines-1');
   await cards(page).first().evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 160));
 });
 
@@ -152,6 +152,6 @@ test('the skill list (S3.6) works the same way, each skill among its own type (R
   await expect.poll(names).toEqual(['Patience', 'Empathy', 'Teamwork']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await expectNoAxeViolations(page);
-  await open(page, '/en/cv');
+  await open(page, '/en/cv#lines-1');
   await expect(page.getByRole('article', { name: 'Your CV' }).getByText('Personal skills: Patience, Empathy, Teamwork')).toBeVisible();
 });

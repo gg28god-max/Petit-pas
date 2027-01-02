@@ -67,11 +67,33 @@ export function current(s: CvState): Entry {
   return list[cursorIndex(s, list)] as Entry;
 }
 
-const toCursor = (e: Entry): Cursor => (e.itemId ? { stepId: e.def.id, itemId: e.itemId } : { stepId: e.def.id });
+export const toCursor = (e: Entry): Cursor => (e.itemId ? { stepId: e.def.id, itemId: e.itemId } : { stepId: e.def.id });
 
 /** Questions a job still has after this one, when the answer being changed opened some (R-112): a new role can have its own. */
 const stillOpen = (s: CvState, list: Entry[], i: number): Entry[] =>
   s.progress.fix?.more ? list.slice(i + 1).filter((e) => e.itemId === list[i]?.itemId && e.def.kind !== 'another' && !s.progress.completed.includes(e.key)) : [];
+
+const SKILL_PICKS = new Set<StepDef['kind']>(['pickTools', 'pickTopics', 'bestTools', 'bestTopics', 'pickCan', 'pickStrong']);
+
+/** Is this question part of the section being asked as a whole (R-128)? */
+export function inScope(e: Entry, scope: NonNullable<CvState['progress']['fix']>['scope'], itemId?: string): boolean {
+  const { kind, stage } = e.def;
+  switch (scope) {
+    case 'item':
+      return e.itemId === itemId && kind !== 'another' && kind !== 'eduAnother';
+    case 'contact':
+      return stage === 1;
+    case 'skills':
+      // The tools, topics and strengths of a role are asked during its job.
+      return stage === 3 || SKILL_PICKS.has(kind);
+    case 'languages':
+      return stage === 5 && kind !== 'certificates';
+    case 'profile':
+      return stage === 6;
+    default:
+      return false;
+  }
+}
 
 /** Where the person was before they changed another job. If that question is gone, the next one about the same job. */
 function fixFrom(s: CvState, from: Cursor, list: Entry[]): Cursor {
@@ -88,7 +110,8 @@ export function next(s: CvState): { cursor: Cursor; returned: boolean } {
   const here = list[i] as Entry;
   const after = list[i + 1];
   if (s.progress.fix) {
-    const open = stillOpen(s, list, i)[0];
+    const { scope } = s.progress.fix;
+    const open = scope ? list.slice(i + 1).find((e) => inScope(e, scope, here.itemId)) : stillOpen(s, list, i)[0];
     return open ? { cursor: toCursor(open), returned: false } : { cursor: fixFrom(s, s.progress.fix.from, list), returned: true };
   }
   if (s.progress.returnTo && (!after || after.def.stage !== here.def.stage)) {
@@ -97,10 +120,18 @@ export function next(s: CvState): { cursor: Cursor; returned: boolean } {
   return { cursor: after ? toCursor(after) : toCursor(here), returned: false };
 }
 
+/** The question before this one in a section asked as a whole (R-128). Null on its first one. */
+export function backInside(s: CvState, list = timeline(s)): Cursor | null {
+  const scope = s.progress.fix?.scope;
+  const i = cursorIndex(s, list);
+  const before = scope && list.slice(0, i).findLast((e) => inScope(e, scope, list[i]?.itemId));
+  return before ? toCursor(before) : null;
+}
+
 /** The step shown before the cursor. Never loses answers. */
 export function back(s: CvState): Cursor | null {
   const list = timeline(s);
-  if (s.progress.fix) return fixFrom(s, s.progress.fix.from, list);
+  if (s.progress.fix) return backInside(s, list) ?? fixFrom(s, s.progress.fix.from, list);
   const i = cursorIndex(s, list);
   const before = list[i - 1];
   return before ? toCursor(before) : null;
@@ -132,9 +163,8 @@ export function stageDone(s: CvState, stage: Stage): boolean {
  * finished stage is reopened, the stage they came from counts too, so they can always go straight back.
  */
 export function stageReached(s: CvState): Stage {
-  const { returnTo } = s.progress;
-  const from = returnTo ? current({ ...s, progress: { ...s.progress, cursor: returnTo } }).def.stage : 0;
-  return Math.max(from, current(s).def.stage, ...STAGES.filter((x) => stageDone(s, x))) as Stage;
+  const from = [s.progress.returnTo, s.progress.fix?.from].map((cursor) => (cursor ? current({ ...s, progress: { ...s.progress, cursor } }).def.stage : 0));
+  return Math.max(...from, current(s).def.stage, ...STAGES.filter((x) => stageDone(s, x))) as Stage;
 }
 
 /** How far into the current stage the user is, 0 to 1, for the progress bar. */

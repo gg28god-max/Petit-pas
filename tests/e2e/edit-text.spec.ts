@@ -63,6 +63,7 @@ test('the last step opens the CV, where the intro and each line can be changed',
   await page.getByRole('link', { name: 'Read and edit my CV' }).click();
   await expect(page).toHaveURL(/\/en\/cv$/);
   const cv = page.getByRole('article', { name: 'Your CV' });
+  await cv.getByRole('button', { name: 'Change: Barista' }).click();
   const line = page.locator('#lines-1 [data-line]').first();
   const pencil = line.getByRole('button', { name: /^Edit this line/ });
   await pencil.click();
@@ -71,6 +72,7 @@ test('the last step opens the CV, where the intro and each line can be changed',
   await expectNoAxeViolations(page);
   await field(page).press('Enter');
   await expect(pencil).toBeFocused();
+  await cv.getByRole('button', { name: 'Change: Profile' }).click();
   await page.locator('#intro-text').getByRole('button', { name: 'Edit the text' }).click();
   await field(page).fill('Barista who likes busy mornings.');
   await expect(cv).toContainText('Barista who likes busy mornings.');

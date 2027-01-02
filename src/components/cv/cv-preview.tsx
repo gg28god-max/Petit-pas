@@ -1,9 +1,11 @@
 'use client';
 
+import { Pencil } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 import { useMarketT } from '@/i18n/use-market-t';
 import type { Lang } from '@/content/types';
+import { anchorOf } from '@/lib/cv/parts';
 import { toCvView, type CvSection, type CvView } from '@/lib/cv/view';
 import { cn } from '@/lib/utils';
 import type { CvState } from '@/store/schema';
@@ -35,7 +37,11 @@ export function useMeaningOf(state: CvState): MeaningOf {
     const linesOf = (lang: Lang) => toCvView(state, lang, market).sections.flatMap((s) => [...s.lines, ...s.entries.flatMap((e) => e.bullets)]);
     for (const l of linesOf(ui)) meanings.set(l.key, l.text);
     // A line in their own words (`built`, R-126) has no translation, unless they wrote that one too.
-    const mine = new Set(linesOf(ui).filter((l) => l.built !== undefined).map((l) => l.key));
+    const mine = new Set(
+      linesOf(ui)
+        .filter((l) => l.built !== undefined)
+        .map((l) => l.key),
+    );
     for (const l of linesOf(cv)) if (l.built !== undefined && !mine.has(l.key)) meanings.delete(l.key);
   }
   return function meaningOf(key, text) {
@@ -48,8 +54,38 @@ export function useMeaningOf(state: CvState): MeaningOf {
   };
 }
 
+/** The pencil of a section on the page (R-128). It opens that section in the list under the CV. */
+function ChangeButton({ name, onPress }: { name: string; onPress: () => void }) {
+  const t = useMarketT();
+  const ui = useLocale() as Lang;
+  return (
+    <button
+      type="button"
+      lang={ui}
+      aria-label={t('journey.change_part', { name })}
+      title={t('journey.change_part', { name })}
+      onClick={onPress}
+      className="-my-3 -mr-3 ml-auto grid size-12 shrink-0 cursor-pointer place-items-center rounded-control text-blurple hover:bg-line/12"
+    >
+      <Pencil aria-hidden="true" className="size-4" />
+    </button>
+  );
+}
+
 /** What a section holds, without its heading. `brief`: titles and two lines at most, for the CV map. */
-export function SectionBody({ section, view, meaningOf, brief = false }: { section: CvSection; view: CvView; meaningOf: MeaningOf; brief?: boolean }) {
+export function SectionBody({
+  section,
+  view,
+  meaningOf,
+  brief = false,
+  changeEntry,
+}: {
+  section: CvSection;
+  view: CvView;
+  meaningOf: MeaningOf;
+  brief?: boolean;
+  changeEntry?: (key: string) => void;
+}) {
   const t = useMarketT();
   const ui = useLocale() as Lang;
   const cv = view.lang;
@@ -62,9 +98,14 @@ export function SectionBody({ section, view, meaningOf, brief = false }: { secti
         </p>
       ))}
       {section.entries.map((entry) => (
-        <div key={entry.key} className={brief ? 'mt-1' : 'mt-2'}>
+        <div key={entry.key} className={cn(brief ? 'mt-1' : 'mt-2', changeEntry && 'relative')}>
+          {changeEntry ? (
+            <span className="absolute top-0 right-0">
+              <ChangeButton name={entry.title || section.heading} onPress={() => changeEntry(entry.key)} />
+            </span>
+          ) : null}
           {entry.title ? (
-            <p className="font-semibold">
+            <p className={cn('font-semibold', changeEntry && 'pr-10')}>
               <span className={cn(entry.otherLang && 'underline decoration-sunny decoration-wavy underline-offset-4')}>{entry.title}</span>
               {entry.otherLang && !brief ? (
                 <span lang={ui} className="ml-2 text-xs font-normal text-muted-foreground">
@@ -73,7 +114,7 @@ export function SectionBody({ section, view, meaningOf, brief = false }: { secti
               ) : null}
             </p>
           ) : null}
-          {entry.subtitle ? <p className="text-muted-foreground">{entry.subtitle}</p> : null}
+          {entry.subtitle ? <p className={cn('text-muted-foreground', changeEntry && 'pr-10')}>{entry.subtitle}</p> : null}
           {brief ? null : entry.bullets.length ? (
             <ul className="mt-0.5 flex list-disc flex-col gap-0.5 pl-4">
               {entry.bullets.map((b) => (
@@ -98,15 +139,23 @@ export function SectionBody({ section, view, meaningOf, brief = false }: { secti
  * from the app language, each line shows its meaning underneath (R-31), with the right lang attributes.
  * Beside a question, the CV map (cv-map.tsx) shows the same sections with the current one lit.
  */
-export function CvPreview({ state, view: given }: { state: CvState; view?: CvView }) {
+export function CvPreview({ state, view: given, onChange }: { state: CvState; view?: CvView; onChange?: (anchor: string) => void }) {
   const t = useMarketT();
   const { cvLocale: cv, market } = state.settings;
   const view = given ?? toCvView(state, cv, market);
   const meaningOf = useMeaningOf(state);
+  // An experience or a school has its own pencil; the other sections have one beside their heading.
+  const changeEntry = (key: string) => {
+    const job = state.experiences.findIndex((e) => e.id === key);
+    onChange?.(job === -1 ? anchorOf.school(state.education.findIndex((e) => e.id === key)) : anchorOf.job(job));
+  };
 
   return (
     <article lang={view.langTag} aria-label={t('common.your_cv')} className="on-light flex flex-col gap-1 rounded-card bg-card p-6 text-sm leading-relaxed shadow-float sm:p-8">
-      {view.name ? <h2 className="text-2xl font-semibold">{view.name}</h2> : <p className="text-lg font-semibold text-muted-foreground">{t('journey.example_name_line')}</p>}
+      <div className="flex items-center">
+        {view.name ? <h2 className="text-2xl font-semibold">{view.name}</h2> : <p className="text-lg font-semibold text-muted-foreground">{t('journey.example_name_line')}</p>}
+        {onChange ? <ChangeButton name={t('journey.part_contact')} onPress={() => onChange(anchorOf.part('contact'))} /> : null}
+      </div>
       {view.contactLine ? <p className="text-muted-foreground">{view.contactLine}</p> : <p className="text-muted-foreground">{t('journey.example_contact')}</p>}
       {view.links.length ? <p className="break-words text-muted-foreground">{view.links.map((l) => l.text).join(' | ')}</p> : null}
 
@@ -120,8 +169,11 @@ export function CvPreview({ state, view: given }: { state: CvState; view?: CvVie
 
       {view.sections.map((section) => (
         <section key={section.id} className="mt-3">
-          <h3 className="border-b border-line pb-0.5 font-semibold">{section.heading}</h3>
-          <SectionBody section={section} view={view} meaningOf={meaningOf} />
+          <div className="flex items-center border-b border-line pb-0.5">
+            <h3 className="font-semibold">{section.heading}</h3>
+            {onChange && !section.entries.length ? <ChangeButton name={section.heading} onPress={() => onChange(anchorOf.part(section.id))} /> : null}
+          </div>
+          <SectionBody section={section} view={view} meaningOf={meaningOf} changeEntry={onChange ? changeEntry : undefined} />
         </section>
       ))}
     </article>

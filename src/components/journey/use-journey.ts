@@ -1,6 +1,7 @@
 'use client';
 
 import { useShallow } from 'zustand/react/shallow';
+import { useRouter } from '@/i18n/navigation';
 import { useMarketT } from '@/i18n/use-market-t';
 import { keepScreen } from '@/components/steps/use-draft';
 import { finish, goBack, skip, type Outcome } from '@/lib/journey/actions';
@@ -35,6 +36,7 @@ export function useNav(): Nav {
   const apply = useStore((s) => s.apply);
   const play = useSound();
   const t = useMarketT();
+  const router = useRouter();
 
   const celebrate = (out: Outcome) => {
     const calm = useStore.getState().settings.calmMode;
@@ -58,6 +60,15 @@ export function useNav(): Nav {
     apply((d) => {
       box.out = fn(d) ?? undefined;
     });
+    const cv = box.out?.cv;
+    if (cv) {
+      // A change that started on the full CV ends there (R-128).
+      useUi.getState().setLeaving(true);
+      play('select');
+      // After the page has written its own address, so the two don't cross.
+      window.setTimeout(() => router.push(`/cv#${cv}`), 0);
+      return;
+    }
     window.dispatchEvent(new CustomEvent(STEP_CHANGE, { detail: { push } }));
     if (box.out) celebrate(box.out);
   };
@@ -70,7 +81,7 @@ export function useNav(): Nav {
         return finish(d);
       }),
     skip: () => move((d) => skip(d)),
-    back: () => move((d) => void goBack(d), false),
+    back: () => move((d) => goBack(d), false),
     go: (change) =>
       move((d) => {
         keepScreen(d);

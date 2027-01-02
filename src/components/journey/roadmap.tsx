@@ -130,6 +130,9 @@ function SmallStep({ stage, n, icon, open, onToggle }: { stage: Stage; n: number
   );
 }
 
+/** Where each finished stage is changed on the full CV (R-128). The first job or school, when there are several. */
+const SECTION: Partial<Record<Stage, string>> = { 1: 'part-contact', 2: 'lines-1', 3: 'part-skills', 4: 'school-1', 5: 'part-languages', 6: 'intro-text' };
+
 /** What a stage is about, right under its stop (R-91): one sentence, then its small steps. */
 function StopPanel({ stage, look, id, onOpen }: { stage: Stage; look: Look; id: string; onOpen: () => void }) {
   const t = useMarketT();
@@ -147,6 +150,11 @@ function StopPanel({ stage, look, id, onOpen }: { stage: Stage; look: Look; id: 
         <Button variant="outline" className="mt-4 w-full bg-accent hover:bg-accent/80" onClick={onOpen}>
           {t(look === 'done' ? 'journey.path_again' : 'journey.path_open')}
         </Button>
+      ) : null}
+      {look === 'done' && SECTION[stage] ? (
+        <Link href={`/cv#${SECTION[stage]}`} className="mt-1 flex min-h-12 items-center justify-center font-bold underline underline-offset-4 hover:no-underline">
+          {t('journey.change_or_over')}
+        </Link>
       ) : null}
     </div>
   );

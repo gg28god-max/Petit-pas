@@ -223,6 +223,9 @@ export function Journey() {
     (field ?? document.querySelector<HTMLElement>('#step h1'))?.focus();
   }, [entry.key]);
 
+  const leaving = useUi((s) => s.leaving);
+  useEffect(() => () => useUi.getState().setLeaving(false), []);
+
   const skillType = STEP_TYPE[entry.def.kind];
   const nextAfter = nextStep(state);
   const frame: FrameBase = {
@@ -240,6 +243,8 @@ export function Journey() {
     coach: getFolioCoach(entry.def.kind, state, ui, state.settings.market),
     ...topAt(0),
   };
+
+  if (leaving) return <main id="main" className="min-h-dvh" />;
 
   const Body = BODY[entry.def.kind];
   const props: StepProps = { entry, state, nav, frame, topAt, ui, cv: state.settings.cvLocale, market: state.settings.market };

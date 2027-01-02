@@ -1,12 +1,12 @@
 import type { CvState, Education, Experience } from '@/store/schema';
-import { back, current, firstOfStage, next, timeline } from './engine';
+import { back, backInside, current, firstOfStage, next, timeline } from './engine';
 import { milestoneForStage, onMilestone, onStep, XP, type Gain } from './economy';
 import { asksNothing, NEW_ITEM, type Stage } from './steps';
 
 // Journey actions. Each one changes a draft of the saved state (see useStore.apply) and
 // returns what happened, so the screen can celebrate. Pure apart from the time and new IDs.
 
-export type Outcome = Gain & { returned?: boolean };
+export type Outcome = Gain & { returned?: boolean; /** Go back to this part of the full CV (R-128). */ cv?: string };
 
 const newId = () => Math.random().toString(36).slice(2, 10);
 
@@ -46,9 +46,17 @@ export function educationHere(draft: CvState): Education {
 }
 
 /** Back from a changed answer of another job, or else from a reopened stage. Only one of them ends at a time. */
-function wentBack(p: CvState['progress']): void {
-  if (p.fix) p.fix = undefined;
-  else p.returnTo = undefined;
+function wentBack(draft: CvState): string | undefined {
+  const p = draft.progress;
+  const { fix } = p;
+  if (!fix) p.returnTo = undefined;
+  p.fix = undefined;
+  // An experience or a school added and then left empty is not kept.
+  if (fix?.scope === 'item') {
+    draft.experiences = draft.experiences.filter((e) => e.id !== p.cursor.itemId || e.kind || e.choice || e.cards.length);
+    draft.education = draft.education.filter((e) => e.id !== p.cursor.itemId || e.levelId || e.school);
+  }
+  return fix?.cv;
 }
 
 /** Opens one question about a job from its tab in the live panel (R-112). Leaving it comes back here. */
@@ -90,7 +98,7 @@ export function finish(draft: CvState, now = Date.now()): Outcome {
   if (p.fix && (here.def.kind === 'kind' || here.def.kind === 'role')) p.fix.more = true;
   const move = next(draft);
   if (move.returned) {
-    wentBack(p);
+    gain.cv = wentBack(draft);
     gain.returned = true;
   }
   // The last step (download) stays where it is.
@@ -101,17 +109,17 @@ export function finish(draft: CvState, now = Date.now()): Outcome {
 /** "Skip for now": moves on without marking the step done and without points (SDD 9.2). */
 export function skip(draft: CvState): Outcome {
   const move = next(draft);
-  if (move.returned) wentBack(draft.progress);
+  const cv = move.returned ? wentBack(draft) : undefined;
   draft.progress.cursor = move.cursor;
-  return { xp: 0, returned: move.returned };
+  return { xp: 0, returned: move.returned, cv };
 }
 
-export function goBack(draft: CvState): boolean {
+export function goBack(draft: CvState): Outcome | undefined {
   const before = back(draft);
-  if (!before) return false;
-  draft.progress.fix = undefined;
+  if (!before) return undefined;
+  const cv = draft.progress.fix && !backInside(draft) ? wentBack(draft) : undefined;
   draft.progress.cursor = before;
-  return true;
+  return { xp: 0, cv };
 }
 
 /** Opens a finished stage from the path (R-13). Leaving it returns to where the user was. */

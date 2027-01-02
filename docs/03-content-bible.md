@@ -469,6 +469,40 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | use_suggestion | Use the suggested text | Reprendre le texte proposé |
 | own_note | These are your own words. Your other answers won't change them. | Ce sont vos mots. Vos autres réponses ne les changeront pas. |
 | read_edit | Read and edit my CV | Relire et modifier mon CV |
+| change_title | Change your CV | Modifier votre CV |
+| change_hint | Open a section to change an answer, start it over or delete it. | Ouvrez une section pour modifier une réponse, la recommencer ou la supprimer. |
+| change_part | Change: {name} | Modifier : {name} |
+| change_or_over | Change or start over | Modifier ou recommencer |
+| ask_name | Name | Nom |
+| ask_city | City | Ville |
+| ask_phone | Phone | Téléphone |
+| ask_email | Email | Courriel · *France:* E-mail |
+| ask_links | Links | Liens |
+| ask_kind | Type of experience | Type d'expérience |
+| ask_title | Job title | Titre du poste |
+| ask_tasks | Add or remove tasks | Ajouter ou retirer des tâches |
+| ask_details | Details of your tasks | Détails de vos tâches |
+| ask_tools | Tools | Outils |
+| ask_topics | Knowledge | Connaissances |
+| ask_skills | Skills on your CV | Compétences sur votre CV |
+| ask_diploma | Diploma | Diplôme |
+| ask_school | School and program | Établissement et programme |
+| ask_status | Status and year | Situation et année |
+| ask_languages | Your languages | Vos langues |
+| ask_levels | Your levels | Vos niveaux |
+| ask_certs | Your certifications | Vos certifications |
+| ask_intro_job | Job and years | Emploi et années |
+| ask_intro_example | Example and skills | Exemple et compétences |
+| add_experience | Add an experience | Ajouter une expérience |
+| add_school | Add a school | Ajouter un établissement |
+| delete_experience | Delete this experience | Supprimer cette expérience |
+| delete_school | Delete this school | Supprimer cet établissement |
+| over_title | Start over: {name} | Recommencer : {name} |
+| over_body | This clears your answers in this section, then asks you again. The rest of your CV stays. | Vos réponses dans cette section seront effacées, puis nous vous les redemanderons. Le reste de votre CV ne change pas. |
+| delete_title | Delete: {name} | Supprimer : {name} |
+| delete_body | This takes it off your CV, with your answers about it. The rest of your CV stays. | Cette partie sera retirée de votre CV, avec vos réponses à son sujet. Le reste de votre CV ne change pas. |
+| delete_yes | Delete | Supprimer |
+| keep_it | Keep it | Garder |
 | basics | (basics) † | (notions) |
 | lesson | Quick lesson | Petite leçon |
 | tap_reveal | Tap the card to see the other side. | Touchez la carte pour voir l'autre côté. |

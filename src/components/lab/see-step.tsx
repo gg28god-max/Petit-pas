@@ -22,9 +22,9 @@ export function SeeStep() {
       useStore.getState().replace({ ...sample, settings: { ...settings, market } });
     }
     const page = PAGES.find((p) => p === q.get('page')) ?? '/play';
-    router.replace(page);
-    // This step is gone by the time the page is there, so the wait does not belong to it.
     const show = q.get('show');
+    router.replace(page === '/cv' && show ? `${page}#${show}` : page);
+    // This step is gone by the time the page is there, so the wait does not belong to it.
     let tries = 0;
     const look = () => {
       const part = show && document.getElementById(show);

@@ -852,7 +852,7 @@ test.describe('ready to fly (stage 7)', () => {
 test.describe('the full CV page', () => {
   test('hiding a line takes it out of the CV', async ({ page }) => {
     await seed(page, stage7('S7.2'));
-    await open(page, '/en/cv');
+    await open(page, '/en/cv#lines-1');
     const line = 'Process cash and card payments';
     const cv = page.getByRole('article', { name: 'Your CV' });
     await expect(cv.getByText(line)).toBeVisible();

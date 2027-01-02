@@ -98,6 +98,13 @@ export function cvParts(state: CvState, view: CvView, here: Entry): CvPart[] {
     });
 }
 
+/** Where each section is on the full CV page (R-128), for a link or the way back from a question. */
+export const anchorOf = {
+  job: (index: number) => `lines-${index + 1}`,
+  school: (index: number) => `school-${index + 1}`,
+  part: (id: PartId) => (id === 'profile' ? 'intro-text' : `part-${id}`),
+};
+
 /** Opens a part's questions from the map, then comes back to where the person was (R-13). */
 export function visitPart(draft: CvState, id: PartId): void {
   visitStage(draft, PART_STAGE[id]);
