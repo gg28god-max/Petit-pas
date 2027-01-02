@@ -362,7 +362,7 @@ The `stage_` and `part_` names are the CV's own headings (section 17), so the ap
 | kind_project | A personal project | Un projet personnel |
 | world_shops | Shops, cafés and restaurants | Commerces, cafés et restaurants |
 | world_hotels | Hotels and tourism | Hôtels et tourisme |
-| world_office | Office and admin | Bureau et administration |
+| world_office | Reception, accounting and office work | Accueil, comptabilité et travail de bureau |
 | world_tech | Computers and technology | Informatique et technologie |
 | world_digital | Art, design and media | Art, design et médias |
 | world_teaching | Teaching, camps and tutoring | Enseignement, camps et tutorat · *France:* Enseignement, centres de loisirs et soutien scolaire |
@@ -1046,7 +1046,7 @@ Each deck lists its world tile, cards, card-only chip rows, roles and "I'm stuck
 - R01 + 50 to 100 + weekends → "Served 50 to 100 customers a day on weekends" / « Accueil et service de 50 à 100 personnes par jour, les fins de semaine » · *France:* « Accueil et service de 50 à 100 personnes par jour, le week-end »
 - R07 + coffee + rush + safety → "Prepared coffee and espresso drinks during busy periods, following food safety rules" / « Préparation de cafés et de boissons à base d'espresso, pendant les périodes d'achalandage, dans le respect des règles d'hygiène et de salubrité »
 
-### 8.3 Office and admin · Bureau et administration
+### 8.3 Reception, accounting and office work · Accueil, comptabilité et travail de bureau
 
 **Tile:** a desk with a phone and folders. Kind hint: paid job.
 

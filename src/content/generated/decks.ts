@@ -14956,8 +14956,8 @@ export const decks: Deck[] = [
   {
     "id": "office",
     "tile": {
-      "en": "Office and admin",
-      "fr": "Bureau et administration"
+      "en": "Reception, accounting and office work",
+      "fr": "Accueil, comptabilité et travail de bureau"
     },
     "kindHint": "paid",
     "cards": [

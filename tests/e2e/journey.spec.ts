@@ -1333,7 +1333,7 @@ test.describe('people know what each question is about (R-83 to R-85)', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // The type of work becomes the tab of the live panel, or its small place at the top of a phone (R-110).
     await show('S2.2');
-    const tile = page.locator('#step').getByRole('button', { name: 'Office and admin' });
+    const tile = page.locator('#step').getByRole('button', { name: 'Reception, accounting and office work' });
     const place = () => tile.evaluate((el) => Math.round(el.getBoundingClientRect().top + window.scrollY));
     await page.waitForTimeout(400); // the question has slid in
     const top = await place();
