@@ -37,6 +37,7 @@ test('a section starts over from zero, after a question', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'Start over: Languages' });
   await expectNoAxeViolations(page);
   await dialog.getByRole('button', { name: 'Keep it' }).click();
+  await expect(dialog).toHaveCount(0);
   expect((await saved(page)).languages).toHaveLength(3);
   await page.getByRole('button', { name: 'Start over' }).click();
   await dialog.getByRole('button', { name: 'Start over' }).click();
@@ -92,4 +93,27 @@ test('it fits a narrow phone in French', async ({ page }) => {
     await expect(row(page, id)).toHaveAttribute('aria-expanded', 'true');
     expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBeLessThanOrEqual(320);
   }
+});
+
+test('a second click on a confirmation does nothing more', async ({ page }) => {
+  await row(page, 'lines-1').click();
+  const press = (names: string[]) =>
+    page.evaluate(async (list) => {
+      // As fast as a double click: the second one lands while the box is closing.
+      const buttons = [...document.querySelectorAll<HTMLElement>('[role="dialog"] button')];
+      for (const name of list) {
+        buttons.find((b) => b.textContent?.trim() === name)!.click();
+        await new Promise((r) => setTimeout(r, 30));
+      }
+    }, names);
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await press(['Keep it', 'Start over']);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  expect((await saved(page)).experiences).toHaveLength(2);
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await press(['Start over', 'Start over']);
+  await expect(page).toHaveURL(/\/play#S2\.1$/);
+  expect((await saved(page)).experiences).toHaveLength(2);
 });

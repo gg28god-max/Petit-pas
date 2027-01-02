@@ -51,7 +51,12 @@ export function ChangeRow({ row, state, open, onToggle, children }: { row: Row; 
   const t = useMarketT();
   const nav = useNav();
   const change = useChange();
-  const [asking, setAsking] = useState<'over' | 'delete' | null>(null);
+  const [asking, setAsking] = useState<'over' | 'delete'>('over');
+  const [confirm, setConfirm] = useState(false);
+  const ask = (what: 'over' | 'delete') => {
+    setAsking(what);
+    setConfirm(true);
+  };
   const { anchor, section, name } = row;
   const item = 'id' in section ? section : undefined;
   const box = `${anchor}-open`;
@@ -89,12 +94,12 @@ export function ChangeRow({ row, state, open, onToggle, children }: { row: Row; 
           {/* The lines of a job are long: its buttons come first, so they are seen without scrolling. */}
           {item ? children : null}
           <div className="flex flex-wrap gap-x-2 border-t border-line/25 pt-3">
-            <Button variant="ghost" size="sm" onClick={() => setAsking('over')}>
+            <Button variant="ghost" size="sm" onClick={() => ask('over')}>
               <RotateCcw aria-hidden="true" />
               {t('journey.start_over')}
             </Button>
             {item ? (
-              <Button variant="ghost" size="sm" onClick={() => setAsking('delete')}>
+              <Button variant="ghost" size="sm" onClick={() => ask('delete')}>
                 <Trash2 aria-hidden="true" />
                 {t(item.part === 'job' ? 'journey.delete_experience' : 'journey.delete_school')}
               </Button>
@@ -102,19 +107,21 @@ export function ChangeRow({ row, state, open, onToggle, children }: { row: Row; 
           </div>
         </div>
       ) : null}
-      <Dialog open={asking !== null} onOpenChange={(o) => !o && setAsking(null)}>
+      <Dialog open={confirm} onOpenChange={setConfirm}>
         <DialogContent closeLabel={t('app.close')}>
           <DialogHeader>
             <DialogTitle>{t(asking === 'delete' ? 'journey.delete_title' : 'journey.over_title', { name })}</DialogTitle>
             <DialogDescription>{t(asking === 'delete' ? 'journey.delete_body' : 'journey.over_body')}</DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-row">
-            <Button variant="outline" onClick={() => setAsking(null)}>
+            <Button variant="outline" onClick={() => setConfirm(false)}>
               {t('journey.keep_it')}
             </Button>
             <Button
               onClick={() => {
-                setAsking(null);
+                // The box fades out after an answer. A second click on it then must do nothing.
+                if (!confirm) return;
+                setConfirm(false);
                 if (asking === 'over') return change((d) => startOver(d, section, anchor));
                 if (!item) return;
                 nav.apply((d) => removeItem(d, item.id));
